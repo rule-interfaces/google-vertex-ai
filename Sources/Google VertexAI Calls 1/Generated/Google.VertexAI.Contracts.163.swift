@@ -1,0 +1,46 @@
+public import Coder
+public import Google_Protocol_Buffers
+import Google_VertexAI_Contracts_2
+import Google_VertexAI_Contracts_9
+public import Google_VertexAI_Types
+public import Google_VertexAI_Types_2
+
+extension Google.VertexAI.Path.Project.Location.Endpoint {
+    public struct Operation: Sendable {
+        package let contract: GoogleVertexAIContracts.API
+        package let projectId: String
+        package let locationId: String
+        package let endpointId: String
+        package let operationId: String
+    }
+}
+
+extension Google.VertexAI.Path.Project.Location.Endpoint {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.Endpoint.Operation {
+        .init(contract: contract, projectId: projectId, locationId: locationId, endpointId: endpointId, operationId: operationId)
+    }
+}
+
+extension Google.VertexAI.Path.Project.Location.Endpoint.Operation {
+    public func cancel() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.endpoints.operations.cancel(projectId: self.projectId, locationId: self.locationId, endpointId: self.endpointId, operationId: self.operationId)
+    }
+
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.endpoints.operations.get(projectId: self.projectId, locationId: self.locationId, endpointId: self.endpointId, operationId: self.operationId)
+    }
+
+    public func delete() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.endpoints.operations.delete(projectId: self.projectId, locationId: self.locationId, endpointId: self.endpointId, operationId: self.operationId)
+    }
+
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.endpoints.operations.wait(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            endpointId: self.endpointId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts2.Projects.Locations.Endpoints.Operations.Request.WaitQuery(timeout: timeout)
+        )
+    }
+}

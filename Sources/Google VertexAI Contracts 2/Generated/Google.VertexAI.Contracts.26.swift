@@ -1,0 +1,141 @@
+public import Coder
+import Coder_Macros
+public import Form
+public import Form_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_Form
+import Google_Protocol_Buffers_JSON
+public import Google_VertexAI_Types
+public import Google_VertexAI_Types_2
+public import Google_VertexAI_Types_3
+public import HTTP
+import HTTP_Router
+import HTTP_Router_Form
+public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
+public import Interface
+import JSON
+
+extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+    public struct Operations: Operations.Interface, Sendable {
+        public protocol Interface {
+            func wait(
+                projectId: String,
+                locationId: String,
+                featureGroupId: String,
+                operationId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Operations.Request.WaitQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse
+            func waitOperationId(
+                projectId: String,
+                locationId: String,
+                featureGroupId: String,
+                operationId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Operations.Request.WaitOperationIdQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func get(projectId: String, locationId: String, featureGroupId: String, operationId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func delete(projectId: String, locationId: String, featureGroupId: String, operationId: String) async throws(Google.VertexAI.Failure)
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Operations: HTTP.Interface {}
+
+extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Operations.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v1/projects"
+        \.projectId
+        "locations"
+        \.locationId
+        "featureGroups"
+        \.featureGroupId
+        "operations"
+        \.operationId
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Operations.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v1/projects"
+        \.projectId
+        "locations"
+        \.locationId
+        "featureGroups"
+        \.featureGroupId
+        "operations"
+        \.operationId
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Operations.Wait: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v1/projects"
+        \.projectId
+        "locations"
+        \.locationId
+        "featureGroups"
+        \.featureGroupId
+        "operations"
+        HTTP.Segment.Value<String>(ending: ":wait")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Operations.Request.WaitQuery.self)
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Operations.WaitOperationId: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/projects"
+        \.projectId
+        "locations"
+        \.locationId
+        "featureGroups"
+        \.featureGroupId
+        "operations"
+        HTTP.Segment.Value<String>(ending: ":wait")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Operations.Request.WaitOperationIdQuery.self)
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Operations {
+    public enum Request {}
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Operations.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct WaitQuery: Hashable, Sendable, Form.Coded {
+        public var filter: String?
+        @Named("pageSize")
+        public var pageSize: Int32?
+        @Named("pageToken")
+        public var pageToken: String?
+        @Named("returnPartialSuccess")
+        public var returnPartialSuccess: Bool?
+
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, returnPartialSuccess: Bool? = nil) {
+            self.filter = filter
+            self.pageSize = pageSize
+            self.pageToken = pageToken
+            self.returnPartialSuccess = returnPartialSuccess
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Operations.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct WaitOperationIdQuery: Hashable, Sendable, Form.Coded {
+        public var timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
+
+        public init(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) {
+            self.timeout = timeout
+        }
+    }
+}

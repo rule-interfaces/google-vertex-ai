@@ -1,0 +1,131 @@
+public import Coder
+import Coder_Macros
+public import Form
+public import Form_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_Form
+import Google_Protocol_Buffers_JSON
+public import Google_VertexAI_Types
+public import Google_VertexAI_Types_2
+public import Google_VertexAI_Types_3
+public import HTTP
+import HTTP_Router
+import HTTP_Router_Form
+public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
+public import Interface
+import JSON
+
+extension GoogleVertexAIContracts8.Studies {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+    public struct Operations: Operations.Interface, Sendable {
+        public protocol Interface {
+            func cancel(studyId: String, operationId: String) async throws(Google.VertexAI.Failure)
+            func wait(
+                studyId: String,
+                operationId: String,
+                _ query: GoogleVertexAIContracts8.Studies.Operations.Request.WaitQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func get(studyId: String, operationId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func delete(studyId: String, operationId: String) async throws(Google.VertexAI.Failure)
+            func list(
+                studyId: String,
+                _ query: GoogleVertexAIContracts8.Studies.Operations.Request.ListQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse
+        }
+    }
+}
+
+extension GoogleVertexAIContracts8.Studies.Operations: HTTP.Interface {}
+
+extension GoogleVertexAIContracts8.Studies.Operations.Cancel: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/studies"
+        \.studyId
+        "operations"
+        HTTP.Segment.Value<String>(ending: ":cancel")
+    }
+}
+
+extension GoogleVertexAIContracts8.Studies.Operations.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v1/studies"
+        \.studyId
+        "operations"
+        \.operationId
+    }
+}
+
+extension GoogleVertexAIContracts8.Studies.Operations.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v1/studies"
+        \.studyId
+        "operations"
+        \.operationId
+    }
+}
+
+extension GoogleVertexAIContracts8.Studies.Operations.List: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v1/studies"
+        \.studyId
+        "operations"
+        HTTP.Query.form(GoogleVertexAIContracts8.Studies.Operations.Request.ListQuery.self)
+    }
+}
+
+extension GoogleVertexAIContracts8.Studies.Operations.Wait: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/studies"
+        \.studyId
+        "operations"
+        HTTP.Segment.Value<String>(ending: ":wait")
+        HTTP.Query.form(GoogleVertexAIContracts8.Studies.Operations.Request.WaitQuery.self)
+    }
+}
+
+extension GoogleVertexAIContracts8.Studies.Operations {
+    public enum Request {}
+}
+
+extension GoogleVertexAIContracts8.Studies.Operations.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        public var filter: String?
+        @Named("pageSize")
+        public var pageSize: Int32?
+        @Named("pageToken")
+        public var pageToken: String?
+        @Named("returnPartialSuccess")
+        public var returnPartialSuccess: Bool?
+
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, returnPartialSuccess: Bool? = nil) {
+            self.filter = filter
+            self.pageSize = pageSize
+            self.pageToken = pageToken
+            self.returnPartialSuccess = returnPartialSuccess
+        }
+    }
+}
+
+extension GoogleVertexAIContracts8.Studies.Operations.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct WaitQuery: Hashable, Sendable, Form.Coded {
+        public var timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
+
+        public init(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) {
+            self.timeout = timeout
+        }
+    }
+}

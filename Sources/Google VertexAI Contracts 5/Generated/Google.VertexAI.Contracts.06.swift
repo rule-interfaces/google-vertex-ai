@@ -1,0 +1,111 @@
+public import Coder
+public import Form
+public import Form_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_Form
+import Google_Protocol_Buffers_JSON
+public import Google_VertexAI_Types
+public import Google_VertexAI_Types_2
+public import HTTP
+import HTTP_Router
+import HTTP_Router_Form
+public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
+public import Interface
+import JSON
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentSnapshots {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+    public struct Operations: Operations.Interface, Sendable {
+        public protocol Interface {
+            func cancel(projectId: String, locationId: String, reasoningEngineId: String, sandboxEnvironmentSnapshotId: String, operationId: String) async throws(Google.VertexAI.Failure)
+            func wait(
+                projectId: String,
+                locationId: String,
+                reasoningEngineId: String,
+                sandboxEnvironmentSnapshotId: String,
+                operationId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentSnapshots.Operations.Request.WaitQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func get(
+                projectId: String,
+                locationId: String,
+                reasoningEngineId: String,
+                sandboxEnvironmentSnapshotId: String,
+                operationId: String
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func delete(projectId: String, locationId: String, reasoningEngineId: String, sandboxEnvironmentSnapshotId: String, operationId: String) async throws(Google.VertexAI.Failure)
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentSnapshots.Operations: HTTP.Interface {}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentSnapshots.Operations.Cancel: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/projects"
+        \.projectId
+        HTTP.Segment.Value<String>(after: "locations")
+        HTTP.Segment.Value<String>(after: "reasoningEngines")
+        HTTP.Segment.Value<String>(after: "sandboxEnvironmentSnapshots")
+        HTTP.Segment.Value<String>(after: "operations", ending: ":cancel")
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentSnapshots.Operations.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v1/projects"
+        \.projectId
+        HTTP.Segment.Value<String>(after: "locations")
+        HTTP.Segment.Value<String>(after: "reasoningEngines")
+        HTTP.Segment.Value<String>(after: "sandboxEnvironmentSnapshots")
+        HTTP.Segment.Value<String>(after: "operations")
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentSnapshots.Operations.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v1/projects"
+        \.projectId
+        HTTP.Segment.Value<String>(after: "locations")
+        HTTP.Segment.Value<String>(after: "reasoningEngines")
+        HTTP.Segment.Value<String>(after: "sandboxEnvironmentSnapshots")
+        HTTP.Segment.Value<String>(after: "operations")
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentSnapshots.Operations.Wait: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/projects"
+        \.projectId
+        HTTP.Segment.Value<String>(after: "locations")
+        HTTP.Segment.Value<String>(after: "reasoningEngines")
+        HTTP.Segment.Value<String>(after: "sandboxEnvironmentSnapshots")
+        HTTP.Segment.Value<String>(after: "operations", ending: ":wait")
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentSnapshots.Operations.Request.WaitQuery.self)
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentSnapshots.Operations {
+    public enum Request {}
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentSnapshots.Operations.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct WaitQuery: Hashable, Sendable, Form.Coded {
+        public var timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
+
+        public init(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) {
+            self.timeout = timeout
+        }
+    }
+}

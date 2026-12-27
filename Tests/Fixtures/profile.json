@@ -1,0 +1,294 @@
+{
+  "namespace": "Google.VertexAI",
+  "module": "Google VertexAI",
+  "root": "/v1",
+  "spelling": {
+    "verb": ":"
+  },
+  "operations": {
+    "POST /v1/projects/{project_id}/locations/{location_id}/endpoints/{endpoint_id}/deployedModels/{deployedModelId}/invoke/{invokeId}": "create",
+    "POST /v1/projects/{project_id}/locations/{location_id}/endpoints/{endpoint_id}/invoke/{invokeId}": "create",
+    "POST /v1/projects/{project_id}/locations/{location_id}/publishers/{publisher_id}/models/{model_id}/invoke/{invokeId}": "create"
+  },
+  "steps": {
+    "/v1/projects/{project_id}/locations/{location_id}/ragCorpora/{ragCorpora_id}": "ragCorpus",
+    "/v1/projects/{project_id}/locations/{location_id}/endpoints/{endpoint_id}/deployedModels/{deployedModelId}": "deployedModel",
+    "/v1/projects/{project_id}/locations/{location_id}/endpoints/{endpoint_id}/deployedModels/{deployedModelId}/invoke/{invokeId}": "invoke",
+    "/v1/projects/{project_id}/locations/{location_id}/endpoints/{endpoint_id}/invoke/{invokeId}": "invoke",
+    "/v1/projects/{project_id}/locations/{location_id}/publishers/{publisher_id}/models/{model_id}/invoke/{invokeId}": "invoke",
+    "/v1/ragCorpora/{ragCorpora_id}": "ragCorpus"
+  },
+  "corrections": {
+    "paths": {
+      "/v1/endpoints/{endpoint_id}:streamGenerateContent": {
+        "post": {
+          "parameters": [
+            {
+              "name": "endpoint_id",
+              "in": "path",
+              "description": "Required. The fully qualified name of the publisher model or tuned model endpoint to use. Publisher model format: `projects/{project}/locations/{location}/publishers/*/models/*` Tuned model endpoint format: `projects/{project}/locations/{location}/endpoints/{endpoint}`",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "alt",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "const": "sse"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": null,
+                "text/event-stream": {
+                  "schema": {
+                    "$ref": "#/components/schemas/GoogleCloudAiplatformV1GenerateContentResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/projects/{project_id}/locations/{location_id}/endpoints/{endpoint_id}:serverStreamingPredict": {
+        "post": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": null,
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/GoogleCloudAiplatformV1StreamingPredictResponse"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/projects/{project_id}/locations/{location_id}/endpoints/{endpoint_id}:streamGenerateContent": {
+        "post": {
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "location_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "endpoint_id",
+              "in": "path",
+              "description": "Required. The fully qualified name of the publisher model or tuned model endpoint to use. Publisher model format: `projects/{project}/locations/{location}/publishers/*/models/*` Tuned model endpoint format: `projects/{project}/locations/{location}/endpoints/{endpoint}`",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "alt",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "const": "sse"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": null,
+                "text/event-stream": {
+                  "schema": {
+                    "$ref": "#/components/schemas/GoogleCloudAiplatformV1GenerateContentResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/projects/{project_id}/locations/{location_id}/featurestores/{featurestore_id}/entityTypes/{entityType_id}:streamingReadFeatureValues": {
+        "post": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": null,
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/GoogleCloudAiplatformV1ReadFeatureValuesResponse"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/projects/{project_id}/locations/{location_id}/publishers/{publisher_id}/models/{model_id}:serverStreamingPredict": {
+        "post": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": null,
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/GoogleCloudAiplatformV1StreamingPredictResponse"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/projects/{project_id}/locations/{location_id}/publishers/{publisher_id}/models/{model_id}:streamGenerateContent": {
+        "post": {
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "location_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "publisher_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "model_id",
+              "in": "path",
+              "description": "Required. The fully qualified name of the publisher model or tuned model endpoint to use. Publisher model format: `projects/{project}/locations/{location}/publishers/*/models/*` Tuned model endpoint format: `projects/{project}/locations/{location}/endpoints/{endpoint}`",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "alt",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "const": "sse"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": null,
+                "text/event-stream": {
+                  "schema": {
+                    "$ref": "#/components/schemas/GoogleCloudAiplatformV1GenerateContentResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/projects/{project_id}/locations/{location_id}/tensorboards/{tensorboard_id}/experiments/{experiment_id}/runs/{run_id}/timeSeries/{timeSeries_id}:readBlobData": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": null,
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/GoogleCloudAiplatformV1ReadTensorboardBlobDataResponse"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/publishers/{publisher_id}/models/{model_id}:streamGenerateContent": {
+        "post": {
+          "parameters": [
+            {
+              "name": "publisher_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "model_id",
+              "in": "path",
+              "description": "Required. The fully qualified name of the publisher model or tuned model endpoint to use. Publisher model format: `projects/{project}/locations/{location}/publishers/*/models/*` Tuned model endpoint format: `projects/{project}/locations/{location}/endpoints/{endpoint}`",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "alt",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "const": "sse"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": null,
+                "text/event-stream": {
+                  "schema": {
+                    "$ref": "#/components/schemas/GoogleCloudAiplatformV1GenerateContentResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "outer": "Google"
+}
