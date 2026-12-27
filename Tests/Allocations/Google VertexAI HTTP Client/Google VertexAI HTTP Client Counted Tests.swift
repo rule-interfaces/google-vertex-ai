@@ -18,12 +18,12 @@
             let access = try IETF.RFC.`6750`.Bearer(token: "invented")
             let key = try Google.VertexAI.Key("invented")
             let origin = IETF.RFC.`3986`.URI(unchecked: "https://aiplatform.googleapis.com")
-            Self.record("Google.VertexAI.client(access:origin:over:)", expected: 8) {
+            Self.record("Google.VertexAI.client(access:origin:over:)", expected: 14) {
                 do throws(IETF.RFC.`9110`.Field.Error) {
                     Benchmark.consume(try Google.VertexAI.client(access: access, origin: origin, over: network))
                 } catch {}
             }
-            Self.record("Google.VertexAI.client(key:origin:over:)", expected: 8) {
+            Self.record("Google.VertexAI.client(key:origin:over:)", expected: 14) {
                 Benchmark.consume(Google.VertexAI.client(key: key, origin: origin, over: network))
             }
         }

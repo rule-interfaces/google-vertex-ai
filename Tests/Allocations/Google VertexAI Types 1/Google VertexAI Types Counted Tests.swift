@@ -11,7 +11,7 @@
             Self.record("Google.VertexAI.Indirect.init(_:)", expected: 1) {
                 Benchmark.consume(Google.VertexAI.Indirect("a"))
             }
-            let bytes: [Byte] = [0x22, 0x61, 0x22]
+            let bytes: [Byte] = [Byte(bitPattern: 0x22), Byte(bitPattern: 0x61), Byte(bitPattern: 0x22)]
             let coder = Google.VertexAI.Indirect<String>.coder
             Self.record("Google.VertexAI.Indirect.Codec.parse(_:)", expected: 1) {
                 var input = JSON.Span.Stream(bytes.span)
