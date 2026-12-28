@@ -4,50 +4,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1DocumentContentPageProcessingOptions: Hashable, Sendable, JSON.Coded {
-        @Named("contentLayers")
-        public var contentLayers: [Google.VertexAI.GenaiVertexV1DocumentContentPageProcessingOptions.ContentLayers]?
-        @Named("endPage")
-        public var endPage: Int32?
-        @Named("startPage")
-        public var startPage: Int32?
+    public struct GoogleCloudAiplatformV1AuthConfigOidcConfig: Hashable, Sendable, JSON.Coded {
+        @Named("idToken")
+        public var idToken: String?
+        @Named("serviceAccount")
+        public var serviceAccount: String?
 
-        public init(contentLayers: [Google.VertexAI.GenaiVertexV1DocumentContentPageProcessingOptions.ContentLayers]? = nil, endPage: Int32? = nil, startPage: Int32? = nil) {
-            self.contentLayers = contentLayers
-            self.endPage = endPage
-            self.startPage = startPage
+        public init(idToken: String? = nil, serviceAccount: String? = nil) {
+            self.idToken = idToken
+            self.serviceAccount = serviceAccount
         }
-    }
-}
-
-extension Google.VertexAI.GenaiVertexV1DocumentContentPageProcessingOptions.ContentLayers {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "CONTENT_LAYER_UNSPECIFIED": .contentLayerUnspecified
-            case "PAGE_IMAGE": .pageImage
-            case "PAGE_TEXT": .pageText
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .contentLayerUnspecified: "CONTENT_LAYER_UNSPECIFIED"
-        case .pageImage: "PAGE_IMAGE"
-        case .pageText: "PAGE_TEXT"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.VertexAI.GenaiVertexV1DocumentContentPageProcessingOptions {
-    public enum ContentLayers: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case contentLayerUnspecified
-        case pageImage
-        case pageText
-        case other(String)
     }
 }

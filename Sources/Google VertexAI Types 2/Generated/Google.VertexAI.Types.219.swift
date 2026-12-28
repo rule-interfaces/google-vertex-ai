@@ -5,18 +5,17 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1PointwiseMetricSpec: Hashable, Sendable, JSON.Coded {
-        @Named("customOutputFormatConfig")
-        public var customOutputFormatConfig: Google.VertexAI.GoogleCloudAiplatformV1CustomOutputFormatConfig?
-        @Named("metricPromptTemplate")
-        public var metricPromptTemplate: String?
-        @Named("systemInstruction")
-        public var systemInstruction: String?
+    public struct GoogleCloudAiplatformV1MetricMetadata: Hashable, Sendable, JSON.Coded {
+        @Named("otherMetadata")
+        public var otherMetadata: [String: JSON]?
+        @Named("scoreRange")
+        public var scoreRange: Google.VertexAI.GoogleCloudAiplatformV1MetricMetadataScoreRange?
+        public var title: String?
 
-        public init(customOutputFormatConfig: Google.VertexAI.GoogleCloudAiplatformV1CustomOutputFormatConfig? = nil, metricPromptTemplate: String? = nil, systemInstruction: String? = nil) {
-            self.customOutputFormatConfig = customOutputFormatConfig
-            self.metricPromptTemplate = metricPromptTemplate
-            self.systemInstruction = systemInstruction
+        public init(otherMetadata: [String: JSON]? = nil, scoreRange: Google.VertexAI.GoogleCloudAiplatformV1MetricMetadataScoreRange? = nil, title: String? = nil) {
+            self.otherMetadata = otherMetadata
+            self.scoreRange = scoreRange
+            self.title = title
         }
     }
 }

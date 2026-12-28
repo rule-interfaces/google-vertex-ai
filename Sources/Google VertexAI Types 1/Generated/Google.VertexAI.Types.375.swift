@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1ParallelAISearchConfig: Hashable, Sendable, JSON.Coded {
+    public struct GenaiVertexV1ExaAISearchConfig: Hashable, Sendable, JSON.Coded {
         @Named("apiKey")
         public var apiKey: String?
         @Named("customConfig")

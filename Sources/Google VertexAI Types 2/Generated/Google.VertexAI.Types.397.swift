@@ -5,24 +5,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1RagStoreConfigRagRetrievalConfig: Hashable, Sendable, JSON.Coded {
-        public var filter: Google.VertexAI.GenaiVertexV1RagStoreConfigRagRetrievalConfigFilter?
-        @Named("hybridSearch")
-        public var hybridSearch: Google.VertexAI.GenaiVertexV1RagStoreConfigRagRetrievalConfigHybridSearch?
-        public var ranking: Google.VertexAI.GenaiVertexV1RagStoreConfigRagRetrievalConfigRanking?
-        @Named("topK")
-        public var topK: Int32?
+    public struct GoogleCloudAiplatformV1FeatureNoiseSigma: Hashable, Sendable, JSON.Coded {
+        @Named("noiseSigma")
+        public var noiseSigma: [Google.VertexAI.GoogleCloudAiplatformV1FeatureNoiseSigmaNoiseSigmaForFeature]?
 
-        public init(
-            filter: Google.VertexAI.GenaiVertexV1RagStoreConfigRagRetrievalConfigFilter? = nil,
-            hybridSearch: Google.VertexAI.GenaiVertexV1RagStoreConfigRagRetrievalConfigHybridSearch? = nil,
-            ranking: Google.VertexAI.GenaiVertexV1RagStoreConfigRagRetrievalConfigRanking? = nil,
-            topK: Int32? = nil
-        ) {
-            self.filter = filter
-            self.hybridSearch = hybridSearch
-            self.ranking = ranking
-            self.topK = topK
+        public init(noiseSigma: [Google.VertexAI.GoogleCloudAiplatformV1FeatureNoiseSigmaNoiseSigmaForFeature]? = nil) {
+            self.noiseSigma = noiseSigma
         }
     }
 }

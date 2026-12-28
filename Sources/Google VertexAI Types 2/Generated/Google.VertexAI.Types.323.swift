@@ -5,15 +5,18 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigExplanationConfig: Hashable, Sendable, JSON.Coded {
-        @Named("enableFeatureAttributes")
-        public var enableFeatureAttributes: Bool?
-        @Named("explanationBaseline")
-        public var explanationBaseline: Google.VertexAI.GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigExplanationConfigExplanationBaseline?
+    public struct GenaiVertexV1McpServer: Hashable, Sendable, JSON.Coded {
+        @Named("allowedTools")
+        public var allowedTools: [Google.VertexAI.GenaiVertexV1AllowedTools]?
+        public var headers: [String: String]?
+        public var name: String?
+        public var url: String?
 
-        public init(enableFeatureAttributes: Bool? = nil, explanationBaseline: Google.VertexAI.GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigExplanationConfigExplanationBaseline? = nil) {
-            self.enableFeatureAttributes = enableFeatureAttributes
-            self.explanationBaseline = explanationBaseline
+        public init(allowedTools: [Google.VertexAI.GenaiVertexV1AllowedTools]? = nil, headers: [String: String]? = nil, name: String? = nil, url: String? = nil) {
+            self.allowedTools = allowedTools
+            self.headers = headers
+            self.name = name
+            self.url = url
         }
     }
 }

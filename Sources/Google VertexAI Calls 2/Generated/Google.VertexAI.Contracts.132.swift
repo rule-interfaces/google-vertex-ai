@@ -1,11 +1,11 @@
 public import Google_VertexAI_Calls_1
-import Google_VertexAI_Contracts_5
+public import Google_VertexAI_Contracts_5
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_3
+public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.Project.Location.SemanticGovernancePolicy {
-    public struct Operations: Sendable {
+extension Google.VertexAI.Path.Project.Location {
+    public struct SemanticGovernancePolicy: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
@@ -13,29 +13,36 @@ extension Google.VertexAI.Path.Project.Location.SemanticGovernancePolicy {
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.SemanticGovernancePolicy {
-    public var operations: Google.VertexAI.Path.Project.Location.SemanticGovernancePolicy.Operations {
+extension Google.VertexAI.Path.Project.Location {
+    public func semanticGovernancePolicy(_ semanticGovernancePolicyId: String) -> Google.VertexAI.Path.Project.Location.SemanticGovernancePolicy {
         .init(contract: contract, projectId: projectId, locationId: locationId, semanticGovernancePolicyId: semanticGovernancePolicyId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.SemanticGovernancePolicy.Operations {
-    public func list(
-        filter: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.projects.locations.semanticGovernancePolicies.operations.list(
+extension Google.VertexAI.Path.Project.Location.SemanticGovernancePolicy {
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1SemanticGovernancePolicy {
+        try await self.contract.projects.locations.semanticGovernancePolicies.get(projectId: self.projectId, locationId: self.locationId, semanticGovernancePolicyId: self.semanticGovernancePolicyId)
+    }
+
+    public func update(
+        _ query: GoogleVertexAIContracts5.Projects.Locations.SemanticGovernancePolicies.Request.UpdateQuery,
+        _ request: GoogleVertexAIContracts5.Projects.Locations.SemanticGovernancePolicies.Request.Update
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.semanticGovernancePolicies.update(
             projectId: self.projectId,
             locationId: self.locationId,
             semanticGovernancePolicyId: self.semanticGovernancePolicyId,
-            GoogleVertexAIContracts5.Projects.Locations.SemanticGovernancePolicies.Operations.Request.ListQuery(
-                filter: filter,
-                pageSize: pageSize,
-                pageToken: pageToken,
-                returnPartialSuccess: returnPartialSuccess
-            )
+            query,
+            request
+        )
+    }
+
+    public func delete(etag: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.semanticGovernancePolicies.delete(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            semanticGovernancePolicyId: self.semanticGovernancePolicyId,
+            GoogleVertexAIContracts5.Projects.Locations.SemanticGovernancePolicies.Request.DeleteQuery(etag: etag)
         )
     }
 }

@@ -1,11 +1,11 @@
 public import Google_VertexAI_Calls_1
-import Google_VertexAI_Contracts_3
+public import Google_VertexAI_Contracts_3
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_3
+public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.Project.Location.Featurestore.EntityType.Feature {
-    public struct Operations: Sendable {
+extension Google.VertexAI.Path.Project.Location.Featurestore.EntityType {
+    public struct Feature: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
@@ -15,31 +15,45 @@ extension Google.VertexAI.Path.Project.Location.Featurestore.EntityType.Feature 
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.Featurestore.EntityType.Feature {
-    public var operations: Google.VertexAI.Path.Project.Location.Featurestore.EntityType.Feature.Operations {
+extension Google.VertexAI.Path.Project.Location.Featurestore.EntityType {
+    public func feature(_ featureId: String) -> Google.VertexAI.Path.Project.Location.Featurestore.EntityType.Feature {
         .init(contract: contract, projectId: projectId, locationId: locationId, featurestoreId: featurestoreId, entityTypeId: entityTypeId, featureId: featureId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.Featurestore.EntityType.Feature.Operations {
-    public func list(
-        filter: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.projects.locations.featurestores.entityTypes.features.operations.list(
+extension Google.VertexAI.Path.Project.Location.Featurestore.EntityType.Feature {
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Feature {
+        try await self.contract.projects.locations.featurestores.entityTypes.features.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            featurestoreId: self.featurestoreId,
+            entityTypeId: self.entityTypeId,
+            featureId: self.featureId
+        )
+    }
+
+    public func update(
+        _ query: GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Features.Request.UpdateQuery,
+        _ request: GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Features.Request.Update
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Feature {
+        try await self.contract.projects.locations.featurestores.entityTypes.features.update(
             projectId: self.projectId,
             locationId: self.locationId,
             featurestoreId: self.featurestoreId,
             entityTypeId: self.entityTypeId,
             featureId: self.featureId,
-            GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Features.Operations.Request.ListQuery(
-                filter: filter,
-                pageSize: pageSize,
-                pageToken: pageToken,
-                returnPartialSuccess: returnPartialSuccess
-            )
+            query,
+            request
+        )
+    }
+
+    public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.featurestores.entityTypes.features.delete(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            featurestoreId: self.featurestoreId,
+            entityTypeId: self.entityTypeId,
+            featureId: self.featureId
         )
     }
 }

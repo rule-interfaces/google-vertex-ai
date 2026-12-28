@@ -9,7 +9,6 @@ import Google_Protocol_Buffers_JSON
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface
@@ -189,6 +188,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Requ
         @Named("workbenchRuntime")
         public var workbenchRuntime: Google.VertexAI.GoogleCloudAiplatformV1NotebookExecutionJobWorkbenchRuntime?
 
+        @inline(never)
         public init(
             createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             customEnvironmentSpec: Google.VertexAI.GoogleCloudAiplatformV1NotebookExecutionJobCustomEnvironmentSpec? = nil,

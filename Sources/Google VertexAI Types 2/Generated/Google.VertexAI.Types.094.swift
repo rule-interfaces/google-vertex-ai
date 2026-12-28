@@ -5,25 +5,14 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1Examples: Hashable, Sendable, JSON.Coded {
-        @Named("exampleGcsSource")
-        public var exampleGcsSource: Google.VertexAI.GoogleCloudAiplatformV1ExamplesExampleGcsSource?
-        @Named("nearestNeighborSearchConfig")
-        public var nearestNeighborSearchConfig: JSON?
-        @Named("neighborCount")
-        public var neighborCount: Int32?
-        public var presets: Google.VertexAI.GoogleCloudAiplatformV1Presets?
+    public struct GoogleCloudAiplatformV1ListModelVersionCheckpointsResponse: Hashable, Sendable, JSON.Coded {
+        public var checkpoints: [Google.VertexAI.GoogleCloudAiplatformV1ModelVersionCheckpoint]?
+        @Named("nextPageToken")
+        public var nextPageToken: String?
 
-        public init(
-            exampleGcsSource: Google.VertexAI.GoogleCloudAiplatformV1ExamplesExampleGcsSource? = nil,
-            nearestNeighborSearchConfig: JSON? = nil,
-            neighborCount: Int32? = nil,
-            presets: Google.VertexAI.GoogleCloudAiplatformV1Presets? = nil
-        ) {
-            self.exampleGcsSource = exampleGcsSource
-            self.nearestNeighborSearchConfig = nearestNeighborSearchConfig
-            self.neighborCount = neighborCount
-            self.presets = presets
+        public init(checkpoints: [Google.VertexAI.GoogleCloudAiplatformV1ModelVersionCheckpoint]? = nil, nextPageToken: String? = nil) {
+            self.checkpoints = checkpoints
+            self.nextPageToken = nextPageToken
         }
     }
 }

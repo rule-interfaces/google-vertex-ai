@@ -1,16 +1,14 @@
-import Coder_Macros
 public import Google_VertexAI_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1EvaluationParserConfig: Hashable, Sendable, JSON.Coded {
-        @Named("customCodeParserConfig")
-        public var customCodeParserConfig: Google.VertexAI.GoogleCloudAiplatformV1EvaluationParserConfigCustomCodeParserConfig?
+    public struct GenaiVertexV1VideoContentMediaProcessing: Hashable, Sendable, JSON.Coded {
+        public var `static`: Google.VertexAI.GenaiVertexV1VideoContentStaticMediaProcessing?
 
-        public init(customCodeParserConfig: Google.VertexAI.GoogleCloudAiplatformV1EvaluationParserConfigCustomCodeParserConfig? = nil) {
-            self.customCodeParserConfig = customCodeParserConfig
+        public init(static: Google.VertexAI.GenaiVertexV1VideoContentStaticMediaProcessing? = nil) {
+            self.`static` = `static`
         }
     }
 }

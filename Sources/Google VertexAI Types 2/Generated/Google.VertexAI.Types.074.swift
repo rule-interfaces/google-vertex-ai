@@ -1,45 +1,41 @@
-public import Coder
 import Coder_Macros
 public import Google_VertexAI_Types_1
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1MemoryRevision: Hashable, Sendable, JSON.Coded {
-        public var context: String?
-        @Named("createTime")
-        public var createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("expireTime")
-        public var expireTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("extractedMemories")
-        public var extractedMemories: [Google.VertexAI.GoogleCloudAiplatformV1IntermediateExtractedMemory]?
-        public var fact: String?
-        public var labels: [String: String]?
-        public var name: String?
-        @Named("structuredData")
-        public var structuredData: [String: JSON]?
+    public struct GoogleCloudAiplatformV1IndexDatapoint: Hashable, Sendable, JSON.Coded {
+        @Named("crowdingTag")
+        public var crowdingTag: Google.VertexAI.GoogleCloudAiplatformV1IndexDatapointCrowdingTag?
+        @Named("datapointId")
+        public var datapointId: String?
+        @Named("embeddingMetadata")
+        public var embeddingMetadata: [String: JSON]?
+        @Named("featureVector")
+        public var featureVector: [Double]?
+        @Named("numericRestricts")
+        public var numericRestricts: [Google.VertexAI.GoogleCloudAiplatformV1IndexDatapointNumericRestriction]?
+        public var restricts: [Google.VertexAI.GoogleCloudAiplatformV1IndexDatapointRestriction]?
+        @Named("sparseEmbedding")
+        public var sparseEmbedding: Google.VertexAI.GoogleCloudAiplatformV1IndexDatapointSparseEmbedding?
 
         public init(
-            context: String? = nil,
-            createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            expireTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            extractedMemories: [Google.VertexAI.GoogleCloudAiplatformV1IntermediateExtractedMemory]? = nil,
-            fact: String? = nil,
-            labels: [String: String]? = nil,
-            name: String? = nil,
-            structuredData: [String: JSON]? = nil
+            crowdingTag: Google.VertexAI.GoogleCloudAiplatformV1IndexDatapointCrowdingTag? = nil,
+            datapointId: String? = nil,
+            embeddingMetadata: [String: JSON]? = nil,
+            featureVector: [Double]? = nil,
+            numericRestricts: [Google.VertexAI.GoogleCloudAiplatformV1IndexDatapointNumericRestriction]? = nil,
+            restricts: [Google.VertexAI.GoogleCloudAiplatformV1IndexDatapointRestriction]? = nil,
+            sparseEmbedding: Google.VertexAI.GoogleCloudAiplatformV1IndexDatapointSparseEmbedding? = nil
         ) {
-            self.context = context
-            self.createTime = createTime
-            self.expireTime = expireTime
-            self.extractedMemories = extractedMemories
-            self.fact = fact
-            self.labels = labels
-            self.name = name
-            self.structuredData = structuredData
+            self.crowdingTag = crowdingTag
+            self.datapointId = datapointId
+            self.embeddingMetadata = embeddingMetadata
+            self.featureVector = featureVector
+            self.numericRestricts = numericRestricts
+            self.restricts = restricts
+            self.sparseEmbedding = sparseEmbedding
         }
     }
 }

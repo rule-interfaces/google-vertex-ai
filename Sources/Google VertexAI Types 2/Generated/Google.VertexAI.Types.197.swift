@@ -5,12 +5,21 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ApiAuth: Hashable, Sendable, JSON.Coded {
-        @Named("apiKeyConfig")
-        public var apiKeyConfig: Google.VertexAI.GoogleCloudAiplatformV1ApiAuthApiKeyConfig?
+    public struct GoogleCloudAiplatformV1ToolParallelAiSearch: Hashable, Sendable, JSON.Coded {
+        @Named("apiKey")
+        public var apiKey: String?
+        @Named("customConfigs")
+        public var customConfigs: [String: JSON]?
+        @Named("enableDataRetention")
+        public var enableDataRetention: Bool?
+        @Named("enableZeroDataRetention")
+        public var enableZeroDataRetention: Bool?
 
-        public init(apiKeyConfig: Google.VertexAI.GoogleCloudAiplatformV1ApiAuthApiKeyConfig? = nil) {
-            self.apiKeyConfig = apiKeyConfig
+        public init(apiKey: String? = nil, customConfigs: [String: JSON]? = nil, enableDataRetention: Bool? = nil, enableZeroDataRetention: Bool? = nil) {
+            self.apiKey = apiKey
+            self.customConfigs = customConfigs
+            self.enableDataRetention = enableDataRetention
+            self.enableZeroDataRetention = enableZeroDataRetention
         }
     }
 }

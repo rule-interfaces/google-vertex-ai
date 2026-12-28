@@ -5,18 +5,20 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1MemoryBankCustomizationConfigMemoryTopic: Hashable, Sendable, JSON.Coded {
-        @Named("customMemoryTopic")
-        public var customMemoryTopic: Google.VertexAI.GoogleCloudAiplatformV1MemoryBankCustomizationConfigMemoryTopicCustomMemoryTopic?
-        @Named("managedMemoryTopic")
-        public var managedMemoryTopic: Google.VertexAI.GoogleCloudAiplatformV1MemoryBankCustomizationConfigMemoryTopicManagedMemoryTopic?
+    public struct GoogleCloudAiplatformV1ModelEvaluationSliceSliceSliceSpecSliceConfig: Hashable, Sendable, JSON.Coded {
+        @Named("allValues")
+        public var allValues: Bool?
+        public var range: Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluationSliceSliceSliceSpecRange?
+        public var value: Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluationSliceSliceSliceSpecValue?
 
         public init(
-            customMemoryTopic: Google.VertexAI.GoogleCloudAiplatformV1MemoryBankCustomizationConfigMemoryTopicCustomMemoryTopic? = nil,
-            managedMemoryTopic: Google.VertexAI.GoogleCloudAiplatformV1MemoryBankCustomizationConfigMemoryTopicManagedMemoryTopic? = nil
+            allValues: Bool? = nil,
+            range: Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluationSliceSliceSliceSpecRange? = nil,
+            value: Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluationSliceSliceSliceSpecValue? = nil
         ) {
-            self.customMemoryTopic = customMemoryTopic
-            self.managedMemoryTopic = managedMemoryTopic
+            self.allValues = allValues
+            self.range = range
+            self.value = value
         }
     }
 }

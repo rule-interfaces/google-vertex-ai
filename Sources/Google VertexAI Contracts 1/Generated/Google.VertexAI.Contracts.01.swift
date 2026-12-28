@@ -1,91 +1,105 @@
-public import Byte
 import Coder_Macros
-public import Form
-public import Form_Macros
 public import Google_VertexAI_Types
 public import HTTP
 public import HTTP_Router
-public import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_Reply
+public import HTTP_Router_JSON
+public import HTTP_Router_Multipart
 import IETF_RFC_9110
 public import Interface
+public import JSON
+public import JSON_Macros
 
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Content {
+extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Download: Download.Interface, Sendable {
+    public struct Upload: Upload.Interface, Sendable {
         public protocol Interface {
-            func media(
+            func multipart(
                 projectId: String,
                 locationId: String,
-                publisherId: String,
-                fileId: String,
-                _ headers: GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Content.Download.Request.MediaHeaders
-            ) async throws(Google.VertexAI.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, [Byte]>
+                ragCorporaId: String,
+                _ request: HTTP.Body.Multipart.Related<Google.VertexAI.GoogleCloudAiplatformV1UploadRagFileRequest>
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1UploadRagFileResponse
+            func callAsFunction(
+                projectId: String,
+                locationId: String,
+                ragCorporaId: String,
+                _ request: GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload.RequestValues.CallAsFunction
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1UploadRagFileResponse
+            func upload(
+                projectId: String,
+                locationId: String,
+                ragCorporaId: String,
+                _ request: HTTP.Body.Media
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1UploadRagFileResponse
         }
     }
 }
 
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Content.Download: HTTP.Interface {}
+extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload: HTTP.Interface {}
 
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Content.Download.Media: HTTP.Operation {
+extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload.Multipart: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
+        .post
+        "upload/v1/projects"
+        \.projectId
+        "locations"
+        \.locationId
+        "ragCorpora"
+        \.ragCorporaId
+        "ragFiles:upload"
+        HTTP.Query.Pair("uploadType", "multipart")
+        HTTP.Body.related(HTTP.Body.JSON(Google.VertexAI.GoogleCloudAiplatformV1UploadRagFileRequest.coder))
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload.Run: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
         "v1/projects"
         \.projectId
         "locations"
         \.locationId
-        "publishers"
-        \.publisherId
-        "files"
-        \.fileId
-        "content"
-        HTTP.Query.Pair("alt", "media")
-        HTTP.Header.record(GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Content.Download.Request.MediaHeaders.self)
-    }
-
-    public static var reply: HTTP.Reply.Answer<HTTP.Reply.Parts<HTTP.Reply.Nothing, HTTP.Reply.Octets>, Google.VertexAI.Failure.Refusal> {
-        .init(HTTP.Reply.Parts(HTTP.Reply.Nothing(), HTTP.Reply.Octets()), or: Google.VertexAI.Failure.refusal)
+        "ragCorpora"
+        \.ragCorporaId
+        "ragFiles:upload"
+        HTTP.Body.json(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload.RequestValues.CallAsFunction.self)
     }
 }
 
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Content.Download {
-    public enum Request {}
-}
-
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Content.Download.Request {
-    public struct MediaHeaders: Hashable, Sendable, HTTP.Header.Record {
-        public var range: String?
-
-        public init(range: String? = nil) {
-            self.range = range
-        }
+extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload.Upload: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "upload/v1/projects"
+        \.projectId
+        "locations"
+        \.locationId
+        "ragCorpora"
+        \.ragCorporaId
+        "ragFiles:upload"
+        HTTP.Query.Pair("uploadType", "media")
+        HTTP.Body.Media.Coder()
     }
 }
 
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Content.Download.Request.MediaHeaders {
-    public static var names: [String] { ["Range"] }
-    public static var lists: [String] { [] }
-    public static var prefixes: [String] { [] }
-
-    public init(values: Values, prefixed: [String: [String: String]]) {
-        self.init(range: values.range)
-    }
-
-    public var values: Values { .init(range: range) }
-
-    public var prefixed: [String: [String: String]] { [:] }
+extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload {
+    public enum RequestValues {}
 }
 
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Content.Download.Request.MediaHeaders {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Values: Hashable, Sendable, Form.Coded {
-        @Named("Range")
-        public var range: String?
+extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload.RequestValues {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
+        @Named("ragFile")
+        public var ragFile: Google.VertexAI.GoogleCloudAiplatformV1RagFile
+        @Named("uploadRagFileConfig")
+        public var uploadRagFileConfig: Google.VertexAI.GoogleCloudAiplatformV1UploadRagFileConfig
 
-        public init(range: String? = nil) {
-            self.range = range
+        public init(ragFile: Google.VertexAI.GoogleCloudAiplatformV1RagFile, uploadRagFileConfig: Google.VertexAI.GoogleCloudAiplatformV1UploadRagFileConfig) {
+            self.ragFile = ragFile
+            self.uploadRagFileConfig = uploadRagFileConfig
         }
     }
 }

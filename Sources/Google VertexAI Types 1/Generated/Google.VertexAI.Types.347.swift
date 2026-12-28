@@ -1,15 +1,15 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1PublisherModelCallToActionDeployGke: Hashable, Sendable, JSON.Coded {
-        @Named("gkeYamlConfigs")
-        public var gkeYamlConfigs: [String]?
+    public struct GoogleCloudAiplatformV1RubricCritiqueResult: Hashable, Sendable, JSON.Coded {
+        public var rubric: String?
+        public var verdict: Bool?
 
-        public init(gkeYamlConfigs: [String]? = nil) {
-            self.gkeYamlConfigs = gkeYamlConfigs
+        public init(rubric: String? = nil, verdict: Bool? = nil) {
+            self.rubric = rubric
+            self.verdict = verdict
         }
     }
 }

@@ -6,7 +6,6 @@ public import Form_Macros
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface
@@ -143,7 +142,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.EvaluationMetrics.Request 
         @Named("gcsUri")
         public var gcsUri: String?
         public var labels: [String: String]?
-        public var metric: Google.VertexAI.GoogleCloudAiplatformV1Metric?
+        public var metric: Google.VertexAI.Indirect<Google.VertexAI.GoogleCloudAiplatformV1Metric>?
         public var name: String?
         @Named("updateTime")
         public var updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
@@ -155,7 +154,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.EvaluationMetrics.Request 
             encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec? = nil,
             gcsUri: String? = nil,
             labels: [String: String]? = nil,
-            metric: Google.VertexAI.GoogleCloudAiplatformV1Metric? = nil,
+            metric: Google.VertexAI.Indirect<Google.VertexAI.GoogleCloudAiplatformV1Metric>? = nil,
             name: String? = nil,
             updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
         ) {

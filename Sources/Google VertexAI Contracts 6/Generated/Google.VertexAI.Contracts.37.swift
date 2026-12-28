@@ -2,7 +2,6 @@ import Coder_Macros
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 public import HTTP
 import HTTP_Router
 public import HTTP_Router_Interface
@@ -163,6 +162,7 @@ extension GoogleVertexAIContracts6.Endpoints.Request {
         public var systemInstruction: Google.VertexAI.GoogleCloudAiplatformV1Content?
         public var tools: [Google.VertexAI.GoogleCloudAiplatformV1Tool]?
 
+        @inline(never)
         public init(
             contents: [Google.VertexAI.GoogleCloudAiplatformV1Content]? = nil,
             generationConfig: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfig? = nil,
@@ -216,6 +216,7 @@ extension GoogleVertexAIContracts6.Endpoints.Request {
         public var toolConfig: Google.VertexAI.GoogleCloudAiplatformV1ToolConfig?
         public var tools: [Google.VertexAI.GoogleCloudAiplatformV1Tool]?
 
+        @inline(never)
         public init(
             contents: [Google.VertexAI.GoogleCloudAiplatformV1Content],
             cachedContent: String? = nil,
@@ -297,6 +298,7 @@ extension GoogleVertexAIContracts6.Endpoints.Request {
         public var toolConfig: Google.VertexAI.GoogleCloudAiplatformV1ToolConfig?
         public var tools: [Google.VertexAI.GoogleCloudAiplatformV1Tool]?
 
+        @inline(never)
         public init(
             contents: [Google.VertexAI.GoogleCloudAiplatformV1Content],
             cachedContent: String? = nil,

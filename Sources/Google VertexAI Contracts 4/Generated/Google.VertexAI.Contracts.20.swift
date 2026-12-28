@@ -7,7 +7,6 @@ import Google_Protocol_Buffers_Form
 import Google_Protocol_Buffers_JSON
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 public import HTTP
 import HTTP_Router
 import HTTP_Router_Form
@@ -152,6 +151,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request {
         @Named("notebookRuntimeId")
         public var notebookRuntimeId: String?
 
+        @inline(never)
         public init(notebookRuntime: Google.VertexAI.GoogleCloudAiplatformV1NotebookRuntime, notebookRuntimeTemplate: String, notebookRuntimeId: String? = nil) {
             self.notebookRuntime = notebookRuntime
             self.notebookRuntimeTemplate = notebookRuntimeTemplate

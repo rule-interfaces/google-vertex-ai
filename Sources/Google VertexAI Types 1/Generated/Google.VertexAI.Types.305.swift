@@ -1,23 +1,22 @@
 public import Coder
 import Coder_Macros
-public import Google_Protocol_Buffers
-import Google_Protocol_Buffers_JSON
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1StudyTimeConstraint: Hashable, Sendable, JSON.Coded {
-        @Named("endTime")
-        public var endTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("maxDuration")
-        public var maxDuration: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
+    public struct GoogleCloudAiplatformV1StudySpecParameterSpecIntegerValueSpec: Hashable, Sendable, JSON.Coded {
+        @Named("defaultValue")
+        public var defaultValue: Coder::Coder.Text<Int64>?
+        @Named("maxValue")
+        public var maxValue: Coder::Coder.Text<Int64>?
+        @Named("minValue")
+        public var minValue: Coder::Coder.Text<Int64>?
 
-        public init(endTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil, maxDuration: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) {
-            self.endTime = endTime
-            self.maxDuration = maxDuration
+        public init(defaultValue: Coder::Coder.Text<Int64>? = nil, maxValue: Coder::Coder.Text<Int64>? = nil, minValue: Coder::Coder.Text<Int64>? = nil) {
+            self.defaultValue = defaultValue
+            self.maxValue = maxValue
+            self.minValue = minValue
         }
     }
 }

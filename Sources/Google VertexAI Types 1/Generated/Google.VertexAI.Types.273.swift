@@ -4,15 +4,16 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1CreateDecisionRequestNoulQuestionCriteria: Hashable, Sendable, JSON.Coded {
-        @Named("falseDescription")
-        public var falseDescription: String?
-        @Named("trueDescription")
-        public var trueDescription: String?
+    public struct GoogleCloudAiplatformV1NfsMount: Hashable, Sendable, JSON.Coded {
+        @Named("mountPoint")
+        public var mountPoint: String?
+        public var path: String?
+        public var server: String?
 
-        public init(falseDescription: String? = nil, trueDescription: String? = nil) {
-            self.falseDescription = falseDescription
-            self.trueDescription = trueDescription
+        public init(mountPoint: String? = nil, path: String? = nil, server: String? = nil) {
+            self.mountPoint = mountPoint
+            self.path = path
+            self.server = server
         }
     }
 }

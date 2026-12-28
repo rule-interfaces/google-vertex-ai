@@ -1,33 +1,27 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1SpreadsheetMetadata: Hashable, Sendable, JSON.Coded {
-        @Named("contentLayers")
-        public var contentLayers: [Google.VertexAI.GoogleCloudAiplatformV1SpreadsheetMetadata.ContentLayers]?
-        @Named("sheetIndex")
-        public var sheetIndex: Int32?
-        @Named("visibleCells")
-        public var visibleCells: String?
+    public struct GoogleCloudAiplatformV1ExecutableCode: Hashable, Sendable, JSON.Coded {
+        public var code: String?
+        public var id: String?
+        public var language: Google.VertexAI.GoogleCloudAiplatformV1ExecutableCode.Language?
 
-        public init(contentLayers: [Google.VertexAI.GoogleCloudAiplatformV1SpreadsheetMetadata.ContentLayers]? = nil, sheetIndex: Int32? = nil, visibleCells: String? = nil) {
-            self.contentLayers = contentLayers
-            self.sheetIndex = sheetIndex
-            self.visibleCells = visibleCells
+        public init(code: String? = nil, id: String? = nil, language: Google.VertexAI.GoogleCloudAiplatformV1ExecutableCode.Language? = nil) {
+            self.code = code
+            self.id = id
+            self.language = language
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1SpreadsheetMetadata.ContentLayers {
+extension Google.VertexAI.GoogleCloudAiplatformV1ExecutableCode.Language {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "CONTENT_LAYER_UNSPECIFIED": .contentLayerUnspecified
-            case "DATA": .data
-            case "FORMULAS": .formulas
-            case "VISUAL": .visual
+            case "LANGUAGE_UNSPECIFIED": .languageUnspecified
+            case "PYTHON": .python
             default: .other(rawValue)
             }
     }
@@ -36,21 +30,17 @@ extension Google.VertexAI.GoogleCloudAiplatformV1SpreadsheetMetadata.ContentLaye
 
     public var description: String {
         switch self {
-        case .contentLayerUnspecified: "CONTENT_LAYER_UNSPECIFIED"
-        case .data: "DATA"
-        case .formulas: "FORMULAS"
-        case .visual: "VISUAL"
+        case .languageUnspecified: "LANGUAGE_UNSPECIFIED"
+        case .python: "PYTHON"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1SpreadsheetMetadata {
-    public enum ContentLayers: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case contentLayerUnspecified
-        case data
-        case formulas
-        case visual
+extension Google.VertexAI.GoogleCloudAiplatformV1ExecutableCode {
+    public enum Language: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case languageUnspecified
+        case python
         case other(String)
     }
 }

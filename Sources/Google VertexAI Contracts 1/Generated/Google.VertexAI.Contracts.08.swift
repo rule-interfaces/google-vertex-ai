@@ -1,57 +1,37 @@
-public import Byte
-import Coder_Macros
 public import Form
 public import Form_Macros
 public import Google_VertexAI_Types
+public import Google_VertexAI_Types_1
+public import Google_VertexAI_Types_2
 public import HTTP
-public import HTTP_Router
 import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_Reply
+public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
+public import JSON
 
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.V1 {
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Responses: Responses.Interface, Sendable {
+    public struct Files: Files.Interface, Sendable {
         public protocol Interface {
-            var compact: GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Responses.Compact { get }
-            func create(
+            var content: GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Content { get }
+            func list(
                 projectId: String,
                 locationId: String,
                 publisherId: String,
-                _ query: GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Responses.Request.CreateQuery,
-                _ request: HTTP.Body.Media
-            ) async throws(Google.VertexAI.Failure) -> [Byte]
-            func get(projectId: String, locationId: String, publisherId: String, responseId: String) async throws(Google.VertexAI.Failure) -> [Byte]
-            func delete(projectId: String, locationId: String, publisherId: String, responseId: String) async throws(Google.VertexAI.Failure) -> [Byte]
+                _ query: GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Request.ListQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListFilesResponse
+            func create(projectId: String, locationId: String, publisherId: String, _ request: JSON) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ClaudeFile
+            func get(projectId: String, locationId: String, publisherId: String, fileId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ClaudeFile
+            func delete(projectId: String, locationId: String, publisherId: String, fileId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1DeleteFileResponse
         }
     }
 }
 
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Responses: HTTP.Interface {}
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files: HTTP.Interface {}
 
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Responses.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v1/projects"
-        \.projectId
-        "locations"
-        \.locationId
-        "publishers"
-        \.publisherId
-        "v1/responses"
-        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Responses.Request.CreateQuery.self)
-        HTTP.Body.Media.Coder()
-    }
-
-    public static var reply: HTTP.Reply.Answer<HTTP.Reply.Octets, Google.VertexAI.Failure.Refusal> {
-        .init(HTTP.Reply.Octets(), or: Google.VertexAI.Failure.refusal)
-    }
-}
-
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Responses.Get: HTTP.Operation {
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
@@ -61,16 +41,42 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Responses.Ge
         \.locationId
         "publishers"
         \.publisherId
-        "v1/responses"
-        \.responseId
-    }
-
-    public static var reply: HTTP.Reply.Answer<HTTP.Reply.Octets, Google.VertexAI.Failure.Refusal> {
-        .init(HTTP.Reply.Octets(), or: Google.VertexAI.Failure.refusal)
+        "files"
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Request.ListQuery.self)
     }
 }
 
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Responses.Delete: HTTP.Operation {
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/projects"
+        \.projectId
+        "locations"
+        \.locationId
+        "publishers"
+        \.publisherId
+        "files"
+        HTTP.Body.json(JSON.self)
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v1/projects"
+        \.projectId
+        "locations"
+        \.locationId
+        "publishers"
+        \.publisherId
+        "files"
+        \.fileId
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
@@ -80,27 +86,24 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Responses.De
         \.locationId
         "publishers"
         \.publisherId
-        "v1/responses"
-        \.responseId
-    }
-
-    public static var reply: HTTP.Reply.Answer<HTTP.Reply.Octets, Google.VertexAI.Failure.Refusal> {
-        .init(HTTP.Reply.Octets(), or: Google.VertexAI.Failure.refusal)
+        "files"
+        \.fileId
     }
 }
 
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Responses {
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files {
     public enum Request {}
 }
 
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Responses.Request {
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct CreateQuery: Hashable, Sendable, Form.Coded {
-        @Named("deployedModelId")
-        public var deployedModelId: String?
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        public var limit: Int32?
+        public var page: String?
 
-        public init(deployedModelId: String? = nil) {
-            self.deployedModelId = deployedModelId
+        public init(limit: Int32? = nil, page: String? = nil) {
+            self.limit = limit
+            self.page = page
         }
     }
 }

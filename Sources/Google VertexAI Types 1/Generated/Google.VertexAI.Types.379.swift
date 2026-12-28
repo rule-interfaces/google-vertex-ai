@@ -6,37 +6,49 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1DocumentDelta: Hashable, Sendable, JSON.Coded {
+    public struct GenaiVertexV1AudioDelta: Hashable, Sendable, JSON.Coded {
+        public var channels: Int32?
         public var data: IETF.RFC.`4648`.Base64.Bytes?
         @Named("mimeType")
-        public var mimeType: Google.VertexAI.GenaiVertexV1DocumentDelta.MimeType?
+        public var mimeType: Google.VertexAI.GenaiVertexV1AudioDelta.MimeType?
+        @Named("sampleRate")
+        public var sampleRate: Int32?
         public var uri: String?
 
-        public init(data: IETF.RFC.`4648`.Base64.Bytes? = nil, mimeType: Google.VertexAI.GenaiVertexV1DocumentDelta.MimeType? = nil, uri: String? = nil) {
+        public init(
+            channels: Int32? = nil,
+            data: IETF.RFC.`4648`.Base64.Bytes? = nil,
+            mimeType: Google.VertexAI.GenaiVertexV1AudioDelta.MimeType? = nil,
+            sampleRate: Int32? = nil,
+            uri: String? = nil
+        ) {
+            self.channels = channels
             self.data = data
             self.mimeType = mimeType
+            self.sampleRate = sampleRate
             self.uri = uri
         }
     }
 }
 
-extension Google.VertexAI.GenaiVertexV1DocumentDelta.MimeType {
+extension Google.VertexAI.GenaiVertexV1AudioDelta.MimeType {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "TYPE_UNSPECIFIED": .typeUnspecified
-            case "TYPE_PDF": .typePdf
-            case "TYPE_CSV": .typeCsv
-            case "TYPE_PPTX": .typePptx
-            case "TYPE_PPT": .typePpt
-            case "TYPE_ODP": .typeOdp
-            case "TYPE_DOCX": .typeDocx
-            case "TYPE_DOC": .typeDoc
-            case "TYPE_DOTX": .typeDotx
-            case "TYPE_ODT": .typeOdt
-            case "TYPE_XLSX": .typeXlsx
-            case "TYPE_XLS": .typeXls
-            case "TYPE_ODS": .typeOds
+            case "TYPE_WAV": .typeWav
+            case "TYPE_MP3": .typeMp3
+            case "TYPE_AIFF": .typeAiff
+            case "TYPE_AAC": .typeAac
+            case "TYPE_OGG": .typeOgg
+            case "TYPE_FLAC": .typeFlac
+            case "TYPE_MPEG": .typeMpeg
+            case "TYPE_M4A": .typeM4a
+            case "TYPE_L16": .typeL16
+            case "TYPE_OPUS": .typeOpus
+            case "TYPE_ALAW": .typeAlaw
+            case "TYPE_MULAW": .typeMulaw
+            case "TYPE_WEBM": .typeWebm
             default: .other(rawValue)
             }
     }
@@ -46,38 +58,40 @@ extension Google.VertexAI.GenaiVertexV1DocumentDelta.MimeType {
     public var description: String {
         switch self {
         case .typeUnspecified: "TYPE_UNSPECIFIED"
-        case .typePdf: "TYPE_PDF"
-        case .typeCsv: "TYPE_CSV"
-        case .typePptx: "TYPE_PPTX"
-        case .typePpt: "TYPE_PPT"
-        case .typeOdp: "TYPE_ODP"
-        case .typeDocx: "TYPE_DOCX"
-        case .typeDoc: "TYPE_DOC"
-        case .typeDotx: "TYPE_DOTX"
-        case .typeOdt: "TYPE_ODT"
-        case .typeXlsx: "TYPE_XLSX"
-        case .typeXls: "TYPE_XLS"
-        case .typeOds: "TYPE_ODS"
+        case .typeWav: "TYPE_WAV"
+        case .typeMp3: "TYPE_MP3"
+        case .typeAiff: "TYPE_AIFF"
+        case .typeAac: "TYPE_AAC"
+        case .typeOgg: "TYPE_OGG"
+        case .typeFlac: "TYPE_FLAC"
+        case .typeMpeg: "TYPE_MPEG"
+        case .typeM4a: "TYPE_M4A"
+        case .typeL16: "TYPE_L16"
+        case .typeOpus: "TYPE_OPUS"
+        case .typeAlaw: "TYPE_ALAW"
+        case .typeMulaw: "TYPE_MULAW"
+        case .typeWebm: "TYPE_WEBM"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GenaiVertexV1DocumentDelta {
+extension Google.VertexAI.GenaiVertexV1AudioDelta {
     public enum MimeType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case typeUnspecified
-        case typePdf
-        case typeCsv
-        case typePptx
-        case typePpt
-        case typeOdp
-        case typeDocx
-        case typeDoc
-        case typeDotx
-        case typeOdt
-        case typeXlsx
-        case typeXls
-        case typeOds
+        case typeWav
+        case typeMp3
+        case typeAiff
+        case typeAac
+        case typeOgg
+        case typeFlac
+        case typeMpeg
+        case typeM4a
+        case typeL16
+        case typeOpus
+        case typeAlaw
+        case typeMulaw
+        case typeWebm
         case other(String)
     }
 }

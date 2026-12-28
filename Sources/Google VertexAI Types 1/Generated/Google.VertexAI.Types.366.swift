@@ -4,12 +4,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1EvaluationParserConfigCustomCodeParserConfig: Hashable, Sendable, JSON.Coded {
-        @Named("parsingFunction")
-        public var parsingFunction: String?
+    public struct GoogleCloudAiplatformV1CustomDetectorConfigFilterFieldQualifiers: Hashable, Sendable, JSON.Coded {
+        @Named("toolName")
+        public var toolName: String?
+        @Named("toolParameterName")
+        public var toolParameterName: String?
 
-        public init(parsingFunction: String? = nil) {
-            self.parsingFunction = parsingFunction
+        public init(toolName: String? = nil, toolParameterName: String? = nil) {
+            self.toolName = toolName
+            self.toolParameterName = toolParameterName
         }
     }
 }

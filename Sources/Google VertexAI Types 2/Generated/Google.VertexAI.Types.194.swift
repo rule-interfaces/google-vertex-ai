@@ -5,12 +5,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1GoogleDriveSource: Hashable, Sendable, JSON.Coded {
-        @Named("resourceIds")
-        public var resourceIds: [Google.VertexAI.GoogleCloudAiplatformV1GoogleDriveSourceResourceId]?
+    public struct GoogleCloudAiplatformV1GoogleMaps: Hashable, Sendable, JSON.Coded {
+        @Named("enableWidget")
+        public var enableWidget: Bool?
+        @Named("groundingTypes")
+        public var groundingTypes: Google.VertexAI.GoogleCloudAiplatformV1GoogleMapsGroundingTypes?
 
-        public init(resourceIds: [Google.VertexAI.GoogleCloudAiplatformV1GoogleDriveSourceResourceId]? = nil) {
-            self.resourceIds = resourceIds
+        public init(enableWidget: Bool? = nil, groundingTypes: Google.VertexAI.GoogleCloudAiplatformV1GoogleMapsGroundingTypes? = nil) {
+            self.enableWidget = enableWidget
+            self.groundingTypes = groundingTypes
         }
     }
 }

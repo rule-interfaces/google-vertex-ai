@@ -1,47 +1,47 @@
-public import Coder
-public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_4
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_2
+public import Google_VertexAI_Types_1
 
-extension Google.VertexAI.Path.Project.Location.Model {
-    public struct Operation: Sendable {
+extension Google.VertexAI.Path.Project.Location.Model.Evaluation {
+    public struct Slice: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
         package let modelId: String
-        package let operationId: String
+        package let evaluationId: String
+        package let sliceId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.Model {
-    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.Model.Operation {
-        .init(contract: contract, projectId: projectId, locationId: locationId, modelId: modelId, operationId: operationId)
+extension Google.VertexAI.Path.Project.Location.Model.Evaluation {
+    public func slice(_ sliceId: String) -> Google.VertexAI.Path.Project.Location.Model.Evaluation.Slice {
+        .init(contract: contract, projectId: projectId, locationId: locationId, modelId: modelId, evaluationId: evaluationId, sliceId: sliceId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.Model.Operation {
-    public func cancel() async throws(Google.VertexAI.Failure) {
-        try await self.contract.projects.locations.models.operations.cancel(projectId: self.projectId, locationId: self.locationId, modelId: self.modelId, operationId: self.operationId)
-    }
-
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.models.operations.get(projectId: self.projectId, locationId: self.locationId, modelId: self.modelId, operationId: self.operationId)
-    }
-
-    public func delete() async throws(Google.VertexAI.Failure) {
-        try await self.contract.projects.locations.models.operations.delete(projectId: self.projectId, locationId: self.locationId, modelId: self.modelId, operationId: self.operationId)
-    }
-
-    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.models.operations.wait(
+extension Google.VertexAI.Path.Project.Location.Model.Evaluation.Slice {
+    public func batchImport(
+        evaluatedAnnotations: [Google.VertexAI.GoogleCloudAiplatformV1EvaluatedAnnotation]
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1BatchImportEvaluatedAnnotationsResponse {
+        try await self.contract.projects.locations.models.evaluations.slices.batchImport(
             projectId: self.projectId,
             locationId: self.locationId,
             modelId: self.modelId,
-            operationId: self.operationId,
-            GoogleVertexAIContracts4.Projects.Locations.Models.Operations.Request.WaitQuery(timeout: timeout)
+            evaluationId: self.evaluationId,
+            sliceId: self.sliceId,
+            GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Slices.Request.BatchImport(evaluatedAnnotations: evaluatedAnnotations)
+        )
+    }
+
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluationSlice {
+        try await self.contract.projects.locations.models.evaluations.slices.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            modelId: self.modelId,
+            evaluationId: self.evaluationId,
+            sliceId: self.sliceId
         )
     }
 }

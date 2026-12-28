@@ -1,43 +1,26 @@
-public import Coder
-import Coder_Macros
-public import Google_Protocol_Buffers
-import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1FunctionResponseVideoMetadata: Hashable, Sendable, JSON.Coded {
-        @Named("contentLayers")
-        public var contentLayers: [Google.VertexAI.GoogleCloudAiplatformV1FunctionResponseVideoMetadata.ContentLayers]?
-        @Named("endOffset")
-        public var endOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
-        public var fps: Double?
-        @Named("startOffset")
-        public var startOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
+    public struct GoogleCloudAiplatformV1FunctionResponseMediaResolution: Hashable, Sendable, JSON.Coded {
+        public var level: Google.VertexAI.GoogleCloudAiplatformV1FunctionResponseMediaResolution.Level?
 
-        public init(
-            contentLayers: [Google.VertexAI.GoogleCloudAiplatformV1FunctionResponseVideoMetadata.ContentLayers]? = nil,
-            endOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
-            fps: Double? = nil,
-            startOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil
-        ) {
-            self.contentLayers = contentLayers
-            self.endOffset = endOffset
-            self.fps = fps
-            self.startOffset = startOffset
+        public init(level: Google.VertexAI.GoogleCloudAiplatformV1FunctionResponseMediaResolution.Level? = nil) {
+            self.level = level
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1FunctionResponseVideoMetadata.ContentLayers {
+extension Google.VertexAI.GoogleCloudAiplatformV1FunctionResponseMediaResolution.Level {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "CONTENT_LAYER_UNSPECIFIED": .contentLayerUnspecified
-            case "FRAMES": .frames
-            case "AUDIO": .audio
-            case "TRANSCRIPT": .transcript
+            case "MEDIA_RESOLUTION_UNSPECIFIED": .mediaResolutionUnspecified
+            case "MEDIA_RESOLUTION_LOW": .mediaResolutionLow
+            case "MEDIA_RESOLUTION_MEDIUM": .mediaResolutionMedium
+            case "MEDIA_RESOLUTION_HIGH": .mediaResolutionHigh
+            case "MEDIA_RESOLUTION_ULTRA_HIGH": .mediaResolutionUltraHigh
             default: .other(rawValue)
             }
     }
@@ -46,21 +29,23 @@ extension Google.VertexAI.GoogleCloudAiplatformV1FunctionResponseVideoMetadata.C
 
     public var description: String {
         switch self {
-        case .contentLayerUnspecified: "CONTENT_LAYER_UNSPECIFIED"
-        case .frames: "FRAMES"
-        case .audio: "AUDIO"
-        case .transcript: "TRANSCRIPT"
+        case .mediaResolutionUnspecified: "MEDIA_RESOLUTION_UNSPECIFIED"
+        case .mediaResolutionLow: "MEDIA_RESOLUTION_LOW"
+        case .mediaResolutionMedium: "MEDIA_RESOLUTION_MEDIUM"
+        case .mediaResolutionHigh: "MEDIA_RESOLUTION_HIGH"
+        case .mediaResolutionUltraHigh: "MEDIA_RESOLUTION_ULTRA_HIGH"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1FunctionResponseVideoMetadata {
-    public enum ContentLayers: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case contentLayerUnspecified
-        case frames
-        case audio
-        case transcript
+extension Google.VertexAI.GoogleCloudAiplatformV1FunctionResponseMediaResolution {
+    public enum Level: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case mediaResolutionUnspecified
+        case mediaResolutionLow
+        case mediaResolutionMedium
+        case mediaResolutionHigh
+        case mediaResolutionUltraHigh
         case other(String)
     }
 }

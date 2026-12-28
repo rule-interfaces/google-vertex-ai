@@ -3,13 +3,11 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1RubricCritiqueResult: Hashable, Sendable, JSON.Coded {
-        public var rubric: String?
-        public var verdict: Bool?
+    public struct GoogleCloudAiplatformV1RougeMetricValue: Hashable, Sendable, JSON.Coded {
+        public var score: Double?
 
-        public init(rubric: String? = nil, verdict: Bool? = nil) {
-            self.rubric = rubric
-            self.verdict = verdict
+        public init(score: Double? = nil) {
+            self.score = score
         }
     }
 }

@@ -1,71 +1,28 @@
-public import Coder
-import Google_VertexAI_Contracts_1
+public import Byte
+public import Google_VertexAI_Contracts_1
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_1
-public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
-public import IETF_RFC_3339
+public import HTTP
+public import HTTP_Router
 
-extension Google.VertexAI.Path.Project.Location {
-    public struct RagCorpus: Sendable {
+extension Google.VertexAI.Path.Project.Location.Publisher.V1.Responses {
+    public struct Compact: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let ragCorporaId: String
+        package let publisherId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location {
-    public func ragCorpus(_ ragCorporaId: String) -> Google.VertexAI.Path.Project.Location.RagCorpus {
-        .init(contract: contract, projectId: projectId, locationId: locationId, ragCorporaId: ragCorporaId)
-    }
+extension Google.VertexAI.Path.Project.Location.Publisher.V1.Responses {
+    public var compact: Google.VertexAI.Path.Project.Location.Publisher.V1.Responses.Compact { .init(contract: contract, projectId: projectId, locationId: locationId, publisherId: publisherId) }
 }
 
-extension Google.VertexAI.Path.Project.Location.RagCorpus {
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1RagCorpus {
-        try await self.contract.projects.locations.ragCorpora.get(projectId: self.projectId, locationId: self.locationId, ragCorporaId: self.ragCorporaId)
-    }
-
-    public func update(
-        corpusStatus: Google.VertexAI.GoogleCloudAiplatformV1CorpusStatus? = nil,
-        createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        description: String? = nil,
-        displayName: String? = nil,
-        encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec? = nil,
-        name: String? = nil,
-        satisfiesPzi: Bool? = nil,
-        satisfiesPzs: Bool? = nil,
-        updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        vectorDbConfig: Google.VertexAI.GoogleCloudAiplatformV1RagVectorDbConfig? = nil,
-        vertexAiSearchConfig: Google.VertexAI.GoogleCloudAiplatformV1VertexAiSearchConfig? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.ragCorpora.update(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            ragCorporaId: self.ragCorporaId,
-            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request.Update(
-                corpusStatus: corpusStatus,
-                createTime: createTime,
-                description: description,
-                displayName: displayName,
-                encryptionSpec: encryptionSpec,
-                name: name,
-                satisfiesPzi: satisfiesPzi,
-                satisfiesPzs: satisfiesPzs,
-                updateTime: updateTime,
-                vectorDbConfig: vectorDbConfig,
-                vertexAiSearchConfig: vertexAiSearchConfig
-            )
-        )
-    }
-
-    public func delete(force: Bool? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.ragCorpora.delete(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            ragCorporaId: self.ragCorporaId,
-            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request.DeleteQuery(force: force)
-        )
+extension Google.VertexAI.Path.Project.Location.Publisher.V1.Responses.Compact {
+    public func create(
+        _ query: GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Responses.Compact.Request.CreateQuery,
+        _ request: HTTP.Body.Media
+    ) async throws(Google.VertexAI.Failure) -> [Byte] {
+        try await self.contract.projects.locations.publishers.v1.responses.compact.create(projectId: self.projectId, locationId: self.locationId, publisherId: self.publisherId, query, request)
     }
 }

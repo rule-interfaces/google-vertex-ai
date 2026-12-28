@@ -1,42 +1,43 @@
+public import Coder
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1AuthConfigApiKeyConfig: Hashable, Sendable, JSON.Coded {
-        @Named("apiKeySecret")
-        public var apiKeySecret: String?
-        @Named("apiKeyString")
-        public var apiKeyString: String?
-        @Named("httpElementLocation")
-        public var httpElementLocation: Google.VertexAI.GoogleCloudAiplatformV1AuthConfigApiKeyConfig.HttpElementLocation?
-        public var name: String?
+    public struct GoogleCloudAiplatformV1FunctionResponseVideoMetadata: Hashable, Sendable, JSON.Coded {
+        @Named("contentLayers")
+        public var contentLayers: [Google.VertexAI.GoogleCloudAiplatformV1FunctionResponseVideoMetadata.ContentLayers]?
+        @Named("endOffset")
+        public var endOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
+        public var fps: Double?
+        @Named("startOffset")
+        public var startOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
 
         public init(
-            apiKeySecret: String? = nil,
-            apiKeyString: String? = nil,
-            httpElementLocation: Google.VertexAI.GoogleCloudAiplatformV1AuthConfigApiKeyConfig.HttpElementLocation? = nil,
-            name: String? = nil
+            contentLayers: [Google.VertexAI.GoogleCloudAiplatformV1FunctionResponseVideoMetadata.ContentLayers]? = nil,
+            endOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
+            fps: Double? = nil,
+            startOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil
         ) {
-            self.apiKeySecret = apiKeySecret
-            self.apiKeyString = apiKeyString
-            self.httpElementLocation = httpElementLocation
-            self.name = name
+            self.contentLayers = contentLayers
+            self.endOffset = endOffset
+            self.fps = fps
+            self.startOffset = startOffset
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1AuthConfigApiKeyConfig.HttpElementLocation {
+extension Google.VertexAI.GoogleCloudAiplatformV1FunctionResponseVideoMetadata.ContentLayers {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "HTTP_IN_UNSPECIFIED": .httpInUnspecified
-            case "HTTP_IN_QUERY": .httpInQuery
-            case "HTTP_IN_HEADER": .httpInHeader
-            case "HTTP_IN_PATH": .httpInPath
-            case "HTTP_IN_BODY": .httpInBody
-            case "HTTP_IN_COOKIE": .httpInCookie
+            case "CONTENT_LAYER_UNSPECIFIED": .contentLayerUnspecified
+            case "FRAMES": .frames
+            case "AUDIO": .audio
+            case "TRANSCRIPT": .transcript
             default: .other(rawValue)
             }
     }
@@ -45,25 +46,21 @@ extension Google.VertexAI.GoogleCloudAiplatformV1AuthConfigApiKeyConfig.HttpElem
 
     public var description: String {
         switch self {
-        case .httpInUnspecified: "HTTP_IN_UNSPECIFIED"
-        case .httpInQuery: "HTTP_IN_QUERY"
-        case .httpInHeader: "HTTP_IN_HEADER"
-        case .httpInPath: "HTTP_IN_PATH"
-        case .httpInBody: "HTTP_IN_BODY"
-        case .httpInCookie: "HTTP_IN_COOKIE"
+        case .contentLayerUnspecified: "CONTENT_LAYER_UNSPECIFIED"
+        case .frames: "FRAMES"
+        case .audio: "AUDIO"
+        case .transcript: "TRANSCRIPT"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1AuthConfigApiKeyConfig {
-    public enum HttpElementLocation: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case httpInUnspecified
-        case httpInQuery
-        case httpInHeader
-        case httpInPath
-        case httpInBody
-        case httpInCookie
+extension Google.VertexAI.GoogleCloudAiplatformV1FunctionResponseVideoMetadata {
+    public enum ContentLayers: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case contentLayerUnspecified
+        case frames
+        case audio
+        case transcript
         case other(String)
     }
 }

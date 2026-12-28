@@ -1,16 +1,18 @@
+import Coder_Macros
 public import Google_VertexAI_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1MemoryBankCustomizationConfigGenerateMemoriesExampleGeneratedMemory: Hashable, Sendable, JSON.Coded {
-        public var fact: String?
-        public var topics: [Google.VertexAI.GoogleCloudAiplatformV1MemoryTopicId]?
+    public struct GenaiVertexV1GoogleSearchResultDelta: Hashable, Sendable, JSON.Coded {
+        @Named("isError")
+        public var isError: Bool?
+        public var result: [Google.VertexAI.GenaiVertexV1GoogleSearchResultContentGoogleSearchResult]?
 
-        public init(fact: String? = nil, topics: [Google.VertexAI.GoogleCloudAiplatformV1MemoryTopicId]? = nil) {
-            self.fact = fact
-            self.topics = topics
+        public init(isError: Bool? = nil, result: [Google.VertexAI.GenaiVertexV1GoogleSearchResultContentGoogleSearchResult]? = nil) {
+            self.isError = isError
+            self.result = result
         }
     }
 }

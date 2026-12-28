@@ -1,49 +1,47 @@
+public import Coder
+public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
-public import Google_VertexAI_Contracts_5
+import Google_VertexAI_Contracts_5
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 
-extension Google.VertexAI.Path.Project.Location {
-    public struct SemanticGovernancePolicy: Sendable {
+extension Google.VertexAI.Path.Project.Location.Schedule {
+    public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let semanticGovernancePolicyId: String
+        package let scheduleId: String
+        package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location {
-    public func semanticGovernancePolicy(_ semanticGovernancePolicyId: String) -> Google.VertexAI.Path.Project.Location.SemanticGovernancePolicy {
-        .init(contract: contract, projectId: projectId, locationId: locationId, semanticGovernancePolicyId: semanticGovernancePolicyId)
+extension Google.VertexAI.Path.Project.Location.Schedule {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.Schedule.Operation {
+        .init(contract: contract, projectId: projectId, locationId: locationId, scheduleId: scheduleId, operationId: operationId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.SemanticGovernancePolicy {
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1SemanticGovernancePolicy {
-        try await self.contract.projects.locations.semanticGovernancePolicies.get(projectId: self.projectId, locationId: self.locationId, semanticGovernancePolicyId: self.semanticGovernancePolicyId)
+extension Google.VertexAI.Path.Project.Location.Schedule.Operation {
+    public func cancel() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.schedules.operations.cancel(projectId: self.projectId, locationId: self.locationId, scheduleId: self.scheduleId, operationId: self.operationId)
     }
 
-    public func update(
-        _ query: GoogleVertexAIContracts5.Projects.Locations.SemanticGovernancePolicies.Request.UpdateQuery,
-        _ request: GoogleVertexAIContracts5.Projects.Locations.SemanticGovernancePolicies.Request.Update
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.semanticGovernancePolicies.update(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            semanticGovernancePolicyId: self.semanticGovernancePolicyId,
-            query,
-            request
-        )
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.schedules.operations.get(projectId: self.projectId, locationId: self.locationId, scheduleId: self.scheduleId, operationId: self.operationId)
     }
 
-    public func delete(etag: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.semanticGovernancePolicies.delete(
+    public func delete() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.schedules.operations.delete(projectId: self.projectId, locationId: self.locationId, scheduleId: self.scheduleId, operationId: self.operationId)
+    }
+
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.schedules.operations.wait(
             projectId: self.projectId,
             locationId: self.locationId,
-            semanticGovernancePolicyId: self.semanticGovernancePolicyId,
-            GoogleVertexAIContracts5.Projects.Locations.SemanticGovernancePolicies.Request.DeleteQuery(etag: etag)
+            scheduleId: self.scheduleId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts5.Projects.Locations.Schedules.Operations.Request.WaitQuery(timeout: timeout)
         )
     }
 }

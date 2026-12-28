@@ -1,7 +1,6 @@
 import Google_VertexAI_Contracts_3
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_3
 
 extension Google.VertexAI.Path.Project.Location {
     public struct Interactions: Sendable {

@@ -5,14 +5,25 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1BatchEmbedContentsResponse: Hashable, Sendable, JSON.Coded {
-        public var embeddings: [Google.VertexAI.GoogleCloudAiplatformV1BatchEmbedContentsResponseEmbedding]?
-        @Named("usageMetadata")
-        public var usageMetadata: Google.VertexAI.GoogleCloudAiplatformV1UsageMetadata?
+    public struct GoogleCloudAiplatformV1VertexAiSearchConfig: Hashable, Sendable, JSON.Coded {
+        @Named("servingConfig")
+        public var servingConfig: String?
 
-        public init(embeddings: [Google.VertexAI.GoogleCloudAiplatformV1BatchEmbedContentsResponseEmbedding]? = nil, usageMetadata: Google.VertexAI.GoogleCloudAiplatformV1UsageMetadata? = nil) {
-            self.embeddings = embeddings
-            self.usageMetadata = usageMetadata
+        public init(servingConfig: String? = nil) {
+            self.servingConfig = servingConfig
+        }
+    }
+}
+
+extension Google.VertexAI {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct GoogleCloudAiplatformV1ListFilesResponse: Hashable, Sendable, JSON.Coded {
+        public var data: [Google.VertexAI.GoogleCloudAiplatformV1ClaudeFile]?
+        public var nextPage: String?
+
+        public init(data: [Google.VertexAI.GoogleCloudAiplatformV1ClaudeFile]? = nil, nextPage: String? = nil) {
+            self.data = data
+            self.nextPage = nextPage
         }
     }
 }

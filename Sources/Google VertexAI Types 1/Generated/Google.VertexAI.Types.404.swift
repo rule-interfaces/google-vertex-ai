@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1RagRetrievalConfigRankingRankService: Hashable, Sendable, JSON.Coded {
+    public struct GoogleCloudAiplatformV1RagRetrievalConfigRankingLlmRanker: Hashable, Sendable, JSON.Coded {
         @Named("modelName")
         public var modelName: String?
 

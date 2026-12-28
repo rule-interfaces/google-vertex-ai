@@ -4,11 +4,11 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1CodeExecutionCallStep: Hashable, Sendable, JSON.Coded {
-        public var arguments: Google.VertexAI.GenaiVertexV1CodeExecutionCallStepCodeExecutionCallStepArguments?
+    public struct GenaiVertexV1SpeakerConfig: Hashable, Sendable, JSON.Coded {
+        public var speakers: [Google.VertexAI.GenaiVertexV1SpeechConfig]?
 
-        public init(arguments: Google.VertexAI.GenaiVertexV1CodeExecutionCallStepCodeExecutionCallStepArguments? = nil) {
-            self.arguments = arguments
+        public init(speakers: [Google.VertexAI.GenaiVertexV1SpeechConfig]? = nil) {
+            self.speakers = speakers
         }
     }
 }

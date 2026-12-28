@@ -5,22 +5,21 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigPredictionDriftDetectionConfig: Hashable, Sendable, JSON.Coded {
-        @Named("attributionScoreDriftThresholds")
-        public var attributionScoreDriftThresholds: [String: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig]?
-        @Named("defaultDriftThreshold")
-        public var defaultDriftThreshold: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig?
-        @Named("driftThresholds")
-        public var driftThresholds: [String: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig]?
+    public struct GoogleCloudAiplatformV1MigratableResourceDataLabelingDataset: Hashable, Sendable, JSON.Coded {
+        @Named("dataLabelingAnnotatedDatasets")
+        public var dataLabelingAnnotatedDatasets: [Google.VertexAI.GoogleCloudAiplatformV1MigratableResourceDataLabelingDatasetDataLabelingAnnotatedDataset]?
+        public var dataset: String?
+        @Named("datasetDisplayName")
+        public var datasetDisplayName: String?
 
         public init(
-            attributionScoreDriftThresholds: [String: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig]? = nil,
-            defaultDriftThreshold: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig? = nil,
-            driftThresholds: [String: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig]? = nil
+            dataLabelingAnnotatedDatasets: [Google.VertexAI.GoogleCloudAiplatformV1MigratableResourceDataLabelingDatasetDataLabelingAnnotatedDataset]? = nil,
+            dataset: String? = nil,
+            datasetDisplayName: String? = nil
         ) {
-            self.attributionScoreDriftThresholds = attributionScoreDriftThresholds
-            self.defaultDriftThreshold = defaultDriftThreshold
-            self.driftThresholds = driftThresholds
+            self.dataLabelingAnnotatedDatasets = dataLabelingAnnotatedDatasets
+            self.dataset = dataset
+            self.datasetDisplayName = datasetDisplayName
         }
     }
 }

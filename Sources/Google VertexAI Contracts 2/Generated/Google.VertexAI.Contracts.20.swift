@@ -5,7 +5,6 @@ import Form_IETF_RFC_3339
 public import Form_Macros
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface
@@ -135,6 +134,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.EvaluationItems.Request {
         public var metadata: JSON?
         public var name: String?
 
+        @inline(never)
         public init(
             createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             displayName: String? = nil,

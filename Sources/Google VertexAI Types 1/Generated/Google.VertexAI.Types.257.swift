@@ -4,24 +4,30 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1GenerationConfigRoutingConfigAutoRoutingMode: Hashable, Sendable, JSON.Coded {
-        @Named("modelRoutingPreference")
-        public var modelRoutingPreference: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfigRoutingConfigAutoRoutingMode.ModelRoutingPreference?
+    public struct GoogleCloudAiplatformV1PartToolCall: Hashable, Sendable, JSON.Coded {
+        public var args: [String: JSON]?
+        public var id: String?
+        @Named("toolType")
+        public var toolType: Google.VertexAI.GoogleCloudAiplatformV1PartToolCall.ToolType?
 
-        public init(modelRoutingPreference: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfigRoutingConfigAutoRoutingMode.ModelRoutingPreference? = nil) {
-            self.modelRoutingPreference = modelRoutingPreference
+        public init(args: [String: JSON]? = nil, id: String? = nil, toolType: Google.VertexAI.GoogleCloudAiplatformV1PartToolCall.ToolType? = nil) {
+            self.args = args
+            self.id = id
+            self.toolType = toolType
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1GenerationConfigRoutingConfigAutoRoutingMode.ModelRoutingPreference {
+extension Google.VertexAI.GoogleCloudAiplatformV1PartToolCall.ToolType {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "UNKNOWN": .unknown
-            case "PRIORITIZE_QUALITY": .prioritizeQuality
-            case "BALANCED": .balanced
-            case "PRIORITIZE_COST": .prioritizeCost
+            case "TOOL_TYPE_UNSPECIFIED": .toolTypeUnspecified
+            case "GOOGLE_SEARCH_WEB": .googleSearchWeb
+            case "GOOGLE_SEARCH_IMAGE": .googleSearchImage
+            case "URL_CONTEXT": .urlContext
+            case "GOOGLE_MAPS": .googleMaps
+            case "MEDIA_PROCESSING": .mediaProcessing
             default: .other(rawValue)
             }
     }
@@ -30,21 +36,25 @@ extension Google.VertexAI.GoogleCloudAiplatformV1GenerationConfigRoutingConfigAu
 
     public var description: String {
         switch self {
-        case .unknown: "UNKNOWN"
-        case .prioritizeQuality: "PRIORITIZE_QUALITY"
-        case .balanced: "BALANCED"
-        case .prioritizeCost: "PRIORITIZE_COST"
+        case .toolTypeUnspecified: "TOOL_TYPE_UNSPECIFIED"
+        case .googleSearchWeb: "GOOGLE_SEARCH_WEB"
+        case .googleSearchImage: "GOOGLE_SEARCH_IMAGE"
+        case .urlContext: "URL_CONTEXT"
+        case .googleMaps: "GOOGLE_MAPS"
+        case .mediaProcessing: "MEDIA_PROCESSING"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1GenerationConfigRoutingConfigAutoRoutingMode {
-    public enum ModelRoutingPreference: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case unknown
-        case prioritizeQuality
-        case balanced
-        case prioritizeCost
+extension Google.VertexAI.GoogleCloudAiplatformV1PartToolCall {
+    public enum ToolType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case toolTypeUnspecified
+        case googleSearchWeb
+        case googleSearchImage
+        case urlContext
+        case googleMaps
+        case mediaProcessing
         case other(String)
     }
 }

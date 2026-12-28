@@ -5,46 +5,46 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1TextResponseFormat: Hashable, Sendable, JSON.Coded {
-        @Named("mimeType")
-        public var mimeType: Google.VertexAI.GoogleCloudAiplatformV1TextResponseFormat.MimeType?
-        public var schema: JSON?
+    public struct GoogleCloudAiplatformV1SharePointSourcesSharePointSource: Hashable, Sendable, JSON.Coded {
+        @Named("clientId")
+        public var clientId: String?
+        @Named("clientSecret")
+        public var clientSecret: Google.VertexAI.GoogleCloudAiplatformV1ApiAuthApiKeyConfig?
+        @Named("driveId")
+        public var driveId: String?
+        @Named("driveName")
+        public var driveName: String?
+        @Named("fileId")
+        public var fileId: String?
+        @Named("sharepointFolderId")
+        public var sharepointFolderId: String?
+        @Named("sharepointFolderPath")
+        public var sharepointFolderPath: String?
+        @Named("sharepointSiteName")
+        public var sharepointSiteName: String?
+        @Named("tenantId")
+        public var tenantId: String?
 
-        public init(mimeType: Google.VertexAI.GoogleCloudAiplatformV1TextResponseFormat.MimeType? = nil, schema: JSON? = nil) {
-            self.mimeType = mimeType
-            self.schema = schema
+        public init(
+            clientId: String? = nil,
+            clientSecret: Google.VertexAI.GoogleCloudAiplatformV1ApiAuthApiKeyConfig? = nil,
+            driveId: String? = nil,
+            driveName: String? = nil,
+            fileId: String? = nil,
+            sharepointFolderId: String? = nil,
+            sharepointFolderPath: String? = nil,
+            sharepointSiteName: String? = nil,
+            tenantId: String? = nil
+        ) {
+            self.clientId = clientId
+            self.clientSecret = clientSecret
+            self.driveId = driveId
+            self.driveName = driveName
+            self.fileId = fileId
+            self.sharepointFolderId = sharepointFolderId
+            self.sharepointFolderPath = sharepointFolderPath
+            self.sharepointSiteName = sharepointSiteName
+            self.tenantId = tenantId
         }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1TextResponseFormat.MimeType {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "MIME_TYPE_UNSPECIFIED": .mimeTypeUnspecified
-            case "APPLICATION_JSON": .applicationJson
-            case "TEXT_PLAIN": .textPlain
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .mimeTypeUnspecified: "MIME_TYPE_UNSPECIFIED"
-        case .applicationJson: "APPLICATION_JSON"
-        case .textPlain: "TEXT_PLAIN"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1TextResponseFormat {
-    public enum MimeType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case mimeTypeUnspecified
-        case applicationJson
-        case textPlain
-        case other(String)
     }
 }

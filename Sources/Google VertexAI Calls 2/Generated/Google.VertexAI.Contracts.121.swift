@@ -1,120 +1,74 @@
 public import Coder
 public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
-public import Google_VertexAI_Contracts_5
+import Google_VertexAI_Contracts_5
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
-public import IETF_RFC_3339
-public import JSON
 
-extension Google.VertexAI.Path.Project.Location.ReasoningEngine {
-    public struct SandboxEnvironment: Sendable {
+extension Google.VertexAI.Path.Project.Location.ReasoningEngine.SandboxEnvironmentTemplate {
+    public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
         package let reasoningEngineId: String
-        package let sandboxEnvironmentId: String
+        package let sandboxEnvironmentTemplateId: String
+        package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.ReasoningEngine {
-    public func sandboxEnvironment(_ sandboxEnvironmentId: String) -> Google.VertexAI.Path.Project.Location.ReasoningEngine.SandboxEnvironment {
-        .init(contract: contract, projectId: projectId, locationId: locationId, reasoningEngineId: reasoningEngineId, sandboxEnvironmentId: sandboxEnvironmentId)
+extension Google.VertexAI.Path.Project.Location.ReasoningEngine.SandboxEnvironmentTemplate {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.ReasoningEngine.SandboxEnvironmentTemplate.Operation {
+        .init(
+            contract: contract,
+            projectId: projectId,
+            locationId: locationId,
+            reasoningEngineId: reasoningEngineId,
+            sandboxEnvironmentTemplateId: sandboxEnvironmentTemplateId,
+            operationId: operationId
+        )
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.ReasoningEngine.SandboxEnvironment {
-    public func authorizeAccess(_ request: JSON) async throws(Google.VertexAI.Failure) -> JSON {
-        try await self.contract.projects.locations.reasoningEngines.sandboxEnvironments.authorizeAccess(
+extension Google.VertexAI.Path.Project.Location.ReasoningEngine.SandboxEnvironmentTemplate.Operation {
+    public func cancel() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.reasoningEngines.sandboxEnvironmentTemplates.operations.cancel(
             projectId: self.projectId,
             locationId: self.locationId,
             reasoningEngineId: self.reasoningEngineId,
-            sandboxEnvironmentId: self.sandboxEnvironmentId,
-            request
+            sandboxEnvironmentTemplateId: self.sandboxEnvironmentTemplateId,
+            operationId: self.operationId
         )
     }
 
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironment {
-        try await self.contract.projects.locations.reasoningEngines.sandboxEnvironments.get(
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.reasoningEngines.sandboxEnvironmentTemplates.operations.get(
             projectId: self.projectId,
             locationId: self.locationId,
             reasoningEngineId: self.reasoningEngineId,
-            sandboxEnvironmentId: self.sandboxEnvironmentId
+            sandboxEnvironmentTemplateId: self.sandboxEnvironmentTemplateId,
+            operationId: self.operationId
         )
     }
 
-    public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.reasoningEngines.sandboxEnvironments.delete(
+    public func delete() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.reasoningEngines.sandboxEnvironmentTemplates.operations.delete(
             projectId: self.projectId,
             locationId: self.locationId,
             reasoningEngineId: self.reasoningEngineId,
-            sandboxEnvironmentId: self.sandboxEnvironmentId
+            sandboxEnvironmentTemplateId: self.sandboxEnvironmentTemplateId,
+            operationId: self.operationId
         )
     }
 
-    public func execute(inputs: [Google.VertexAI.GoogleCloudAiplatformV1Chunk]) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ExecuteSandboxEnvironmentResponse {
-        try await self.contract.projects.locations.reasoningEngines.sandboxEnvironments.execute(
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.reasoningEngines.sandboxEnvironmentTemplates.operations.wait(
             projectId: self.projectId,
             locationId: self.locationId,
             reasoningEngineId: self.reasoningEngineId,
-            sandboxEnvironmentId: self.sandboxEnvironmentId,
-            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request.Execute(inputs: inputs)
-        )
-    }
-
-    public func pause(_ request: JSON) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.reasoningEngines.sandboxEnvironments.pause(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            reasoningEngineId: self.reasoningEngineId,
-            sandboxEnvironmentId: self.sandboxEnvironmentId,
-            request
-        )
-    }
-
-    public func resume(_ request: JSON) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.reasoningEngines.sandboxEnvironments.resume(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            reasoningEngineId: self.reasoningEngineId,
-            sandboxEnvironmentId: self.sandboxEnvironmentId,
-            request
-        )
-    }
-
-    public func snapshot(
-        createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        displayName: String? = nil,
-        expireTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        name: String? = nil,
-        owner: String? = nil,
-        parentSnapshot: String? = nil,
-        postSnapshotAction: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request.Snapshot.PostSnapshotAction? = nil,
-        sizeBytes: Coder::Coder.Text<Int64>? = nil,
-        sourceSandboxEnvironment: String? = nil,
-        ttl: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
-        updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.reasoningEngines.sandboxEnvironments.snapshot(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            reasoningEngineId: self.reasoningEngineId,
-            sandboxEnvironmentId: self.sandboxEnvironmentId,
-            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request.Snapshot(
-                createTime: createTime,
-                displayName: displayName,
-                expireTime: expireTime,
-                name: name,
-                owner: owner,
-                parentSnapshot: parentSnapshot,
-                postSnapshotAction: postSnapshotAction,
-                sizeBytes: sizeBytes,
-                sourceSandboxEnvironment: sourceSandboxEnvironment,
-                ttl: ttl,
-                updateTime: updateTime
-            )
+            sandboxEnvironmentTemplateId: self.sandboxEnvironmentTemplateId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentTemplates.Operations.Request.WaitQuery(timeout: timeout)
         )
     }
 }

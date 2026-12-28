@@ -5,14 +5,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ListTensorboardsResponse: Hashable, Sendable, JSON.Coded {
+    public struct GoogleCloudAiplatformV1ListTensorboardExperimentsResponse: Hashable, Sendable, JSON.Coded {
         @Named("nextPageToken")
         public var nextPageToken: String?
-        public var tensorboards: [Google.VertexAI.GoogleCloudAiplatformV1Tensorboard]?
+        @Named("tensorboardExperiments")
+        public var tensorboardExperiments: [Google.VertexAI.GoogleCloudAiplatformV1TensorboardExperiment]?
 
-        public init(nextPageToken: String? = nil, tensorboards: [Google.VertexAI.GoogleCloudAiplatformV1Tensorboard]? = nil) {
+        public init(nextPageToken: String? = nil, tensorboardExperiments: [Google.VertexAI.GoogleCloudAiplatformV1TensorboardExperiment]? = nil) {
             self.nextPageToken = nextPageToken
-            self.tensorboards = tensorboards
+            self.tensorboardExperiments = tensorboardExperiments
         }
     }
 }

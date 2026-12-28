@@ -5,22 +5,22 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigTrainingPredictionSkewDetectionConfig: Hashable, Sendable, JSON.Coded {
-        @Named("attributionScoreSkewThresholds")
-        public var attributionScoreSkewThresholds: [String: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig]?
-        @Named("defaultSkewThreshold")
-        public var defaultSkewThreshold: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig?
-        @Named("skewThresholds")
-        public var skewThresholds: [String: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig]?
+    public struct GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigPredictionDriftDetectionConfig: Hashable, Sendable, JSON.Coded {
+        @Named("attributionScoreDriftThresholds")
+        public var attributionScoreDriftThresholds: [String: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig]?
+        @Named("defaultDriftThreshold")
+        public var defaultDriftThreshold: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig?
+        @Named("driftThresholds")
+        public var driftThresholds: [String: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig]?
 
         public init(
-            attributionScoreSkewThresholds: [String: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig]? = nil,
-            defaultSkewThreshold: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig? = nil,
-            skewThresholds: [String: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig]? = nil
+            attributionScoreDriftThresholds: [String: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig]? = nil,
+            defaultDriftThreshold: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig? = nil,
+            driftThresholds: [String: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig]? = nil
         ) {
-            self.attributionScoreSkewThresholds = attributionScoreSkewThresholds
-            self.defaultSkewThreshold = defaultSkewThreshold
-            self.skewThresholds = skewThresholds
+            self.attributionScoreDriftThresholds = attributionScoreDriftThresholds
+            self.defaultDriftThreshold = defaultDriftThreshold
+            self.driftThresholds = driftThresholds
         }
     }
 }

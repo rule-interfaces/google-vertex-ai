@@ -1,51 +1,22 @@
+import Coder_Macros
+public import IETF_RFC_4648
 public import JSON
+import JSON_IETF_RFC_4648
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1FunctionResponseMediaResolution: Hashable, Sendable, JSON.Coded {
-        public var level: Google.VertexAI.GoogleCloudAiplatformV1FunctionResponseMediaResolution.Level?
+    public struct GoogleCloudAiplatformV1FunctionResponseBlob: Hashable, Sendable, JSON.Coded {
+        public var data: IETF.RFC.`4648`.Base64.Bytes?
+        @Named("displayName")
+        public var displayName: String?
+        @Named("mimeType")
+        public var mimeType: String?
 
-        public init(level: Google.VertexAI.GoogleCloudAiplatformV1FunctionResponseMediaResolution.Level? = nil) {
-            self.level = level
+        public init(data: IETF.RFC.`4648`.Base64.Bytes? = nil, displayName: String? = nil, mimeType: String? = nil) {
+            self.data = data
+            self.displayName = displayName
+            self.mimeType = mimeType
         }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1FunctionResponseMediaResolution.Level {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "MEDIA_RESOLUTION_UNSPECIFIED": .mediaResolutionUnspecified
-            case "MEDIA_RESOLUTION_LOW": .mediaResolutionLow
-            case "MEDIA_RESOLUTION_MEDIUM": .mediaResolutionMedium
-            case "MEDIA_RESOLUTION_HIGH": .mediaResolutionHigh
-            case "MEDIA_RESOLUTION_ULTRA_HIGH": .mediaResolutionUltraHigh
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .mediaResolutionUnspecified: "MEDIA_RESOLUTION_UNSPECIFIED"
-        case .mediaResolutionLow: "MEDIA_RESOLUTION_LOW"
-        case .mediaResolutionMedium: "MEDIA_RESOLUTION_MEDIUM"
-        case .mediaResolutionHigh: "MEDIA_RESOLUTION_HIGH"
-        case .mediaResolutionUltraHigh: "MEDIA_RESOLUTION_ULTRA_HIGH"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1FunctionResponseMediaResolution {
-    public enum Level: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case mediaResolutionUnspecified
-        case mediaResolutionLow
-        case mediaResolutionMedium
-        case mediaResolutionHigh
-        case mediaResolutionUltraHigh
-        case other(String)
     }
 }

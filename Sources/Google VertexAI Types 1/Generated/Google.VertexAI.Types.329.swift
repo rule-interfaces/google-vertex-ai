@@ -4,12 +4,14 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1RetrievalMetadata: Hashable, Sendable, JSON.Coded {
-        @Named("googleSearchDynamicRetrievalScore")
-        public var googleSearchDynamicRetrievalScore: Double?
+    public struct GoogleCloudAiplatformV1RayMetricSpec: Hashable, Sendable, JSON.Coded {
+        public var disabled: Bool?
+        @Named("enableUsageStatsCollection")
+        public var enableUsageStatsCollection: Bool?
 
-        public init(googleSearchDynamicRetrievalScore: Double? = nil) {
-            self.googleSearchDynamicRetrievalScore = googleSearchDynamicRetrievalScore
+        public init(disabled: Bool? = nil, enableUsageStatsCollection: Bool? = nil) {
+            self.disabled = disabled
+            self.enableUsageStatsCollection = enableUsageStatsCollection
         }
     }
 }

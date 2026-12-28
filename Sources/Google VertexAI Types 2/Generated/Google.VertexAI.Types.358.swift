@@ -4,11 +4,11 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1RubricContent: Hashable, Sendable, JSON.Coded {
-        public var property: Google.VertexAI.GoogleCloudAiplatformV1RubricContentProperty?
+    public struct GoogleCloudAiplatformV1TrajectoryPrecisionMetricValue: Hashable, Sendable, JSON.Coded {
+        public var score: Double?
 
-        public init(property: Google.VertexAI.GoogleCloudAiplatformV1RubricContentProperty? = nil) {
-            self.property = property
+        public init(score: Double? = nil) {
+            self.score = score
         }
     }
 }

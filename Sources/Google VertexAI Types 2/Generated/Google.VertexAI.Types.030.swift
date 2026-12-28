@@ -1,71 +1,76 @@
+public import Coder
 import Coder_Macros
 public import Google_VertexAI_Types_1
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ExportDataConfig: Hashable, Sendable, JSON.Coded {
-        @Named("annotationSchemaUri")
-        public var annotationSchemaUri: String?
-        @Named("annotationsFilter")
-        public var annotationsFilter: String?
-        @Named("exportUse")
-        public var exportUse: Google.VertexAI.GoogleCloudAiplatformV1ExportDataConfig.ExportUse?
-        @Named("filterSplit")
-        public var filterSplit: Google.VertexAI.GoogleCloudAiplatformV1ExportFilterSplit?
-        @Named("fractionSplit")
-        public var fractionSplit: Google.VertexAI.GoogleCloudAiplatformV1ExportFractionSplit?
-        @Named("gcsDestination")
-        public var gcsDestination: Google.VertexAI.GoogleCloudAiplatformV1GcsDestination?
-        @Named("savedQueryId")
-        public var savedQueryId: String?
+    public struct GoogleCloudAiplatformV1Dataset: Hashable, Sendable, JSON.Coded {
+        @Named("createTime")
+        public var createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Named("dataItemCount")
+        public var dataItemCount: Coder::Coder.Text<Int64>?
+        public var description: String?
+        @Named("displayName")
+        public var displayName: String?
+        @Named("encryptionSpec")
+        public var encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec?
+        public var etag: String?
+        public var labels: [String: String]?
+        public var metadata: JSON?
+        @Named("metadataArtifact")
+        public var metadataArtifact: String?
+        @Named("metadataSchemaUri")
+        public var metadataSchemaUri: String?
+        @Named("modelReference")
+        public var modelReference: String?
+        public var name: String?
+        @Named("satisfiesPzi")
+        public var satisfiesPzi: Bool?
+        @Named("satisfiesPzs")
+        public var satisfiesPzs: Bool?
+        @Named("savedQueries")
+        public var savedQueries: [Google.VertexAI.GoogleCloudAiplatformV1SavedQuery]?
+        @Named("updateTime")
+        public var updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
         public init(
-            annotationSchemaUri: String? = nil,
-            annotationsFilter: String? = nil,
-            exportUse: Google.VertexAI.GoogleCloudAiplatformV1ExportDataConfig.ExportUse? = nil,
-            filterSplit: Google.VertexAI.GoogleCloudAiplatformV1ExportFilterSplit? = nil,
-            fractionSplit: Google.VertexAI.GoogleCloudAiplatformV1ExportFractionSplit? = nil,
-            gcsDestination: Google.VertexAI.GoogleCloudAiplatformV1GcsDestination? = nil,
-            savedQueryId: String? = nil
+            createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            dataItemCount: Coder::Coder.Text<Int64>? = nil,
+            description: String? = nil,
+            displayName: String? = nil,
+            encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec? = nil,
+            etag: String? = nil,
+            labels: [String: String]? = nil,
+            metadata: JSON? = nil,
+            metadataArtifact: String? = nil,
+            metadataSchemaUri: String? = nil,
+            modelReference: String? = nil,
+            name: String? = nil,
+            satisfiesPzi: Bool? = nil,
+            satisfiesPzs: Bool? = nil,
+            savedQueries: [Google.VertexAI.GoogleCloudAiplatformV1SavedQuery]? = nil,
+            updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
         ) {
-            self.annotationSchemaUri = annotationSchemaUri
-            self.annotationsFilter = annotationsFilter
-            self.exportUse = exportUse
-            self.filterSplit = filterSplit
-            self.fractionSplit = fractionSplit
-            self.gcsDestination = gcsDestination
-            self.savedQueryId = savedQueryId
+            self.createTime = createTime
+            self.dataItemCount = dataItemCount
+            self.description = description
+            self.displayName = displayName
+            self.encryptionSpec = encryptionSpec
+            self.etag = etag
+            self.labels = labels
+            self.metadata = metadata
+            self.metadataArtifact = metadataArtifact
+            self.metadataSchemaUri = metadataSchemaUri
+            self.modelReference = modelReference
+            self.name = name
+            self.satisfiesPzi = satisfiesPzi
+            self.satisfiesPzs = satisfiesPzs
+            self.savedQueries = savedQueries
+            self.updateTime = updateTime
         }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1ExportDataConfig.ExportUse {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "EXPORT_USE_UNSPECIFIED": .exportUseUnspecified
-            case "CUSTOM_CODE_TRAINING": .customCodeTraining
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .exportUseUnspecified: "EXPORT_USE_UNSPECIFIED"
-        case .customCodeTraining: "CUSTOM_CODE_TRAINING"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1ExportDataConfig {
-    public enum ExportUse: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case exportUseUnspecified
-        case customCodeTraining
-        case other(String)
     }
 }

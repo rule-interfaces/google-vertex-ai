@@ -5,18 +5,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1RagFileParsingConfig: Hashable, Sendable, JSON.Coded {
-        @Named("layoutParser")
-        public var layoutParser: Google.VertexAI.GoogleCloudAiplatformV1RagFileParsingConfigLayoutParser?
-        @Named("llmParser")
-        public var llmParser: Google.VertexAI.GoogleCloudAiplatformV1RagFileParsingConfigLlmParser?
+    public struct GoogleCloudAiplatformV1GoogleSearchRetrieval: Hashable, Sendable, JSON.Coded {
+        @Named("dynamicRetrievalConfig")
+        public var dynamicRetrievalConfig: Google.VertexAI.GoogleCloudAiplatformV1DynamicRetrievalConfig?
 
-        public init(
-            layoutParser: Google.VertexAI.GoogleCloudAiplatformV1RagFileParsingConfigLayoutParser? = nil,
-            llmParser: Google.VertexAI.GoogleCloudAiplatformV1RagFileParsingConfigLlmParser? = nil
-        ) {
-            self.layoutParser = layoutParser
-            self.llmParser = llmParser
+        public init(dynamicRetrievalConfig: Google.VertexAI.GoogleCloudAiplatformV1DynamicRetrievalConfig? = nil) {
+            self.dynamicRetrievalConfig = dynamicRetrievalConfig
         }
     }
 }

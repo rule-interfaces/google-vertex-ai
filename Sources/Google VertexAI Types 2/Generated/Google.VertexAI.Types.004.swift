@@ -5,18 +5,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1CountTokensResponse: Hashable, Sendable, JSON.Coded {
-        @Named("promptTokensDetails")
-        public var promptTokensDetails: [Google.VertexAI.GoogleCloudAiplatformV1ModalityTokenCount]?
-        @Named("totalBillableCharacters")
-        public var totalBillableCharacters: Int32?
-        @Named("totalTokens")
-        public var totalTokens: Int32?
+    public struct GoogleCloudAiplatformV1ComputeTokensResponse: Hashable, Sendable, JSON.Coded {
+        @Named("tokensInfo")
+        public var tokensInfo: [Google.VertexAI.GoogleCloudAiplatformV1TokensInfo]?
 
-        public init(promptTokensDetails: [Google.VertexAI.GoogleCloudAiplatformV1ModalityTokenCount]? = nil, totalBillableCharacters: Int32? = nil, totalTokens: Int32? = nil) {
-            self.promptTokensDetails = promptTokensDetails
-            self.totalBillableCharacters = totalBillableCharacters
-            self.totalTokens = totalTokens
+        public init(tokensInfo: [Google.VertexAI.GoogleCloudAiplatformV1TokensInfo]? = nil) {
+            self.tokensInfo = tokensInfo
         }
     }
 }

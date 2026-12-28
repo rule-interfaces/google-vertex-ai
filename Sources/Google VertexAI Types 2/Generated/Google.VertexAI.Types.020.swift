@@ -5,26 +5,26 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1BatchPredictionJobOutputConfig: Hashable, Sendable, JSON.Coded {
-        @Named("bigqueryDestination")
-        public var bigqueryDestination: Google.VertexAI.GoogleCloudAiplatformV1BigQueryDestination?
-        @Named("gcsDestination")
-        public var gcsDestination: Google.VertexAI.GoogleCloudAiplatformV1GcsDestination?
-        @Named("predictionsFormat")
-        public var predictionsFormat: String?
-        @Named("vertexMultimodalDatasetDestination")
-        public var vertexMultimodalDatasetDestination: Google.VertexAI.GoogleCloudAiplatformV1VertexMultimodalDatasetDestination?
+    public struct GoogleCloudAiplatformV1BatchPredictionJobInputConfig: Hashable, Sendable, JSON.Coded {
+        @Named("bigquerySource")
+        public var bigquerySource: Google.VertexAI.GoogleCloudAiplatformV1BigQuerySource?
+        @Named("gcsSource")
+        public var gcsSource: Google.VertexAI.GoogleCloudAiplatformV1GcsSource?
+        @Named("instancesFormat")
+        public var instancesFormat: String?
+        @Named("vertexMultimodalDatasetSource")
+        public var vertexMultimodalDatasetSource: Google.VertexAI.GoogleCloudAiplatformV1VertexMultimodalDatasetSource?
 
         public init(
-            bigqueryDestination: Google.VertexAI.GoogleCloudAiplatformV1BigQueryDestination? = nil,
-            gcsDestination: Google.VertexAI.GoogleCloudAiplatformV1GcsDestination? = nil,
-            predictionsFormat: String? = nil,
-            vertexMultimodalDatasetDestination: Google.VertexAI.GoogleCloudAiplatformV1VertexMultimodalDatasetDestination? = nil
+            bigquerySource: Google.VertexAI.GoogleCloudAiplatformV1BigQuerySource? = nil,
+            gcsSource: Google.VertexAI.GoogleCloudAiplatformV1GcsSource? = nil,
+            instancesFormat: String? = nil,
+            vertexMultimodalDatasetSource: Google.VertexAI.GoogleCloudAiplatformV1VertexMultimodalDatasetSource? = nil
         ) {
-            self.bigqueryDestination = bigqueryDestination
-            self.gcsDestination = gcsDestination
-            self.predictionsFormat = predictionsFormat
-            self.vertexMultimodalDatasetDestination = vertexMultimodalDatasetDestination
+            self.bigquerySource = bigquerySource
+            self.gcsSource = gcsSource
+            self.instancesFormat = instancesFormat
+            self.vertexMultimodalDatasetSource = vertexMultimodalDatasetSource
         }
     }
 }

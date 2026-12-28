@@ -5,33 +5,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigTrainingDataset: Hashable, Sendable, JSON.Coded {
-        @Named("bigquerySource")
-        public var bigquerySource: Google.VertexAI.GoogleCloudAiplatformV1BigQuerySource?
-        @Named("dataFormat")
-        public var dataFormat: String?
-        public var dataset: String?
-        @Named("gcsSource")
-        public var gcsSource: Google.VertexAI.GoogleCloudAiplatformV1GcsSource?
-        @Named("loggingSamplingStrategy")
-        public var loggingSamplingStrategy: Google.VertexAI.GoogleCloudAiplatformV1SamplingStrategy?
-        @Named("targetField")
-        public var targetField: String?
+    public struct GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigExplanationConfig: Hashable, Sendable, JSON.Coded {
+        @Named("enableFeatureAttributes")
+        public var enableFeatureAttributes: Bool?
+        @Named("explanationBaseline")
+        public var explanationBaseline: Google.VertexAI.GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigExplanationConfigExplanationBaseline?
 
-        public init(
-            bigquerySource: Google.VertexAI.GoogleCloudAiplatformV1BigQuerySource? = nil,
-            dataFormat: String? = nil,
-            dataset: String? = nil,
-            gcsSource: Google.VertexAI.GoogleCloudAiplatformV1GcsSource? = nil,
-            loggingSamplingStrategy: Google.VertexAI.GoogleCloudAiplatformV1SamplingStrategy? = nil,
-            targetField: String? = nil
-        ) {
-            self.bigquerySource = bigquerySource
-            self.dataFormat = dataFormat
-            self.dataset = dataset
-            self.gcsSource = gcsSource
-            self.loggingSamplingStrategy = loggingSamplingStrategy
-            self.targetField = targetField
+        public init(enableFeatureAttributes: Bool? = nil, explanationBaseline: Google.VertexAI.GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigExplanationConfigExplanationBaseline? = nil) {
+            self.enableFeatureAttributes = enableFeatureAttributes
+            self.explanationBaseline = explanationBaseline
         }
     }
 }

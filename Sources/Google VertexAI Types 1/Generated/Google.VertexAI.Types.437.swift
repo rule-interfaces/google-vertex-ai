@@ -1,18 +1,15 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ModelEvaluationSliceSliceSliceSpecValue: Hashable, Sendable, JSON.Coded {
-        @Named("floatValue")
-        public var floatValue: Double?
-        @Named("stringValue")
-        public var stringValue: String?
+    public struct GoogleCloudAiplatformV1ModelEvaluationSliceSliceSliceSpecRange: Hashable, Sendable, JSON.Coded {
+        public var high: Double?
+        public var low: Double?
 
-        public init(floatValue: Double? = nil, stringValue: String? = nil) {
-            self.floatValue = floatValue
-            self.stringValue = stringValue
+        public init(high: Double? = nil, low: Double? = nil) {
+            self.high = high
+            self.low = low
         }
     }
 }

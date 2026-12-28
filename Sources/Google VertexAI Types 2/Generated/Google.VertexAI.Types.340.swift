@@ -5,18 +5,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecAgentConfigSource: Hashable, Sendable, JSON.Coded {
-        @Named("adkConfig")
-        public var adkConfig: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecAgentConfigSourceAdkConfig?
-        @Named("inlineSource")
-        public var inlineSource: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecInlineSource?
+    public struct GoogleCloudAiplatformV1KeepAliveProbe: Hashable, Sendable, JSON.Coded {
+        @Named("httpGet")
+        public var httpGet: Google.VertexAI.GoogleCloudAiplatformV1KeepAliveProbeHttpGet?
+        @Named("maxSeconds")
+        public var maxSeconds: Int32?
 
-        public init(
-            adkConfig: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecAgentConfigSourceAdkConfig? = nil,
-            inlineSource: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecInlineSource? = nil
-        ) {
-            self.adkConfig = adkConfig
-            self.inlineSource = inlineSource
+        public init(httpGet: Google.VertexAI.GoogleCloudAiplatformV1KeepAliveProbeHttpGet? = nil, maxSeconds: Int32? = nil) {
+            self.httpGet = httpGet
+            self.maxSeconds = maxSeconds
         }
     }
 }

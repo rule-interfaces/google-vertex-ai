@@ -5,40 +5,35 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ExamplesOverride: Hashable, Sendable, JSON.Coded {
-        @Named("crowdingCount")
-        public var crowdingCount: Int32?
-        @Named("dataFormat")
-        public var dataFormat: Google.VertexAI.GoogleCloudAiplatformV1ExamplesOverride.DataFormat?
-        @Named("neighborCount")
-        public var neighborCount: Int32?
-        public var restrictions: [Google.VertexAI.GoogleCloudAiplatformV1ExamplesRestrictionsNamespace]?
-        @Named("returnEmbeddings")
-        public var returnEmbeddings: Bool?
+    public struct GoogleCloudAiplatformV1CustomDetectorConfigFilter: Hashable, Sendable, JSON.Coded {
+        @Named("dataType")
+        public var dataType: Google.VertexAI.GoogleCloudAiplatformV1CustomDetectorConfigFilter.DataType?
+        public var field: Google.VertexAI.GoogleCloudAiplatformV1CustomDetectorConfigFilterField?
+        public var operation: Google.VertexAI.GoogleCloudAiplatformV1CustomDetectorConfigFilterOperation?
+        public var value: Google.VertexAI.GoogleCloudAiplatformV1CustomDetectorConfigFilterValue?
 
         public init(
-            crowdingCount: Int32? = nil,
-            dataFormat: Google.VertexAI.GoogleCloudAiplatformV1ExamplesOverride.DataFormat? = nil,
-            neighborCount: Int32? = nil,
-            restrictions: [Google.VertexAI.GoogleCloudAiplatformV1ExamplesRestrictionsNamespace]? = nil,
-            returnEmbeddings: Bool? = nil
+            dataType: Google.VertexAI.GoogleCloudAiplatformV1CustomDetectorConfigFilter.DataType? = nil,
+            field: Google.VertexAI.GoogleCloudAiplatformV1CustomDetectorConfigFilterField? = nil,
+            operation: Google.VertexAI.GoogleCloudAiplatformV1CustomDetectorConfigFilterOperation? = nil,
+            value: Google.VertexAI.GoogleCloudAiplatformV1CustomDetectorConfigFilterValue? = nil
         ) {
-            self.crowdingCount = crowdingCount
-            self.dataFormat = dataFormat
-            self.neighborCount = neighborCount
-            self.restrictions = restrictions
-            self.returnEmbeddings = returnEmbeddings
+            self.dataType = dataType
+            self.field = field
+            self.operation = operation
+            self.value = value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1ExamplesOverride.DataFormat {
+extension Google.VertexAI.GoogleCloudAiplatformV1CustomDetectorConfigFilter.DataType {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "DATA_FORMAT_UNSPECIFIED": .dataFormatUnspecified
-            case "INSTANCES": .instances
-            case "EMBEDDINGS": .embeddings
+            case "DATA_TYPE_UNSPECIFIED": .dataTypeUnspecified
+            case "STRING": .string
+            case "NUMBER": .number
+            case "BOOL": .bool
             default: .other(rawValue)
             }
     }
@@ -47,19 +42,21 @@ extension Google.VertexAI.GoogleCloudAiplatformV1ExamplesOverride.DataFormat {
 
     public var description: String {
         switch self {
-        case .dataFormatUnspecified: "DATA_FORMAT_UNSPECIFIED"
-        case .instances: "INSTANCES"
-        case .embeddings: "EMBEDDINGS"
+        case .dataTypeUnspecified: "DATA_TYPE_UNSPECIFIED"
+        case .string: "STRING"
+        case .number: "NUMBER"
+        case .bool: "BOOL"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1ExamplesOverride {
-    public enum DataFormat: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case dataFormatUnspecified
-        case instances
-        case embeddings
+extension Google.VertexAI.GoogleCloudAiplatformV1CustomDetectorConfigFilter {
+    public enum DataType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case dataTypeUnspecified
+        case string
+        case number
+        case bool
         case other(String)
     }
 }

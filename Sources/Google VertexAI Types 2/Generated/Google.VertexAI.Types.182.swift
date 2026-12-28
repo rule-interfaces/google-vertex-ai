@@ -5,15 +5,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1TranslationConfig: Hashable, Sendable, JSON.Coded {
-        @Named("echoTargetLanguage")
-        public var echoTargetLanguage: Bool?
-        @Named("targetLanguageCode")
-        public var targetLanguageCode: String?
+    public struct GoogleCloudAiplatformV1RagEmbeddingModelConfig: Hashable, Sendable, JSON.Coded {
+        @Named("vertexPredictionEndpoint")
+        public var vertexPredictionEndpoint: Google.VertexAI.GoogleCloudAiplatformV1RagEmbeddingModelConfigVertexPredictionEndpoint?
 
-        public init(echoTargetLanguage: Bool? = nil, targetLanguageCode: String? = nil) {
-            self.echoTargetLanguage = echoTargetLanguage
-            self.targetLanguageCode = targetLanguageCode
+        public init(vertexPredictionEndpoint: Google.VertexAI.GoogleCloudAiplatformV1RagEmbeddingModelConfigVertexPredictionEndpoint? = nil) {
+            self.vertexPredictionEndpoint = vertexPredictionEndpoint
         }
     }
 }

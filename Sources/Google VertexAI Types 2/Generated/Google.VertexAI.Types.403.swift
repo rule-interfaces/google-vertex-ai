@@ -1,18 +1,14 @@
-import Coder_Macros
 public import Google_VertexAI_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1GoogleSearchResultDelta: Hashable, Sendable, JSON.Coded {
-        @Named("isError")
-        public var isError: Bool?
-        public var result: [Google.VertexAI.GenaiVertexV1GoogleSearchResultContentGoogleSearchResult]?
+    public struct GenaiVertexV1GoogleSearchCallDelta: Hashable, Sendable, JSON.Coded {
+        public var arguments: Google.VertexAI.GenaiVertexV1GoogleSearchCallContentGoogleSearchCallArguments?
 
-        public init(isError: Bool? = nil, result: [Google.VertexAI.GenaiVertexV1GoogleSearchResultContentGoogleSearchResult]? = nil) {
-            self.isError = isError
-            self.result = result
+        public init(arguments: Google.VertexAI.GenaiVertexV1GoogleSearchCallContentGoogleSearchCallArguments? = nil) {
+            self.arguments = arguments
         }
     }
 }

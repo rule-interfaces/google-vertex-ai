@@ -11,7 +11,6 @@ import Google_Protocol_Buffers_JSON
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 public import HTTP
 public import HTTP_Router
 import HTTP_Router_Form
@@ -508,6 +507,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
         public var systemInstruction: Google.VertexAI.GoogleCloudAiplatformV1Content?
         public var tools: [Google.VertexAI.GoogleCloudAiplatformV1Tool]?
 
+        @inline(never)
         public init(
             contents: [Google.VertexAI.GoogleCloudAiplatformV1Content]? = nil,
             generationConfig: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfig? = nil,
@@ -777,6 +777,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
         @Named("trafficSplit")
         public var trafficSplit: [String: Int32]?
 
+        @inline(never)
         public init(deployedModel: Google.VertexAI.GoogleCloudAiplatformV1DeployedModel, trafficSplit: [String: Int32]? = nil) {
             self.deployedModel = deployedModel
             self.trafficSplit = trafficSplit
@@ -865,6 +866,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
         public var toolConfig: Google.VertexAI.GoogleCloudAiplatformV1ToolConfig?
         public var tools: [Google.VertexAI.GoogleCloudAiplatformV1Tool]?
 
+        @inline(never)
         public init(
             contents: [Google.VertexAI.GoogleCloudAiplatformV1Content],
             cachedContent: String? = nil,
@@ -901,6 +903,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>
 
+        @inline(never)
         public init(deployedModel: Google.VertexAI.GoogleCloudAiplatformV1DeployedModel, updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>) {
             self.deployedModel = deployedModel
             self.updateMask = updateMask
@@ -974,6 +977,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
         public var toolConfig: Google.VertexAI.GoogleCloudAiplatformV1ToolConfig?
         public var tools: [Google.VertexAI.GoogleCloudAiplatformV1Tool]?
 
+        @inline(never)
         public init(
             contents: [Google.VertexAI.GoogleCloudAiplatformV1Content],
             cachedContent: String? = nil,

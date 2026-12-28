@@ -5,20 +5,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1SandboxEnvironmentTemplateCustomContainerEnvironment: Hashable, Sendable, JSON.Coded {
-        @Named("customContainerSpec")
-        public var customContainerSpec: Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentTemplateCustomContainerSpec?
-        public var ports: [Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentTemplateNetworkPort]?
-        public var resources: Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentTemplateResourceRequirements?
+    public struct GoogleCloudAiplatformV1ListSandboxEnvironmentSnapshotsResponse: Hashable, Sendable, JSON.Coded {
+        @Named("nextPageToken")
+        public var nextPageToken: String?
+        @Named("sandboxEnvironmentSnapshots")
+        public var sandboxEnvironmentSnapshots: [Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentSnapshot]?
 
-        public init(
-            customContainerSpec: Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentTemplateCustomContainerSpec? = nil,
-            ports: [Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentTemplateNetworkPort]? = nil,
-            resources: Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentTemplateResourceRequirements? = nil
-        ) {
-            self.customContainerSpec = customContainerSpec
-            self.ports = ports
-            self.resources = resources
+        public init(nextPageToken: String? = nil, sandboxEnvironmentSnapshots: [Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentSnapshot]? = nil) {
+            self.nextPageToken = nextPageToken
+            self.sandboxEnvironmentSnapshots = sandboxEnvironmentSnapshots
         }
     }
 }

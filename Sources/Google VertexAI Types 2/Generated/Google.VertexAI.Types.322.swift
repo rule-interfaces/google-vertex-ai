@@ -5,21 +5,29 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1MigratableResourceDataLabelingDataset: Hashable, Sendable, JSON.Coded {
-        @Named("dataLabelingAnnotatedDatasets")
-        public var dataLabelingAnnotatedDatasets: [Google.VertexAI.GoogleCloudAiplatformV1MigratableResourceDataLabelingDatasetDataLabelingAnnotatedDataset]?
-        public var dataset: String?
-        @Named("datasetDisplayName")
-        public var datasetDisplayName: String?
+    public struct GenaiVertexV1CodeMenderAgentConfig: Hashable, Sendable, JSON.Coded {
+        @Named("findRequest")
+        public var findRequest: Google.VertexAI.GenaiVertexV1CodeMenderAgentConfigFindRequest?
+        @Named("fixRequest")
+        public var fixRequest: Google.VertexAI.GenaiVertexV1CodeMenderAgentConfigFixRequest?
+        public var model: String?
+        @Named("sessionConfig")
+        public var sessionConfig: Google.VertexAI.GenaiVertexV1CodeMenderAgentConfigSessionConfig?
+        @Named("sessionId")
+        public var sessionId: String?
 
         public init(
-            dataLabelingAnnotatedDatasets: [Google.VertexAI.GoogleCloudAiplatformV1MigratableResourceDataLabelingDatasetDataLabelingAnnotatedDataset]? = nil,
-            dataset: String? = nil,
-            datasetDisplayName: String? = nil
+            findRequest: Google.VertexAI.GenaiVertexV1CodeMenderAgentConfigFindRequest? = nil,
+            fixRequest: Google.VertexAI.GenaiVertexV1CodeMenderAgentConfigFixRequest? = nil,
+            model: String? = nil,
+            sessionConfig: Google.VertexAI.GenaiVertexV1CodeMenderAgentConfigSessionConfig? = nil,
+            sessionId: String? = nil
         ) {
-            self.dataLabelingAnnotatedDatasets = dataLabelingAnnotatedDatasets
-            self.dataset = dataset
-            self.datasetDisplayName = datasetDisplayName
+            self.findRequest = findRequest
+            self.fixRequest = fixRequest
+            self.model = model
+            self.sessionConfig = sessionConfig
+            self.sessionId = sessionId
         }
     }
 }

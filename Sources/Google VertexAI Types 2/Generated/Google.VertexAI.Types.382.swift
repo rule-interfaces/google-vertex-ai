@@ -4,10 +4,10 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1UrlContextCallStep: Hashable, Sendable, JSON.Coded {
-        public var arguments: Google.VertexAI.GenaiVertexV1UrlContextCallStepUrlContextCallStepArguments?
+    public struct GenaiVertexV1GoogleMapsCallStep: Hashable, Sendable, JSON.Coded {
+        public var arguments: Google.VertexAI.GenaiVertexV1GoogleMapsCallStepGoogleMapsCallStepArguments?
 
-        public init(arguments: Google.VertexAI.GenaiVertexV1UrlContextCallStepUrlContextCallStepArguments? = nil) {
+        public init(arguments: Google.VertexAI.GenaiVertexV1GoogleMapsCallStepGoogleMapsCallStepArguments? = nil) {
             self.arguments = arguments
         }
     }

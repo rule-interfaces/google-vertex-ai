@@ -1,22 +1,29 @@
-public import Coder
 import Coder_Macros
 public import Google_VertexAI_Types_1
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleTypeInterval: Hashable, Sendable, JSON.Coded {
-        @Named("endTime")
-        public var endTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("startTime")
-        public var startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public struct GoogleCloudAiplatformV1CloudLoggingConfig: Hashable, Sendable, JSON.Coded {
+        public var project: String?
+        @Named("resourceLabels")
+        public var resourceLabels: [String: String]?
+        @Named("resourceType")
+        public var resourceType: String?
+        @Named("tracingContext")
+        public var tracingContext: Google.VertexAI.GoogleCloudAiplatformV1CloudLoggingConfigTracingContext?
 
-        public init(endTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil, startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
-            self.endTime = endTime
-            self.startTime = startTime
+        public init(
+            project: String? = nil,
+            resourceLabels: [String: String]? = nil,
+            resourceType: String? = nil,
+            tracingContext: Google.VertexAI.GoogleCloudAiplatformV1CloudLoggingConfigTracingContext? = nil
+        ) {
+            self.project = project
+            self.resourceLabels = resourceLabels
+            self.resourceType = resourceType
+            self.tracingContext = tracingContext
         }
     }
 }

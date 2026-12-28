@@ -7,60 +7,28 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1VideoContentStaticMediaProcessing: Hashable, Sendable, JSON.Coded {
-        @Named("contentLayers")
-        public var contentLayers: [Google.VertexAI.GenaiVertexV1VideoContentStaticMediaProcessing.ContentLayers]?
+    public struct GenaiVertexV1WordInfo: Hashable, Sendable, JSON.Coded {
         @Named("endOffset")
         public var endOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
-        public var fps: Double?
+        @Named("languageCode")
+        public var languageCode: String?
+        public var speaker: String?
         @Named("startOffset")
         public var startOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
+        public var text: String?
 
         public init(
-            contentLayers: [Google.VertexAI.GenaiVertexV1VideoContentStaticMediaProcessing.ContentLayers]? = nil,
             endOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
-            fps: Double? = nil,
-            startOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil
+            languageCode: String? = nil,
+            speaker: String? = nil,
+            startOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
+            text: String? = nil
         ) {
-            self.contentLayers = contentLayers
             self.endOffset = endOffset
-            self.fps = fps
+            self.languageCode = languageCode
+            self.speaker = speaker
             self.startOffset = startOffset
+            self.text = text
         }
-    }
-}
-
-extension Google.VertexAI.GenaiVertexV1VideoContentStaticMediaProcessing.ContentLayers {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "CONTENT_LAYER_UNSPECIFIED": .contentLayerUnspecified
-            case "FRAMES": .frames
-            case "AUDIO": .audio
-            case "TRANSCRIPT": .transcript
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .contentLayerUnspecified: "CONTENT_LAYER_UNSPECIFIED"
-        case .frames: "FRAMES"
-        case .audio: "AUDIO"
-        case .transcript: "TRANSCRIPT"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.VertexAI.GenaiVertexV1VideoContentStaticMediaProcessing {
-    public enum ContentLayers: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case contentLayerUnspecified
-        case frames
-        case audio
-        case transcript
-        case other(String)
     }
 }

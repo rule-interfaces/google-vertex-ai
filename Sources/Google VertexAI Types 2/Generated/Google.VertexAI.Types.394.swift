@@ -5,12 +5,18 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1FeatureNoiseSigma: Hashable, Sendable, JSON.Coded {
-        @Named("noiseSigma")
-        public var noiseSigma: [Google.VertexAI.GoogleCloudAiplatformV1FeatureNoiseSigmaNoiseSigmaForFeature]?
+    public struct GoogleCloudAiplatformV1MemoryBankCustomizationConfigMemoryTopic: Hashable, Sendable, JSON.Coded {
+        @Named("customMemoryTopic")
+        public var customMemoryTopic: Google.VertexAI.GoogleCloudAiplatformV1MemoryBankCustomizationConfigMemoryTopicCustomMemoryTopic?
+        @Named("managedMemoryTopic")
+        public var managedMemoryTopic: Google.VertexAI.GoogleCloudAiplatformV1MemoryBankCustomizationConfigMemoryTopicManagedMemoryTopic?
 
-        public init(noiseSigma: [Google.VertexAI.GoogleCloudAiplatformV1FeatureNoiseSigmaNoiseSigmaForFeature]? = nil) {
-            self.noiseSigma = noiseSigma
+        public init(
+            customMemoryTopic: Google.VertexAI.GoogleCloudAiplatformV1MemoryBankCustomizationConfigMemoryTopicCustomMemoryTopic? = nil,
+            managedMemoryTopic: Google.VertexAI.GoogleCloudAiplatformV1MemoryBankCustomizationConfigMemoryTopicManagedMemoryTopic? = nil
+        ) {
+            self.customMemoryTopic = customMemoryTopic
+            self.managedMemoryTopic = managedMemoryTopic
         }
     }
 }

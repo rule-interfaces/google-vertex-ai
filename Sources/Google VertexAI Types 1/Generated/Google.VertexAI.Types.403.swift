@@ -1,15 +1,17 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1RagRetrievalConfigRankingLlmRanker: Hashable, Sendable, JSON.Coded {
-        @Named("modelName")
-        public var modelName: String?
+    public struct GoogleCloudAiplatformV1SupervisedTuningDatasetDistributionDatasetBucket: Hashable, Sendable, JSON.Coded {
+        public var count: Double?
+        public var left: Double?
+        public var right: Double?
 
-        public init(modelName: String? = nil) {
-            self.modelName = modelName
+        public init(count: Double? = nil, left: Double? = nil, right: Double? = nil) {
+            self.count = count
+            self.left = left
+            self.right = right
         }
     }
 }

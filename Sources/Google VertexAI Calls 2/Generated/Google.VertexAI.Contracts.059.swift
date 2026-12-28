@@ -1,11 +1,7 @@
 public import Google_VertexAI_Calls_1
-import Google_VertexAI_Contracts_4
-import Google_VertexAI_Contracts_9
-public import Google_VertexAI_Types
-public import Google_VertexAI_Types_3
 
-extension Google.VertexAI.Path.Project.Location.MigratableResource {
-    public struct Operations: Sendable {
+extension Google.VertexAI.Path.Project.Location {
+    public struct MigratableResource: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
@@ -13,29 +9,8 @@ extension Google.VertexAI.Path.Project.Location.MigratableResource {
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.MigratableResource {
-    public var operations: Google.VertexAI.Path.Project.Location.MigratableResource.Operations {
+extension Google.VertexAI.Path.Project.Location {
+    public func migratableResource(_ migratableResourceId: String) -> Google.VertexAI.Path.Project.Location.MigratableResource {
         .init(contract: contract, projectId: projectId, locationId: locationId, migratableResourceId: migratableResourceId)
-    }
-}
-
-extension Google.VertexAI.Path.Project.Location.MigratableResource.Operations {
-    public func list(
-        filter: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.projects.locations.migratableResources.operations.list(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            migratableResourceId: self.migratableResourceId,
-            GoogleVertexAIContracts4.Projects.Locations.MigratableResources.Operations.Request.ListQuery(
-                filter: filter,
-                pageSize: pageSize,
-                pageToken: pageToken,
-                returnPartialSuccess: returnPartialSuccess
-            )
-        )
     }
 }

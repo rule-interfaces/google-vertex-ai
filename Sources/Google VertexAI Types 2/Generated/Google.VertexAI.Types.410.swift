@@ -5,7 +5,7 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1GoogleMapsResultContentGoogleMapsResultPlaces: Hashable, Sendable, JSON.Coded {
+    public struct GenaiVertexV1GoogleMapsResultStepGoogleMapsResultItemGoogleMapsResultPlaces: Hashable, Sendable, JSON.Coded {
         public var name: String?
         @Named("placeId")
         public var placeId: String?

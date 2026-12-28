@@ -1,41 +1,60 @@
-public import Coder
-import Coder_Macros
 public import Google_VertexAI_Types_1
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1MigratableResource: Hashable, Sendable, JSON.Coded {
-        @Named("automlDataset")
-        public var automlDataset: Google.VertexAI.GoogleCloudAiplatformV1MigratableResourceAutomlDataset?
-        @Named("automlModel")
-        public var automlModel: Google.VertexAI.GoogleCloudAiplatformV1MigratableResourceAutomlModel?
-        @Named("dataLabelingDataset")
-        public var dataLabelingDataset: Google.VertexAI.GoogleCloudAiplatformV1MigratableResourceDataLabelingDataset?
-        @Named("lastMigrateTime")
-        public var lastMigrateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("lastUpdateTime")
-        public var lastUpdateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("mlEngineModelVersion")
-        public var mlEngineModelVersion: Google.VertexAI.GoogleCloudAiplatformV1MigratableResourceMlEngineModelVersion?
+    public struct GoogleCloudAiplatformV1MemoryFilter: Hashable, Sendable, JSON.Coded {
+        public var key: String?
+        public var negate: Bool?
+        public var op: Google.VertexAI.GoogleCloudAiplatformV1MemoryFilter.Op?
+        public var value: Google.VertexAI.GoogleCloudAiplatformV1MemoryMetadataValue?
 
         public init(
-            automlDataset: Google.VertexAI.GoogleCloudAiplatformV1MigratableResourceAutomlDataset? = nil,
-            automlModel: Google.VertexAI.GoogleCloudAiplatformV1MigratableResourceAutomlModel? = nil,
-            dataLabelingDataset: Google.VertexAI.GoogleCloudAiplatformV1MigratableResourceDataLabelingDataset? = nil,
-            lastMigrateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            lastUpdateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            mlEngineModelVersion: Google.VertexAI.GoogleCloudAiplatformV1MigratableResourceMlEngineModelVersion? = nil
+            key: String? = nil,
+            negate: Bool? = nil,
+            op: Google.VertexAI.GoogleCloudAiplatformV1MemoryFilter.Op? = nil,
+            value: Google.VertexAI.GoogleCloudAiplatformV1MemoryMetadataValue? = nil
         ) {
-            self.automlDataset = automlDataset
-            self.automlModel = automlModel
-            self.dataLabelingDataset = dataLabelingDataset
-            self.lastMigrateTime = lastMigrateTime
-            self.lastUpdateTime = lastUpdateTime
-            self.mlEngineModelVersion = mlEngineModelVersion
+            self.key = key
+            self.negate = negate
+            self.op = op
+            self.value = value
         }
+    }
+}
+
+extension Google.VertexAI.GoogleCloudAiplatformV1MemoryFilter.Op {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "OPERATOR_UNSPECIFIED": .operatorUnspecified
+            case "EQUAL": .equal
+            case "GREATER_THAN": .greaterThan
+            case "LESS_THAN": .lessThan
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .operatorUnspecified: "OPERATOR_UNSPECIFIED"
+        case .equal: "EQUAL"
+        case .greaterThan: "GREATER_THAN"
+        case .lessThan: "LESS_THAN"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Google.VertexAI.GoogleCloudAiplatformV1MemoryFilter {
+    public enum Op: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case operatorUnspecified
+        case equal
+        case greaterThan
+        case lessThan
+        case other(String)
     }
 }

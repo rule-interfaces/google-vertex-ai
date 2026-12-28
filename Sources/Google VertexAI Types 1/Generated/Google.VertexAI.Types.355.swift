@@ -4,15 +4,17 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1RagFileChunkingConfigFixedLengthChunking: Hashable, Sendable, JSON.Coded {
-        @Named("chunkOverlap")
-        public var chunkOverlap: Int32?
-        @Named("chunkSize")
-        public var chunkSize: Int32?
+    public struct GoogleCloudAiplatformV1ExternalApiElasticSearchParams: Hashable, Sendable, JSON.Coded {
+        public var index: String?
+        @Named("numHits")
+        public var numHits: Int32?
+        @Named("searchTemplate")
+        public var searchTemplate: String?
 
-        public init(chunkOverlap: Int32? = nil, chunkSize: Int32? = nil) {
-            self.chunkOverlap = chunkOverlap
-            self.chunkSize = chunkSize
+        public init(index: String? = nil, numHits: Int32? = nil, searchTemplate: String? = nil) {
+            self.index = index
+            self.numHits = numHits
+            self.searchTemplate = searchTemplate
         }
     }
 }

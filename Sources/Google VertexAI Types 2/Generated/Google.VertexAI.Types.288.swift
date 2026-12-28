@@ -5,21 +5,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1FunctionCall: Hashable, Sendable, JSON.Coded {
-        public var args: [String: JSON]?
-        public var id: String?
-        public var name: String?
-        @Named("partialArgs")
-        public var partialArgs: [Google.VertexAI.GoogleCloudAiplatformV1PartialArg]?
-        @Named("willContinue")
-        public var willContinue: Bool?
+    public struct GoogleCloudAiplatformV1TrajectorySingleToolUseResults: Hashable, Sendable, JSON.Coded {
+        @Named("trajectorySingleToolUseMetricValues")
+        public var trajectorySingleToolUseMetricValues: [Google.VertexAI.GoogleCloudAiplatformV1TrajectorySingleToolUseMetricValue]?
 
-        public init(args: [String: JSON]? = nil, id: String? = nil, name: String? = nil, partialArgs: [Google.VertexAI.GoogleCloudAiplatformV1PartialArg]? = nil, willContinue: Bool? = nil) {
-            self.args = args
-            self.id = id
-            self.name = name
-            self.partialArgs = partialArgs
-            self.willContinue = willContinue
+        public init(trajectorySingleToolUseMetricValues: [Google.VertexAI.GoogleCloudAiplatformV1TrajectorySingleToolUseMetricValue]? = nil) {
+            self.trajectorySingleToolUseMetricValues = trajectorySingleToolUseMetricValues
         }
     }
 }

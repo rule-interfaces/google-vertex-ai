@@ -5,12 +5,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1SummarizationVerbosityInput: Hashable, Sendable, JSON.Coded {
-        public var instance: Google.VertexAI.GoogleCloudAiplatformV1SummarizationVerbosityInstance?
+    public struct GoogleCloudAiplatformV1SummarizationQualityInput: Hashable, Sendable, JSON.Coded {
+        public var instance: Google.VertexAI.GoogleCloudAiplatformV1SummarizationQualityInstance?
         @Named("metricSpec")
-        public var metricSpec: Google.VertexAI.GoogleCloudAiplatformV1SummarizationVerbositySpec?
+        public var metricSpec: Google.VertexAI.GoogleCloudAiplatformV1SummarizationQualitySpec?
 
-        public init(instance: Google.VertexAI.GoogleCloudAiplatformV1SummarizationVerbosityInstance? = nil, metricSpec: Google.VertexAI.GoogleCloudAiplatformV1SummarizationVerbositySpec? = nil) {
+        public init(instance: Google.VertexAI.GoogleCloudAiplatformV1SummarizationQualityInstance? = nil, metricSpec: Google.VertexAI.GoogleCloudAiplatformV1SummarizationQualitySpec? = nil) {
             self.instance = instance
             self.metricSpec = metricSpec
         }

@@ -9,7 +9,6 @@ import Google_Protocol_Buffers_JSON
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 public import HTTP
 import HTTP_Router
 import HTTP_Router_Form
@@ -278,6 +277,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.R
         @Named("updateTime")
         public var updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
+        @inline(never)
         public init(
             createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             dataPersistentDiskSpec: Google.VertexAI.GoogleCloudAiplatformV1PersistentDiskSpec? = nil,
@@ -376,6 +376,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.R
         @Named("updateTime")
         public var updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
+        @inline(never)
         public init(
             createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             dataPersistentDiskSpec: Google.VertexAI.GoogleCloudAiplatformV1PersistentDiskSpec? = nil,

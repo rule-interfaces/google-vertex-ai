@@ -8,15 +8,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1FeatureViewDirectWriteResponseWriteResponse: Hashable, Sendable, JSON.Coded {
-        @Named("dataKey")
-        public var dataKey: Google.VertexAI.GoogleCloudAiplatformV1FeatureViewDataKey?
-        @Named("onlineStoreWriteTime")
-        public var onlineStoreWriteTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public struct GoogleTypeInterval: Hashable, Sendable, JSON.Coded {
+        @Named("endTime")
+        public var endTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Named("startTime")
+        public var startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
-        public init(dataKey: Google.VertexAI.GoogleCloudAiplatformV1FeatureViewDataKey? = nil, onlineStoreWriteTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
-            self.dataKey = dataKey
-            self.onlineStoreWriteTime = onlineStoreWriteTime
+        public init(endTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil, startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
+            self.endTime = endTime
+            self.startTime = startTime
         }
     }
 }

@@ -6,7 +6,6 @@ public import Form_Macros
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 public import HTTP
 import HTTP_Router
 import HTTP_Router_Form
@@ -174,6 +173,7 @@ extension GoogleVertexAIContracts6.Projects.Locations.TuningJobs.Request {
         @Named("updateTime")
         public var updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
+        @inline(never)
         public init(
             baseModel: String? = nil,
             createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
@@ -232,13 +232,13 @@ extension GoogleVertexAIContracts6.Projects.Locations.TuningJobs.Request {
         @Named("deployToSameEndpoint")
         public var deployToSameEndpoint: Bool?
         @Named("tuningJob")
-        public var tuningJob: Google.VertexAI.GoogleCloudAiplatformV1TuningJob?
+        public var tuningJob: Google.VertexAI.Indirect<Google.VertexAI.GoogleCloudAiplatformV1TuningJob>?
 
         public init(
             tunedModelRef: Google.VertexAI.GoogleCloudAiplatformV1TunedModelRef,
             artifactDestination: Google.VertexAI.GoogleCloudAiplatformV1GcsDestination? = nil,
             deployToSameEndpoint: Bool? = nil,
-            tuningJob: Google.VertexAI.GoogleCloudAiplatformV1TuningJob? = nil
+            tuningJob: Google.VertexAI.Indirect<Google.VertexAI.GoogleCloudAiplatformV1TuningJob>? = nil
         ) {
             self.tunedModelRef = tunedModelRef
             self.artifactDestination = artifactDestination

@@ -5,14 +5,18 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1SecretEnvVar: Hashable, Sendable, JSON.Coded {
-        public var name: String?
-        @Named("secretRef")
-        public var secretRef: Google.VertexAI.GoogleCloudAiplatformV1SecretRef?
+    public struct GoogleCloudAiplatformV1ReasoningEngineSpecDeploymentSpecAgentGatewayConfig: Hashable, Sendable, JSON.Coded {
+        @Named("agentToAnywhereConfig")
+        public var agentToAnywhereConfig: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecDeploymentSpecAgentGatewayConfigAgentToAnywhereConfig?
+        @Named("clientToAgentConfig")
+        public var clientToAgentConfig: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecDeploymentSpecAgentGatewayConfigClientToAgentConfig?
 
-        public init(name: String? = nil, secretRef: Google.VertexAI.GoogleCloudAiplatformV1SecretRef? = nil) {
-            self.name = name
-            self.secretRef = secretRef
+        public init(
+            agentToAnywhereConfig: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecDeploymentSpecAgentGatewayConfigAgentToAnywhereConfig? = nil,
+            clientToAgentConfig: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecDeploymentSpecAgentGatewayConfigClientToAgentConfig? = nil
+        ) {
+            self.agentToAnywhereConfig = agentToAnywhereConfig
+            self.clientToAgentConfig = clientToAgentConfig
         }
     }
 }

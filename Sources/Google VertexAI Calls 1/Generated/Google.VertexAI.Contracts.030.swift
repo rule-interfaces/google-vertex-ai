@@ -2,7 +2,6 @@ import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 
 extension Google.VertexAI.Path.Project {
     public struct Location: Sendable {

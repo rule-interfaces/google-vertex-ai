@@ -5,26 +5,18 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1NotebookExecutionJobCustomEnvironmentSpec: Hashable, Sendable, JSON.Coded {
-        @Named("machineSpec")
-        public var machineSpec: Google.VertexAI.GoogleCloudAiplatformV1MachineSpec?
-        @Named("networkSpec")
-        public var networkSpec: Google.VertexAI.GoogleCloudAiplatformV1NetworkSpec?
-        @Named("persistentDiskSpec")
-        public var persistentDiskSpec: Google.VertexAI.GoogleCloudAiplatformV1PersistentDiskSpec?
-        @Named("shieldedInstanceConfig")
-        public var shieldedInstanceConfig: Google.VertexAI.GoogleCloudAiplatformV1NotebookExecutionJobCustomEnvironmentSpecShieldedInstanceConfig?
+    public struct GoogleCloudAiplatformV1ListMonitoredAgentsResponse: Hashable, Sendable, JSON.Coded {
+        @Named("monitoredAgents")
+        public var monitoredAgents: [Google.VertexAI.GoogleCloudAiplatformV1MonitoredAgent]?
+        @Named("nextPageToken")
+        public var nextPageToken: String?
+        @Named("totalSize")
+        public var totalSize: Int32?
 
-        public init(
-            machineSpec: Google.VertexAI.GoogleCloudAiplatformV1MachineSpec? = nil,
-            networkSpec: Google.VertexAI.GoogleCloudAiplatformV1NetworkSpec? = nil,
-            persistentDiskSpec: Google.VertexAI.GoogleCloudAiplatformV1PersistentDiskSpec? = nil,
-            shieldedInstanceConfig: Google.VertexAI.GoogleCloudAiplatformV1NotebookExecutionJobCustomEnvironmentSpecShieldedInstanceConfig? = nil
-        ) {
-            self.machineSpec = machineSpec
-            self.networkSpec = networkSpec
-            self.persistentDiskSpec = persistentDiskSpec
-            self.shieldedInstanceConfig = shieldedInstanceConfig
+        public init(monitoredAgents: [Google.VertexAI.GoogleCloudAiplatformV1MonitoredAgent]? = nil, nextPageToken: String? = nil, totalSize: Int32? = nil) {
+            self.monitoredAgents = monitoredAgents
+            self.nextPageToken = nextPageToken
+            self.totalSize = totalSize
         }
     }
 }

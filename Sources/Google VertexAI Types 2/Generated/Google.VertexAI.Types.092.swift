@@ -5,22 +5,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ExportModelRequestOutputConfig: Hashable, Sendable, JSON.Coded {
-        @Named("artifactDestination")
-        public var artifactDestination: Google.VertexAI.GoogleCloudAiplatformV1GcsDestination?
-        @Named("exportFormatId")
-        public var exportFormatId: String?
-        @Named("imageDestination")
-        public var imageDestination: Google.VertexAI.GoogleCloudAiplatformV1ContainerRegistryDestination?
+    public struct GoogleCloudAiplatformV1ModelBaseModelSource: Hashable, Sendable, JSON.Coded {
+        @Named("genieSource")
+        public var genieSource: Google.VertexAI.GoogleCloudAiplatformV1GenieSource?
+        @Named("modelGardenSource")
+        public var modelGardenSource: Google.VertexAI.GoogleCloudAiplatformV1ModelGardenSource?
 
-        public init(
-            artifactDestination: Google.VertexAI.GoogleCloudAiplatformV1GcsDestination? = nil,
-            exportFormatId: String? = nil,
-            imageDestination: Google.VertexAI.GoogleCloudAiplatformV1ContainerRegistryDestination? = nil
-        ) {
-            self.artifactDestination = artifactDestination
-            self.exportFormatId = exportFormatId
-            self.imageDestination = imageDestination
+        public init(genieSource: Google.VertexAI.GoogleCloudAiplatformV1GenieSource? = nil, modelGardenSource: Google.VertexAI.GoogleCloudAiplatformV1ModelGardenSource? = nil) {
+            self.genieSource = genieSource
+            self.modelGardenSource = modelGardenSource
         }
     }
 }

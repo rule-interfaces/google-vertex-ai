@@ -1,85 +1,62 @@
+public import Coder
+public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
-public import Google_VertexAI_Contracts_3
+import Google_VertexAI_Contracts_3
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 
-extension Google.VertexAI.Path.Project.Location {
-    public struct IndexEndpoint: Sendable {
+extension Google.VertexAI.Path.Project.Location.HyperparameterTuningJob {
+    public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let indexEndpointId: String
+        package let hyperparameterTuningJobId: String
+        package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location {
-    public func indexEndpoint(_ indexEndpointId: String) -> Google.VertexAI.Path.Project.Location.IndexEndpoint {
-        .init(contract: contract, projectId: projectId, locationId: locationId, indexEndpointId: indexEndpointId)
+extension Google.VertexAI.Path.Project.Location.HyperparameterTuningJob {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.HyperparameterTuningJob.Operation {
+        .init(contract: contract, projectId: projectId, locationId: locationId, hyperparameterTuningJobId: hyperparameterTuningJobId, operationId: operationId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.IndexEndpoint {
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1IndexEndpoint {
-        try await self.contract.projects.locations.indexEndpoints.get(projectId: self.projectId, locationId: self.locationId, indexEndpointId: self.indexEndpointId)
-    }
-
-    public func update(
-        _ query: GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.UpdateQuery,
-        _ request: GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.Update
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1IndexEndpoint {
-        try await self.contract.projects.locations.indexEndpoints.update(projectId: self.projectId, locationId: self.locationId, indexEndpointId: self.indexEndpointId, query, request)
-    }
-
-    public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.indexEndpoints.delete(projectId: self.projectId, locationId: self.locationId, indexEndpointId: self.indexEndpointId)
-    }
-
-    public func deployIndex(deployedIndex: Google.VertexAI.GoogleCloudAiplatformV1DeployedIndex) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.indexEndpoints.deployIndex(
+extension Google.VertexAI.Path.Project.Location.HyperparameterTuningJob.Operation {
+    public func cancel() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.hyperparameterTuningJobs.operations.cancel(
             projectId: self.projectId,
             locationId: self.locationId,
-            indexEndpointId: self.indexEndpointId,
-            GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.DeployIndex(deployedIndex: deployedIndex)
+            hyperparameterTuningJobId: self.hyperparameterTuningJobId,
+            operationId: self.operationId
         )
     }
 
-    public func findNeighbors(
-        deployedIndexId: String? = nil,
-        queries: [Google.VertexAI.GoogleCloudAiplatformV1FindNeighborsRequestQuery]? = nil,
-        returnFullDatapoint: Bool? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1FindNeighborsResponse {
-        try await self.contract.projects.locations.indexEndpoints.findNeighbors(
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.hyperparameterTuningJobs.operations.get(
             projectId: self.projectId,
             locationId: self.locationId,
-            indexEndpointId: self.indexEndpointId,
-            GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.FindNeighbors(deployedIndexId: deployedIndexId, queries: queries, returnFullDatapoint: returnFullDatapoint)
+            hyperparameterTuningJobId: self.hyperparameterTuningJobId,
+            operationId: self.operationId
         )
     }
 
-    public func mutateDeployedIndex(
-        _ query: GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.MutateDeployedIndexQuery,
-        _ request: GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.MutateDeployedIndex
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.indexEndpoints.mutateDeployedIndex(projectId: self.projectId, locationId: self.locationId, indexEndpointId: self.indexEndpointId, query, request)
-    }
-
-    public func readIndexDatapoints(deployedIndexId: String? = nil, ids: [String]? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ReadIndexDatapointsResponse {
-        try await self.contract.projects.locations.indexEndpoints.readIndexDatapoints(
+    public func delete() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.hyperparameterTuningJobs.operations.delete(
             projectId: self.projectId,
             locationId: self.locationId,
-            indexEndpointId: self.indexEndpointId,
-            GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.ReadIndexDatapoints(deployedIndexId: deployedIndexId, ids: ids)
+            hyperparameterTuningJobId: self.hyperparameterTuningJobId,
+            operationId: self.operationId
         )
     }
 
-    public func undeployIndex(deployedIndexId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.indexEndpoints.undeployIndex(
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.hyperparameterTuningJobs.operations.wait(
             projectId: self.projectId,
             locationId: self.locationId,
-            indexEndpointId: self.indexEndpointId,
-            GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.UndeployIndex(deployedIndexId: deployedIndexId)
+            hyperparameterTuningJobId: self.hyperparameterTuningJobId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts3.Projects.Locations.HyperparameterTuningJobs.Operations.Request.WaitQuery(timeout: timeout)
         )
     }
 }

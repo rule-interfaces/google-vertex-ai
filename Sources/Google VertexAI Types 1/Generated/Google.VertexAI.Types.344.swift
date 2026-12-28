@@ -3,7 +3,7 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ExactMatchMetricValue: Hashable, Sendable, JSON.Coded {
+    public struct GoogleCloudAiplatformV1BleuMetricValue: Hashable, Sendable, JSON.Coded {
         public var score: Double?
 
         public init(score: Double? = nil) {

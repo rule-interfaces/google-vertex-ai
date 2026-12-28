@@ -4,7 +4,6 @@ import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 public import IETF_RFC_3339
 
 extension Google.VertexAI.Path.Project.Location {
@@ -84,7 +83,7 @@ extension Google.VertexAI.Path.Project.Location.TuningJobs {
         tunedModelRef: Google.VertexAI.GoogleCloudAiplatformV1TunedModelRef,
         artifactDestination: Google.VertexAI.GoogleCloudAiplatformV1GcsDestination? = nil,
         deployToSameEndpoint: Bool? = nil,
-        tuningJob: Google.VertexAI.GoogleCloudAiplatformV1TuningJob? = nil
+        tuningJob: Google.VertexAI.Indirect<Google.VertexAI.GoogleCloudAiplatformV1TuningJob>? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.tuningJobs.rebaseTunedModel(
             projectId: self.projectId,

@@ -5,29 +5,26 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1CodeMenderAgentConfig: Hashable, Sendable, JSON.Coded {
-        @Named("findRequest")
-        public var findRequest: Google.VertexAI.GenaiVertexV1CodeMenderAgentConfigFindRequest?
-        @Named("fixRequest")
-        public var fixRequest: Google.VertexAI.GenaiVertexV1CodeMenderAgentConfigFixRequest?
-        public var model: String?
-        @Named("sessionConfig")
-        public var sessionConfig: Google.VertexAI.GenaiVertexV1CodeMenderAgentConfigSessionConfig?
-        @Named("sessionId")
-        public var sessionId: String?
+    public struct GoogleCloudAiplatformV1StudySpecParameterSpecConditionalParameterSpec: Hashable, Sendable, JSON.Coded {
+        @Named("parameterSpec")
+        public var parameterSpec: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpec?
+        @Named("parentCategoricalValues")
+        public var parentCategoricalValues: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpecConditionalParameterSpecCategoricalValueCondition?
+        @Named("parentDiscreteValues")
+        public var parentDiscreteValues: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpecConditionalParameterSpecDiscreteValueCondition?
+        @Named("parentIntValues")
+        public var parentIntValues: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpecConditionalParameterSpecIntValueCondition?
 
         public init(
-            findRequest: Google.VertexAI.GenaiVertexV1CodeMenderAgentConfigFindRequest? = nil,
-            fixRequest: Google.VertexAI.GenaiVertexV1CodeMenderAgentConfigFixRequest? = nil,
-            model: String? = nil,
-            sessionConfig: Google.VertexAI.GenaiVertexV1CodeMenderAgentConfigSessionConfig? = nil,
-            sessionId: String? = nil
+            parameterSpec: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpec? = nil,
+            parentCategoricalValues: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpecConditionalParameterSpecCategoricalValueCondition? = nil,
+            parentDiscreteValues: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpecConditionalParameterSpecDiscreteValueCondition? = nil,
+            parentIntValues: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpecConditionalParameterSpecIntValueCondition? = nil
         ) {
-            self.findRequest = findRequest
-            self.fixRequest = fixRequest
-            self.model = model
-            self.sessionConfig = sessionConfig
-            self.sessionId = sessionId
+            self.parameterSpec = parameterSpec
+            self.parentCategoricalValues = parentCategoricalValues
+            self.parentDiscreteValues = parentDiscreteValues
+            self.parentIntValues = parentIntValues
         }
     }
 }

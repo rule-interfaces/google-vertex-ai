@@ -3,10 +3,9 @@ public import Google_VertexAI_Contracts_2
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 
-extension Google.VertexAI.Path.Project.Location.FeatureOnlineStore {
-    public struct FeatureViews: Sendable {
+extension Google.VertexAI.Path.Project.Location {
+    public struct FeatureOnlineStore: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
@@ -14,37 +13,57 @@ extension Google.VertexAI.Path.Project.Location.FeatureOnlineStore {
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.FeatureOnlineStore {
-    public var featureViews: Google.VertexAI.Path.Project.Location.FeatureOnlineStore.FeatureViews {
+extension Google.VertexAI.Path.Project.Location {
+    public func featureOnlineStore(_ featureOnlineStoreId: String) -> Google.VertexAI.Path.Project.Location.FeatureOnlineStore {
         .init(contract: contract, projectId: projectId, locationId: locationId, featureOnlineStoreId: featureOnlineStoreId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.FeatureOnlineStore.FeatureViews {
-    public func list(
-        filter: String? = nil,
-        orderBy: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListFeatureViewsResponse {
-        try await self.contract.projects.locations.featureOnlineStores.featureViews.list(
+extension Google.VertexAI.Path.Project.Location.FeatureOnlineStore {
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1FeatureOnlineStore {
+        try await self.contract.projects.locations.featureOnlineStores.get(projectId: self.projectId, locationId: self.locationId, featureOnlineStoreId: self.featureOnlineStoreId)
+    }
+
+    public func update(
+        _ query: GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Request.UpdateQuery,
+        _ request: GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Request.Update
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.featureOnlineStores.update(projectId: self.projectId, locationId: self.locationId, featureOnlineStoreId: self.featureOnlineStoreId, query, request)
+    }
+
+    public func delete(force: Bool? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.featureOnlineStores.delete(
             projectId: self.projectId,
             locationId: self.locationId,
             featureOnlineStoreId: self.featureOnlineStoreId,
-            GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken)
+            GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Request.DeleteQuery(force: force)
         )
     }
 
-    public func create(
-        _ query: GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.CreateQuery,
-        _ request: GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.Create
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.featureOnlineStores.featureViews.create(
+    public func getIamPolicy(optionsRequestedPolicyVersion: Int32? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleIamV1Policy {
+        try await self.contract.projects.locations.featureOnlineStores.getIamPolicy(
             projectId: self.projectId,
             locationId: self.locationId,
             featureOnlineStoreId: self.featureOnlineStoreId,
-            query,
-            request
+            GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Request.GetIamPolicyQuery(optionsRequestedPolicyVersion: optionsRequestedPolicyVersion)
+        )
+    }
+
+    public func setIamPolicy(policy: Google.VertexAI.GoogleIamV1Policy) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleIamV1Policy {
+        try await self.contract.projects.locations.featureOnlineStores.setIamPolicy(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            featureOnlineStoreId: self.featureOnlineStoreId,
+            GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Request.SetIamPolicy(policy: policy)
+        )
+    }
+
+    public func testIamPermissions(permissions: [String]? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleIamV1TestIamPermissionsResponse {
+        try await self.contract.projects.locations.featureOnlineStores.testIamPermissions(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            featureOnlineStoreId: self.featureOnlineStoreId,
+            GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Request.TestIamPermissionsQuery(permissions: permissions)
         )
     }
 }

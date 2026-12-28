@@ -1,18 +1,13 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1StudySpecMetricSpecSafetyMetricConfig: Hashable, Sendable, JSON.Coded {
-        @Named("desiredMinSafeTrialsFraction")
-        public var desiredMinSafeTrialsFraction: Double?
-        @Named("safetyThreshold")
-        public var safetyThreshold: Double?
+    public struct GoogleCloudAiplatformV1StringArray: Hashable, Sendable, JSON.Coded {
+        public var values: [String]?
 
-        public init(desiredMinSafeTrialsFraction: Double? = nil, safetyThreshold: Double? = nil) {
-            self.desiredMinSafeTrialsFraction = desiredMinSafeTrialsFraction
-            self.safetyThreshold = safetyThreshold
+        public init(values: [String]? = nil) {
+            self.values = values
         }
     }
 }

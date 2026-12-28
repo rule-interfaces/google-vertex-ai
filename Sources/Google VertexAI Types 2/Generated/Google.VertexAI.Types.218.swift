@@ -1,34 +1,16 @@
-import Coder_Macros
 public import Google_VertexAI_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1PairwiseMetricSpec: Hashable, Sendable, JSON.Coded {
-        @Named("baselineResponseFieldName")
-        public var baselineResponseFieldName: String?
-        @Named("candidateResponseFieldName")
-        public var candidateResponseFieldName: String?
-        @Named("customOutputFormatConfig")
-        public var customOutputFormatConfig: Google.VertexAI.GoogleCloudAiplatformV1CustomOutputFormatConfig?
-        @Named("metricPromptTemplate")
-        public var metricPromptTemplate: String?
-        @Named("systemInstruction")
-        public var systemInstruction: String?
+    public struct GoogleCloudAiplatformV1Explanation: Hashable, Sendable, JSON.Coded {
+        public var attributions: [Google.VertexAI.GoogleCloudAiplatformV1Attribution]?
+        public var neighbors: [Google.VertexAI.GoogleCloudAiplatformV1Neighbor]?
 
-        public init(
-            baselineResponseFieldName: String? = nil,
-            candidateResponseFieldName: String? = nil,
-            customOutputFormatConfig: Google.VertexAI.GoogleCloudAiplatformV1CustomOutputFormatConfig? = nil,
-            metricPromptTemplate: String? = nil,
-            systemInstruction: String? = nil
-        ) {
-            self.baselineResponseFieldName = baselineResponseFieldName
-            self.candidateResponseFieldName = candidateResponseFieldName
-            self.customOutputFormatConfig = customOutputFormatConfig
-            self.metricPromptTemplate = metricPromptTemplate
-            self.systemInstruction = systemInstruction
+        public init(attributions: [Google.VertexAI.GoogleCloudAiplatformV1Attribution]? = nil, neighbors: [Google.VertexAI.GoogleCloudAiplatformV1Neighbor]? = nil) {
+            self.attributions = attributions
+            self.neighbors = neighbors
         }
     }
 }

@@ -1,36 +1,62 @@
+public import Coder
+public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_4
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
-public import JSON
 
-extension Google.VertexAI.Path.Project.Location {
-    public struct PipelineJob: Sendable {
+extension Google.VertexAI.Path.Project.Location.PersistentResource {
+    public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let pipelineJobId: String
+        package let persistentResourceId: String
+        package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location {
-    public func pipelineJob(_ pipelineJobId: String) -> Google.VertexAI.Path.Project.Location.PipelineJob {
-        .init(contract: contract, projectId: projectId, locationId: locationId, pipelineJobId: pipelineJobId)
+extension Google.VertexAI.Path.Project.Location.PersistentResource {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.PersistentResource.Operation {
+        .init(contract: contract, projectId: projectId, locationId: locationId, persistentResourceId: persistentResourceId, operationId: operationId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.PipelineJob {
-    public func cancel(_ request: JSON) async throws(Google.VertexAI.Failure) {
-        try await self.contract.projects.locations.pipelineJobs.cancel(projectId: self.projectId, locationId: self.locationId, pipelineJobId: self.pipelineJobId, request)
+extension Google.VertexAI.Path.Project.Location.PersistentResource.Operation {
+    public func cancel() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.persistentResources.operations.cancel(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            persistentResourceId: self.persistentResourceId,
+            operationId: self.operationId
+        )
     }
 
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1PipelineJob {
-        try await self.contract.projects.locations.pipelineJobs.get(projectId: self.projectId, locationId: self.locationId, pipelineJobId: self.pipelineJobId)
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.persistentResources.operations.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            persistentResourceId: self.persistentResourceId,
+            operationId: self.operationId
+        )
     }
 
-    public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.pipelineJobs.delete(projectId: self.projectId, locationId: self.locationId, pipelineJobId: self.pipelineJobId)
+    public func delete() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.persistentResources.operations.delete(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            persistentResourceId: self.persistentResourceId,
+            operationId: self.operationId
+        )
+    }
+
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.persistentResources.operations.wait(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            persistentResourceId: self.persistentResourceId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts4.Projects.Locations.PersistentResources.Operations.Request.WaitQuery(timeout: timeout)
+        )
     }
 }

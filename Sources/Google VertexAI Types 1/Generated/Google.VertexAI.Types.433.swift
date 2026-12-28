@@ -4,14 +4,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1CodeExecutionResultDelta: Hashable, Sendable, JSON.Coded {
-        @Named("isError")
-        public var isError: Bool?
-        public var result: String?
+    public struct GenaiVertexV1RagStoreConfigRagResource: Hashable, Sendable, JSON.Coded {
+        @Named("ragCorpus")
+        public var ragCorpus: String?
+        @Named("ragFileIds")
+        public var ragFileIds: [String]?
 
-        public init(isError: Bool? = nil, result: String? = nil) {
-            self.isError = isError
-            self.result = result
+        public init(ragCorpus: String? = nil, ragFileIds: [String]? = nil) {
+            self.ragCorpus = ragCorpus
+            self.ragFileIds = ragFileIds
         }
     }
 }

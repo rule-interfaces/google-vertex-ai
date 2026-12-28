@@ -5,25 +5,30 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1CloudLoggingConfig: Hashable, Sendable, JSON.Coded {
-        public var project: String?
-        @Named("resourceLabels")
-        public var resourceLabels: [String: String]?
-        @Named("resourceType")
-        public var resourceType: String?
-        @Named("tracingContext")
-        public var tracingContext: Google.VertexAI.GoogleCloudAiplatformV1CloudLoggingConfigTracingContext?
+    public struct GoogleCloudAiplatformV1PairwiseMetricSpec: Hashable, Sendable, JSON.Coded {
+        @Named("baselineResponseFieldName")
+        public var baselineResponseFieldName: String?
+        @Named("candidateResponseFieldName")
+        public var candidateResponseFieldName: String?
+        @Named("customOutputFormatConfig")
+        public var customOutputFormatConfig: Google.VertexAI.GoogleCloudAiplatformV1CustomOutputFormatConfig?
+        @Named("metricPromptTemplate")
+        public var metricPromptTemplate: String?
+        @Named("systemInstruction")
+        public var systemInstruction: String?
 
         public init(
-            project: String? = nil,
-            resourceLabels: [String: String]? = nil,
-            resourceType: String? = nil,
-            tracingContext: Google.VertexAI.GoogleCloudAiplatformV1CloudLoggingConfigTracingContext? = nil
+            baselineResponseFieldName: String? = nil,
+            candidateResponseFieldName: String? = nil,
+            customOutputFormatConfig: Google.VertexAI.GoogleCloudAiplatformV1CustomOutputFormatConfig? = nil,
+            metricPromptTemplate: String? = nil,
+            systemInstruction: String? = nil
         ) {
-            self.project = project
-            self.resourceLabels = resourceLabels
-            self.resourceType = resourceType
-            self.tracingContext = tracingContext
+            self.baselineResponseFieldName = baselineResponseFieldName
+            self.candidateResponseFieldName = candidateResponseFieldName
+            self.customOutputFormatConfig = customOutputFormatConfig
+            self.metricPromptTemplate = metricPromptTemplate
+            self.systemInstruction = systemInstruction
         }
     }
 }

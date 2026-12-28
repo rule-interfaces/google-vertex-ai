@@ -1,67 +1,38 @@
 public import Google_VertexAI_Calls_1
-public import Google_VertexAI_Contracts_3
+import Google_VertexAI_Contracts_3
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_1
-public import Google_VertexAI_Types_2
 
 extension Google.VertexAI.Path.Project.Location.MetadataStore {
-    public struct Artifact: Sendable {
+    public struct Operations: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
         package let metadataStoreId: String
-        package let artifactId: String
     }
 }
 
 extension Google.VertexAI.Path.Project.Location.MetadataStore {
-    public func artifact(_ artifactId: String) -> Google.VertexAI.Path.Project.Location.MetadataStore.Artifact {
-        .init(contract: contract, projectId: projectId, locationId: locationId, metadataStoreId: metadataStoreId, artifactId: artifactId)
-    }
+    public var operations: Google.VertexAI.Path.Project.Location.MetadataStore.Operations { .init(contract: contract, projectId: projectId, locationId: locationId, metadataStoreId: metadataStoreId) }
 }
 
-extension Google.VertexAI.Path.Project.Location.MetadataStore.Artifact {
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Artifact {
-        try await self.contract.projects.locations.metadataStores.artifacts.get(
+extension Google.VertexAI.Path.Project.Location.MetadataStore.Operations {
+    public func list(
+        filter: String? = nil,
+        pageSize: Int32? = nil,
+        pageToken: String? = nil,
+        returnPartialSuccess: Bool? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
+        try await self.contract.projects.locations.metadataStores.operations.list(
             projectId: self.projectId,
             locationId: self.locationId,
             metadataStoreId: self.metadataStoreId,
-            artifactId: self.artifactId
-        )
-    }
-
-    public func update(
-        _ query: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Artifacts.Request.UpdateQuery,
-        _ request: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Artifacts.Request.Update
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Artifact {
-        try await self.contract.projects.locations.metadataStores.artifacts.update(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            metadataStoreId: self.metadataStoreId,
-            artifactId: self.artifactId,
-            query,
-            request
-        )
-    }
-
-    public func delete(etag: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.metadataStores.artifacts.delete(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            metadataStoreId: self.metadataStoreId,
-            artifactId: self.artifactId,
-            GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Artifacts.Request.DeleteQuery(etag: etag)
-        )
-    }
-
-    public func queryArtifactLineageSubgraph(filter: String? = nil, maxHops: Int32? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1LineageSubgraph {
-        try await self.contract.projects.locations.metadataStores.artifacts.queryArtifactLineageSubgraph(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            metadataStoreId: self.metadataStoreId,
-            artifactId: self.artifactId,
-            GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Artifacts.Request.QueryArtifactLineageSubgraphQuery(filter: filter, maxHops: maxHops)
+            GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Operations.Request.ListQuery(
+                filter: filter,
+                pageSize: pageSize,
+                pageToken: pageToken,
+                returnPartialSuccess: returnPartialSuccess
+            )
         )
     }
 }

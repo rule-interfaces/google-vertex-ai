@@ -4,30 +4,29 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1DocumentContentSpreadsheetProcessingOptions: Hashable, Sendable, JSON.Coded {
+    public struct GenaiVertexV1DocumentContentPageProcessingOptions: Hashable, Sendable, JSON.Coded {
         @Named("contentLayers")
-        public var contentLayers: [Google.VertexAI.GenaiVertexV1DocumentContentSpreadsheetProcessingOptions.ContentLayers]?
-        @Named("sheetIndex")
-        public var sheetIndex: Int32?
-        @Named("visibleCells")
-        public var visibleCells: String?
+        public var contentLayers: [Google.VertexAI.GenaiVertexV1DocumentContentPageProcessingOptions.ContentLayers]?
+        @Named("endPage")
+        public var endPage: Int32?
+        @Named("startPage")
+        public var startPage: Int32?
 
-        public init(contentLayers: [Google.VertexAI.GenaiVertexV1DocumentContentSpreadsheetProcessingOptions.ContentLayers]? = nil, sheetIndex: Int32? = nil, visibleCells: String? = nil) {
+        public init(contentLayers: [Google.VertexAI.GenaiVertexV1DocumentContentPageProcessingOptions.ContentLayers]? = nil, endPage: Int32? = nil, startPage: Int32? = nil) {
             self.contentLayers = contentLayers
-            self.sheetIndex = sheetIndex
-            self.visibleCells = visibleCells
+            self.endPage = endPage
+            self.startPage = startPage
         }
     }
 }
 
-extension Google.VertexAI.GenaiVertexV1DocumentContentSpreadsheetProcessingOptions.ContentLayers {
+extension Google.VertexAI.GenaiVertexV1DocumentContentPageProcessingOptions.ContentLayers {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "CONTENT_LAYER_UNSPECIFIED": .contentLayerUnspecified
-            case "VISUAL": .visual
-            case "DATA": .data
-            case "FORMULAS": .formulas
+            case "PAGE_IMAGE": .pageImage
+            case "PAGE_TEXT": .pageText
             default: .other(rawValue)
             }
     }
@@ -37,20 +36,18 @@ extension Google.VertexAI.GenaiVertexV1DocumentContentSpreadsheetProcessingOptio
     public var description: String {
         switch self {
         case .contentLayerUnspecified: "CONTENT_LAYER_UNSPECIFIED"
-        case .visual: "VISUAL"
-        case .data: "DATA"
-        case .formulas: "FORMULAS"
+        case .pageImage: "PAGE_IMAGE"
+        case .pageText: "PAGE_TEXT"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GenaiVertexV1DocumentContentSpreadsheetProcessingOptions {
+extension Google.VertexAI.GenaiVertexV1DocumentContentPageProcessingOptions {
     public enum ContentLayers: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case contentLayerUnspecified
-        case visual
-        case data
-        case formulas
+        case pageImage
+        case pageText
         case other(String)
     }
 }

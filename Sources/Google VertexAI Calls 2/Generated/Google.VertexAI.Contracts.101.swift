@@ -1,16 +1,14 @@
-public import Coder
-public import Google_Protocol_Buffers
+public import Byte
 public import Google_VertexAI_Calls_1
 public import Google_VertexAI_Contracts_5
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
-public import IETF_RFC_3339
+public import JSON
 
-extension Google.VertexAI.Path.Project.Location.ReasoningEngine {
-    public struct Memories: Sendable {
+extension Google.VertexAI.Path.Project.Location {
+    public struct ReasoningEngine: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
@@ -18,137 +16,102 @@ extension Google.VertexAI.Path.Project.Location.ReasoningEngine {
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.ReasoningEngine {
-    public var memories: Google.VertexAI.Path.Project.Location.ReasoningEngine.Memories {
+extension Google.VertexAI.Path.Project.Location {
+    public func reasoningEngine(_ reasoningEngineId: String) -> Google.VertexAI.Path.Project.Location.ReasoningEngine {
         .init(contract: contract, projectId: projectId, locationId: locationId, reasoningEngineId: reasoningEngineId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.ReasoningEngine.Memories {
-    public func list(
-        filter: String? = nil,
-        orderBy: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListMemoriesResponse {
-        try await self.contract.projects.locations.reasoningEngines.memories.list(
+extension Google.VertexAI.Path.Project.Location.ReasoningEngine {
+    public func asyncQuery(inputGcsUri: String? = nil, outputGcsUri: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.reasoningEngines.asyncQuery(
             projectId: self.projectId,
             locationId: self.locationId,
             reasoningEngineId: self.reasoningEngineId,
-            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken)
+            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.AsyncQuery(inputGcsUri: inputGcsUri, outputGcsUri: outputGcsUri)
         )
     }
 
-    public func create(
-        _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.CreateQuery,
-        _ request: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.Create
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.reasoningEngines.memories.create(projectId: self.projectId, locationId: self.locationId, reasoningEngineId: self.reasoningEngineId, query, request)
-    }
-
-    public func generate(
-        allowedTopics: [Google.VertexAI.GoogleCloudAiplatformV1MemoryTopicId]? = nil,
-        directContentsSource: Google.VertexAI.GoogleCloudAiplatformV1GenerateMemoriesRequestDirectContentsSource? = nil,
-        directMemoriesSource: Google.VertexAI.GoogleCloudAiplatformV1GenerateMemoriesRequestDirectMemoriesSource? = nil,
-        disableConsolidation: Bool? = nil,
-        disableMemoryRevisions: Bool? = nil,
-        metadata: [String: Google.VertexAI.GoogleCloudAiplatformV1MemoryMetadataValue]? = nil,
-        metadataMergeStrategy: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.Generate.MetadataMergeStrategy? = nil,
-        revisionExpireTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        revisionLabels: [String: String]? = nil,
-        revisionTtl: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
-        scope: [String: String]? = nil,
-        timeZone: String? = nil,
-        vertexSessionSource: Google.VertexAI.GoogleCloudAiplatformV1GenerateMemoriesRequestVertexSessionSource? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.reasoningEngines.memories.generate(
+    public func cancelAsyncQuery(operationName: String) async throws(Google.VertexAI.Failure) -> JSON {
+        try await self.contract.projects.locations.reasoningEngines.cancelAsyncQuery(
             projectId: self.projectId,
             locationId: self.locationId,
             reasoningEngineId: self.reasoningEngineId,
-            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.Generate(
-                allowedTopics: allowedTopics,
-                directContentsSource: directContentsSource,
-                directMemoriesSource: directMemoriesSource,
-                disableConsolidation: disableConsolidation,
-                disableMemoryRevisions: disableMemoryRevisions,
-                metadata: metadata,
-                metadataMergeStrategy: metadataMergeStrategy,
-                revisionExpireTime: revisionExpireTime,
-                revisionLabels: revisionLabels,
-                revisionTtl: revisionTtl,
-                scope: scope,
-                timeZone: timeZone,
-                vertexSessionSource: vertexSessionSource
-            )
+            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.CancelAsyncQuery(operationName: operationName)
         )
     }
 
-    public func ingestEvents(
-        scope: [String: String],
-        directContentsSource: Google.VertexAI.GoogleCloudAiplatformV1IngestionDirectContentsSource? = nil,
-        disableMemoryRevisions: Bool? = nil,
-        forceFlush: Bool? = nil,
-        generationTriggerConfig: Google.VertexAI.GoogleCloudAiplatformV1MemoryGenerationTriggerConfig? = nil,
-        metadata: [String: Google.VertexAI.GoogleCloudAiplatformV1MemoryMetadataValue]? = nil,
-        metadataMergeStrategy: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.IngestEvents.MetadataMergeStrategy? = nil,
-        revisionExpireTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        revisionLabels: [String: String]? = nil,
-        revisionTtl: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
-        streamId: String? = nil
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngine {
+        try await self.contract.projects.locations.reasoningEngines.get(projectId: self.projectId, locationId: self.locationId, reasoningEngineId: self.reasoningEngineId)
+    }
+
+    public func update(
+        _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.UpdateQuery,
+        _ request: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.Update
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.reasoningEngines.memories.ingestEvents(
+        try await self.contract.projects.locations.reasoningEngines.update(projectId: self.projectId, locationId: self.locationId, reasoningEngineId: self.reasoningEngineId, query, request)
+    }
+
+    public func delete(force: Bool? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.reasoningEngines.delete(
             projectId: self.projectId,
             locationId: self.locationId,
             reasoningEngineId: self.reasoningEngineId,
-            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.IngestEvents(
-                scope: scope,
-                directContentsSource: directContentsSource,
-                disableMemoryRevisions: disableMemoryRevisions,
-                forceFlush: forceFlush,
-                generationTriggerConfig: generationTriggerConfig,
-                metadata: metadata,
-                metadataMergeStrategy: metadataMergeStrategy,
-                revisionExpireTime: revisionExpireTime,
-                revisionLabels: revisionLabels,
-                revisionTtl: revisionTtl,
-                streamId: streamId
-            )
+            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.DeleteQuery(force: force)
         )
     }
 
-    public func purge(
-        filter: String,
-        filterGroups: [Google.VertexAI.GoogleCloudAiplatformV1MemoryConjunctionFilter]? = nil,
-        force: Bool? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.reasoningEngines.memories.purge(
+    public func executeCode(inputs: [Google.VertexAI.GoogleCloudAiplatformV1Chunk]) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ExecuteCodeResponse {
+        try await self.contract.projects.locations.reasoningEngines.executeCode(
             projectId: self.projectId,
             locationId: self.locationId,
             reasoningEngineId: self.reasoningEngineId,
-            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.Purge(filter: filter, filterGroups: filterGroups, force: force)
+            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.ExecuteCode(inputs: inputs)
         )
     }
 
-    public func retrieve(
-        scope: [String: String],
-        filter: String? = nil,
-        filterGroups: [Google.VertexAI.GoogleCloudAiplatformV1MemoryConjunctionFilter]? = nil,
-        memoryTypes: [GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.Retrieve.MemoryTypes]? = nil,
-        similaritySearchParams: Google.VertexAI.GoogleCloudAiplatformV1RetrieveMemoriesRequestSimilaritySearchParams? = nil,
-        simpleRetrievalParams: Google.VertexAI.GoogleCloudAiplatformV1RetrieveMemoriesRequestSimpleRetrievalParams? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1RetrieveMemoriesResponse {
-        try await self.contract.projects.locations.reasoningEngines.memories.retrieve(
+    public func getIamPolicy(optionsRequestedPolicyVersion: Int32? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleIamV1Policy {
+        try await self.contract.projects.locations.reasoningEngines.getIamPolicy(
             projectId: self.projectId,
             locationId: self.locationId,
             reasoningEngineId: self.reasoningEngineId,
-            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.Retrieve(
-                scope: scope,
-                filter: filter,
-                filterGroups: filterGroups,
-                memoryTypes: memoryTypes,
-                similaritySearchParams: similaritySearchParams,
-                simpleRetrievalParams: simpleRetrievalParams
-            )
+            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.GetIamPolicyQuery(optionsRequestedPolicyVersion: optionsRequestedPolicyVersion)
+        )
+    }
+
+    public func query(classMethod: String? = nil, input: [String: JSON]? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1QueryReasoningEngineResponse {
+        try await self.contract.projects.locations.reasoningEngines.query(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            reasoningEngineId: self.reasoningEngineId,
+            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.Query(classMethod: classMethod, input: input)
+        )
+    }
+
+    public func setIamPolicy(policy: Google.VertexAI.GoogleIamV1Policy) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleIamV1Policy {
+        try await self.contract.projects.locations.reasoningEngines.setIamPolicy(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            reasoningEngineId: self.reasoningEngineId,
+            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.SetIamPolicy(policy: policy)
+        )
+    }
+
+    public func streamQuery(classMethod: String? = nil, input: [String: JSON]? = nil) async throws(Google.VertexAI.Failure) -> [Byte] {
+        try await self.contract.projects.locations.reasoningEngines.streamQuery(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            reasoningEngineId: self.reasoningEngineId,
+            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.StreamQuery(classMethod: classMethod, input: input)
+        )
+    }
+
+    public func testIamPermissions(permissions: [String]? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleIamV1TestIamPermissionsResponse {
+        try await self.contract.projects.locations.reasoningEngines.testIamPermissions(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            reasoningEngineId: self.reasoningEngineId,
+            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.TestIamPermissionsQuery(permissions: permissions)
         )
     }
 }

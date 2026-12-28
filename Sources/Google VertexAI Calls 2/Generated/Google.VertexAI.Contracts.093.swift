@@ -6,40 +6,57 @@ import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.Project.Location {
+extension Google.VertexAI.Path.Project.Location.OnlineEvaluator {
     public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
+        package let onlineEvaluatorId: String
         package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location {
-    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.Operation {
-        .init(contract: contract, projectId: projectId, locationId: locationId, operationId: operationId)
+extension Google.VertexAI.Path.Project.Location.OnlineEvaluator {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.OnlineEvaluator.Operation {
+        .init(contract: contract, projectId: projectId, locationId: locationId, onlineEvaluatorId: onlineEvaluatorId, operationId: operationId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.Operation {
+extension Google.VertexAI.Path.Project.Location.OnlineEvaluator.Operation {
     public func cancel() async throws(Google.VertexAI.Failure) {
-        try await self.contract.projects.locations.operations.cancel(projectId: self.projectId, locationId: self.locationId, operationId: self.operationId)
+        try await self.contract.projects.locations.onlineEvaluators.operations.cancel(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            onlineEvaluatorId: self.onlineEvaluatorId,
+            operationId: self.operationId
+        )
     }
 
     public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.operations.get(projectId: self.projectId, locationId: self.locationId, operationId: self.operationId)
+        try await self.contract.projects.locations.onlineEvaluators.operations.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            onlineEvaluatorId: self.onlineEvaluatorId,
+            operationId: self.operationId
+        )
     }
 
     public func delete() async throws(Google.VertexAI.Failure) {
-        try await self.contract.projects.locations.operations.delete(projectId: self.projectId, locationId: self.locationId, operationId: self.operationId)
+        try await self.contract.projects.locations.onlineEvaluators.operations.delete(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            onlineEvaluatorId: self.onlineEvaluatorId,
+            operationId: self.operationId
+        )
     }
 
     public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.operations.wait(
+        try await self.contract.projects.locations.onlineEvaluators.operations.wait(
             projectId: self.projectId,
             locationId: self.locationId,
+            onlineEvaluatorId: self.onlineEvaluatorId,
             operationId: self.operationId,
-            GoogleVertexAIContracts4.Projects.Locations.Operations.Request.WaitQuery(timeout: timeout)
+            GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Operations.Request.WaitQuery(timeout: timeout)
         )
     }
 }

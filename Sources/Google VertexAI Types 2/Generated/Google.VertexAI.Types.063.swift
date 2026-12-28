@@ -5,24 +5,22 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1FeatureSelector: Hashable, Sendable, JSON.Coded {
-        @Named("idMatcher")
-        public var idMatcher: Google.VertexAI.GoogleCloudAiplatformV1IdMatcher?
+    public struct GoogleCloudAiplatformV1FeatureValueDestination: Hashable, Sendable, JSON.Coded {
+        @Named("bigqueryDestination")
+        public var bigqueryDestination: Google.VertexAI.GoogleCloudAiplatformV1BigQueryDestination?
+        @Named("csvDestination")
+        public var csvDestination: Google.VertexAI.GoogleCloudAiplatformV1CsvDestination?
+        @Named("tfrecordDestination")
+        public var tfrecordDestination: Google.VertexAI.GoogleCloudAiplatformV1TFRecordDestination?
 
-        public init(idMatcher: Google.VertexAI.GoogleCloudAiplatformV1IdMatcher? = nil) {
-            self.idMatcher = idMatcher
-        }
-    }
-}
-
-extension Google.VertexAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1AvroSource: Hashable, Sendable, JSON.Coded {
-        @Named("gcsSource")
-        public var gcsSource: Google.VertexAI.GoogleCloudAiplatformV1GcsSource?
-
-        public init(gcsSource: Google.VertexAI.GoogleCloudAiplatformV1GcsSource? = nil) {
-            self.gcsSource = gcsSource
+        public init(
+            bigqueryDestination: Google.VertexAI.GoogleCloudAiplatformV1BigQueryDestination? = nil,
+            csvDestination: Google.VertexAI.GoogleCloudAiplatformV1CsvDestination? = nil,
+            tfrecordDestination: Google.VertexAI.GoogleCloudAiplatformV1TFRecordDestination? = nil
+        ) {
+            self.bigqueryDestination = bigqueryDestination
+            self.csvDestination = csvDestination
+            self.tfrecordDestination = tfrecordDestination
         }
     }
 }

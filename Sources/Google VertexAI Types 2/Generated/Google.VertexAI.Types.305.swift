@@ -1,20 +1,22 @@
+import Coder_Macros
 public import Google_VertexAI_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleTypeExpr: Hashable, Sendable, JSON.Coded {
-        public var description: String?
-        public var expression: String?
-        public var location: String?
-        public var title: String?
+    public struct GoogleCloudAiplatformV1LogprobsResult: Hashable, Sendable, JSON.Coded {
+        @Named("chosenCandidates")
+        public var chosenCandidates: [Google.VertexAI.GoogleCloudAiplatformV1LogprobsResultCandidate]?
+        @Named("topCandidates")
+        public var topCandidates: [Google.VertexAI.GoogleCloudAiplatformV1LogprobsResultTopCandidates]?
 
-        public init(description: String? = nil, expression: String? = nil, location: String? = nil, title: String? = nil) {
-            self.description = description
-            self.expression = expression
-            self.location = location
-            self.title = title
+        public init(
+            chosenCandidates: [Google.VertexAI.GoogleCloudAiplatformV1LogprobsResultCandidate]? = nil,
+            topCandidates: [Google.VertexAI.GoogleCloudAiplatformV1LogprobsResultTopCandidates]? = nil
+        ) {
+            self.chosenCandidates = chosenCandidates
+            self.topCandidates = topCandidates
         }
     }
 }

@@ -1,157 +1,65 @@
-public import Coder
+public import Byte
 import Coder_Macros
 public import Form
 public import Form_Macros
-public import Google_Protocol_Buffers
-import Google_Protocol_Buffers_Form
-import Google_Protocol_Buffers_JSON
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 public import HTTP
-import HTTP_Router
+public import HTTP_Router
 import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
+public import HTTP_Router_Reply
 import IETF_RFC_9110
 public import Interface
-import JSON
 
-extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles {
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Responses {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Operations: Operations.Interface, Sendable {
+    public struct Compact: Compact.Interface, Sendable {
         public protocol Interface {
-            func cancel(projectId: String, locationId: String, ragCorporaId: String, ragFileId: String, operationId: String) async throws(Google.VertexAI.Failure)
-            func wait(
+            func create(
                 projectId: String,
                 locationId: String,
-                ragCorporaId: String,
-                ragFileId: String,
-                operationId: String,
-                _ query: GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Request.WaitQuery
-            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func get(
-                projectId: String,
-                locationId: String,
-                ragCorporaId: String,
-                ragFileId: String,
-                operationId: String
-            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func delete(projectId: String, locationId: String, ragCorporaId: String, ragFileId: String, operationId: String) async throws(Google.VertexAI.Failure)
-            func list(
-                projectId: String,
-                locationId: String,
-                ragCorporaId: String,
-                ragFileId: String,
-                _ query: GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Request.ListQuery
-            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse
+                publisherId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Responses.Compact.Request.CreateQuery,
+                _ request: HTTP.Body.Media
+            ) async throws(Google.VertexAI.Failure) -> [Byte]
         }
     }
 }
 
-extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations: HTTP.Interface {}
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Responses.Compact: HTTP.Interface {}
 
-extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Cancel: HTTP.Acknowledged {
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Responses.Compact.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "v1/projects"
-        \.projectId
-        HTTP.Segment.Value<String>(after: "locations")
-        HTTP.Segment.Value<String>(after: "ragCorpora")
-        HTTP.Segment.Value<String>(after: "ragFiles")
-        HTTP.Segment.Value<String>(after: "operations", ending: ":cancel")
-    }
-}
-
-extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v1/projects"
-        \.projectId
-        HTTP.Segment.Value<String>(after: "locations")
-        HTTP.Segment.Value<String>(after: "ragCorpora")
-        HTTP.Segment.Value<String>(after: "ragFiles")
-        HTTP.Segment.Value<String>(after: "operations")
-    }
-}
-
-extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Delete: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v1/projects"
-        \.projectId
-        HTTP.Segment.Value<String>(after: "locations")
-        HTTP.Segment.Value<String>(after: "ragCorpora")
-        HTTP.Segment.Value<String>(after: "ragFiles")
-        HTTP.Segment.Value<String>(after: "operations")
-    }
-}
-
-extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.List: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
         "v1/projects"
         \.projectId
         "locations"
         \.locationId
-        "ragCorpora"
-        \.ragCorporaId
-        "ragFiles"
-        \.ragFileId
-        "operations"
-        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Request.ListQuery.self)
+        "publishers"
+        \.publisherId
+        "v1/responses/compact"
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Responses.Compact.Request.CreateQuery.self)
+        HTTP.Body.Media.Coder()
+    }
+
+    public static var reply: HTTP.Reply.Answer<HTTP.Reply.Octets, Google.VertexAI.Failure.Refusal> {
+        .init(HTTP.Reply.Octets(), or: Google.VertexAI.Failure.refusal)
     }
 }
 
-extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Wait: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v1/projects"
-        \.projectId
-        HTTP.Segment.Value<String>(after: "locations")
-        HTTP.Segment.Value<String>(after: "ragCorpora")
-        HTTP.Segment.Value<String>(after: "ragFiles")
-        HTTP.Segment.Value<String>(after: "operations", ending: ":wait")
-        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Request.WaitQuery.self)
-    }
-}
-
-extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations {
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Responses.Compact {
     public enum Request {}
 }
 
-extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Request {
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Responses.Compact.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form.Coded {
-        public var filter: String?
-        @Named("pageSize")
-        public var pageSize: Int32?
-        @Named("pageToken")
-        public var pageToken: String?
-        @Named("returnPartialSuccess")
-        public var returnPartialSuccess: Bool?
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        @Named("deployedModelId")
+        public var deployedModelId: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, returnPartialSuccess: Bool? = nil) {
-            self.filter = filter
-            self.pageSize = pageSize
-            self.pageToken = pageToken
-            self.returnPartialSuccess = returnPartialSuccess
-        }
-    }
-}
-
-extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct WaitQuery: Hashable, Sendable, Form.Coded {
-        public var timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
-
-        public init(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) {
-            self.timeout = timeout
+        public init(deployedModelId: String? = nil) {
+            self.deployedModelId = deployedModelId
         }
     }
 }

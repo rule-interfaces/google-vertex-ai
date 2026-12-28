@@ -4,16 +4,18 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1GoogleMaps: Hashable, Sendable, JSON.Coded {
-        @Named("enableWidget")
-        public var enableWidget: Bool?
-        public var latitude: Double?
-        public var longitude: Double?
+    public struct GenaiVertexV1FileSearch: Hashable, Sendable, JSON.Coded {
+        @Named("fileSearchStoreNames")
+        public var fileSearchStoreNames: [String]?
+        @Named("metadataFilter")
+        public var metadataFilter: String?
+        @Named("topK")
+        public var topK: Int32?
 
-        public init(enableWidget: Bool? = nil, latitude: Double? = nil, longitude: Double? = nil) {
-            self.enableWidget = enableWidget
-            self.latitude = latitude
-            self.longitude = longitude
+        public init(fileSearchStoreNames: [String]? = nil, metadataFilter: String? = nil, topK: Int32? = nil) {
+            self.fileSearchStoreNames = fileSearchStoreNames
+            self.metadataFilter = metadataFilter
+            self.topK = topK
         }
     }
 }

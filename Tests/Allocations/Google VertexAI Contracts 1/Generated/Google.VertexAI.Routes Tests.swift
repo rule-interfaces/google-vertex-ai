@@ -6,6 +6,62 @@
     extension Allocations {
         @Test
         func `Routes 1`() {
+            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload.Multipart.route", expected: 5) {
+                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload.Multipart.route)
+            }
+            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload.Run.route", expected: 5) {
+                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload.Run.route)
+            }
+            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload.Upload.route", expected: 5) {
+                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload.Upload.route)
+            }
+            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Cancel.route", expected: 2) {
+                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Cancel.route)
+            }
+            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Get.route", expected: 2) {
+                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Get.route)
+            }
+            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Delete.route", expected: 2) {
+                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Delete.route)
+            }
+            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.List.route", expected: 6) {
+                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.List.route)
+            }
+            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Wait.route", expected: 2) {
+                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Wait.route)
+            }
+            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Get.route", expected: 5) {
+                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Get.route)
+            }
+            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Delete.route", expected: 5) {
+                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Delete.route)
+            }
+            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Import.route", expected: 5) {
+                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Import.route)
+            }
+            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.List.route", expected: 5) {
+                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.List.route)
+            }
+            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Operations.Cancel.route", expected: 5) {
+                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Operations.Cancel.route)
+            }
+            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Operations.Get.route", expected: 5) {
+                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Operations.Get.route)
+            }
+            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Operations.Delete.route", expected: 5) {
+                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Operations.Delete.route)
+            }
+            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Operations.List.route", expected: 5) {
+                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Operations.List.route)
+            }
+            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Operations.Wait.route", expected: 5) {
+                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Operations.Wait.route)
+            }
+            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.List.route", expected: 4) { Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.List.route) }
+            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Create.route", expected: 4) { Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Create.route) }
+            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Get.route", expected: 4) { Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Get.route) }
+            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Update.route", expected: 4) { Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Update.route) }
+            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Delete.route", expected: 4) { Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Delete.route) }
             Self.record("GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Content.Download.Media.route", expected: 6) {
                 Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Content.Download.Media.route)
             }
@@ -81,59 +137,6 @@
             Self.record("GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Responses.Delete.route", expected: 5) {
                 Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Responses.Delete.route)
             }
-            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload.Run.route", expected: 5) {
-                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload.Run.route)
-            }
-            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload.Upload.route", expected: 5) {
-                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload.Upload.route)
-            }
-            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Cancel.route", expected: 2) {
-                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Cancel.route)
-            }
-            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Get.route", expected: 2) {
-                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Get.route)
-            }
-            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Delete.route", expected: 2) {
-                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Delete.route)
-            }
-            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.List.route", expected: 6) {
-                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.List.route)
-            }
-            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Wait.route", expected: 2) {
-                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Wait.route)
-            }
-            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Get.route", expected: 5) {
-                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Get.route)
-            }
-            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Delete.route", expected: 5) {
-                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Delete.route)
-            }
-            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Import.route", expected: 5) {
-                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Import.route)
-            }
-            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.List.route", expected: 5) {
-                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.List.route)
-            }
-            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Operations.Cancel.route", expected: 5) {
-                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Operations.Cancel.route)
-            }
-            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Operations.Get.route", expected: 5) {
-                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Operations.Get.route)
-            }
-            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Operations.Delete.route", expected: 5) {
-                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Operations.Delete.route)
-            }
-            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Operations.List.route", expected: 5) {
-                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Operations.List.route)
-            }
-            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Operations.Wait.route", expected: 5) {
-                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Operations.Wait.route)
-            }
-            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.List.route", expected: 4) { Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.List.route) }
-            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Create.route", expected: 4) { Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Create.route) }
-            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Get.route", expected: 4) { Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Get.route) }
-            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Update.route", expected: 4) { Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Update.route) }
-            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Delete.route", expected: 4) { Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Delete.route) }
             Self.record("GoogleVertexAIContracts1.Projects.Locations.RagEngineConfig.Operations.Cancel.route", expected: 4) {
                 Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagEngineConfig.Operations.Cancel.route)
             }
@@ -143,13 +146,13 @@
             Self.record("GoogleVertexAIContracts1.Projects.Locations.RagEngineConfig.Operations.Delete.route", expected: 4) {
                 Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagEngineConfig.Operations.Delete.route)
             }
-            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagEngineConfig.Operations.List.route", expected: 4) {
-                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagEngineConfig.Operations.List.route)
-            }
         }
 
         @Test
         func `Routes 2`() {
+            Self.record("GoogleVertexAIContracts1.Projects.Locations.RagEngineConfig.Operations.List.route", expected: 4) {
+                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagEngineConfig.Operations.List.route)
+            }
             Self.record("GoogleVertexAIContracts1.Projects.Locations.RagEngineConfig.Operations.Wait.route", expected: 4) {
                 Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.RagEngineConfig.Operations.Wait.route)
             }
@@ -275,13 +278,13 @@
             Self.record("GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Get.route", expected: 4) {
                 Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Get.route)
             }
-            Self.record("GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Delete.route", expected: 4) {
-                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Delete.route)
-            }
         }
 
         @Test
         func `Routes 3`() {
+            Self.record("GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Delete.route", expected: 4) {
+                Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Delete.route)
+            }
             Self.record("GoogleVertexAIContracts1.Projects.Locations.Datasets.AnnotationSpecs.Operations.Cancel.route", expected: 2) {
                 Benchmark.consume(GoogleVertexAIContracts1.Projects.Locations.Datasets.AnnotationSpecs.Operations.Cancel.route)
             }

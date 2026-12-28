@@ -9,7 +9,6 @@ import Google_Protocol_Buffers_JSON
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface
@@ -161,6 +160,7 @@ extension GoogleVertexAIContracts6.BatchPredictionJobs.Request {
         @Named("updateTime")
         public var updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
+        @inline(never)
         public init(
             completionStats: Google.VertexAI.GoogleCloudAiplatformV1CompletionStats? = nil,
             createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,

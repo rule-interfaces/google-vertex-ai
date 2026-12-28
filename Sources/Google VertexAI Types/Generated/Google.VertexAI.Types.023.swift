@@ -1,0 +1,189 @@
+public import Coder
+import Coder_Macros
+public import Google_VertexAI_Types_1
+public import Google_VertexAI_Types_2
+public import IETF_RFC_3339
+public import JSON
+import JSON_IETF_RFC_3339
+public import JSON_Macros
+
+extension Google.VertexAI {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct GoogleCloudAiplatformV1BatchPredictionJob: Hashable, Sendable, JSON.Coded {
+        @Named("completionStats")
+        public var completionStats: Google.VertexAI.GoogleCloudAiplatformV1CompletionStats?
+        @Named("createTime")
+        public var createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Named("dedicatedResources")
+        public var dedicatedResources: Google.VertexAI.GoogleCloudAiplatformV1BatchDedicatedResources?
+        @Named("disableContainerLogging")
+        public var disableContainerLogging: Bool?
+        @Named("displayName")
+        public var displayName: String?
+        @Named("encryptionSpec")
+        public var encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec?
+        @Named("endTime")
+        public var endTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var error: Google.VertexAI.GoogleRpcStatus?
+        @Named("explanationSpec")
+        public var explanationSpec: Google.VertexAI.GoogleCloudAiplatformV1ExplanationSpec?
+        @Named("generateExplanation")
+        public var generateExplanation: Bool?
+        @Named("inputConfig")
+        public var inputConfig: Google.VertexAI.GoogleCloudAiplatformV1BatchPredictionJobInputConfig?
+        @Named("instanceConfig")
+        public var instanceConfig: Google.VertexAI.GoogleCloudAiplatformV1BatchPredictionJobInstanceConfig?
+        public var labels: [String: String]?
+        @Named("manualBatchTuningParameters")
+        public var manualBatchTuningParameters: Google.VertexAI.GoogleCloudAiplatformV1ManualBatchTuningParameters?
+        public var model: String?
+        @Named("modelParameters")
+        public var modelParameters: JSON?
+        @Named("modelVersionId")
+        public var modelVersionId: String?
+        public var name: String?
+        @Named("outputConfig")
+        public var outputConfig: Google.VertexAI.GoogleCloudAiplatformV1BatchPredictionJobOutputConfig?
+        @Named("outputInfo")
+        public var outputInfo: Google.VertexAI.GoogleCloudAiplatformV1BatchPredictionJobOutputInfo?
+        @Named("partialFailures")
+        public var partialFailures: [Google.VertexAI.GoogleRpcStatus]?
+        @Named("resourcesConsumed")
+        public var resourcesConsumed: Google.VertexAI.GoogleCloudAiplatformV1ResourcesConsumed?
+        @Named("satisfiesPzi")
+        public var satisfiesPzi: Bool?
+        @Named("satisfiesPzs")
+        public var satisfiesPzs: Bool?
+        @Named("serviceAccount")
+        public var serviceAccount: String?
+        @Named("startTime")
+        public var startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var state: Google.VertexAI.GoogleCloudAiplatformV1BatchPredictionJob.State?
+        @Named("unmanagedContainerModel")
+        public var unmanagedContainerModel: Google.VertexAI.GoogleCloudAiplatformV1UnmanagedContainerModel?
+        @Named("updateTime")
+        public var updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+
+        @inline(never)
+        public init(
+            completionStats: Google.VertexAI.GoogleCloudAiplatformV1CompletionStats? = nil,
+            createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            dedicatedResources: Google.VertexAI.GoogleCloudAiplatformV1BatchDedicatedResources? = nil,
+            disableContainerLogging: Bool? = nil,
+            displayName: String? = nil,
+            encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec? = nil,
+            endTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            error: Google.VertexAI.GoogleRpcStatus? = nil,
+            explanationSpec: Google.VertexAI.GoogleCloudAiplatformV1ExplanationSpec? = nil,
+            generateExplanation: Bool? = nil,
+            inputConfig: Google.VertexAI.GoogleCloudAiplatformV1BatchPredictionJobInputConfig? = nil,
+            instanceConfig: Google.VertexAI.GoogleCloudAiplatformV1BatchPredictionJobInstanceConfig? = nil,
+            labels: [String: String]? = nil,
+            manualBatchTuningParameters: Google.VertexAI.GoogleCloudAiplatformV1ManualBatchTuningParameters? = nil,
+            model: String? = nil,
+            modelParameters: JSON? = nil,
+            modelVersionId: String? = nil,
+            name: String? = nil,
+            outputConfig: Google.VertexAI.GoogleCloudAiplatformV1BatchPredictionJobOutputConfig? = nil,
+            outputInfo: Google.VertexAI.GoogleCloudAiplatformV1BatchPredictionJobOutputInfo? = nil,
+            partialFailures: [Google.VertexAI.GoogleRpcStatus]? = nil,
+            resourcesConsumed: Google.VertexAI.GoogleCloudAiplatformV1ResourcesConsumed? = nil,
+            satisfiesPzi: Bool? = nil,
+            satisfiesPzs: Bool? = nil,
+            serviceAccount: String? = nil,
+            startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            state: Google.VertexAI.GoogleCloudAiplatformV1BatchPredictionJob.State? = nil,
+            unmanagedContainerModel: Google.VertexAI.GoogleCloudAiplatformV1UnmanagedContainerModel? = nil,
+            updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+        ) {
+            self.completionStats = completionStats
+            self.createTime = createTime
+            self.dedicatedResources = dedicatedResources
+            self.disableContainerLogging = disableContainerLogging
+            self.displayName = displayName
+            self.encryptionSpec = encryptionSpec
+            self.endTime = endTime
+            self.error = error
+            self.explanationSpec = explanationSpec
+            self.generateExplanation = generateExplanation
+            self.inputConfig = inputConfig
+            self.instanceConfig = instanceConfig
+            self.labels = labels
+            self.manualBatchTuningParameters = manualBatchTuningParameters
+            self.model = model
+            self.modelParameters = modelParameters
+            self.modelVersionId = modelVersionId
+            self.name = name
+            self.outputConfig = outputConfig
+            self.outputInfo = outputInfo
+            self.partialFailures = partialFailures
+            self.resourcesConsumed = resourcesConsumed
+            self.satisfiesPzi = satisfiesPzi
+            self.satisfiesPzs = satisfiesPzs
+            self.serviceAccount = serviceAccount
+            self.startTime = startTime
+            self.state = state
+            self.unmanagedContainerModel = unmanagedContainerModel
+            self.updateTime = updateTime
+        }
+    }
+}
+
+extension Google.VertexAI.GoogleCloudAiplatformV1BatchPredictionJob.State {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "JOB_STATE_UNSPECIFIED": .jobStateUnspecified
+            case "JOB_STATE_QUEUED": .jobStateQueued
+            case "JOB_STATE_PENDING": .jobStatePending
+            case "JOB_STATE_RUNNING": .jobStateRunning
+            case "JOB_STATE_SUCCEEDED": .jobStateSucceeded
+            case "JOB_STATE_FAILED": .jobStateFailed
+            case "JOB_STATE_CANCELLING": .jobStateCancelling
+            case "JOB_STATE_CANCELLED": .jobStateCancelled
+            case "JOB_STATE_PAUSED": .jobStatePaused
+            case "JOB_STATE_EXPIRED": .jobStateExpired
+            case "JOB_STATE_UPDATING": .jobStateUpdating
+            case "JOB_STATE_PARTIALLY_SUCCEEDED": .jobStatePartiallySucceeded
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .jobStateUnspecified: "JOB_STATE_UNSPECIFIED"
+        case .jobStateQueued: "JOB_STATE_QUEUED"
+        case .jobStatePending: "JOB_STATE_PENDING"
+        case .jobStateRunning: "JOB_STATE_RUNNING"
+        case .jobStateSucceeded: "JOB_STATE_SUCCEEDED"
+        case .jobStateFailed: "JOB_STATE_FAILED"
+        case .jobStateCancelling: "JOB_STATE_CANCELLING"
+        case .jobStateCancelled: "JOB_STATE_CANCELLED"
+        case .jobStatePaused: "JOB_STATE_PAUSED"
+        case .jobStateExpired: "JOB_STATE_EXPIRED"
+        case .jobStateUpdating: "JOB_STATE_UPDATING"
+        case .jobStatePartiallySucceeded: "JOB_STATE_PARTIALLY_SUCCEEDED"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Google.VertexAI.GoogleCloudAiplatformV1BatchPredictionJob {
+    public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case jobStateUnspecified
+        case jobStateQueued
+        case jobStatePending
+        case jobStateRunning
+        case jobStateSucceeded
+        case jobStateFailed
+        case jobStateCancelling
+        case jobStateCancelled
+        case jobStatePaused
+        case jobStateExpired
+        case jobStateUpdating
+        case jobStatePartiallySucceeded
+        case other(String)
+    }
+}

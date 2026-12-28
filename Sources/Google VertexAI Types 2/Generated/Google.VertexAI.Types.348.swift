@@ -1,14 +1,25 @@
+import Coder_Macros
 public import Google_VertexAI_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ToolCallValidMetricValue: Hashable, Sendable, JSON.Coded {
+    public struct GoogleCloudAiplatformV1RagContextsContext: Hashable, Sendable, JSON.Coded {
+        public var chunk: Google.VertexAI.GoogleCloudAiplatformV1RagChunk?
         public var score: Double?
+        @Named("sourceDisplayName")
+        public var sourceDisplayName: String?
+        @Named("sourceUri")
+        public var sourceUri: String?
+        public var text: String?
 
-        public init(score: Double? = nil) {
+        public init(chunk: Google.VertexAI.GoogleCloudAiplatformV1RagChunk? = nil, score: Double? = nil, sourceDisplayName: String? = nil, sourceUri: String? = nil, text: String? = nil) {
+            self.chunk = chunk
             self.score = score
+            self.sourceDisplayName = sourceDisplayName
+            self.sourceUri = sourceUri
+            self.text = text
         }
     }
 }

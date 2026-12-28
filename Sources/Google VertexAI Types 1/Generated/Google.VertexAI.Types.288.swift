@@ -1,19 +1,18 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1MetricMetadataScoreRange: Hashable, Sendable, JSON.Coded {
-        public var description: String?
-        public var max: Double?
-        public var min: Double?
-        public var step: Double?
+    public struct GoogleCloudAiplatformV1EvaluationPromptUserScenario: Hashable, Sendable, JSON.Coded {
+        @Named("conversationPlan")
+        public var conversationPlan: String?
+        @Named("startingPrompt")
+        public var startingPrompt: String?
 
-        public init(description: String? = nil, max: Double? = nil, min: Double? = nil, step: Double? = nil) {
-            self.description = description
-            self.max = max
-            self.min = min
-            self.step = step
+        public init(conversationPlan: String? = nil, startingPrompt: String? = nil) {
+            self.conversationPlan = conversationPlan
+            self.startingPrompt = startingPrompt
         }
     }
 }

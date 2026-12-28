@@ -6,7 +6,6 @@ public import Google_Protocol_Buffers
 import Google_Protocol_Buffers_Form
 import Google_Protocol_Buffers_JSON
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_3
 public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface

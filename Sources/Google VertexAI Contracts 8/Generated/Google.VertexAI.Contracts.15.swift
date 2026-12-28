@@ -10,7 +10,6 @@ import Google_Protocol_Buffers_JSON
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 public import HTTP
 import HTTP_Router
 import HTTP_Router_Form
@@ -253,6 +252,7 @@ extension GoogleVertexAIContracts8.ReasoningEngines.Request {
         @Named("updateTime")
         public var updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
+        @inline(never)
         public init(
             contextSpec: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineContextSpec? = nil,
             createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
@@ -310,6 +310,7 @@ extension GoogleVertexAIContracts8.ReasoningEngines.Request {
         @Named("updateTime")
         public var updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
+        @inline(never)
         public init(
             contextSpec: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineContextSpec? = nil,
             createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,

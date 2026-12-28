@@ -1,16 +1,16 @@
-import Coder_Macros
 public import Google_VertexAI_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1BleuResults: Hashable, Sendable, JSON.Coded {
-        @Named("bleuMetricValues")
-        public var bleuMetricValues: [Google.VertexAI.GoogleCloudAiplatformV1BleuMetricValue]?
+    public struct GoogleCloudAiplatformV1ToolParameterKVMatchInstance: Hashable, Sendable, JSON.Coded {
+        public var prediction: String?
+        public var reference: String?
 
-        public init(bleuMetricValues: [Google.VertexAI.GoogleCloudAiplatformV1BleuMetricValue]? = nil) {
-            self.bleuMetricValues = bleuMetricValues
+        public init(prediction: String? = nil, reference: String? = nil) {
+            self.prediction = prediction
+            self.reference = reference
         }
     }
 }

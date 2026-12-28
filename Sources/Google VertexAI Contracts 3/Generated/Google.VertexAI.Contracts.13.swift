@@ -1,5 +1,4 @@
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_3
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -80,6 +79,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.Interactions.Request {
         public var store: Bool?
         public var stream: Bool?
 
+        @inline(never)
         public init(background: Bool? = nil, interaction: Google.VertexAI.GenaiVertexV1Interaction? = nil, store: Bool? = nil, stream: Bool? = nil) {
             self.background = background
             self.interaction = interaction
@@ -97,6 +97,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.Interactions.Request {
         public var store: Bool?
         public var stream: Bool?
 
+        @inline(never)
         public init(background: Bool? = nil, interaction: Google.VertexAI.GenaiVertexV1Interaction? = nil, store: Bool? = nil, stream: Bool? = nil) {
             self.background = background
             self.interaction = interaction

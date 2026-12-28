@@ -5,17 +5,29 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1OnlineEvaluatorCloudObservabilitySessionScope: Hashable, Sendable, JSON.Coded {
-        public var filter: [Google.VertexAI.GoogleCloudAiplatformV1OnlineEvaluatorCloudObservabilitySessionScopePredicate]?
-        @Named("inactivityTrigger")
-        public var inactivityTrigger: Google.VertexAI.GoogleCloudAiplatformV1OnlineEvaluatorCloudObservabilitySessionScopeInactivityTrigger?
+    public struct GoogleCloudAiplatformV1ListAnalyzedSessionsResponseViewSummary: Hashable, Sendable, JSON.Coded {
+        @Named("anomalousAgentsCount")
+        public var anomalousAgentsCount: Int32?
+        @Named("anomalousSessionsCount")
+        public var anomalousSessionsCount: Int32?
+        @Named("llmScannedSessionsCount")
+        public var llmScannedSessionsCount: Int32?
+        public var severities: [String: Google.VertexAI.GoogleCloudAiplatformV1AnalyzedSessionSeveritySummary]?
+        @Named("totalSessionsCount")
+        public var totalSessionsCount: Int32?
 
         public init(
-            filter: [Google.VertexAI.GoogleCloudAiplatformV1OnlineEvaluatorCloudObservabilitySessionScopePredicate]? = nil,
-            inactivityTrigger: Google.VertexAI.GoogleCloudAiplatformV1OnlineEvaluatorCloudObservabilitySessionScopeInactivityTrigger? = nil
+            anomalousAgentsCount: Int32? = nil,
+            anomalousSessionsCount: Int32? = nil,
+            llmScannedSessionsCount: Int32? = nil,
+            severities: [String: Google.VertexAI.GoogleCloudAiplatformV1AnalyzedSessionSeveritySummary]? = nil,
+            totalSessionsCount: Int32? = nil
         ) {
-            self.filter = filter
-            self.inactivityTrigger = inactivityTrigger
+            self.anomalousAgentsCount = anomalousAgentsCount
+            self.anomalousSessionsCount = anomalousSessionsCount
+            self.llmScannedSessionsCount = llmScannedSessionsCount
+            self.severities = severities
+            self.totalSessionsCount = totalSessionsCount
         }
     }
 }

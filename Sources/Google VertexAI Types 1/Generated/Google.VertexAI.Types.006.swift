@@ -4,24 +4,27 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1PredictResponse: Hashable, Sendable, JSON.Coded {
-        @Named("deployedModelId")
-        public var deployedModelId: String?
-        public var metadata: JSON?
-        public var model: String?
-        @Named("modelDisplayName")
-        public var modelDisplayName: String?
-        @Named("modelVersionId")
-        public var modelVersionId: String?
-        public var predictions: [JSON]?
+    public struct GoogleCloudAiplatformV1ModelArmorConfig: Hashable, Sendable, JSON.Coded {
+        @Named("promptTemplateName")
+        public var promptTemplateName: String?
+        @Named("responseTemplateName")
+        public var responseTemplateName: String?
 
-        public init(deployedModelId: String? = nil, metadata: JSON? = nil, model: String? = nil, modelDisplayName: String? = nil, modelVersionId: String? = nil, predictions: [JSON]? = nil) {
-            self.deployedModelId = deployedModelId
-            self.metadata = metadata
-            self.model = model
-            self.modelDisplayName = modelDisplayName
-            self.modelVersionId = modelVersionId
-            self.predictions = predictions
+        public init(promptTemplateName: String? = nil, responseTemplateName: String? = nil) {
+            self.promptTemplateName = promptTemplateName
+            self.responseTemplateName = responseTemplateName
+        }
+    }
+}
+
+extension Google.VertexAI {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct GoogleCloudAiplatformV1GenerateContentRequestOutputConfig: Hashable, Sendable, JSON.Coded {
+        @Named("outputUriPrefix")
+        public var outputUriPrefix: String?
+
+        public init(outputUriPrefix: String? = nil) {
+            self.outputUriPrefix = outputUriPrefix
         }
     }
 }

@@ -1,70 +1,68 @@
+public import Coder
+public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
-public import Google_VertexAI_Contracts_2
+import Google_VertexAI_Contracts_2
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 
-extension Google.VertexAI.Path.Project.Location {
-    public struct FeatureOnlineStore: Sendable {
+extension Google.VertexAI.Path.Project.Location.FeatureGroup {
+    public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let featureOnlineStoreId: String
+        package let featureGroupId: String
+        package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location {
-    public func featureOnlineStore(_ featureOnlineStoreId: String) -> Google.VertexAI.Path.Project.Location.FeatureOnlineStore {
-        .init(contract: contract, projectId: projectId, locationId: locationId, featureOnlineStoreId: featureOnlineStoreId)
+extension Google.VertexAI.Path.Project.Location.FeatureGroup {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.FeatureGroup.Operation {
+        .init(contract: contract, projectId: projectId, locationId: locationId, featureGroupId: featureGroupId, operationId: operationId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.FeatureOnlineStore {
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1FeatureOnlineStore {
-        try await self.contract.projects.locations.featureOnlineStores.get(projectId: self.projectId, locationId: self.locationId, featureOnlineStoreId: self.featureOnlineStoreId)
-    }
-
-    public func update(
-        _ query: GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Request.UpdateQuery,
-        _ request: GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Request.Update
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.featureOnlineStores.update(projectId: self.projectId, locationId: self.locationId, featureOnlineStoreId: self.featureOnlineStoreId, query, request)
-    }
-
-    public func delete(force: Bool? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.featureOnlineStores.delete(
+extension Google.VertexAI.Path.Project.Location.FeatureGroup.Operation {
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.featureGroups.operations.get(
             projectId: self.projectId,
             locationId: self.locationId,
-            featureOnlineStoreId: self.featureOnlineStoreId,
-            GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Request.DeleteQuery(force: force)
+            featureGroupId: self.featureGroupId,
+            operationId: self.operationId
         )
     }
 
-    public func getIamPolicy(optionsRequestedPolicyVersion: Int32? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleIamV1Policy {
-        try await self.contract.projects.locations.featureOnlineStores.getIamPolicy(
+    public func delete() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.featureGroups.operations.delete(
             projectId: self.projectId,
             locationId: self.locationId,
-            featureOnlineStoreId: self.featureOnlineStoreId,
-            GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Request.GetIamPolicyQuery(optionsRequestedPolicyVersion: optionsRequestedPolicyVersion)
+            featureGroupId: self.featureGroupId,
+            operationId: self.operationId
         )
     }
 
-    public func setIamPolicy(policy: Google.VertexAI.GoogleIamV1Policy) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleIamV1Policy {
-        try await self.contract.projects.locations.featureOnlineStores.setIamPolicy(
+    public func wait(
+        filter: String? = nil,
+        pageSize: Int32? = nil,
+        pageToken: String? = nil,
+        returnPartialSuccess: Bool? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
+        try await self.contract.projects.locations.featureGroups.operations.wait(
             projectId: self.projectId,
             locationId: self.locationId,
-            featureOnlineStoreId: self.featureOnlineStoreId,
-            GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Request.SetIamPolicy(policy: policy)
+            featureGroupId: self.featureGroupId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Operations.Request.WaitQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
         )
     }
 
-    public func testIamPermissions(permissions: [String]? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleIamV1TestIamPermissionsResponse {
-        try await self.contract.projects.locations.featureOnlineStores.testIamPermissions(
+    public func waitOperationId(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.featureGroups.operations.waitOperationId(
             projectId: self.projectId,
             locationId: self.locationId,
-            featureOnlineStoreId: self.featureOnlineStoreId,
-            GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Request.TestIamPermissionsQuery(permissions: permissions)
+            featureGroupId: self.featureGroupId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Operations.Request.WaitOperationIdQuery(timeout: timeout)
         )
     }
 }

@@ -5,21 +5,18 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ToolParallelAiSearch: Hashable, Sendable, JSON.Coded {
-        @Named("apiKey")
-        public var apiKey: String?
-        @Named("customConfigs")
-        public var customConfigs: [String: JSON]?
-        @Named("enableDataRetention")
-        public var enableDataRetention: Bool?
-        @Named("enableZeroDataRetention")
-        public var enableZeroDataRetention: Bool?
+    public struct GoogleCloudAiplatformV1GenerationConfigRoutingConfig: Hashable, Sendable, JSON.Coded {
+        @Named("autoMode")
+        public var autoMode: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfigRoutingConfigAutoRoutingMode?
+        @Named("manualMode")
+        public var manualMode: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfigRoutingConfigManualRoutingMode?
 
-        public init(apiKey: String? = nil, customConfigs: [String: JSON]? = nil, enableDataRetention: Bool? = nil, enableZeroDataRetention: Bool? = nil) {
-            self.apiKey = apiKey
-            self.customConfigs = customConfigs
-            self.enableDataRetention = enableDataRetention
-            self.enableZeroDataRetention = enableZeroDataRetention
+        public init(
+            autoMode: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfigRoutingConfigAutoRoutingMode? = nil,
+            manualMode: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfigRoutingConfigManualRoutingMode? = nil
+        ) {
+            self.autoMode = autoMode
+            self.manualMode = manualMode
         }
     }
 }

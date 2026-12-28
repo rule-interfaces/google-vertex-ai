@@ -5,14 +5,22 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ListModelVersionCheckpointsResponse: Hashable, Sendable, JSON.Coded {
-        public var checkpoints: [Google.VertexAI.GoogleCloudAiplatformV1ModelVersionCheckpoint]?
-        @Named("nextPageToken")
-        public var nextPageToken: String?
+    public struct GoogleCloudAiplatformV1ExportModelRequestOutputConfig: Hashable, Sendable, JSON.Coded {
+        @Named("artifactDestination")
+        public var artifactDestination: Google.VertexAI.GoogleCloudAiplatformV1GcsDestination?
+        @Named("exportFormatId")
+        public var exportFormatId: String?
+        @Named("imageDestination")
+        public var imageDestination: Google.VertexAI.GoogleCloudAiplatformV1ContainerRegistryDestination?
 
-        public init(checkpoints: [Google.VertexAI.GoogleCloudAiplatformV1ModelVersionCheckpoint]? = nil, nextPageToken: String? = nil) {
-            self.checkpoints = checkpoints
-            self.nextPageToken = nextPageToken
+        public init(
+            artifactDestination: Google.VertexAI.GoogleCloudAiplatformV1GcsDestination? = nil,
+            exportFormatId: String? = nil,
+            imageDestination: Google.VertexAI.GoogleCloudAiplatformV1ContainerRegistryDestination? = nil
+        ) {
+            self.artifactDestination = artifactDestination
+            self.exportFormatId = exportFormatId
+            self.imageDestination = imageDestination
         }
     }
 }

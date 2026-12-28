@@ -1,18 +1,16 @@
-import Coder_Macros
 public import Google_VertexAI_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1VertexAISearchDataStoreSpec: Hashable, Sendable, JSON.Coded {
-        @Named("dataStore")
-        public var dataStore: String?
-        public var filter: String?
+    public struct GoogleCloudAiplatformV1PublisherModelCallToActionViewRestApi: Hashable, Sendable, JSON.Coded {
+        public var documentations: [Google.VertexAI.GoogleCloudAiplatformV1PublisherModelDocumentation]?
+        public var title: String?
 
-        public init(dataStore: String? = nil, filter: String? = nil) {
-            self.dataStore = dataStore
-            self.filter = filter
+        public init(documentations: [Google.VertexAI.GoogleCloudAiplatformV1PublisherModelDocumentation]? = nil, title: String? = nil) {
+            self.documentations = documentations
+            self.title = title
         }
     }
 }

@@ -5,15 +5,24 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1VertexMultimodalDatasetDestination: Hashable, Sendable, JSON.Coded {
-        @Named("bigqueryDestination")
-        public var bigqueryDestination: Google.VertexAI.GoogleCloudAiplatformV1BigQueryDestination?
-        @Named("displayName")
-        public var displayName: String?
+    public struct GoogleCloudAiplatformV1ExplanationMetadata: Hashable, Sendable, JSON.Coded {
+        @Named("featureAttributionsSchemaUri")
+        public var featureAttributionsSchemaUri: String?
+        public var inputs: [String: Google.VertexAI.GoogleCloudAiplatformV1ExplanationMetadataInputMetadata]?
+        @Named("latentSpaceSource")
+        public var latentSpaceSource: String?
+        public var outputs: [String: Google.VertexAI.GoogleCloudAiplatformV1ExplanationMetadataOutputMetadata]?
 
-        public init(bigqueryDestination: Google.VertexAI.GoogleCloudAiplatformV1BigQueryDestination? = nil, displayName: String? = nil) {
-            self.bigqueryDestination = bigqueryDestination
-            self.displayName = displayName
+        public init(
+            featureAttributionsSchemaUri: String? = nil,
+            inputs: [String: Google.VertexAI.GoogleCloudAiplatformV1ExplanationMetadataInputMetadata]? = nil,
+            latentSpaceSource: String? = nil,
+            outputs: [String: Google.VertexAI.GoogleCloudAiplatformV1ExplanationMetadataOutputMetadata]? = nil
+        ) {
+            self.featureAttributionsSchemaUri = featureAttributionsSchemaUri
+            self.inputs = inputs
+            self.latentSpaceSource = latentSpaceSource
+            self.outputs = outputs
         }
     }
 }

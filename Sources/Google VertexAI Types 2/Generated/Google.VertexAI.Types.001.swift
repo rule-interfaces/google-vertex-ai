@@ -4,13 +4,19 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ListFilesResponse: Hashable, Sendable, JSON.Coded {
-        public var data: [Google.VertexAI.GoogleCloudAiplatformV1ClaudeFile]?
-        public var nextPage: String?
+    public struct GoogleLongrunningOperation: Hashable, Sendable, JSON.Coded {
+        public var done: Bool?
+        public var error: Google.VertexAI.GoogleRpcStatus?
+        public var metadata: [String: JSON]?
+        public var name: String?
+        public var response: [String: JSON]?
 
-        public init(data: [Google.VertexAI.GoogleCloudAiplatformV1ClaudeFile]? = nil, nextPage: String? = nil) {
-            self.data = data
-            self.nextPage = nextPage
+        public init(done: Bool? = nil, error: Google.VertexAI.GoogleRpcStatus? = nil, metadata: [String: JSON]? = nil, name: String? = nil, response: [String: JSON]? = nil) {
+            self.done = done
+            self.error = error
+            self.metadata = metadata
+            self.name = name
+            self.response = response
         }
     }
 }

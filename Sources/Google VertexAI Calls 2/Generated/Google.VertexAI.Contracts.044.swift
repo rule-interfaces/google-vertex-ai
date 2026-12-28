@@ -6,7 +6,7 @@ public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
 
 extension Google.VertexAI.Path.Project.Location.MetadataStore {
-    public struct Executions: Sendable {
+    public struct Contexts: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
@@ -15,37 +15,37 @@ extension Google.VertexAI.Path.Project.Location.MetadataStore {
 }
 
 extension Google.VertexAI.Path.Project.Location.MetadataStore {
-    public var executions: Google.VertexAI.Path.Project.Location.MetadataStore.Executions { .init(contract: contract, projectId: projectId, locationId: locationId, metadataStoreId: metadataStoreId) }
+    public var contexts: Google.VertexAI.Path.Project.Location.MetadataStore.Contexts { .init(contract: contract, projectId: projectId, locationId: locationId, metadataStoreId: metadataStoreId) }
 }
 
-extension Google.VertexAI.Path.Project.Location.MetadataStore.Executions {
+extension Google.VertexAI.Path.Project.Location.MetadataStore.Contexts {
     public func list(
         filter: String? = nil,
         orderBy: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListExecutionsResponse {
-        try await self.contract.projects.locations.metadataStores.executions.list(
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListContextsResponse {
+        try await self.contract.projects.locations.metadataStores.contexts.list(
             projectId: self.projectId,
             locationId: self.locationId,
             metadataStoreId: self.metadataStoreId,
-            GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Executions.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken)
+            GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken)
         )
     }
 
     public func create(
-        _ query: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Executions.Request.CreateQuery,
-        _ request: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Executions.Request.Create
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Execution {
-        try await self.contract.projects.locations.metadataStores.executions.create(projectId: self.projectId, locationId: self.locationId, metadataStoreId: self.metadataStoreId, query, request)
+        _ query: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.CreateQuery,
+        _ request: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.Create
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Context {
+        try await self.contract.projects.locations.metadataStores.contexts.create(projectId: self.projectId, locationId: self.locationId, metadataStoreId: self.metadataStoreId, query, request)
     }
 
     public func purge(filter: String, force: Bool? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.metadataStores.executions.purge(
+        try await self.contract.projects.locations.metadataStores.contexts.purge(
             projectId: self.projectId,
             locationId: self.locationId,
             metadataStoreId: self.metadataStoreId,
-            GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Executions.Request.Purge(filter: filter, force: force)
+            GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.Purge(filter: filter, force: force)
         )
     }
 }

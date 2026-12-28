@@ -5,25 +5,33 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ModelMonitoringStatsAnomaliesFeatureHistoricStatsAnomalies: Hashable, Sendable, JSON.Coded {
-        @Named("featureDisplayName")
-        public var featureDisplayName: String?
-        @Named("predictionStats")
-        public var predictionStats: [Google.VertexAI.GoogleCloudAiplatformV1FeatureStatsAnomaly]?
-        public var threshold: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig?
-        @Named("trainingStats")
-        public var trainingStats: Google.VertexAI.GoogleCloudAiplatformV1FeatureStatsAnomaly?
+    public struct GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigTrainingDataset: Hashable, Sendable, JSON.Coded {
+        @Named("bigquerySource")
+        public var bigquerySource: Google.VertexAI.GoogleCloudAiplatformV1BigQuerySource?
+        @Named("dataFormat")
+        public var dataFormat: String?
+        public var dataset: String?
+        @Named("gcsSource")
+        public var gcsSource: Google.VertexAI.GoogleCloudAiplatformV1GcsSource?
+        @Named("loggingSamplingStrategy")
+        public var loggingSamplingStrategy: Google.VertexAI.GoogleCloudAiplatformV1SamplingStrategy?
+        @Named("targetField")
+        public var targetField: String?
 
         public init(
-            featureDisplayName: String? = nil,
-            predictionStats: [Google.VertexAI.GoogleCloudAiplatformV1FeatureStatsAnomaly]? = nil,
-            threshold: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig? = nil,
-            trainingStats: Google.VertexAI.GoogleCloudAiplatformV1FeatureStatsAnomaly? = nil
+            bigquerySource: Google.VertexAI.GoogleCloudAiplatformV1BigQuerySource? = nil,
+            dataFormat: String? = nil,
+            dataset: String? = nil,
+            gcsSource: Google.VertexAI.GoogleCloudAiplatformV1GcsSource? = nil,
+            loggingSamplingStrategy: Google.VertexAI.GoogleCloudAiplatformV1SamplingStrategy? = nil,
+            targetField: String? = nil
         ) {
-            self.featureDisplayName = featureDisplayName
-            self.predictionStats = predictionStats
-            self.threshold = threshold
-            self.trainingStats = trainingStats
+            self.bigquerySource = bigquerySource
+            self.dataFormat = dataFormat
+            self.dataset = dataset
+            self.gcsSource = gcsSource
+            self.loggingSamplingStrategy = loggingSamplingStrategy
+            self.targetField = targetField
         }
     }
 }

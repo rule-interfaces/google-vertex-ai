@@ -1,22 +1,18 @@
+import Coder_Macros
 public import Google_VertexAI_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1RagManagedDbConfig: Hashable, Sendable, JSON.Coded {
-        public var basic: JSON?
-        public var scaled: JSON?
-        public var serverless: JSON?
-        public var spanner: Google.VertexAI.GoogleCloudAiplatformV1RagManagedDbConfigSpanner?
-        public var unprovisioned: JSON?
+    public struct GoogleCloudAiplatformV1RagEngineConfig: Hashable, Sendable, JSON.Coded {
+        public var name: String?
+        @Named("ragManagedDbConfig")
+        public var ragManagedDbConfig: Google.VertexAI.GoogleCloudAiplatformV1RagManagedDbConfig?
 
-        public init(basic: JSON? = nil, scaled: JSON? = nil, serverless: JSON? = nil, spanner: Google.VertexAI.GoogleCloudAiplatformV1RagManagedDbConfigSpanner? = nil, unprovisioned: JSON? = nil) {
-            self.basic = basic
-            self.scaled = scaled
-            self.serverless = serverless
-            self.spanner = spanner
-            self.unprovisioned = unprovisioned
+        public init(name: String? = nil, ragManagedDbConfig: Google.VertexAI.GoogleCloudAiplatformV1RagManagedDbConfig? = nil) {
+            self.name = name
+            self.ragManagedDbConfig = ragManagedDbConfig
         }
     }
 }

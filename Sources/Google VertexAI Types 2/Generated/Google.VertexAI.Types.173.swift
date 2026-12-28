@@ -5,14 +5,21 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudLocationListLocationsResponse: Hashable, Sendable, JSON.Coded {
-        public var locations: [Google.VertexAI.GoogleCloudLocationLocation]?
-        @Named("nextPageToken")
-        public var nextPageToken: String?
+    public struct GoogleCloudLocationLocation: Hashable, Sendable, JSON.Coded {
+        @Named("displayName")
+        public var displayName: String?
+        public var labels: [String: String]?
+        @Named("locationId")
+        public var locationId: String?
+        public var metadata: [String: JSON]?
+        public var name: String?
 
-        public init(locations: [Google.VertexAI.GoogleCloudLocationLocation]? = nil, nextPageToken: String? = nil) {
-            self.locations = locations
-            self.nextPageToken = nextPageToken
+        public init(displayName: String? = nil, labels: [String: String]? = nil, locationId: String? = nil, metadata: [String: JSON]? = nil, name: String? = nil) {
+            self.displayName = displayName
+            self.labels = labels
+            self.locationId = locationId
+            self.metadata = metadata
+            self.name = name
         }
     }
 }

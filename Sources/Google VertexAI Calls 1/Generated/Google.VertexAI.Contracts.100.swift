@@ -1,30 +1,46 @@
-public import Byte
+public import Coder
+public import Google_Protocol_Buffers
 import Google_VertexAI_Contracts_1
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
+public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.Project.Location.Publisher.V1 {
-    public struct Response: Sendable {
+extension Google.VertexAI.Path.Project.Location.RagCorpus {
+    public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let publisherId: String
-        package let responseId: String
+        package let ragCorporaId: String
+        package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.Publisher.V1 {
-    public func response(_ responseId: String) -> Google.VertexAI.Path.Project.Location.Publisher.V1.Response {
-        .init(contract: contract, projectId: projectId, locationId: locationId, publisherId: publisherId, responseId: responseId)
+extension Google.VertexAI.Path.Project.Location.RagCorpus {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.RagCorpus.Operation {
+        .init(contract: contract, projectId: projectId, locationId: locationId, ragCorporaId: ragCorporaId, operationId: operationId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.Publisher.V1.Response {
-    public func get() async throws(Google.VertexAI.Failure) -> [Byte] {
-        try await self.contract.projects.locations.publishers.v1.responses.get(projectId: self.projectId, locationId: self.locationId, publisherId: self.publisherId, responseId: self.responseId)
+extension Google.VertexAI.Path.Project.Location.RagCorpus.Operation {
+    public func cancel() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.ragCorpora.operations.cancel(projectId: self.projectId, locationId: self.locationId, ragCorporaId: self.ragCorporaId, operationId: self.operationId)
     }
 
-    public func delete() async throws(Google.VertexAI.Failure) -> [Byte] {
-        try await self.contract.projects.locations.publishers.v1.responses.delete(projectId: self.projectId, locationId: self.locationId, publisherId: self.publisherId, responseId: self.responseId)
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.ragCorpora.operations.get(projectId: self.projectId, locationId: self.locationId, ragCorporaId: self.ragCorporaId, operationId: self.operationId)
+    }
+
+    public func delete() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.ragCorpora.operations.delete(projectId: self.projectId, locationId: self.locationId, ragCorporaId: self.ragCorporaId, operationId: self.operationId)
+    }
+
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.ragCorpora.operations.wait(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            ragCorporaId: self.ragCorporaId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Operations.Request.WaitQuery(timeout: timeout)
+        )
     }
 }

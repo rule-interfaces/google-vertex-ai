@@ -10,7 +10,6 @@ public import Google_VertexAI_Contracts_6
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 public import HTTP
 import HTTP_Router
 import HTTP_Router_Form
@@ -25,8 +24,8 @@ extension GoogleVertexAIContracts9.Projects {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Locations: Locations.Interface, Sendable {
         public protocol Interface {
-            var publishers: GoogleVertexAIContracts1.Projects.Locations.Publishers { get }
             var ragCorpora: GoogleVertexAIContracts1.Projects.Locations.RagCorpora { get }
+            var publishers: GoogleVertexAIContracts1.Projects.Locations.Publishers { get }
             var ragEngineConfig: GoogleVertexAIContracts1.Projects.Locations.RagEngineConfig { get }
             var semanticGovernancePolicyEngine: GoogleVertexAIContracts1.Projects.Locations.SemanticGovernancePolicyEngine { get }
             var agentAnomalyDetectionScopes: GoogleVertexAIContracts1.Projects.Locations.AgentAnomalyDetectionScopes { get }
@@ -398,6 +397,7 @@ extension GoogleVertexAIContracts9.Projects.Locations.Request {
         @Named("publisherModelName")
         public var publisherModelName: String?
 
+        @inline(never)
         public init(
             deployConfig: Google.VertexAI.GoogleCloudAiplatformV1DeployRequestDeployConfig? = nil,
             endpointConfig: Google.VertexAI.GoogleCloudAiplatformV1DeployRequestEndpointConfig? = nil,
@@ -425,6 +425,7 @@ extension GoogleVertexAIContracts9.Projects.Locations.Request {
         @Named("autoraterConfig")
         public var autoraterConfig: Google.VertexAI.GoogleCloudAiplatformV1AutoraterConfig?
 
+        @inline(never)
         public init(
             dataset: Google.VertexAI.GoogleCloudAiplatformV1EvaluationDataset,
             location: String,
@@ -518,6 +519,7 @@ extension GoogleVertexAIContracts9.Projects.Locations.Request {
         @Named("trajectorySingleToolUseInput")
         public var trajectorySingleToolUseInput: Google.VertexAI.GoogleCloudAiplatformV1TrajectorySingleToolUseInput?
 
+        @inline(never)
         public init(
             location: String,
             allowCrossRegionModel: Bool? = nil,
@@ -616,6 +618,7 @@ extension GoogleVertexAIContracts9.Projects.Locations.Request {
         @Named("rubricGenerationSpec")
         public var rubricGenerationSpec: Google.VertexAI.GoogleCloudAiplatformV1RubricGenerationSpec?
 
+        @inline(never)
         public init(
             contents: [Google.VertexAI.GoogleCloudAiplatformV1Content],
             location: String,
@@ -745,11 +748,11 @@ extension GoogleVertexAIContracts9.Projects.Locations.Request {
 }
 
 extension GoogleVertexAIContracts9.Projects.Locations {
-    public typealias Publishers = GoogleVertexAIContracts1.Projects.Locations.Publishers
+    public typealias RagCorpora = GoogleVertexAIContracts1.Projects.Locations.RagCorpora
 }
 
 extension GoogleVertexAIContracts9.Projects.Locations {
-    public typealias RagCorpora = GoogleVertexAIContracts1.Projects.Locations.RagCorpora
+    public typealias Publishers = GoogleVertexAIContracts1.Projects.Locations.Publishers
 }
 
 extension GoogleVertexAIContracts9.Projects.Locations {

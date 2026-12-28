@@ -1,18 +1,33 @@
+import Coder_Macros
 public import Google_VertexAI_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleRpcStatus: Hashable, Sendable, JSON.Coded {
-        public var code: Int32?
-        public var details: [[String: JSON]]?
-        public var message: String?
+    public struct GoogleIamV1TestIamPermissionsResponse: Hashable, Sendable, JSON.Coded {
+        public var permissions: [String]?
 
-        public init(code: Int32? = nil, details: [[String: JSON]]? = nil, message: String? = nil) {
-            self.code = code
-            self.details = details
-            self.message = message
+        public init(permissions: [String]? = nil) {
+            self.permissions = permissions
+        }
+    }
+}
+
+extension Google.VertexAI {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct GoogleCloudAiplatformV1BatchDedicatedResources: Hashable, Sendable, JSON.Coded {
+        @Named("machineSpec")
+        public var machineSpec: Google.VertexAI.GoogleCloudAiplatformV1MachineSpec?
+        @Named("maxReplicaCount")
+        public var maxReplicaCount: Int32?
+        @Named("startingReplicaCount")
+        public var startingReplicaCount: Int32?
+
+        public init(machineSpec: Google.VertexAI.GoogleCloudAiplatformV1MachineSpec? = nil, maxReplicaCount: Int32? = nil, startingReplicaCount: Int32? = nil) {
+            self.machineSpec = machineSpec
+            self.maxReplicaCount = maxReplicaCount
+            self.startingReplicaCount = startingReplicaCount
         }
     }
 }

@@ -5,15 +5,18 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1EvaluationRunEvaluationConfigOutputConfig: Hashable, Sendable, JSON.Coded {
-        @Named("bigqueryDestination")
-        public var bigqueryDestination: Google.VertexAI.GoogleCloudAiplatformV1BigQueryDestination?
-        @Named("gcsDestination")
-        public var gcsDestination: Google.VertexAI.GoogleCloudAiplatformV1GcsDestination?
+    public struct GoogleCloudAiplatformV1PointwiseMetricSpec: Hashable, Sendable, JSON.Coded {
+        @Named("customOutputFormatConfig")
+        public var customOutputFormatConfig: Google.VertexAI.GoogleCloudAiplatformV1CustomOutputFormatConfig?
+        @Named("metricPromptTemplate")
+        public var metricPromptTemplate: String?
+        @Named("systemInstruction")
+        public var systemInstruction: String?
 
-        public init(bigqueryDestination: Google.VertexAI.GoogleCloudAiplatformV1BigQueryDestination? = nil, gcsDestination: Google.VertexAI.GoogleCloudAiplatformV1GcsDestination? = nil) {
-            self.bigqueryDestination = bigqueryDestination
-            self.gcsDestination = gcsDestination
+        public init(customOutputFormatConfig: Google.VertexAI.GoogleCloudAiplatformV1CustomOutputFormatConfig? = nil, metricPromptTemplate: String? = nil, systemInstruction: String? = nil) {
+            self.customOutputFormatConfig = customOutputFormatConfig
+            self.metricPromptTemplate = metricPromptTemplate
+            self.systemInstruction = systemInstruction
         }
     }
 }

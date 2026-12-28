@@ -4,12 +4,16 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ExplanationMetadataOverrideInputMetadataOverride: Hashable, Sendable, JSON.Coded {
-        @Named("inputBaselines")
-        public var inputBaselines: [JSON]?
+    public struct GoogleCloudAiplatformV1ExamplesRestrictionsNamespace: Hashable, Sendable, JSON.Coded {
+        public var allow: [String]?
+        public var deny: [String]?
+        @Named("namespaceName")
+        public var namespaceName: String?
 
-        public init(inputBaselines: [JSON]? = nil) {
-            self.inputBaselines = inputBaselines
+        public init(allow: [String]? = nil, deny: [String]? = nil, namespaceName: String? = nil) {
+            self.allow = allow
+            self.deny = deny
+            self.namespaceName = namespaceName
         }
     }
 }

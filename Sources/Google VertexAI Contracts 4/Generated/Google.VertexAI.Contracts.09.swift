@@ -9,7 +9,6 @@ import Google_Protocol_Buffers_JSON
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 public import HTTP
 import HTTP_Router
 import HTTP_Router_Form
@@ -426,6 +425,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Request {
         @Named("versionUpdateTime")
         public var versionUpdateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
+        @inline(never)
         public init(
             artifactUri: String? = nil,
             baseModelSource: Google.VertexAI.GoogleCloudAiplatformV1ModelBaseModelSource? = nil,
@@ -643,6 +643,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Request {
         @Named("serviceAccount")
         public var serviceAccount: String?
 
+        @inline(never)
         public init(model: Google.VertexAI.GoogleCloudAiplatformV1Model, modelId: String? = nil, parentModel: String? = nil, serviceAccount: String? = nil) {
             self.model = model
             self.modelId = modelId

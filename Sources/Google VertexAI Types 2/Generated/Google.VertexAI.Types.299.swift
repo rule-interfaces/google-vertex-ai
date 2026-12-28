@@ -5,18 +5,21 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1LogprobsResult: Hashable, Sendable, JSON.Coded {
-        @Named("chosenCandidates")
-        public var chosenCandidates: [Google.VertexAI.GoogleCloudAiplatformV1LogprobsResultCandidate]?
-        @Named("topCandidates")
-        public var topCandidates: [Google.VertexAI.GoogleCloudAiplatformV1LogprobsResultTopCandidates]?
+    public struct GoogleCloudAiplatformV1VoiceConfig: Hashable, Sendable, JSON.Coded {
+        @Named("prebuiltVoiceConfig")
+        public var prebuiltVoiceConfig: Google.VertexAI.GoogleCloudAiplatformV1PrebuiltVoiceConfig?
+        @Named("replicatedVoiceConfig")
+        public var replicatedVoiceConfig: Google.VertexAI.GoogleCloudAiplatformV1ReplicatedVoiceConfig?
+        public var voice: String?
 
         public init(
-            chosenCandidates: [Google.VertexAI.GoogleCloudAiplatformV1LogprobsResultCandidate]? = nil,
-            topCandidates: [Google.VertexAI.GoogleCloudAiplatformV1LogprobsResultTopCandidates]? = nil
+            prebuiltVoiceConfig: Google.VertexAI.GoogleCloudAiplatformV1PrebuiltVoiceConfig? = nil,
+            replicatedVoiceConfig: Google.VertexAI.GoogleCloudAiplatformV1ReplicatedVoiceConfig? = nil,
+            voice: String? = nil
         ) {
-            self.chosenCandidates = chosenCandidates
-            self.topCandidates = topCandidates
+            self.prebuiltVoiceConfig = prebuiltVoiceConfig
+            self.replicatedVoiceConfig = replicatedVoiceConfig
+            self.voice = voice
         }
     }
 }

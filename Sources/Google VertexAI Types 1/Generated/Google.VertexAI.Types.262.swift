@@ -4,53 +4,48 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1SafetyRating: Hashable, Sendable, JSON.Coded {
-        public var blocked: Bool?
-        public var category: Google.VertexAI.GoogleCloudAiplatformV1SafetyRating.Category?
-        @Named("overwrittenThreshold")
-        public var overwrittenThreshold: Google.VertexAI.GoogleCloudAiplatformV1SafetyRating.OverwrittenThreshold?
-        public var probability: Google.VertexAI.GoogleCloudAiplatformV1SafetyRating.Probability?
-        @Named("probabilityScore")
-        public var probabilityScore: Double?
-        public var severity: Google.VertexAI.GoogleCloudAiplatformV1SafetyRating.Severity?
-        @Named("severityScore")
-        public var severityScore: Double?
+    public struct GoogleCloudAiplatformV1ImageResponseFormat: Hashable, Sendable, JSON.Coded {
+        @Named("aspectRatio")
+        public var aspectRatio: Google.VertexAI.GoogleCloudAiplatformV1ImageResponseFormat.AspectRatio?
+        public var delivery: Google.VertexAI.GoogleCloudAiplatformV1ImageResponseFormat.Delivery?
+        @Named("imageSize")
+        public var imageSize: Google.VertexAI.GoogleCloudAiplatformV1ImageResponseFormat.ImageSize?
+        @Named("mimeType")
+        public var mimeType: Google.VertexAI.GoogleCloudAiplatformV1ImageResponseFormat.MimeType?
 
         public init(
-            blocked: Bool? = nil,
-            category: Google.VertexAI.GoogleCloudAiplatformV1SafetyRating.Category? = nil,
-            overwrittenThreshold: Google.VertexAI.GoogleCloudAiplatformV1SafetyRating.OverwrittenThreshold? = nil,
-            probability: Google.VertexAI.GoogleCloudAiplatformV1SafetyRating.Probability? = nil,
-            probabilityScore: Double? = nil,
-            severity: Google.VertexAI.GoogleCloudAiplatformV1SafetyRating.Severity? = nil,
-            severityScore: Double? = nil
+            aspectRatio: Google.VertexAI.GoogleCloudAiplatformV1ImageResponseFormat.AspectRatio? = nil,
+            delivery: Google.VertexAI.GoogleCloudAiplatformV1ImageResponseFormat.Delivery? = nil,
+            imageSize: Google.VertexAI.GoogleCloudAiplatformV1ImageResponseFormat.ImageSize? = nil,
+            mimeType: Google.VertexAI.GoogleCloudAiplatformV1ImageResponseFormat.MimeType? = nil
         ) {
-            self.blocked = blocked
-            self.category = category
-            self.overwrittenThreshold = overwrittenThreshold
-            self.probability = probability
-            self.probabilityScore = probabilityScore
-            self.severity = severity
-            self.severityScore = severityScore
+            self.aspectRatio = aspectRatio
+            self.delivery = delivery
+            self.imageSize = imageSize
+            self.mimeType = mimeType
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1SafetyRating.Category {
+extension Google.VertexAI.GoogleCloudAiplatformV1ImageResponseFormat.AspectRatio {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "HARM_CATEGORY_UNSPECIFIED": .harmCategoryUnspecified
-            case "HARM_CATEGORY_HATE_SPEECH": .harmCategoryHateSpeech
-            case "HARM_CATEGORY_DANGEROUS_CONTENT": .harmCategoryDangerousContent
-            case "HARM_CATEGORY_HARASSMENT": .harmCategoryHarassment
-            case "HARM_CATEGORY_SEXUALLY_EXPLICIT": .harmCategorySexuallyExplicit
-            case "HARM_CATEGORY_CIVIC_INTEGRITY": .harmCategoryCivicIntegrity
-            case "HARM_CATEGORY_IMAGE_HATE": .harmCategoryImageHate
-            case "HARM_CATEGORY_IMAGE_DANGEROUS_CONTENT": .harmCategoryImageDangerousContent
-            case "HARM_CATEGORY_IMAGE_HARASSMENT": .harmCategoryImageHarassment
-            case "HARM_CATEGORY_IMAGE_SEXUALLY_EXPLICIT": .harmCategoryImageSexuallyExplicit
-            case "HARM_CATEGORY_JAILBREAK": .harmCategoryJailbreak
+            case "ASPECT_RATIO_UNSPECIFIED": .aspectRatioUnspecified
+            case "ASPECT_RATIO_ONE_BY_ONE": .aspectRatioOneByOne
+            case "ASPECT_RATIO_TWO_BY_THREE": .aspectRatioTwoByThree
+            case "ASPECT_RATIO_THREE_BY_TWO": .aspectRatioThreeByTwo
+            case "ASPECT_RATIO_THREE_BY_FOUR": .aspectRatioThreeByFour
+            case "ASPECT_RATIO_FOUR_BY_THREE": .aspectRatioFourByThree
+            case "ASPECT_RATIO_FOUR_BY_FIVE": .aspectRatioFourByFive
+            case "ASPECT_RATIO_FIVE_BY_FOUR": .aspectRatioFiveByFour
+            case "ASPECT_RATIO_NINE_BY_SIXTEEN": .aspectRatioNineBySixteen
+            case "ASPECT_RATIO_SIXTEEN_BY_NINE": .aspectRatioSixteenByNine
+            case "ASPECT_RATIO_TWENTY_ONE_BY_NINE": .aspectRatioTwentyOneByNine
+            case "ASPECT_RATIO_ONE_BY_EIGHT": .aspectRatioOneByEight
+            case "ASPECT_RATIO_EIGHT_BY_ONE": .aspectRatioEightByOne
+            case "ASPECT_RATIO_ONE_BY_FOUR": .aspectRatioOneByFour
+            case "ASPECT_RATIO_FOUR_BY_ONE": .aspectRatioFourByOne
             default: .other(rawValue)
             }
     }
@@ -59,32 +54,33 @@ extension Google.VertexAI.GoogleCloudAiplatformV1SafetyRating.Category {
 
     public var description: String {
         switch self {
-        case .harmCategoryUnspecified: "HARM_CATEGORY_UNSPECIFIED"
-        case .harmCategoryHateSpeech: "HARM_CATEGORY_HATE_SPEECH"
-        case .harmCategoryDangerousContent: "HARM_CATEGORY_DANGEROUS_CONTENT"
-        case .harmCategoryHarassment: "HARM_CATEGORY_HARASSMENT"
-        case .harmCategorySexuallyExplicit: "HARM_CATEGORY_SEXUALLY_EXPLICIT"
-        case .harmCategoryCivicIntegrity: "HARM_CATEGORY_CIVIC_INTEGRITY"
-        case .harmCategoryImageHate: "HARM_CATEGORY_IMAGE_HATE"
-        case .harmCategoryImageDangerousContent: "HARM_CATEGORY_IMAGE_DANGEROUS_CONTENT"
-        case .harmCategoryImageHarassment: "HARM_CATEGORY_IMAGE_HARASSMENT"
-        case .harmCategoryImageSexuallyExplicit: "HARM_CATEGORY_IMAGE_SEXUALLY_EXPLICIT"
-        case .harmCategoryJailbreak: "HARM_CATEGORY_JAILBREAK"
+        case .aspectRatioUnspecified: "ASPECT_RATIO_UNSPECIFIED"
+        case .aspectRatioOneByOne: "ASPECT_RATIO_ONE_BY_ONE"
+        case .aspectRatioTwoByThree: "ASPECT_RATIO_TWO_BY_THREE"
+        case .aspectRatioThreeByTwo: "ASPECT_RATIO_THREE_BY_TWO"
+        case .aspectRatioThreeByFour: "ASPECT_RATIO_THREE_BY_FOUR"
+        case .aspectRatioFourByThree: "ASPECT_RATIO_FOUR_BY_THREE"
+        case .aspectRatioFourByFive: "ASPECT_RATIO_FOUR_BY_FIVE"
+        case .aspectRatioFiveByFour: "ASPECT_RATIO_FIVE_BY_FOUR"
+        case .aspectRatioNineBySixteen: "ASPECT_RATIO_NINE_BY_SIXTEEN"
+        case .aspectRatioSixteenByNine: "ASPECT_RATIO_SIXTEEN_BY_NINE"
+        case .aspectRatioTwentyOneByNine: "ASPECT_RATIO_TWENTY_ONE_BY_NINE"
+        case .aspectRatioOneByEight: "ASPECT_RATIO_ONE_BY_EIGHT"
+        case .aspectRatioEightByOne: "ASPECT_RATIO_EIGHT_BY_ONE"
+        case .aspectRatioOneByFour: "ASPECT_RATIO_ONE_BY_FOUR"
+        case .aspectRatioFourByOne: "ASPECT_RATIO_FOUR_BY_ONE"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1SafetyRating.OverwrittenThreshold {
+extension Google.VertexAI.GoogleCloudAiplatformV1ImageResponseFormat.Delivery {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "HARM_BLOCK_THRESHOLD_UNSPECIFIED": .harmBlockThresholdUnspecified
-            case "BLOCK_LOW_AND_ABOVE": .blockLowAndAbove
-            case "BLOCK_MEDIUM_AND_ABOVE": .blockMediumAndAbove
-            case "BLOCK_ONLY_HIGH": .blockOnlyHigh
-            case "BLOCK_NONE": .blockNone
-            case "OFF": .off
+            case "DELIVERY_UNSPECIFIED": .deliveryUnspecified
+            case "INLINE": .inline
+            case "URI": .uri
             default: .other(rawValue)
             }
     }
@@ -93,26 +89,23 @@ extension Google.VertexAI.GoogleCloudAiplatformV1SafetyRating.OverwrittenThresho
 
     public var description: String {
         switch self {
-        case .harmBlockThresholdUnspecified: "HARM_BLOCK_THRESHOLD_UNSPECIFIED"
-        case .blockLowAndAbove: "BLOCK_LOW_AND_ABOVE"
-        case .blockMediumAndAbove: "BLOCK_MEDIUM_AND_ABOVE"
-        case .blockOnlyHigh: "BLOCK_ONLY_HIGH"
-        case .blockNone: "BLOCK_NONE"
-        case .off: "OFF"
+        case .deliveryUnspecified: "DELIVERY_UNSPECIFIED"
+        case .inline: "INLINE"
+        case .uri: "URI"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1SafetyRating.Probability {
+extension Google.VertexAI.GoogleCloudAiplatformV1ImageResponseFormat.ImageSize {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "HARM_PROBABILITY_UNSPECIFIED": .harmProbabilityUnspecified
-            case "NEGLIGIBLE": .negligible
-            case "LOW": .low
-            case "MEDIUM": .medium
-            case "HIGH": .high
+            case "IMAGE_SIZE_UNSPECIFIED": .imageSizeUnspecified
+            case "IMAGE_SIZE_FIVE_TWELVE": .imageSizeFiveTwelve
+            case "IMAGE_SIZE_ONE_K": .imageSizeOneK
+            case "IMAGE_SIZE_TWO_K": .imageSizeTwoK
+            case "IMAGE_SIZE_FOUR_K": .imageSizeFourK
             default: .other(rawValue)
             }
     }
@@ -121,25 +114,23 @@ extension Google.VertexAI.GoogleCloudAiplatformV1SafetyRating.Probability {
 
     public var description: String {
         switch self {
-        case .harmProbabilityUnspecified: "HARM_PROBABILITY_UNSPECIFIED"
-        case .negligible: "NEGLIGIBLE"
-        case .low: "LOW"
-        case .medium: "MEDIUM"
-        case .high: "HIGH"
+        case .imageSizeUnspecified: "IMAGE_SIZE_UNSPECIFIED"
+        case .imageSizeFiveTwelve: "IMAGE_SIZE_FIVE_TWELVE"
+        case .imageSizeOneK: "IMAGE_SIZE_ONE_K"
+        case .imageSizeTwoK: "IMAGE_SIZE_TWO_K"
+        case .imageSizeFourK: "IMAGE_SIZE_FOUR_K"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1SafetyRating.Severity {
+extension Google.VertexAI.GoogleCloudAiplatformV1ImageResponseFormat.MimeType {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "HARM_SEVERITY_UNSPECIFIED": .harmSeverityUnspecified
-            case "HARM_SEVERITY_NEGLIGIBLE": .harmSeverityNegligible
-            case "HARM_SEVERITY_LOW": .harmSeverityLow
-            case "HARM_SEVERITY_MEDIUM": .harmSeverityMedium
-            case "HARM_SEVERITY_HIGH": .harmSeverityHigh
+            case "MIME_TYPE_UNSPECIFIED": .mimeTypeUnspecified
+            case "IMAGE_JPEG": .imageJpeg
+            case "IMAGE_PNG": .imagePng
             default: .other(rawValue)
             }
     }
@@ -148,63 +139,60 @@ extension Google.VertexAI.GoogleCloudAiplatformV1SafetyRating.Severity {
 
     public var description: String {
         switch self {
-        case .harmSeverityUnspecified: "HARM_SEVERITY_UNSPECIFIED"
-        case .harmSeverityNegligible: "HARM_SEVERITY_NEGLIGIBLE"
-        case .harmSeverityLow: "HARM_SEVERITY_LOW"
-        case .harmSeverityMedium: "HARM_SEVERITY_MEDIUM"
-        case .harmSeverityHigh: "HARM_SEVERITY_HIGH"
+        case .mimeTypeUnspecified: "MIME_TYPE_UNSPECIFIED"
+        case .imageJpeg: "IMAGE_JPEG"
+        case .imagePng: "IMAGE_PNG"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1SafetyRating {
-    public enum Category: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case harmCategoryUnspecified
-        case harmCategoryHateSpeech
-        case harmCategoryDangerousContent
-        case harmCategoryHarassment
-        case harmCategorySexuallyExplicit
-        case harmCategoryCivicIntegrity
-        case harmCategoryImageHate
-        case harmCategoryImageDangerousContent
-        case harmCategoryImageHarassment
-        case harmCategoryImageSexuallyExplicit
-        case harmCategoryJailbreak
+extension Google.VertexAI.GoogleCloudAiplatformV1ImageResponseFormat {
+    public enum AspectRatio: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case aspectRatioUnspecified
+        case aspectRatioOneByOne
+        case aspectRatioTwoByThree
+        case aspectRatioThreeByTwo
+        case aspectRatioThreeByFour
+        case aspectRatioFourByThree
+        case aspectRatioFourByFive
+        case aspectRatioFiveByFour
+        case aspectRatioNineBySixteen
+        case aspectRatioSixteenByNine
+        case aspectRatioTwentyOneByNine
+        case aspectRatioOneByEight
+        case aspectRatioEightByOne
+        case aspectRatioOneByFour
+        case aspectRatioFourByOne
         case other(String)
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1SafetyRating {
-    public enum OverwrittenThreshold: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case harmBlockThresholdUnspecified
-        case blockLowAndAbove
-        case blockMediumAndAbove
-        case blockOnlyHigh
-        case blockNone
-        case off
+extension Google.VertexAI.GoogleCloudAiplatformV1ImageResponseFormat {
+    public enum Delivery: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case deliveryUnspecified
+        case inline
+        case uri
         case other(String)
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1SafetyRating {
-    public enum Probability: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case harmProbabilityUnspecified
-        case negligible
-        case low
-        case medium
-        case high
+extension Google.VertexAI.GoogleCloudAiplatformV1ImageResponseFormat {
+    public enum ImageSize: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case imageSizeUnspecified
+        case imageSizeFiveTwelve
+        case imageSizeOneK
+        case imageSizeTwoK
+        case imageSizeFourK
         case other(String)
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1SafetyRating {
-    public enum Severity: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case harmSeverityUnspecified
-        case harmSeverityNegligible
-        case harmSeverityLow
-        case harmSeverityMedium
-        case harmSeverityHigh
+extension Google.VertexAI.GoogleCloudAiplatformV1ImageResponseFormat {
+    public enum MimeType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case mimeTypeUnspecified
+        case imageJpeg
+        case imagePng
         case other(String)
     }
 }

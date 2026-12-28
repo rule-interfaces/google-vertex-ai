@@ -1,47 +1,34 @@
-public import Coder
-public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_3
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.Project.Location.MemoryBank {
-    public struct Operation: Sendable {
+extension Google.VertexAI.Path.Project.Location.MemoryBank.Memory {
+    public struct Revision: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
         package let memoryBankId: String
-        package let operationId: String
+        package let memoryId: String
+        package let revisionId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.MemoryBank {
-    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.MemoryBank.Operation {
-        .init(contract: contract, projectId: projectId, locationId: locationId, memoryBankId: memoryBankId, operationId: operationId)
+extension Google.VertexAI.Path.Project.Location.MemoryBank.Memory {
+    public func revision(_ revisionId: String) -> Google.VertexAI.Path.Project.Location.MemoryBank.Memory.Revision {
+        .init(contract: contract, projectId: projectId, locationId: locationId, memoryBankId: memoryBankId, memoryId: memoryId, revisionId: revisionId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.MemoryBank.Operation {
-    public func cancel() async throws(Google.VertexAI.Failure) {
-        try await self.contract.projects.locations.memoryBanks.operations.cancel(projectId: self.projectId, locationId: self.locationId, memoryBankId: self.memoryBankId, operationId: self.operationId)
-    }
-
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.memoryBanks.operations.get(projectId: self.projectId, locationId: self.locationId, memoryBankId: self.memoryBankId, operationId: self.operationId)
-    }
-
-    public func delete() async throws(Google.VertexAI.Failure) {
-        try await self.contract.projects.locations.memoryBanks.operations.delete(projectId: self.projectId, locationId: self.locationId, memoryBankId: self.memoryBankId, operationId: self.operationId)
-    }
-
-    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.memoryBanks.operations.wait(
+extension Google.VertexAI.Path.Project.Location.MemoryBank.Memory.Revision {
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1MemoryRevision {
+        try await self.contract.projects.locations.memoryBanks.memories.revisions.get(
             projectId: self.projectId,
             locationId: self.locationId,
             memoryBankId: self.memoryBankId,
-            operationId: self.operationId,
-            GoogleVertexAIContracts3.Projects.Locations.MemoryBanks.Operations.Request.WaitQuery(timeout: timeout)
+            memoryId: self.memoryId,
+            revisionId: self.revisionId
         )
     }
 }
