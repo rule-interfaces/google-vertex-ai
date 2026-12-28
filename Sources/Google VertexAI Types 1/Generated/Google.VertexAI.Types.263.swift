@@ -4,26 +4,25 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1GoogleDriveSourceResourceId: Hashable, Sendable, JSON.Coded {
-        @Named("resourceId")
-        public var resourceId: String?
-        @Named("resourceType")
-        public var resourceType: Google.VertexAI.GoogleCloudAiplatformV1GoogleDriveSourceResourceId.ResourceType?
+    public struct GoogleCloudAiplatformV1TextResponseFormat: Hashable, Sendable, JSON.Coded {
+        @Named("mimeType")
+        public var mimeType: Google.VertexAI.GoogleCloudAiplatformV1TextResponseFormat.MimeType?
+        public var schema: JSON?
 
-        public init(resourceId: String? = nil, resourceType: Google.VertexAI.GoogleCloudAiplatformV1GoogleDriveSourceResourceId.ResourceType? = nil) {
-            self.resourceId = resourceId
-            self.resourceType = resourceType
+        public init(mimeType: Google.VertexAI.GoogleCloudAiplatformV1TextResponseFormat.MimeType? = nil, schema: JSON? = nil) {
+            self.mimeType = mimeType
+            self.schema = schema
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1GoogleDriveSourceResourceId.ResourceType {
+extension Google.VertexAI.GoogleCloudAiplatformV1TextResponseFormat.MimeType {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "RESOURCE_TYPE_UNSPECIFIED": .resourceTypeUnspecified
-            case "RESOURCE_TYPE_FILE": .resourceTypeFile
-            case "RESOURCE_TYPE_FOLDER": .resourceTypeFolder
+            case "MIME_TYPE_UNSPECIFIED": .mimeTypeUnspecified
+            case "APPLICATION_JSON": .applicationJson
+            case "TEXT_PLAIN": .textPlain
             default: .other(rawValue)
             }
     }
@@ -32,19 +31,19 @@ extension Google.VertexAI.GoogleCloudAiplatformV1GoogleDriveSourceResourceId.Res
 
     public var description: String {
         switch self {
-        case .resourceTypeUnspecified: "RESOURCE_TYPE_UNSPECIFIED"
-        case .resourceTypeFile: "RESOURCE_TYPE_FILE"
-        case .resourceTypeFolder: "RESOURCE_TYPE_FOLDER"
+        case .mimeTypeUnspecified: "MIME_TYPE_UNSPECIFIED"
+        case .applicationJson: "APPLICATION_JSON"
+        case .textPlain: "TEXT_PLAIN"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1GoogleDriveSourceResourceId {
-    public enum ResourceType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case resourceTypeUnspecified
-        case resourceTypeFile
-        case resourceTypeFolder
+extension Google.VertexAI.GoogleCloudAiplatformV1TextResponseFormat {
+    public enum MimeType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case mimeTypeUnspecified
+        case applicationJson
+        case textPlain
         case other(String)
     }
 }

@@ -1,12 +1,12 @@
 public import Google_VertexAI_Calls_1
 
-extension Google.VertexAI.Path.Dataset {
-    public struct DataItems: Sendable {
+extension Google.VertexAI.Path {
+    public struct DataLabelingJob: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let datasetId: String
+        package let dataLabelingJobId: String
     }
 }
 
-extension Google.VertexAI.Path.Dataset {
-    public var dataItems: Google.VertexAI.Path.Dataset.DataItems { .init(contract: contract, datasetId: datasetId) }
+extension Google.VertexAI.Path {
+    public func dataLabelingJob(_ dataLabelingJobId: String) -> Google.VertexAI.Path.DataLabelingJob { .init(contract: contract, dataLabelingJobId: dataLabelingJobId) }
 }

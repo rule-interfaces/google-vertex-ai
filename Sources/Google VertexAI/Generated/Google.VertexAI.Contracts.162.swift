@@ -1,29 +1,36 @@
+public import Coder
+public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_7
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_3
+public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.RagCorpus {
-    public struct Operations: Sendable {
+extension Google.VertexAI.Path.PipelineJob {
+    public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let ragCorporaId: String
+        package let pipelineJobId: String
+        package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.RagCorpus {
-    public var operations: Google.VertexAI.Path.RagCorpus.Operations { .init(contract: contract, ragCorporaId: ragCorporaId) }
+extension Google.VertexAI.Path.PipelineJob {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.PipelineJob.Operation { .init(contract: contract, pipelineJobId: pipelineJobId, operationId: operationId) }
 }
 
-extension Google.VertexAI.Path.RagCorpus.Operations {
-    public func list(
-        filter: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.ragCorpora.operations.list(
-            ragCorporaId: self.ragCorporaId,
-            GoogleVertexAIContracts7.RagCorpora.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
+extension Google.VertexAI.Path.PipelineJob.Operation {
+    public func cancel() async throws(Google.VertexAI.Failure) { try await self.contract.pipelineJobs.operations.cancel(pipelineJobId: self.pipelineJobId, operationId: self.operationId) }
+
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.pipelineJobs.operations.get(pipelineJobId: self.pipelineJobId, operationId: self.operationId)
+    }
+
+    public func delete() async throws(Google.VertexAI.Failure) { try await self.contract.pipelineJobs.operations.delete(pipelineJobId: self.pipelineJobId, operationId: self.operationId) }
+
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.pipelineJobs.operations.wait(
+            pipelineJobId: self.pipelineJobId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts7.PipelineJobs.Operations.Request.WaitQuery(timeout: timeout)
         )
     }
 }

@@ -1,59 +1,59 @@
-public import Coder
-public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
 public import Google_VertexAI_Contracts_3
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
-public import JSON
 
-extension Google.VertexAI.Path.Project.Location {
-    public struct Index: Sendable {
+extension Google.VertexAI.Path.Project.Location.Featurestore.EntityType {
+    public struct Feature: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let indexId: String
+        package let featurestoreId: String
+        package let entityTypeId: String
+        package let featureId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location {
-    public func index(_ indexId: String) -> Google.VertexAI.Path.Project.Location.Index { .init(contract: contract, projectId: projectId, locationId: locationId, indexId: indexId) }
+extension Google.VertexAI.Path.Project.Location.Featurestore.EntityType {
+    public func feature(_ featureId: String) -> Google.VertexAI.Path.Project.Location.Featurestore.EntityType.Feature {
+        .init(contract: contract, projectId: projectId, locationId: locationId, featurestoreId: featurestoreId, entityTypeId: entityTypeId, featureId: featureId)
+    }
 }
 
-extension Google.VertexAI.Path.Project.Location.Index {
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Index {
-        try await self.contract.projects.locations.indexes.get(projectId: self.projectId, locationId: self.locationId, indexId: self.indexId)
-    }
-
-    public func update(
-        _ query: GoogleVertexAIContracts3.Projects.Locations.Indexes.Request.UpdateQuery,
-        _ request: GoogleVertexAIContracts3.Projects.Locations.Indexes.Request.Update
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.indexes.update(projectId: self.projectId, locationId: self.locationId, indexId: self.indexId, query, request)
-    }
-
-    public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.indexes.delete(projectId: self.projectId, locationId: self.locationId, indexId: self.indexId)
-    }
-
-    public func removeDatapoints(datapointIds: [String]? = nil) async throws(Google.VertexAI.Failure) -> JSON {
-        try await self.contract.projects.locations.indexes.removeDatapoints(
+extension Google.VertexAI.Path.Project.Location.Featurestore.EntityType.Feature {
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Feature {
+        try await self.contract.projects.locations.featurestores.entityTypes.features.get(
             projectId: self.projectId,
             locationId: self.locationId,
-            indexId: self.indexId,
-            GoogleVertexAIContracts3.Projects.Locations.Indexes.Request.RemoveDatapoints(datapointIds: datapointIds)
+            featurestoreId: self.featurestoreId,
+            entityTypeId: self.entityTypeId,
+            featureId: self.featureId
         )
     }
 
-    public func upsertDatapoints(
-        datapoints: [Google.VertexAI.GoogleCloudAiplatformV1IndexDatapoint]? = nil,
-        updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil
-    ) async throws(Google.VertexAI.Failure) -> JSON {
-        try await self.contract.projects.locations.indexes.upsertDatapoints(
+    public func update(
+        _ query: GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Features.Request.UpdateQuery,
+        _ request: GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Features.Request.Update
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Feature {
+        try await self.contract.projects.locations.featurestores.entityTypes.features.update(
             projectId: self.projectId,
             locationId: self.locationId,
-            indexId: self.indexId,
-            GoogleVertexAIContracts3.Projects.Locations.Indexes.Request.UpsertDatapoints(datapoints: datapoints, updateMask: updateMask)
+            featurestoreId: self.featurestoreId,
+            entityTypeId: self.entityTypeId,
+            featureId: self.featureId,
+            query,
+            request
+        )
+    }
+
+    public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.featurestores.entityTypes.features.delete(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            featurestoreId: self.featurestoreId,
+            entityTypeId: self.entityTypeId,
+            featureId: self.featureId
         )
     }
 }

@@ -1,15 +1,13 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1SpeculativeDecodingSpecDraftModelSpeculation: Hashable, Sendable, JSON.Coded {
-        @Named("draftModel")
-        public var draftModel: String?
+    public struct GoogleCloudAiplatformV1CustomDetectorConfigFilterValue: Hashable, Sendable, JSON.Coded {
+        public var literal: String?
 
-        public init(draftModel: String? = nil) {
-            self.draftModel = draftModel
+        public init(literal: String? = nil) {
+            self.literal = literal
         }
     }
 }

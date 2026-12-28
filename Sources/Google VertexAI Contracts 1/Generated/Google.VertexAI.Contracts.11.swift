@@ -1,38 +1,34 @@
+public import Byte
 import Coder_Macros
+public import Form
+public import Form_Macros
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_3
 public import HTTP
 public import HTTP_Router
+import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
+public import HTTP_Router_Reply
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
 
-extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles {
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.V1 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Upload: Upload.Interface, Sendable {
+    public struct Decisions: Decisions.Interface, Sendable {
         public protocol Interface {
-            func callAsFunction(
+            func create(
                 projectId: String,
                 locationId: String,
-                ragCorporaId: String,
-                _ request: GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload.RequestValues.CallAsFunction
-            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1UploadRagFileResponse
-            func upload(
-                projectId: String,
-                locationId: String,
-                ragCorporaId: String,
+                publisherId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Decisions.Request.CreateQuery,
                 _ request: HTTP.Body.Media
-            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1UploadRagFileResponse
+            ) async throws(Google.VertexAI.Failure) -> [Byte]
         }
     }
 }
 
-extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload: HTTP.Interface {}
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Decisions: HTTP.Interface {}
 
-extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload.Run: HTTP.Operation {
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Decisions.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
@@ -40,44 +36,30 @@ extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload
         \.projectId
         "locations"
         \.locationId
-        "ragCorpora"
-        \.ragCorporaId
-        "ragFiles:upload"
-        HTTP.Body.json(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload.RequestValues.CallAsFunction.self)
-    }
-}
-
-extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload.Upload: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "upload/v1/projects"
-        \.projectId
-        "locations"
-        \.locationId
-        "ragCorpora"
-        \.ragCorporaId
-        "ragFiles:upload"
-        HTTP.Query.Pair("uploadType", "media")
+        "publishers"
+        \.publisherId
+        "v1/decisions"
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Decisions.Request.CreateQuery.self)
         HTTP.Body.Media.Coder()
     }
+
+    public static var reply: HTTP.Reply.Answer<HTTP.Reply.Octets, Google.VertexAI.Failure.Refusal> {
+        .init(HTTP.Reply.Octets(), or: Google.VertexAI.Failure.refusal)
+    }
 }
 
-extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload {
-    public enum RequestValues {}
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Decisions {
+    public enum Request {}
 }
 
-extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload.RequestValues {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        @Named("ragFile")
-        public var ragFile: Google.VertexAI.GoogleCloudAiplatformV1RagFile
-        @Named("uploadRagFileConfig")
-        public var uploadRagFileConfig: Google.VertexAI.GoogleCloudAiplatformV1UploadRagFileConfig
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Decisions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        @Named("deployedModelId")
+        public var deployedModelId: String?
 
-        public init(ragFile: Google.VertexAI.GoogleCloudAiplatformV1RagFile, uploadRagFileConfig: Google.VertexAI.GoogleCloudAiplatformV1UploadRagFileConfig) {
-            self.ragFile = ragFile
-            self.uploadRagFileConfig = uploadRagFileConfig
+        public init(deployedModelId: String? = nil) {
+            self.deployedModelId = deployedModelId
         }
     }
 }

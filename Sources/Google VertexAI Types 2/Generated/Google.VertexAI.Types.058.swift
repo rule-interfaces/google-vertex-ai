@@ -5,18 +5,25 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1FeatureOnlineStoreDedicatedServingEndpoint: Hashable, Sendable, JSON.Coded {
-        @Named("privateServiceConnectConfig")
-        public var privateServiceConnectConfig: Google.VertexAI.GoogleCloudAiplatformV1PrivateServiceConnectConfig?
-        @Named("publicEndpointDomainName")
-        public var publicEndpointDomainName: String?
-        @Named("serviceAttachment")
-        public var serviceAttachment: String?
+    public struct GoogleCloudAiplatformV1FeatureOnlineStoreBigtable: Hashable, Sendable, JSON.Coded {
+        @Named("autoScaling")
+        public var autoScaling: Google.VertexAI.GoogleCloudAiplatformV1FeatureOnlineStoreBigtableAutoScaling?
+        @Named("bigtableMetadata")
+        public var bigtableMetadata: Google.VertexAI.GoogleCloudAiplatformV1FeatureOnlineStoreBigtableBigtableMetadata?
+        @Named("enableDirectBigtableAccess")
+        public var enableDirectBigtableAccess: Bool?
+        public var zone: String?
 
-        public init(privateServiceConnectConfig: Google.VertexAI.GoogleCloudAiplatformV1PrivateServiceConnectConfig? = nil, publicEndpointDomainName: String? = nil, serviceAttachment: String? = nil) {
-            self.privateServiceConnectConfig = privateServiceConnectConfig
-            self.publicEndpointDomainName = publicEndpointDomainName
-            self.serviceAttachment = serviceAttachment
+        public init(
+            autoScaling: Google.VertexAI.GoogleCloudAiplatformV1FeatureOnlineStoreBigtableAutoScaling? = nil,
+            bigtableMetadata: Google.VertexAI.GoogleCloudAiplatformV1FeatureOnlineStoreBigtableBigtableMetadata? = nil,
+            enableDirectBigtableAccess: Bool? = nil,
+            zone: String? = nil
+        ) {
+            self.autoScaling = autoScaling
+            self.bigtableMetadata = bigtableMetadata
+            self.enableDirectBigtableAccess = enableDirectBigtableAccess
+            self.zone = zone
         }
     }
 }

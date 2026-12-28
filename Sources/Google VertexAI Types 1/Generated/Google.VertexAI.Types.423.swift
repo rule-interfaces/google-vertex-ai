@@ -1,15 +1,19 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1CodeMenderAgentConfigFileContent: Hashable, Sendable, JSON.Coded {
-        public var content: String?
-        public var path: String?
+    public struct GenaiVertexV1ReviewSnippet: Hashable, Sendable, JSON.Coded {
+        @Named("reviewId")
+        public var reviewId: String?
+        public var title: String?
+        public var url: String?
 
-        public init(content: String? = nil, path: String? = nil) {
-            self.content = content
-            self.path = path
+        public init(reviewId: String? = nil, title: String? = nil, url: String? = nil) {
+            self.reviewId = reviewId
+            self.title = title
+            self.url = url
         }
     }
 }

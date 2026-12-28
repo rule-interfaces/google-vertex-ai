@@ -5,20 +5,52 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ModelEvaluationSliceSliceSliceSpecSliceConfig: Hashable, Sendable, JSON.Coded {
-        @Named("allValues")
-        public var allValues: Bool?
-        public var range: Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluationSliceSliceSliceSpecRange?
-        public var value: Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluationSliceSliceSliceSpecValue?
+    public struct GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigExplanationConfigExplanationBaseline: Hashable, Sendable, JSON.Coded {
+        public var bigquery: Google.VertexAI.GoogleCloudAiplatformV1BigQueryDestination?
+        public var gcs: Google.VertexAI.GoogleCloudAiplatformV1GcsDestination?
+        @Named("predictionFormat")
+        public var predictionFormat: Google.VertexAI.GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigExplanationConfigExplanationBaseline.PredictionFormat?
 
         public init(
-            allValues: Bool? = nil,
-            range: Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluationSliceSliceSliceSpecRange? = nil,
-            value: Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluationSliceSliceSliceSpecValue? = nil
+            bigquery: Google.VertexAI.GoogleCloudAiplatformV1BigQueryDestination? = nil,
+            gcs: Google.VertexAI.GoogleCloudAiplatformV1GcsDestination? = nil,
+            predictionFormat: Google.VertexAI.GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigExplanationConfigExplanationBaseline.PredictionFormat? = nil
         ) {
-            self.allValues = allValues
-            self.range = range
-            self.value = value
+            self.bigquery = bigquery
+            self.gcs = gcs
+            self.predictionFormat = predictionFormat
         }
+    }
+}
+
+extension Google.VertexAI.GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigExplanationConfigExplanationBaseline.PredictionFormat {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "PREDICTION_FORMAT_UNSPECIFIED": .predictionFormatUnspecified
+            case "JSONL": .jsonl
+            case "BIGQUERY": .bigquery
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .predictionFormatUnspecified: "PREDICTION_FORMAT_UNSPECIFIED"
+        case .jsonl: "JSONL"
+        case .bigquery: "BIGQUERY"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Google.VertexAI.GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigExplanationConfigExplanationBaseline {
+    public enum PredictionFormat: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case predictionFormatUnspecified
+        case jsonl
+        case bigquery
+        case other(String)
     }
 }

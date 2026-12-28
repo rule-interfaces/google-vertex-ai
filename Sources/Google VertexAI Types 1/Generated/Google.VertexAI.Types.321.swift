@@ -3,13 +3,11 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ProbeGrpcAction: Hashable, Sendable, JSON.Coded {
-        public var port: Int32?
-        public var service: String?
+    public struct GoogleCloudAiplatformV1ProbeExecAction: Hashable, Sendable, JSON.Coded {
+        public var command: [String]?
 
-        public init(port: Int32? = nil, service: String? = nil) {
-            self.port = port
-            self.service = service
+        public init(command: [String]? = nil) {
+            self.command = command
         }
     }
 }

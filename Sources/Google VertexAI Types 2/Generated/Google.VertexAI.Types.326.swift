@@ -5,22 +5,33 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigTrainingPredictionSkewDetectionConfig: Hashable, Sendable, JSON.Coded {
-        @Named("attributionScoreSkewThresholds")
-        public var attributionScoreSkewThresholds: [String: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig]?
-        @Named("defaultSkewThreshold")
-        public var defaultSkewThreshold: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig?
-        @Named("skewThresholds")
-        public var skewThresholds: [String: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig]?
+    public struct GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigTrainingDataset: Hashable, Sendable, JSON.Coded {
+        @Named("bigquerySource")
+        public var bigquerySource: Google.VertexAI.GoogleCloudAiplatformV1BigQuerySource?
+        @Named("dataFormat")
+        public var dataFormat: String?
+        public var dataset: String?
+        @Named("gcsSource")
+        public var gcsSource: Google.VertexAI.GoogleCloudAiplatformV1GcsSource?
+        @Named("loggingSamplingStrategy")
+        public var loggingSamplingStrategy: Google.VertexAI.GoogleCloudAiplatformV1SamplingStrategy?
+        @Named("targetField")
+        public var targetField: String?
 
         public init(
-            attributionScoreSkewThresholds: [String: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig]? = nil,
-            defaultSkewThreshold: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig? = nil,
-            skewThresholds: [String: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig]? = nil
+            bigquerySource: Google.VertexAI.GoogleCloudAiplatformV1BigQuerySource? = nil,
+            dataFormat: String? = nil,
+            dataset: String? = nil,
+            gcsSource: Google.VertexAI.GoogleCloudAiplatformV1GcsSource? = nil,
+            loggingSamplingStrategy: Google.VertexAI.GoogleCloudAiplatformV1SamplingStrategy? = nil,
+            targetField: String? = nil
         ) {
-            self.attributionScoreSkewThresholds = attributionScoreSkewThresholds
-            self.defaultSkewThreshold = defaultSkewThreshold
-            self.skewThresholds = skewThresholds
+            self.bigquerySource = bigquerySource
+            self.dataFormat = dataFormat
+            self.dataset = dataset
+            self.gcsSource = gcsSource
+            self.loggingSamplingStrategy = loggingSamplingStrategy
+            self.targetField = targetField
         }
     }
 }

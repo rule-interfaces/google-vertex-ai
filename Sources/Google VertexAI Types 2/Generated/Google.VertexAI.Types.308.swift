@@ -5,22 +5,18 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1PythonPackageSpec: Hashable, Sendable, JSON.Coded {
+    public struct GoogleCloudAiplatformV1ContainerSpec: Hashable, Sendable, JSON.Coded {
         public var args: [String]?
+        public var command: [String]?
         public var env: [Google.VertexAI.GoogleCloudAiplatformV1EnvVar]?
-        @Named("executorImageUri")
-        public var executorImageUri: String?
-        @Named("packageUris")
-        public var packageUris: [String]?
-        @Named("pythonModule")
-        public var pythonModule: String?
+        @Named("imageUri")
+        public var imageUri: String?
 
-        public init(args: [String]? = nil, env: [Google.VertexAI.GoogleCloudAiplatformV1EnvVar]? = nil, executorImageUri: String? = nil, packageUris: [String]? = nil, pythonModule: String? = nil) {
+        public init(args: [String]? = nil, command: [String]? = nil, env: [Google.VertexAI.GoogleCloudAiplatformV1EnvVar]? = nil, imageUri: String? = nil) {
             self.args = args
+            self.command = command
             self.env = env
-            self.executorImageUri = executorImageUri
-            self.packageUris = packageUris
-            self.pythonModule = pythonModule
+            self.imageUri = imageUri
         }
     }
 }

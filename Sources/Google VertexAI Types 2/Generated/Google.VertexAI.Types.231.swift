@@ -1,77 +1,60 @@
+public import Coder
 import Coder_Macros
 public import Google_VertexAI_Types_1
+public import IETF_RFC_4648
 public import JSON
+import JSON_IETF_RFC_4648
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1StudySpecParameterSpec: Hashable, Sendable, JSON.Coded {
-        @Named("categoricalValueSpec")
-        public var categoricalValueSpec: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpecCategoricalValueSpec?
-        @Named("conditionalParameterSpecs")
-        public var conditionalParameterSpecs: [Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpecConditionalParameterSpec]?
-        @Named("discreteValueSpec")
-        public var discreteValueSpec: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpecDiscreteValueSpec?
-        @Named("doubleValueSpec")
-        public var doubleValueSpec: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpecDoubleValueSpec?
-        @Named("integerValueSpec")
-        public var integerValueSpec: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpecIntegerValueSpec?
-        @Named("parameterId")
-        public var parameterId: String?
-        @Named("scaleType")
-        public var scaleType: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpec.ScaleType?
+    public struct GoogleCloudAiplatformV1FeatureValue: Hashable, Sendable, JSON.Coded {
+        @Named("boolArrayValue")
+        public var boolArrayValue: Google.VertexAI.GoogleCloudAiplatformV1BoolArray?
+        @Named("boolValue")
+        public var boolValue: Bool?
+        @Named("bytesValue")
+        public var bytesValue: IETF.RFC.`4648`.Base64.Bytes?
+        @Named("doubleArrayValue")
+        public var doubleArrayValue: Google.VertexAI.GoogleCloudAiplatformV1DoubleArray?
+        @Named("doubleValue")
+        public var doubleValue: Double?
+        @Named("int64ArrayValue")
+        public var int64ArrayValue: Google.VertexAI.GoogleCloudAiplatformV1Int64Array?
+        @Named("int64Value")
+        public var int64Value: Coder::Coder.Text<Int64>?
+        public var metadata: Google.VertexAI.GoogleCloudAiplatformV1FeatureValueMetadata?
+        @Named("stringArrayValue")
+        public var stringArrayValue: Google.VertexAI.GoogleCloudAiplatformV1StringArray?
+        @Named("stringValue")
+        public var stringValue: String?
+        @Named("structValue")
+        public var structValue: Google.VertexAI.GoogleCloudAiplatformV1StructValue?
 
         public init(
-            categoricalValueSpec: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpecCategoricalValueSpec? = nil,
-            conditionalParameterSpecs: [Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpecConditionalParameterSpec]? = nil,
-            discreteValueSpec: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpecDiscreteValueSpec? = nil,
-            doubleValueSpec: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpecDoubleValueSpec? = nil,
-            integerValueSpec: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpecIntegerValueSpec? = nil,
-            parameterId: String? = nil,
-            scaleType: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpec.ScaleType? = nil
+            boolArrayValue: Google.VertexAI.GoogleCloudAiplatformV1BoolArray? = nil,
+            boolValue: Bool? = nil,
+            bytesValue: IETF.RFC.`4648`.Base64.Bytes? = nil,
+            doubleArrayValue: Google.VertexAI.GoogleCloudAiplatformV1DoubleArray? = nil,
+            doubleValue: Double? = nil,
+            int64ArrayValue: Google.VertexAI.GoogleCloudAiplatformV1Int64Array? = nil,
+            int64Value: Coder::Coder.Text<Int64>? = nil,
+            metadata: Google.VertexAI.GoogleCloudAiplatformV1FeatureValueMetadata? = nil,
+            stringArrayValue: Google.VertexAI.GoogleCloudAiplatformV1StringArray? = nil,
+            stringValue: String? = nil,
+            structValue: Google.VertexAI.GoogleCloudAiplatformV1StructValue? = nil
         ) {
-            self.categoricalValueSpec = categoricalValueSpec
-            self.conditionalParameterSpecs = conditionalParameterSpecs
-            self.discreteValueSpec = discreteValueSpec
-            self.doubleValueSpec = doubleValueSpec
-            self.integerValueSpec = integerValueSpec
-            self.parameterId = parameterId
-            self.scaleType = scaleType
+            self.boolArrayValue = boolArrayValue
+            self.boolValue = boolValue
+            self.bytesValue = bytesValue
+            self.doubleArrayValue = doubleArrayValue
+            self.doubleValue = doubleValue
+            self.int64ArrayValue = int64ArrayValue
+            self.int64Value = int64Value
+            self.metadata = metadata
+            self.stringArrayValue = stringArrayValue
+            self.stringValue = stringValue
+            self.structValue = structValue
         }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpec.ScaleType {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "SCALE_TYPE_UNSPECIFIED": .scaleTypeUnspecified
-            case "UNIT_LINEAR_SCALE": .unitLinearScale
-            case "UNIT_LOG_SCALE": .unitLogScale
-            case "UNIT_REVERSE_LOG_SCALE": .unitReverseLogScale
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .scaleTypeUnspecified: "SCALE_TYPE_UNSPECIFIED"
-        case .unitLinearScale: "UNIT_LINEAR_SCALE"
-        case .unitLogScale: "UNIT_LOG_SCALE"
-        case .unitReverseLogScale: "UNIT_REVERSE_LOG_SCALE"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpec {
-    public enum ScaleType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case scaleTypeUnspecified
-        case unitLinearScale
-        case unitLogScale
-        case unitReverseLogScale
-        case other(String)
     }
 }

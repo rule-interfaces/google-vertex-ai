@@ -4,18 +4,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1RagRetrievalConfigFilter: Hashable, Sendable, JSON.Coded {
-        @Named("metadataFilter")
-        public var metadataFilter: String?
-        @Named("vectorDistanceThreshold")
-        public var vectorDistanceThreshold: Double?
-        @Named("vectorSimilarityThreshold")
-        public var vectorSimilarityThreshold: Double?
+    public struct GoogleCloudAiplatformV1OutputInfo: Hashable, Sendable, JSON.Coded {
+        @Named("gcsOutputDirectory")
+        public var gcsOutputDirectory: String?
 
-        public init(metadataFilter: String? = nil, vectorDistanceThreshold: Double? = nil, vectorSimilarityThreshold: Double? = nil) {
-            self.metadataFilter = metadataFilter
-            self.vectorDistanceThreshold = vectorDistanceThreshold
-            self.vectorSimilarityThreshold = vectorSimilarityThreshold
+        public init(gcsOutputDirectory: String? = nil) {
+            self.gcsOutputDirectory = gcsOutputDirectory
         }
     }
 }

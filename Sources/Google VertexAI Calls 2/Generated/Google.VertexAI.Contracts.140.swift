@@ -1,43 +1,33 @@
 public import Google_VertexAI_Calls_1
-public import Google_VertexAI_Contracts_5
+import Google_VertexAI_Contracts_5
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_1
-public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.Project.Location {
-    public struct SpecialistPool: Sendable {
+extension Google.VertexAI.Path.Project.Location.Schedule {
+    public struct Operations: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let specialistPoolId: String
+        package let scheduleId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location {
-    public func specialistPool(_ specialistPoolId: String) -> Google.VertexAI.Path.Project.Location.SpecialistPool {
-        .init(contract: contract, projectId: projectId, locationId: locationId, specialistPoolId: specialistPoolId)
-    }
+extension Google.VertexAI.Path.Project.Location.Schedule {
+    public var operations: Google.VertexAI.Path.Project.Location.Schedule.Operations { .init(contract: contract, projectId: projectId, locationId: locationId, scheduleId: scheduleId) }
 }
 
-extension Google.VertexAI.Path.Project.Location.SpecialistPool {
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1SpecialistPool {
-        try await self.contract.projects.locations.specialistPools.get(projectId: self.projectId, locationId: self.locationId, specialistPoolId: self.specialistPoolId)
-    }
-
-    public func update(
-        _ query: GoogleVertexAIContracts5.Projects.Locations.SpecialistPools.Request.UpdateQuery,
-        _ request: GoogleVertexAIContracts5.Projects.Locations.SpecialistPools.Request.Update
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.specialistPools.update(projectId: self.projectId, locationId: self.locationId, specialistPoolId: self.specialistPoolId, query, request)
-    }
-
-    public func delete(force: Bool? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.specialistPools.delete(
+extension Google.VertexAI.Path.Project.Location.Schedule.Operations {
+    public func list(
+        filter: String? = nil,
+        pageSize: Int32? = nil,
+        pageToken: String? = nil,
+        returnPartialSuccess: Bool? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
+        try await self.contract.projects.locations.schedules.operations.list(
             projectId: self.projectId,
             locationId: self.locationId,
-            specialistPoolId: self.specialistPoolId,
-            GoogleVertexAIContracts5.Projects.Locations.SpecialistPools.Request.DeleteQuery(force: force)
+            scheduleId: self.scheduleId,
+            GoogleVertexAIContracts5.Projects.Locations.Schedules.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
         )
     }
 }

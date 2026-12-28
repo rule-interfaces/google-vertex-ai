@@ -5,12 +5,18 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1Trajectory: Hashable, Sendable, JSON.Coded {
-        @Named("toolCalls")
-        public var toolCalls: [Google.VertexAI.GoogleCloudAiplatformV1ToolCall]?
+    public struct GoogleCloudAiplatformV1RagRetrievalConfigRanking: Hashable, Sendable, JSON.Coded {
+        @Named("llmRanker")
+        public var llmRanker: Google.VertexAI.GoogleCloudAiplatformV1RagRetrievalConfigRankingLlmRanker?
+        @Named("rankService")
+        public var rankService: Google.VertexAI.GoogleCloudAiplatformV1RagRetrievalConfigRankingRankService?
 
-        public init(toolCalls: [Google.VertexAI.GoogleCloudAiplatformV1ToolCall]? = nil) {
-            self.toolCalls = toolCalls
+        public init(
+            llmRanker: Google.VertexAI.GoogleCloudAiplatformV1RagRetrievalConfigRankingLlmRanker? = nil,
+            rankService: Google.VertexAI.GoogleCloudAiplatformV1RagRetrievalConfigRankingRankService? = nil
+        ) {
+            self.llmRanker = llmRanker
+            self.rankService = rankService
         }
     }
 }

@@ -5,14 +5,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1GoogleMapsResultStepGoogleMapsResultItem: Hashable, Sendable, JSON.Coded {
-        public var places: [Google.VertexAI.GenaiVertexV1GoogleMapsResultStepGoogleMapsResultItemGoogleMapsResultPlaces]?
-        @Named("widgetContextToken")
-        public var widgetContextToken: String?
+    public struct GoogleCloudAiplatformV1FeatureNoiseSigma: Hashable, Sendable, JSON.Coded {
+        @Named("noiseSigma")
+        public var noiseSigma: [Google.VertexAI.GoogleCloudAiplatformV1FeatureNoiseSigmaNoiseSigmaForFeature]?
 
-        public init(places: [Google.VertexAI.GenaiVertexV1GoogleMapsResultStepGoogleMapsResultItemGoogleMapsResultPlaces]? = nil, widgetContextToken: String? = nil) {
-            self.places = places
-            self.widgetContextToken = widgetContextToken
+        public init(noiseSigma: [Google.VertexAI.GoogleCloudAiplatformV1FeatureNoiseSigmaNoiseSigmaForFeature]? = nil) {
+            self.noiseSigma = noiseSigma
         }
     }
 }

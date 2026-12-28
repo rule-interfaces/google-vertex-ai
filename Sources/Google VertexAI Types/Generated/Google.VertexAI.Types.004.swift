@@ -1,5 +1,6 @@
 import Coder_Macros
 public import Google_VertexAI_Types_1
+public import Google_VertexAI_Types_2
 public import JSON
 public import JSON_Macros
 

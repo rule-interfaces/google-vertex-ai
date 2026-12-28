@@ -35,7 +35,7 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
-        .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Either", "Form", "Interface", "JSON", "Stream"]),
+        .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Either", "Form", "Interface", "JSON", "Multipart", "Stream"]),
         .package(
             url: "https://github.com/rule-codes/http-client",
             branch: "main",
@@ -85,36 +85,24 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Google VertexAI Types 3",
-            dependencies: [
-                .target(name: "Google VertexAI Types 1"),
-                .target(name: "Google VertexAI Types 2"),
-                .product(name: "Coder", package: "coder"),
-                .product(name: "Coder Macros", package: "coder"),
-                .product(name: "Google Protocol Buffers", package: "google-protocol-buffers"),
-                .product(name: "Google Protocol Buffers JSON", package: "google-protocol-buffers"),
-                .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
-                .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
-                .product(name: "JSON", package: "json"),
-                .product(name: "JSON IETF RFC 3339", package: "json"),
-                .product(name: "JSON IETF RFC 4648", package: "json"),
-                .product(name: "JSON Macros", package: "json"),
-            ]
-        ),
-        .target(
             name: "Google VertexAI Types",
             dependencies: [
                 .target(name: "Google VertexAI Types 1"),
                 .target(name: "Google VertexAI Types 2"),
-                .target(name: "Google VertexAI Types 3"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
+                .product(name: "Google Protocol Buffers", package: "google-protocol-buffers"),
+                .product(name: "Google Protocol Buffers JSON", package: "google-protocol-buffers"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
+                .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
+                .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "JSON", package: "json"),
+                .product(name: "JSON IETF RFC 3339", package: "json"),
+                .product(name: "JSON IETF RFC 4648", package: "json"),
                 .product(name: "JSON Macros", package: "json"),
             ]
         ),
@@ -123,7 +111,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Google VertexAI Types 1"),
                 .target(name: "Google VertexAI Types 2"),
-                .target(name: "Google VertexAI Types 3"),
                 .target(name: "Google VertexAI Types"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
@@ -139,6 +126,7 @@ let package = Package(
                 .product(name: "HTTP Router Form", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
                 .product(name: "HTTP Router JSON", package: "http-router"),
+                .product(name: "HTTP Router Multipart", package: "http-router"),
                 .product(name: "HTTP Router Reply", package: "http-router"),
                 .product(name: "HTTP Router Stream", package: "http-router"),
                 .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
@@ -156,7 +144,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Google VertexAI Types 1"),
                 .target(name: "Google VertexAI Types 2"),
-                .target(name: "Google VertexAI Types 3"),
                 .target(name: "Google VertexAI Types"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
@@ -190,7 +177,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Google VertexAI Types 1"),
                 .target(name: "Google VertexAI Types 2"),
-                .target(name: "Google VertexAI Types 3"),
                 .target(name: "Google VertexAI Types"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
@@ -220,7 +206,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Google VertexAI Types 1"),
                 .target(name: "Google VertexAI Types 2"),
-                .target(name: "Google VertexAI Types 3"),
                 .target(name: "Google VertexAI Types"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
@@ -248,7 +233,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Google VertexAI Types 1"),
                 .target(name: "Google VertexAI Types 2"),
-                .target(name: "Google VertexAI Types 3"),
                 .target(name: "Google VertexAI Types"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
@@ -278,7 +262,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Google VertexAI Types 1"),
                 .target(name: "Google VertexAI Types 2"),
-                .target(name: "Google VertexAI Types 3"),
                 .target(name: "Google VertexAI Types"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
@@ -312,7 +295,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Google VertexAI Types 1"),
                 .target(name: "Google VertexAI Types 2"),
-                .target(name: "Google VertexAI Types 3"),
                 .target(name: "Google VertexAI Types"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
@@ -342,7 +324,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Google VertexAI Types 1"),
                 .target(name: "Google VertexAI Types 2"),
-                .target(name: "Google VertexAI Types 3"),
                 .target(name: "Google VertexAI Types"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
@@ -372,7 +353,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Google VertexAI Types 1"),
                 .target(name: "Google VertexAI Types 2"),
-                .target(name: "Google VertexAI Types 3"),
                 .target(name: "Google VertexAI Types"),
                 .target(name: "Google VertexAI Contracts 1"),
                 .target(name: "Google VertexAI Contracts 2"),
@@ -403,7 +383,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Google VertexAI Types 1"),
                 .target(name: "Google VertexAI Types 2"),
-                .target(name: "Google VertexAI Types 3"),
                 .target(name: "Google VertexAI Types"),
                 .target(name: "Google VertexAI Contracts 1"),
                 .target(name: "Google VertexAI Contracts 2"),
@@ -420,6 +399,7 @@ let package = Package(
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
+                .product(name: "HTTP Router Multipart", package: "http-router"),
                 .product(name: "HTTP Router Reply", package: "http-router"),
                 .product(name: "HTTP Router Stream", package: "http-router"),
                 .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
@@ -433,7 +413,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Google VertexAI Types 1"),
                 .target(name: "Google VertexAI Types 2"),
-                .target(name: "Google VertexAI Types 3"),
                 .target(name: "Google VertexAI Types"),
                 .target(name: "Google VertexAI Contracts 2"),
                 .target(name: "Google VertexAI Contracts 3"),
@@ -453,7 +432,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Google VertexAI Types 1"),
                 .target(name: "Google VertexAI Types 2"),
-                .target(name: "Google VertexAI Types 3"),
                 .target(name: "Google VertexAI Types"),
                 .target(name: "Google VertexAI Contracts 1"),
                 .target(name: "Google VertexAI Contracts 2"),

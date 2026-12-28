@@ -5,15 +5,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1EvaluationResults: Hashable, Sendable, JSON.Coded {
+    public struct GoogleCloudAiplatformV1EvaluationRunDataSource: Hashable, Sendable, JSON.Coded {
+        @Named("bigqueryRequestSet")
+        public var bigqueryRequestSet: Google.VertexAI.GoogleCloudAiplatformV1BigQueryRequestSet?
         @Named("evaluationSet")
         public var evaluationSet: String?
-        @Named("summaryMetrics")
-        public var summaryMetrics: Google.VertexAI.GoogleCloudAiplatformV1SummaryMetrics?
 
-        public init(evaluationSet: String? = nil, summaryMetrics: Google.VertexAI.GoogleCloudAiplatformV1SummaryMetrics? = nil) {
+        public init(bigqueryRequestSet: Google.VertexAI.GoogleCloudAiplatformV1BigQueryRequestSet? = nil, evaluationSet: String? = nil) {
+            self.bigqueryRequestSet = bigqueryRequestSet
             self.evaluationSet = evaluationSet
-            self.summaryMetrics = summaryMetrics
         }
     }
 }

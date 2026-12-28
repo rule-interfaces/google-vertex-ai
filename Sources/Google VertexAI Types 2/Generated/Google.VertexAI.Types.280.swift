@@ -5,12 +5,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1TrajectoryAnyOrderMatchResults: Hashable, Sendable, JSON.Coded {
-        @Named("trajectoryAnyOrderMatchMetricValues")
-        public var trajectoryAnyOrderMatchMetricValues: [Google.VertexAI.GoogleCloudAiplatformV1TrajectoryAnyOrderMatchMetricValue]?
+    public struct GoogleCloudAiplatformV1ToolParameterKeyMatchResults: Hashable, Sendable, JSON.Coded {
+        @Named("toolParameterKeyMatchMetricValues")
+        public var toolParameterKeyMatchMetricValues: [Google.VertexAI.GoogleCloudAiplatformV1ToolParameterKeyMatchMetricValue]?
 
-        public init(trajectoryAnyOrderMatchMetricValues: [Google.VertexAI.GoogleCloudAiplatformV1TrajectoryAnyOrderMatchMetricValue]? = nil) {
-            self.trajectoryAnyOrderMatchMetricValues = trajectoryAnyOrderMatchMetricValues
+        public init(toolParameterKeyMatchMetricValues: [Google.VertexAI.GoogleCloudAiplatformV1ToolParameterKeyMatchMetricValue]? = nil) {
+            self.toolParameterKeyMatchMetricValues = toolParameterKeyMatchMetricValues
         }
     }
 }

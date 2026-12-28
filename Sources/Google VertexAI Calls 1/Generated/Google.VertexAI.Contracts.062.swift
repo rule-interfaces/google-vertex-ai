@@ -5,7 +5,6 @@ import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 public import IETF_RFC_3339
 
 extension Google.VertexAI.Path.Project.Location {
@@ -57,7 +56,7 @@ extension Google.VertexAI.Path.Project.Location.HyperparameterTuningJobs {
         try await self.contract.projects.locations.hyperparameterTuningJobs.create(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts3.Projects.Locations.HyperparameterTuningJobs.Request.Create(
+            Self.createRequest(
                 createTime: createTime,
                 displayName: displayName,
                 encryptionSpec: encryptionSpec,
@@ -77,6 +76,49 @@ extension Google.VertexAI.Path.Project.Location.HyperparameterTuningJobs {
                 trials: trials,
                 updateTime: updateTime
             )
+        )
+    }
+
+    @inline(never)
+    private static func createRequest(
+        createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        displayName: String? = nil,
+        encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec? = nil,
+        endTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        error: Google.VertexAI.GoogleRpcStatus? = nil,
+        labels: [String: String]? = nil,
+        maxFailedTrialCount: Int32? = nil,
+        maxTrialCount: Int32? = nil,
+        name: String? = nil,
+        parallelTrialCount: Int32? = nil,
+        satisfiesPzi: Bool? = nil,
+        satisfiesPzs: Bool? = nil,
+        startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        state: GoogleVertexAIContracts3.Projects.Locations.HyperparameterTuningJobs.Request.Create.State? = nil,
+        studySpec: Google.VertexAI.GoogleCloudAiplatformV1StudySpec? = nil,
+        trialJobSpec: Google.VertexAI.GoogleCloudAiplatformV1CustomJobSpec? = nil,
+        trials: [Google.VertexAI.GoogleCloudAiplatformV1Trial]? = nil,
+        updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+    ) -> GoogleVertexAIContracts3.Projects.Locations.HyperparameterTuningJobs.Request.Create {
+        GoogleVertexAIContracts3.Projects.Locations.HyperparameterTuningJobs.Request.Create(
+            createTime: createTime,
+            displayName: displayName,
+            encryptionSpec: encryptionSpec,
+            endTime: endTime,
+            error: error,
+            labels: labels,
+            maxFailedTrialCount: maxFailedTrialCount,
+            maxTrialCount: maxTrialCount,
+            name: name,
+            parallelTrialCount: parallelTrialCount,
+            satisfiesPzi: satisfiesPzi,
+            satisfiesPzs: satisfiesPzs,
+            startTime: startTime,
+            state: state,
+            studySpec: studySpec,
+            trialJobSpec: trialJobSpec,
+            trials: trials,
+            updateTime: updateTime
         )
     }
 }

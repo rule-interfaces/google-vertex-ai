@@ -4,16 +4,43 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1RagEmbeddingModelConfigVertexPredictionEndpoint: Hashable, Sendable, JSON.Coded {
-        public var endpoint: String?
-        public var model: String?
-        @Named("modelVersionId")
-        public var modelVersionId: String?
+    public struct GoogleCloudAiplatformV1DynamicRetrievalConfig: Hashable, Sendable, JSON.Coded {
+        @Named("dynamicThreshold")
+        public var dynamicThreshold: Double?
+        public var mode: Google.VertexAI.GoogleCloudAiplatformV1DynamicRetrievalConfig.Mode?
 
-        public init(endpoint: String? = nil, model: String? = nil, modelVersionId: String? = nil) {
-            self.endpoint = endpoint
-            self.model = model
-            self.modelVersionId = modelVersionId
+        public init(dynamicThreshold: Double? = nil, mode: Google.VertexAI.GoogleCloudAiplatformV1DynamicRetrievalConfig.Mode? = nil) {
+            self.dynamicThreshold = dynamicThreshold
+            self.mode = mode
         }
+    }
+}
+
+extension Google.VertexAI.GoogleCloudAiplatformV1DynamicRetrievalConfig.Mode {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "MODE_UNSPECIFIED": .modeUnspecified
+            case "MODE_DYNAMIC": .modeDynamic
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .modeUnspecified: "MODE_UNSPECIFIED"
+        case .modeDynamic: "MODE_DYNAMIC"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Google.VertexAI.GoogleCloudAiplatformV1DynamicRetrievalConfig {
+    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case modeUnspecified
+        case modeDynamic
+        case other(String)
     }
 }

@@ -6,57 +6,42 @@ import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.Project.Location.NotebookExecutionJob {
+extension Google.VertexAI.Path.Project.Location.Model {
     public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let notebookExecutionJobId: String
+        package let modelId: String
         package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.NotebookExecutionJob {
-    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.NotebookExecutionJob.Operation {
-        .init(contract: contract, projectId: projectId, locationId: locationId, notebookExecutionJobId: notebookExecutionJobId, operationId: operationId)
+extension Google.VertexAI.Path.Project.Location.Model {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.Model.Operation {
+        .init(contract: contract, projectId: projectId, locationId: locationId, modelId: modelId, operationId: operationId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.NotebookExecutionJob.Operation {
+extension Google.VertexAI.Path.Project.Location.Model.Operation {
     public func cancel() async throws(Google.VertexAI.Failure) {
-        try await self.contract.projects.locations.notebookExecutionJobs.operations.cancel(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            notebookExecutionJobId: self.notebookExecutionJobId,
-            operationId: self.operationId
-        )
+        try await self.contract.projects.locations.models.operations.cancel(projectId: self.projectId, locationId: self.locationId, modelId: self.modelId, operationId: self.operationId)
     }
 
     public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.notebookExecutionJobs.operations.get(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            notebookExecutionJobId: self.notebookExecutionJobId,
-            operationId: self.operationId
-        )
+        try await self.contract.projects.locations.models.operations.get(projectId: self.projectId, locationId: self.locationId, modelId: self.modelId, operationId: self.operationId)
     }
 
     public func delete() async throws(Google.VertexAI.Failure) {
-        try await self.contract.projects.locations.notebookExecutionJobs.operations.delete(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            notebookExecutionJobId: self.notebookExecutionJobId,
-            operationId: self.operationId
-        )
+        try await self.contract.projects.locations.models.operations.delete(projectId: self.projectId, locationId: self.locationId, modelId: self.modelId, operationId: self.operationId)
     }
 
     public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.notebookExecutionJobs.operations.wait(
+        try await self.contract.projects.locations.models.operations.wait(
             projectId: self.projectId,
             locationId: self.locationId,
-            notebookExecutionJobId: self.notebookExecutionJobId,
+            modelId: self.modelId,
             operationId: self.operationId,
-            GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Operations.Request.WaitQuery(timeout: timeout)
+            GoogleVertexAIContracts4.Projects.Locations.Models.Operations.Request.WaitQuery(timeout: timeout)
         )
     }
 }

@@ -5,21 +5,18 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1MigratableResourceDataLabelingDataset: Hashable, Sendable, JSON.Coded {
-        @Named("dataLabelingAnnotatedDatasets")
-        public var dataLabelingAnnotatedDatasets: [Google.VertexAI.GoogleCloudAiplatformV1MigratableResourceDataLabelingDatasetDataLabelingAnnotatedDataset]?
-        public var dataset: String?
-        @Named("datasetDisplayName")
-        public var datasetDisplayName: String?
+    public struct GenaiVertexV1McpServer: Hashable, Sendable, JSON.Coded {
+        @Named("allowedTools")
+        public var allowedTools: [Google.VertexAI.GenaiVertexV1AllowedTools]?
+        public var headers: [String: String]?
+        public var name: String?
+        public var url: String?
 
-        public init(
-            dataLabelingAnnotatedDatasets: [Google.VertexAI.GoogleCloudAiplatformV1MigratableResourceDataLabelingDatasetDataLabelingAnnotatedDataset]? = nil,
-            dataset: String? = nil,
-            datasetDisplayName: String? = nil
-        ) {
-            self.dataLabelingAnnotatedDatasets = dataLabelingAnnotatedDatasets
-            self.dataset = dataset
-            self.datasetDisplayName = datasetDisplayName
+        public init(allowedTools: [Google.VertexAI.GenaiVertexV1AllowedTools]? = nil, headers: [String: String]? = nil, name: String? = nil, url: String? = nil) {
+            self.allowedTools = allowedTools
+            self.headers = headers
+            self.name = name
+            self.url = url
         }
     }
 }

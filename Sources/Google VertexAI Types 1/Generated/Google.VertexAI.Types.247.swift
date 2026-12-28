@@ -1,22 +1,21 @@
+public import Coder
 import Coder_Macros
-public import IETF_RFC_4648
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
-import JSON_IETF_RFC_4648
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1Blob: Hashable, Sendable, JSON.Coded {
-        public var data: IETF.RFC.`4648`.Base64.Bytes?
-        @Named("displayName")
-        public var displayName: String?
-        @Named("mimeType")
-        public var mimeType: String?
+    public struct GoogleCloudAiplatformV1AudioMetadata: Hashable, Sendable, JSON.Coded {
+        @Named("endOffset")
+        public var endOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
+        @Named("startOffset")
+        public var startOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
 
-        public init(data: IETF.RFC.`4648`.Base64.Bytes? = nil, displayName: String? = nil, mimeType: String? = nil) {
-            self.data = data
-            self.displayName = displayName
-            self.mimeType = mimeType
+        public init(endOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, startOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) {
+            self.endOffset = endOffset
+            self.startOffset = startOffset
         }
     }
 }

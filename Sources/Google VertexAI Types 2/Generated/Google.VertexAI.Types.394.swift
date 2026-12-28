@@ -5,12 +5,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1FeatureNoiseSigma: Hashable, Sendable, JSON.Coded {
-        @Named("noiseSigma")
-        public var noiseSigma: [Google.VertexAI.GoogleCloudAiplatformV1FeatureNoiseSigmaNoiseSigmaForFeature]?
+    public struct GoogleCloudAiplatformV1ToolCall: Hashable, Sendable, JSON.Coded {
+        @Named("toolInput")
+        public var toolInput: String?
+        @Named("toolName")
+        public var toolName: String?
 
-        public init(noiseSigma: [Google.VertexAI.GoogleCloudAiplatformV1FeatureNoiseSigmaNoiseSigmaForFeature]? = nil) {
-            self.noiseSigma = noiseSigma
+        public init(toolInput: String? = nil, toolName: String? = nil) {
+            self.toolInput = toolInput
+            self.toolName = toolName
         }
     }
 }

@@ -5,14 +5,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1EvaluationInstanceInteractionsDataSource: Hashable, Sendable, JSON.Coded {
-        @Named("geminiAgentConfig")
-        public var geminiAgentConfig: Google.VertexAI.GoogleCloudAiplatformV1GeminiAgentConfig?
-        public var interaction: String?
+    public struct GoogleCloudAiplatformV1VertexRagStoreRagResource: Hashable, Sendable, JSON.Coded {
+        @Named("ragCorpus")
+        public var ragCorpus: String?
+        @Named("ragFileIds")
+        public var ragFileIds: [String]?
 
-        public init(geminiAgentConfig: Google.VertexAI.GoogleCloudAiplatformV1GeminiAgentConfig? = nil, interaction: String? = nil) {
-            self.geminiAgentConfig = geminiAgentConfig
-            self.interaction = interaction
+        public init(ragCorpus: String? = nil, ragFileIds: [String]? = nil) {
+            self.ragCorpus = ragCorpus
+            self.ragFileIds = ragFileIds
         }
     }
 }

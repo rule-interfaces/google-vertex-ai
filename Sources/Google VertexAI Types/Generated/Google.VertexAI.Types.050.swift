@@ -19,7 +19,7 @@ extension Google.VertexAI {
         @Named("gcsUri")
         public var gcsUri: String?
         public var labels: [String: String]?
-        public var metric: Google.VertexAI.GoogleCloudAiplatformV1Metric?
+        public var metric: Google.VertexAI.Indirect<Google.VertexAI.GoogleCloudAiplatformV1Metric>?
         public var name: String?
         @Named("updateTime")
         public var updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
@@ -31,7 +31,7 @@ extension Google.VertexAI {
             encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec? = nil,
             gcsUri: String? = nil,
             labels: [String: String]? = nil,
-            metric: Google.VertexAI.GoogleCloudAiplatformV1Metric? = nil,
+            metric: Google.VertexAI.Indirect<Google.VertexAI.GoogleCloudAiplatformV1Metric>? = nil,
             name: String? = nil,
             updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
         ) {

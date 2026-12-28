@@ -1,36 +1,12 @@
-public import Coder
-public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
-import Google_VertexAI_Contracts_7
-public import Google_VertexAI_Types
-public import Google_VertexAI_Types_2
 
 extension Google.VertexAI.Path.MemoryBank {
-    public struct Operation: Sendable {
+    public struct Memories: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let memoryBankId: String
-        package let operationId: String
     }
 }
 
 extension Google.VertexAI.Path.MemoryBank {
-    public func operation(_ operationId: String) -> Google.VertexAI.Path.MemoryBank.Operation { .init(contract: contract, memoryBankId: memoryBankId, operationId: operationId) }
-}
-
-extension Google.VertexAI.Path.MemoryBank.Operation {
-    public func cancel() async throws(Google.VertexAI.Failure) { try await self.contract.memoryBanks.operations.cancel(memoryBankId: self.memoryBankId, operationId: self.operationId) }
-
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.memoryBanks.operations.get(memoryBankId: self.memoryBankId, operationId: self.operationId)
-    }
-
-    public func delete() async throws(Google.VertexAI.Failure) { try await self.contract.memoryBanks.operations.delete(memoryBankId: self.memoryBankId, operationId: self.operationId) }
-
-    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.memoryBanks.operations.wait(
-            memoryBankId: self.memoryBankId,
-            operationId: self.operationId,
-            GoogleVertexAIContracts7.MemoryBanks.Operations.Request.WaitQuery(timeout: timeout)
-        )
-    }
+    public var memories: Google.VertexAI.Path.MemoryBank.Memories { .init(contract: contract, memoryBankId: memoryBankId) }
 }

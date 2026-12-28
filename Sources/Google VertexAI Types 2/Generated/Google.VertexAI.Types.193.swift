@@ -5,68 +5,48 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1GenerateContentResponseUsageMetadata: Hashable, Sendable, JSON.Coded {
-        @Named("cacheTokensDetails")
-        public var cacheTokensDetails: [Google.VertexAI.GoogleCloudAiplatformV1ModalityTokenCount]?
-        @Named("cachedContentTokenCount")
-        public var cachedContentTokenCount: Int32?
-        @Named("candidatesTokenCount")
-        public var candidatesTokenCount: Int32?
-        @Named("candidatesTokensDetails")
-        public var candidatesTokensDetails: [Google.VertexAI.GoogleCloudAiplatformV1ModalityTokenCount]?
-        @Named("promptTokenCount")
-        public var promptTokenCount: Int32?
-        @Named("promptTokensDetails")
-        public var promptTokensDetails: [Google.VertexAI.GoogleCloudAiplatformV1ModalityTokenCount]?
-        @Named("thoughtsTokenCount")
-        public var thoughtsTokenCount: Int32?
-        @Named("toolUsePromptTokenCount")
-        public var toolUsePromptTokenCount: Int32?
-        @Named("toolUsePromptTokensDetails")
-        public var toolUsePromptTokensDetails: [Google.VertexAI.GoogleCloudAiplatformV1ModalityTokenCount]?
-        @Named("totalTokenCount")
-        public var totalTokenCount: Int32?
-        @Named("trafficType")
-        public var trafficType: Google.VertexAI.GoogleCloudAiplatformV1GenerateContentResponseUsageMetadata.TrafficType?
+    public struct GoogleCloudAiplatformV1FunctionDeclaration: Hashable, Sendable, JSON.Coded {
+        public var behavior: Google.VertexAI.GoogleCloudAiplatformV1FunctionDeclaration.Behavior?
+        public var description: String?
+        @Named("interimResponse")
+        public var interimResponse: Google.VertexAI.GoogleCloudAiplatformV1FunctionDeclaration.InterimResponse?
+        public var name: String?
+        public var parameters: Google.VertexAI.GoogleCloudAiplatformV1Schema?
+        @Named("parametersJsonSchema")
+        public var parametersJsonSchema: JSON?
+        public var response: Google.VertexAI.GoogleCloudAiplatformV1Schema?
+        @Named("responseJsonSchema")
+        public var responseJsonSchema: JSON?
 
         public init(
-            cacheTokensDetails: [Google.VertexAI.GoogleCloudAiplatformV1ModalityTokenCount]? = nil,
-            cachedContentTokenCount: Int32? = nil,
-            candidatesTokenCount: Int32? = nil,
-            candidatesTokensDetails: [Google.VertexAI.GoogleCloudAiplatformV1ModalityTokenCount]? = nil,
-            promptTokenCount: Int32? = nil,
-            promptTokensDetails: [Google.VertexAI.GoogleCloudAiplatformV1ModalityTokenCount]? = nil,
-            thoughtsTokenCount: Int32? = nil,
-            toolUsePromptTokenCount: Int32? = nil,
-            toolUsePromptTokensDetails: [Google.VertexAI.GoogleCloudAiplatformV1ModalityTokenCount]? = nil,
-            totalTokenCount: Int32? = nil,
-            trafficType: Google.VertexAI.GoogleCloudAiplatformV1GenerateContentResponseUsageMetadata.TrafficType? = nil
+            behavior: Google.VertexAI.GoogleCloudAiplatformV1FunctionDeclaration.Behavior? = nil,
+            description: String? = nil,
+            interimResponse: Google.VertexAI.GoogleCloudAiplatformV1FunctionDeclaration.InterimResponse? = nil,
+            name: String? = nil,
+            parameters: Google.VertexAI.GoogleCloudAiplatformV1Schema? = nil,
+            parametersJsonSchema: JSON? = nil,
+            response: Google.VertexAI.GoogleCloudAiplatformV1Schema? = nil,
+            responseJsonSchema: JSON? = nil
         ) {
-            self.cacheTokensDetails = cacheTokensDetails
-            self.cachedContentTokenCount = cachedContentTokenCount
-            self.candidatesTokenCount = candidatesTokenCount
-            self.candidatesTokensDetails = candidatesTokensDetails
-            self.promptTokenCount = promptTokenCount
-            self.promptTokensDetails = promptTokensDetails
-            self.thoughtsTokenCount = thoughtsTokenCount
-            self.toolUsePromptTokenCount = toolUsePromptTokenCount
-            self.toolUsePromptTokensDetails = toolUsePromptTokensDetails
-            self.totalTokenCount = totalTokenCount
-            self.trafficType = trafficType
+            self.behavior = behavior
+            self.description = description
+            self.interimResponse = interimResponse
+            self.name = name
+            self.parameters = parameters
+            self.parametersJsonSchema = parametersJsonSchema
+            self.response = response
+            self.responseJsonSchema = responseJsonSchema
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1GenerateContentResponseUsageMetadata.TrafficType {
+extension Google.VertexAI.GoogleCloudAiplatformV1FunctionDeclaration.Behavior {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "TRAFFIC_TYPE_UNSPECIFIED": .trafficTypeUnspecified
-            case "ON_DEMAND": .onDemand
-            case "ON_DEMAND_PRIORITY": .onDemandPriority
-            case "ON_DEMAND_FLEX": .onDemandFlex
-            case "ON_DEMAND_OFFPEAK": .onDemandOffpeak
-            case "PROVISIONED_THROUGHPUT": .provisionedThroughput
+            case "UNSPECIFIED": .unspecified
+            case "BLOCKING": .blocking
+            case "NON_BLOCKING": .nonBlocking
             default: .other(rawValue)
             }
     }
@@ -75,25 +55,54 @@ extension Google.VertexAI.GoogleCloudAiplatformV1GenerateContentResponseUsageMet
 
     public var description: String {
         switch self {
-        case .trafficTypeUnspecified: "TRAFFIC_TYPE_UNSPECIFIED"
-        case .onDemand: "ON_DEMAND"
-        case .onDemandPriority: "ON_DEMAND_PRIORITY"
-        case .onDemandFlex: "ON_DEMAND_FLEX"
-        case .onDemandOffpeak: "ON_DEMAND_OFFPEAK"
-        case .provisionedThroughput: "PROVISIONED_THROUGHPUT"
+        case .unspecified: "UNSPECIFIED"
+        case .blocking: "BLOCKING"
+        case .nonBlocking: "NON_BLOCKING"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1GenerateContentResponseUsageMetadata {
-    public enum TrafficType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case trafficTypeUnspecified
-        case onDemand
-        case onDemandPriority
-        case onDemandFlex
-        case onDemandOffpeak
-        case provisionedThroughput
+extension Google.VertexAI.GoogleCloudAiplatformV1FunctionDeclaration.InterimResponse {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "INTERIM_RESPONSE_UNSPECIFIED": .interimResponseUnspecified
+            case "AUTO": .auto
+            case "ENABLED": .enabled
+            case "DISABLED": .disabled
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .interimResponseUnspecified: "INTERIM_RESPONSE_UNSPECIFIED"
+        case .auto: "AUTO"
+        case .enabled: "ENABLED"
+        case .disabled: "DISABLED"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Google.VertexAI.GoogleCloudAiplatformV1FunctionDeclaration {
+    public enum Behavior: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case unspecified
+        case blocking
+        case nonBlocking
+        case other(String)
+    }
+}
+
+extension Google.VertexAI.GoogleCloudAiplatformV1FunctionDeclaration {
+    public enum InterimResponse: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case interimResponseUnspecified
+        case auto
+        case enabled
+        case disabled
         case other(String)
     }
 }

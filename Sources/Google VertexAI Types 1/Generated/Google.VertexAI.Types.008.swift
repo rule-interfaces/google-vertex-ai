@@ -4,49 +4,24 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1CorpusStatus: Hashable, Sendable, JSON.Coded {
-        @Named("errorStatus")
-        public var errorStatus: String?
-        public var state: Google.VertexAI.GoogleCloudAiplatformV1CorpusStatus.State?
+    public struct GoogleCloudAiplatformV1PredictResponse: Hashable, Sendable, JSON.Coded {
+        @Named("deployedModelId")
+        public var deployedModelId: String?
+        public var metadata: JSON?
+        public var model: String?
+        @Named("modelDisplayName")
+        public var modelDisplayName: String?
+        @Named("modelVersionId")
+        public var modelVersionId: String?
+        public var predictions: [JSON]?
 
-        public init(errorStatus: String? = nil, state: Google.VertexAI.GoogleCloudAiplatformV1CorpusStatus.State? = nil) {
-            self.errorStatus = errorStatus
-            self.state = state
+        public init(deployedModelId: String? = nil, metadata: JSON? = nil, model: String? = nil, modelDisplayName: String? = nil, modelVersionId: String? = nil, predictions: [JSON]? = nil) {
+            self.deployedModelId = deployedModelId
+            self.metadata = metadata
+            self.model = model
+            self.modelDisplayName = modelDisplayName
+            self.modelVersionId = modelVersionId
+            self.predictions = predictions
         }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1CorpusStatus.State {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "UNKNOWN": .unknown
-            case "INITIALIZED": .initialized
-            case "ACTIVE": .active
-            case "ERROR": .error
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .unknown: "UNKNOWN"
-        case .initialized: "INITIALIZED"
-        case .active: "ACTIVE"
-        case .error: "ERROR"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1CorpusStatus {
-    public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case unknown
-        case initialized
-        case active
-        case error
-        case other(String)
     }
 }

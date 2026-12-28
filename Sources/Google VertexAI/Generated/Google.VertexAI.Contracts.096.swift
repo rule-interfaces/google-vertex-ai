@@ -5,38 +5,57 @@ import Google_VertexAI_Contracts_7
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.HyperparameterTuningJob {
+extension Google.VertexAI.Path.Featurestore.EntityType.Feature {
     public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let hyperparameterTuningJobId: String
+        package let featurestoreId: String
+        package let entityTypeId: String
+        package let featureId: String
         package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.HyperparameterTuningJob {
-    public func operation(_ operationId: String) -> Google.VertexAI.Path.HyperparameterTuningJob.Operation {
-        .init(contract: contract, hyperparameterTuningJobId: hyperparameterTuningJobId, operationId: operationId)
+extension Google.VertexAI.Path.Featurestore.EntityType.Feature {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Featurestore.EntityType.Feature.Operation {
+        .init(contract: contract, featurestoreId: featurestoreId, entityTypeId: entityTypeId, featureId: featureId, operationId: operationId)
     }
 }
 
-extension Google.VertexAI.Path.HyperparameterTuningJob.Operation {
+extension Google.VertexAI.Path.Featurestore.EntityType.Feature.Operation {
     public func cancel() async throws(Google.VertexAI.Failure) {
-        try await self.contract.hyperparameterTuningJobs.operations.cancel(hyperparameterTuningJobId: self.hyperparameterTuningJobId, operationId: self.operationId)
+        try await self.contract.featurestores.entityTypes.features.operations.cancel(
+            featurestoreId: self.featurestoreId,
+            entityTypeId: self.entityTypeId,
+            featureId: self.featureId,
+            operationId: self.operationId
+        )
     }
 
     public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.hyperparameterTuningJobs.operations.get(hyperparameterTuningJobId: self.hyperparameterTuningJobId, operationId: self.operationId)
+        try await self.contract.featurestores.entityTypes.features.operations.get(
+            featurestoreId: self.featurestoreId,
+            entityTypeId: self.entityTypeId,
+            featureId: self.featureId,
+            operationId: self.operationId
+        )
     }
 
     public func delete() async throws(Google.VertexAI.Failure) {
-        try await self.contract.hyperparameterTuningJobs.operations.delete(hyperparameterTuningJobId: self.hyperparameterTuningJobId, operationId: self.operationId)
+        try await self.contract.featurestores.entityTypes.features.operations.delete(
+            featurestoreId: self.featurestoreId,
+            entityTypeId: self.entityTypeId,
+            featureId: self.featureId,
+            operationId: self.operationId
+        )
     }
 
     public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.hyperparameterTuningJobs.operations.wait(
-            hyperparameterTuningJobId: self.hyperparameterTuningJobId,
+        try await self.contract.featurestores.entityTypes.features.operations.wait(
+            featurestoreId: self.featurestoreId,
+            entityTypeId: self.entityTypeId,
+            featureId: self.featureId,
             operationId: self.operationId,
-            GoogleVertexAIContracts7.HyperparameterTuningJobs.Operations.Request.WaitQuery(timeout: timeout)
+            GoogleVertexAIContracts7.Featurestores.EntityTypes.Features.Operations.Request.WaitQuery(timeout: timeout)
         )
     }
 }

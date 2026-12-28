@@ -1,14 +1,22 @@
+import Coder_Macros
 public import Google_VertexAI_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1PipelineTaskDetailArtifactList: Hashable, Sendable, JSON.Coded {
-        public var artifacts: [Google.VertexAI.GoogleCloudAiplatformV1Artifact]?
+    public struct GoogleCloudAiplatformV1PipelineTaskExecutorDetail: Hashable, Sendable, JSON.Coded {
+        @Named("containerDetail")
+        public var containerDetail: Google.VertexAI.GoogleCloudAiplatformV1PipelineTaskExecutorDetailContainerDetail?
+        @Named("customJobDetail")
+        public var customJobDetail: Google.VertexAI.GoogleCloudAiplatformV1PipelineTaskExecutorDetailCustomJobDetail?
 
-        public init(artifacts: [Google.VertexAI.GoogleCloudAiplatformV1Artifact]? = nil) {
-            self.artifacts = artifacts
+        public init(
+            containerDetail: Google.VertexAI.GoogleCloudAiplatformV1PipelineTaskExecutorDetailContainerDetail? = nil,
+            customJobDetail: Google.VertexAI.GoogleCloudAiplatformV1PipelineTaskExecutorDetailCustomJobDetail? = nil
+        ) {
+            self.containerDetail = containerDetail
+            self.customJobDetail = customJobDetail
         }
     }
 }

@@ -5,15 +5,22 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1SandboxEnvironmentSpec: Hashable, Sendable, JSON.Coded {
-        @Named("codeExecutionEnvironment")
-        public var codeExecutionEnvironment: Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentSpecCodeExecutionEnvironment?
-        @Named("shellEnvironment")
-        public var shellEnvironment: JSON?
+    public struct GoogleCloudAiplatformV1SandboxEnvironmentTemplateEgressControlConfig: Hashable, Sendable, JSON.Coded {
+        @Named("dnsPeeringConfigs")
+        public var dnsPeeringConfigs: [Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentTemplateEgressControlConfigDnsPeeringConfig]?
+        @Named("internetAccess")
+        public var internetAccess: Bool?
+        @Named("networkAttachment")
+        public var networkAttachment: String?
 
-        public init(codeExecutionEnvironment: Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentSpecCodeExecutionEnvironment? = nil, shellEnvironment: JSON? = nil) {
-            self.codeExecutionEnvironment = codeExecutionEnvironment
-            self.shellEnvironment = shellEnvironment
+        public init(
+            dnsPeeringConfigs: [Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentTemplateEgressControlConfigDnsPeeringConfig]? = nil,
+            internetAccess: Bool? = nil,
+            networkAttachment: String? = nil
+        ) {
+            self.dnsPeeringConfigs = dnsPeeringConfigs
+            self.internetAccess = internetAccess
+            self.networkAttachment = networkAttachment
         }
     }
 }

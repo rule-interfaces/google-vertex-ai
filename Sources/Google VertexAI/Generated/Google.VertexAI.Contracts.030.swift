@@ -1,34 +1,57 @@
+public import Coder
+public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_6
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_3
+public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.Project.Location.TuningJob {
-    public struct Operations: Sendable {
+extension Google.VertexAI.Path.Project.Location.Tensorboard {
+    public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let tuningJobId: String
+        package let tensorboardId: String
+        package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.TuningJob {
-    public var operations: Google.VertexAI.Path.Project.Location.TuningJob.Operations { .init(contract: contract, projectId: projectId, locationId: locationId, tuningJobId: tuningJobId) }
+extension Google.VertexAI.Path.Project.Location.Tensorboard {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.Tensorboard.Operation {
+        .init(contract: contract, projectId: projectId, locationId: locationId, tensorboardId: tensorboardId, operationId: operationId)
+    }
 }
 
-extension Google.VertexAI.Path.Project.Location.TuningJob.Operations {
-    public func list(
-        filter: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.projects.locations.tuningJobs.operations.list(
+extension Google.VertexAI.Path.Project.Location.Tensorboard.Operation {
+    public func cancel() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.tensorboards.operations.cancel(
             projectId: self.projectId,
             locationId: self.locationId,
-            tuningJobId: self.tuningJobId,
-            GoogleVertexAIContracts6.Projects.Locations.TuningJobs.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
+            tensorboardId: self.tensorboardId,
+            operationId: self.operationId
+        )
+    }
+
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.tensorboards.operations.get(projectId: self.projectId, locationId: self.locationId, tensorboardId: self.tensorboardId, operationId: self.operationId)
+    }
+
+    public func delete() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.tensorboards.operations.delete(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            tensorboardId: self.tensorboardId,
+            operationId: self.operationId
+        )
+    }
+
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.tensorboards.operations.wait(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            tensorboardId: self.tensorboardId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Operations.Request.WaitQuery(timeout: timeout)
         )
     }
 }

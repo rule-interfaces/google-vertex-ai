@@ -6,7 +6,6 @@ import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 public import HTTP
 public import HTTP_Router
 public import HTTP_Router_Stream
@@ -52,14 +51,26 @@ extension Google.VertexAI.Path.Project.Location.Endpoint {
             projectId: self.projectId,
             locationId: self.locationId,
             endpointId: self.endpointId,
-            GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.CountTokens(
-                contents: contents,
-                generationConfig: generationConfig,
-                instances: instances,
-                model: model,
-                systemInstruction: systemInstruction,
-                tools: tools
-            )
+            Self.countTokensRequest(contents: contents, generationConfig: generationConfig, instances: instances, model: model, systemInstruction: systemInstruction, tools: tools)
+        )
+    }
+
+    @inline(never)
+    private static func countTokensRequest(
+        contents: [Google.VertexAI.GoogleCloudAiplatformV1Content]? = nil,
+        generationConfig: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfig? = nil,
+        instances: [JSON]? = nil,
+        model: String? = nil,
+        systemInstruction: Google.VertexAI.GoogleCloudAiplatformV1Content? = nil,
+        tools: [Google.VertexAI.GoogleCloudAiplatformV1Tool]? = nil
+    ) -> GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.CountTokens {
+        GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.CountTokens(
+            contents: contents,
+            generationConfig: generationConfig,
+            instances: instances,
+            model: model,
+            systemInstruction: systemInstruction,
+            tools: tools
         )
     }
 
@@ -86,8 +97,16 @@ extension Google.VertexAI.Path.Project.Location.Endpoint {
             projectId: self.projectId,
             locationId: self.locationId,
             endpointId: self.endpointId,
-            GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.DeployModel(deployedModel: deployedModel, trafficSplit: trafficSplit)
+            Self.deployModelRequest(deployedModel: deployedModel, trafficSplit: trafficSplit)
         )
+    }
+
+    @inline(never)
+    private static func deployModelRequest(
+        deployedModel: Google.VertexAI.GoogleCloudAiplatformV1DeployedModel,
+        trafficSplit: [String: Int32]? = nil
+    ) -> GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.DeployModel {
+        GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.DeployModel(deployedModel: deployedModel, trafficSplit: trafficSplit)
     }
 
     public func directPredict(
@@ -159,7 +178,7 @@ extension Google.VertexAI.Path.Project.Location.Endpoint {
             projectId: self.projectId,
             locationId: self.locationId,
             endpointId: self.endpointId,
-            GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.GenerateContent(
+            Self.generateContentRequest(
                 contents: contents,
                 cachedContent: cachedContent,
                 continuationToken: continuationToken,
@@ -175,6 +194,35 @@ extension Google.VertexAI.Path.Project.Location.Endpoint {
         )
     }
 
+    @inline(never)
+    private static func generateContentRequest(
+        contents: [Google.VertexAI.GoogleCloudAiplatformV1Content],
+        cachedContent: String? = nil,
+        continuationToken: IETF.RFC.`4648`.Base64.Bytes? = nil,
+        generationConfig: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfig? = nil,
+        labels: [String: String]? = nil,
+        modelArmorConfig: Google.VertexAI.GoogleCloudAiplatformV1ModelArmorConfig? = nil,
+        outputConfig: Google.VertexAI.GoogleCloudAiplatformV1GenerateContentRequestOutputConfig? = nil,
+        safetySettings: [Google.VertexAI.GoogleCloudAiplatformV1SafetySetting]? = nil,
+        systemInstruction: Google.VertexAI.GoogleCloudAiplatformV1Content? = nil,
+        toolConfig: Google.VertexAI.GoogleCloudAiplatformV1ToolConfig? = nil,
+        tools: [Google.VertexAI.GoogleCloudAiplatformV1Tool]? = nil
+    ) -> GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.GenerateContent {
+        GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.GenerateContent(
+            contents: contents,
+            cachedContent: cachedContent,
+            continuationToken: continuationToken,
+            generationConfig: generationConfig,
+            labels: labels,
+            modelArmorConfig: modelArmorConfig,
+            outputConfig: outputConfig,
+            safetySettings: safetySettings,
+            systemInstruction: systemInstruction,
+            toolConfig: toolConfig,
+            tools: tools
+        )
+    }
+
     public func mutateDeployedModel(
         deployedModel: Google.VertexAI.GoogleCloudAiplatformV1DeployedModel,
         updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>
@@ -183,8 +231,16 @@ extension Google.VertexAI.Path.Project.Location.Endpoint {
             projectId: self.projectId,
             locationId: self.locationId,
             endpointId: self.endpointId,
-            GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.MutateDeployedModel(deployedModel: deployedModel, updateMask: updateMask)
+            Self.mutateDeployedModelRequest(deployedModel: deployedModel, updateMask: updateMask)
         )
+    }
+
+    @inline(never)
+    private static func mutateDeployedModelRequest(
+        deployedModel: Google.VertexAI.GoogleCloudAiplatformV1DeployedModel,
+        updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>
+    ) -> GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.MutateDeployedModel {
+        GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.MutateDeployedModel(deployedModel: deployedModel, updateMask: updateMask)
     }
 
     public func predict(instances: [JSON], labels: [String: String]? = nil, parameters: JSON? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1PredictResponse {
@@ -238,7 +294,7 @@ extension Google.VertexAI.Path.Project.Location.Endpoint {
             projectId: self.projectId,
             locationId: self.locationId,
             endpointId: self.endpointId,
-            GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.StreamGenerateContent(
+            Self.streamGenerateContentRequest(
                 contents: contents,
                 cachedContent: cachedContent,
                 continuationToken: continuationToken,
@@ -251,6 +307,35 @@ extension Google.VertexAI.Path.Project.Location.Endpoint {
                 toolConfig: toolConfig,
                 tools: tools
             )
+        )
+    }
+
+    @inline(never)
+    private static func streamGenerateContentRequest(
+        contents: [Google.VertexAI.GoogleCloudAiplatformV1Content],
+        cachedContent: String? = nil,
+        continuationToken: IETF.RFC.`4648`.Base64.Bytes? = nil,
+        generationConfig: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfig? = nil,
+        labels: [String: String]? = nil,
+        modelArmorConfig: Google.VertexAI.GoogleCloudAiplatformV1ModelArmorConfig? = nil,
+        outputConfig: Google.VertexAI.GoogleCloudAiplatformV1GenerateContentRequestOutputConfig? = nil,
+        safetySettings: [Google.VertexAI.GoogleCloudAiplatformV1SafetySetting]? = nil,
+        systemInstruction: Google.VertexAI.GoogleCloudAiplatformV1Content? = nil,
+        toolConfig: Google.VertexAI.GoogleCloudAiplatformV1ToolConfig? = nil,
+        tools: [Google.VertexAI.GoogleCloudAiplatformV1Tool]? = nil
+    ) -> GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.StreamGenerateContent {
+        GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.StreamGenerateContent(
+            contents: contents,
+            cachedContent: cachedContent,
+            continuationToken: continuationToken,
+            generationConfig: generationConfig,
+            labels: labels,
+            modelArmorConfig: modelArmorConfig,
+            outputConfig: outputConfig,
+            safetySettings: safetySettings,
+            systemInstruction: systemInstruction,
+            toolConfig: toolConfig,
+            tools: tools
         )
     }
 

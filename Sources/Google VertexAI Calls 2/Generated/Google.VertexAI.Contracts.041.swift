@@ -2,34 +2,25 @@ public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_3
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_2
+public import JSON
 
 extension Google.VertexAI.Path.Project.Location {
-    public struct MetadataStore: Sendable {
+    public struct Interaction: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let metadataStoreId: String
+        package let interactionId: String
     }
 }
 
 extension Google.VertexAI.Path.Project.Location {
-    public func metadataStore(_ metadataStoreId: String) -> Google.VertexAI.Path.Project.Location.MetadataStore {
-        .init(contract: contract, projectId: projectId, locationId: locationId, metadataStoreId: metadataStoreId)
+    public func interaction(_ interactionId: String) -> Google.VertexAI.Path.Project.Location.Interaction {
+        .init(contract: contract, projectId: projectId, locationId: locationId, interactionId: interactionId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.MetadataStore {
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1MetadataStore {
-        try await self.contract.projects.locations.metadataStores.get(projectId: self.projectId, locationId: self.locationId, metadataStoreId: self.metadataStoreId)
-    }
-
-    public func delete(force: Bool? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.metadataStores.delete(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            metadataStoreId: self.metadataStoreId,
-            GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Request.DeleteQuery(force: force)
-        )
+extension Google.VertexAI.Path.Project.Location.Interaction {
+    public func delete() async throws(Google.VertexAI.Failure) -> JSON {
+        try await self.contract.projects.locations.interactions.delete(projectId: self.projectId, locationId: self.locationId, interactionId: self.interactionId)
     }
 }

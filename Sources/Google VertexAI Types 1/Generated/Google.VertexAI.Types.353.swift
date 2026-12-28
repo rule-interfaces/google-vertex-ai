@@ -4,17 +4,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1LogprobsResultCandidate: Hashable, Sendable, JSON.Coded {
-        @Named("logProbability")
-        public var logProbability: Double?
-        public var token: String?
-        @Named("tokenId")
-        public var tokenId: Int32?
+    public struct GoogleCloudAiplatformV1PrebuiltVoiceConfig: Hashable, Sendable, JSON.Coded {
+        @Named("voiceName")
+        public var voiceName: String?
 
-        public init(logProbability: Double? = nil, token: String? = nil, tokenId: Int32? = nil) {
-            self.logProbability = logProbability
-            self.token = token
-            self.tokenId = tokenId
+        public init(voiceName: String? = nil) {
+            self.voiceName = voiceName
         }
     }
 }

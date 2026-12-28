@@ -1,35 +1,62 @@
-public import Byte
+public import Coder
+public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_3
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
+public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.Project.Location {
-    public struct InteractionsHttpStep: Sendable {
+extension Google.VertexAI.Path.Project.Location.Featurestore {
+    public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let interactionsHttpId: String
+        package let featurestoreId: String
+        package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location {
-    public func interactionsHttp(_ interactionsHttpId: String) -> Google.VertexAI.Path.Project.Location.InteractionsHttpStep {
-        .init(contract: contract, projectId: projectId, locationId: locationId, interactionsHttpId: interactionsHttpId)
+extension Google.VertexAI.Path.Project.Location.Featurestore {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.Featurestore.Operation {
+        .init(contract: contract, projectId: projectId, locationId: locationId, featurestoreId: featurestoreId, operationId: operationId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.InteractionsHttpStep {
-    public func cancel() async throws(Google.VertexAI.Failure) -> [Byte] {
-        try await self.contract.projects.locations.interactionsHttp.cancel(projectId: self.projectId, locationId: self.locationId, interactionsHttpId: self.interactionsHttpId)
-    }
-
-    public func get(lastEventId: String? = nil, stream: Bool? = nil) async throws(Google.VertexAI.Failure) -> [Byte] {
-        try await self.contract.projects.locations.interactionsHttp.get(
+extension Google.VertexAI.Path.Project.Location.Featurestore.Operation {
+    public func cancel() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.featurestores.operations.cancel(
             projectId: self.projectId,
             locationId: self.locationId,
-            interactionsHttpId: self.interactionsHttpId,
-            GoogleVertexAIContracts3.Projects.Locations.InteractionsHttp.Request.GetQuery(lastEventId: lastEventId, stream: stream)
+            featurestoreId: self.featurestoreId,
+            operationId: self.operationId
+        )
+    }
+
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.featurestores.operations.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            featurestoreId: self.featurestoreId,
+            operationId: self.operationId
+        )
+    }
+
+    public func delete() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.featurestores.operations.delete(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            featurestoreId: self.featurestoreId,
+            operationId: self.operationId
+        )
+    }
+
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.featurestores.operations.wait(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            featurestoreId: self.featurestoreId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts3.Projects.Locations.Featurestores.Operations.Request.WaitQuery(timeout: timeout)
         )
     }
 }

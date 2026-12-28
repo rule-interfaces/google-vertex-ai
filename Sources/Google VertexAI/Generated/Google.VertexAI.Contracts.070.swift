@@ -1,12 +1,12 @@
 public import Google_VertexAI_Calls_1
 
-extension Google.VertexAI.Path.FeatureGroup {
-    public struct Features: Sendable {
+extension Google.VertexAI.Path.Endpoint {
+    public struct Chat: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let featureGroupId: String
+        package let endpointId: String
     }
 }
 
-extension Google.VertexAI.Path.FeatureGroup {
-    public var features: Google.VertexAI.Path.FeatureGroup.Features { .init(contract: contract, featureGroupId: featureGroupId) }
+extension Google.VertexAI.Path.Endpoint {
+    public var chat: Google.VertexAI.Path.Endpoint.Chat { .init(contract: contract, endpointId: endpointId) }
 }

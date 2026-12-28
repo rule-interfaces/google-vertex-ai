@@ -1,102 +1,62 @@
 public import Coder
+public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
-public import Google_VertexAI_Contracts_5
+import Google_VertexAI_Contracts_5
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
-public import IETF_RFC_3339
-public import JSON
 
 extension Google.VertexAI.Path.Project.Location.ReasoningEngine {
-    public struct Session: Sendable {
+    public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
         package let reasoningEngineId: String
-        package let sessionId: String
+        package let operationId: String
     }
 }
 
 extension Google.VertexAI.Path.Project.Location.ReasoningEngine {
-    public func session(_ sessionId: String) -> Google.VertexAI.Path.Project.Location.ReasoningEngine.Session {
-        .init(contract: contract, projectId: projectId, locationId: locationId, reasoningEngineId: reasoningEngineId, sessionId: sessionId)
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.ReasoningEngine.Operation {
+        .init(contract: contract, projectId: projectId, locationId: locationId, reasoningEngineId: reasoningEngineId, operationId: operationId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.ReasoningEngine.Session {
-    public func appendEvent(
-        actions: Google.VertexAI.GoogleCloudAiplatformV1EventActions? = nil,
-        author: String? = nil,
-        content: Google.VertexAI.GoogleCloudAiplatformV1Content? = nil,
-        errorCode: String? = nil,
-        errorMessage: String? = nil,
-        eventMetadata: Google.VertexAI.GoogleCloudAiplatformV1EventMetadata? = nil,
-        invocationId: String? = nil,
-        name: String? = nil,
-        rawEvent: [String: JSON]? = nil,
-        timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
-    ) async throws(Google.VertexAI.Failure) -> JSON {
-        try await self.contract.projects.locations.reasoningEngines.sessions.appendEvent(
+extension Google.VertexAI.Path.Project.Location.ReasoningEngine.Operation {
+    public func cancel() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.reasoningEngines.operations.cancel(
             projectId: self.projectId,
             locationId: self.locationId,
             reasoningEngineId: self.reasoningEngineId,
-            sessionId: self.sessionId,
-            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request.AppendEvent(
-                actions: actions,
-                author: author,
-                content: content,
-                errorCode: errorCode,
-                errorMessage: errorMessage,
-                eventMetadata: eventMetadata,
-                invocationId: invocationId,
-                name: name,
-                rawEvent: rawEvent,
-                timestamp: timestamp
-            )
+            operationId: self.operationId
         )
     }
 
-    public func compact(compaction: Google.VertexAI.GoogleCloudAiplatformV1CompactionConfig) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.reasoningEngines.sessions.compact(
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.reasoningEngines.operations.get(
             projectId: self.projectId,
             locationId: self.locationId,
             reasoningEngineId: self.reasoningEngineId,
-            sessionId: self.sessionId,
-            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request.Compact(compaction: compaction)
+            operationId: self.operationId
         )
     }
 
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Session {
-        try await self.contract.projects.locations.reasoningEngines.sessions.get(
+    public func delete() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.reasoningEngines.operations.delete(
             projectId: self.projectId,
             locationId: self.locationId,
             reasoningEngineId: self.reasoningEngineId,
-            sessionId: self.sessionId
+            operationId: self.operationId
         )
     }
 
-    public func update(
-        _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request.UpdateQuery,
-        _ request: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request.Update
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Session {
-        try await self.contract.projects.locations.reasoningEngines.sessions.update(
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.reasoningEngines.operations.wait(
             projectId: self.projectId,
             locationId: self.locationId,
             reasoningEngineId: self.reasoningEngineId,
-            sessionId: self.sessionId,
-            query,
-            request
-        )
-    }
-
-    public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.reasoningEngines.sessions.delete(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            reasoningEngineId: self.reasoningEngineId,
-            sessionId: self.sessionId
+            operationId: self.operationId,
+            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Operations.Request.WaitQuery(timeout: timeout)
         )
     }
 }

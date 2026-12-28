@@ -1,7 +1,7 @@
+import Coder_Macros
 public import Form
 public import Form_Macros
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
 public import HTTP
 import HTTP_Router_Form
@@ -10,28 +10,41 @@ public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 public import JSON
+public import JSON_Macros
 
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers {
+extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Files: Files.Interface, Sendable {
+    public struct RagFiles: RagFiles.Interface, Sendable {
         public protocol Interface {
-            var content: GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Content { get }
+            var upload: GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload { get }
+            var operations: GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations { get }
+            func get(projectId: String, locationId: String, ragCorporaId: String, ragFileId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1RagFile
+            func delete(
+                projectId: String,
+                locationId: String,
+                ragCorporaId: String,
+                ragFileId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func `import`(
+                projectId: String,
+                locationId: String,
+                ragCorporaId: String,
+                _ request: GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request.Import
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func list(
                 projectId: String,
                 locationId: String,
-                publisherId: String,
-                _ query: GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Request.ListQuery
-            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListFilesResponse
-            func create(projectId: String, locationId: String, publisherId: String, _ request: JSON) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ClaudeFile
-            func get(projectId: String, locationId: String, publisherId: String, fileId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ClaudeFile
-            func delete(projectId: String, locationId: String, publisherId: String, fileId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1DeleteFileResponse
+                ragCorporaId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request.ListQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListRagFilesResponse
         }
     }
 }
 
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files: HTTP.Interface {}
+extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles: HTTP.Interface {}
 
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.List: HTTP.Operation {
+extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
@@ -39,44 +52,14 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.List: HTT
         \.projectId
         "locations"
         \.locationId
-        "publishers"
-        \.publisherId
-        "files"
-        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Request.ListQuery.self)
+        "ragCorpora"
+        \.ragCorporaId
+        "ragFiles"
+        \.ragFileId
     }
 }
 
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v1/projects"
-        \.projectId
-        "locations"
-        \.locationId
-        "publishers"
-        \.publisherId
-        "files"
-        HTTP.Body.json(JSON.self)
-    }
-}
-
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v1/projects"
-        \.projectId
-        "locations"
-        \.locationId
-        "publishers"
-        \.publisherId
-        "files"
-        \.fileId
-    }
-}
-
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Delete: HTTP.Operation {
+extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
@@ -84,26 +67,83 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Delete: H
         \.projectId
         "locations"
         \.locationId
-        "publishers"
-        \.publisherId
-        "files"
-        \.fileId
+        "ragCorpora"
+        \.ragCorporaId
+        "ragFiles"
+        \.ragFileId
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request.DeleteQuery.self)
     }
 }
 
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files {
+extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Import: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/projects"
+        \.projectId
+        "locations"
+        \.locationId
+        "ragCorpora"
+        \.ragCorporaId
+        "ragFiles:import"
+        HTTP.Body.json(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request.Import.self)
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.List: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v1/projects"
+        \.projectId
+        "locations"
+        \.locationId
+        "ragCorpora"
+        \.ragCorporaId
+        "ragFiles"
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request.ListQuery.self)
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles {
     public enum Request {}
 }
 
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Request {
+extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        @Named("forceDelete")
+        public var forceDelete: Bool?
+
+        public init(forceDelete: Bool? = nil) {
+            self.forceDelete = forceDelete
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Import: Hashable, Sendable, JSON.Coded {
+        @Named("importRagFilesConfig")
+        public var importRagFilesConfig: Google.VertexAI.GoogleCloudAiplatformV1ImportRagFilesConfig
+
+        public init(importRagFilesConfig: Google.VertexAI.GoogleCloudAiplatformV1ImportRagFilesConfig) {
+            self.importRagFilesConfig = importRagFilesConfig
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
-        public var limit: Int32?
-        public var page: String?
+        @Named("pageSize")
+        public var pageSize: Int32?
+        @Named("pageToken")
+        public var pageToken: String?
 
-        public init(limit: Int32? = nil, page: String? = nil) {
-            self.limit = limit
-            self.page = page
+        public init(pageSize: Int32? = nil, pageToken: String? = nil) {
+            self.pageSize = pageSize
+            self.pageToken = pageToken
         }
     }
 }

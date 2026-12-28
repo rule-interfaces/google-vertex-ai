@@ -5,56 +5,25 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1AnalyzedInvocation: Hashable, Sendable, JSON.Coded {
-        public var assessment: Google.VertexAI.GoogleCloudAiplatformV1Assessment?
-        @Named("invocationId")
-        public var invocationId: String?
-        @Named("invocationState")
-        public var invocationState: Google.VertexAI.GoogleCloudAiplatformV1AnalyzedInvocation.InvocationState?
-        public var name: String?
+    public struct GoogleCloudAiplatformV1Examples: Hashable, Sendable, JSON.Coded {
+        @Named("exampleGcsSource")
+        public var exampleGcsSource: Google.VertexAI.GoogleCloudAiplatformV1ExamplesExampleGcsSource?
+        @Named("nearestNeighborSearchConfig")
+        public var nearestNeighborSearchConfig: JSON?
+        @Named("neighborCount")
+        public var neighborCount: Int32?
+        public var presets: Google.VertexAI.GoogleCloudAiplatformV1Presets?
 
         public init(
-            assessment: Google.VertexAI.GoogleCloudAiplatformV1Assessment? = nil,
-            invocationId: String? = nil,
-            invocationState: Google.VertexAI.GoogleCloudAiplatformV1AnalyzedInvocation.InvocationState? = nil,
-            name: String? = nil
+            exampleGcsSource: Google.VertexAI.GoogleCloudAiplatformV1ExamplesExampleGcsSource? = nil,
+            nearestNeighborSearchConfig: JSON? = nil,
+            neighborCount: Int32? = nil,
+            presets: Google.VertexAI.GoogleCloudAiplatformV1Presets? = nil
         ) {
-            self.assessment = assessment
-            self.invocationId = invocationId
-            self.invocationState = invocationState
-            self.name = name
+            self.exampleGcsSource = exampleGcsSource
+            self.nearestNeighborSearchConfig = nearestNeighborSearchConfig
+            self.neighborCount = neighborCount
+            self.presets = presets
         }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1AnalyzedInvocation.InvocationState {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "INVOCATION_STATE_UNSPECIFIED": .invocationStateUnspecified
-            case "INVOCATION_STATE_ANOMALOUS": .invocationStateAnomalous
-            case "INVOCATION_STATE_NOT_ANOMALOUS": .invocationStateNotAnomalous
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .invocationStateUnspecified: "INVOCATION_STATE_UNSPECIFIED"
-        case .invocationStateAnomalous: "INVOCATION_STATE_ANOMALOUS"
-        case .invocationStateNotAnomalous: "INVOCATION_STATE_NOT_ANOMALOUS"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1AnalyzedInvocation {
-    public enum InvocationState: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case invocationStateUnspecified
-        case invocationStateAnomalous
-        case invocationStateNotAnomalous
-        case other(String)
     }
 }

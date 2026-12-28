@@ -1,7 +1,6 @@
 import Google_VertexAI_Contracts_3
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_3
 
 extension Google.VertexAI.Path.Project.Location {
     public struct Interactions: Sendable {
@@ -25,8 +24,18 @@ extension Google.VertexAI.Path.Project.Location.Interactions {
         try await self.contract.projects.locations.interactions.create(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts3.Projects.Locations.Interactions.Request.Create(background: background, interaction: interaction, store: store, stream: stream)
+            Self.createRequest(background: background, interaction: interaction, store: store, stream: stream)
         )
+    }
+
+    @inline(never)
+    private static func createRequest(
+        background: Bool? = nil,
+        interaction: Google.VertexAI.GenaiVertexV1Interaction? = nil,
+        store: Bool? = nil,
+        stream: Bool? = nil
+    ) -> GoogleVertexAIContracts3.Projects.Locations.Interactions.Request.Create {
+        GoogleVertexAIContracts3.Projects.Locations.Interactions.Request.Create(background: background, interaction: interaction, store: store, stream: stream)
     }
 
     public func createStream(
@@ -38,7 +47,17 @@ extension Google.VertexAI.Path.Project.Location.Interactions {
         try await self.contract.projects.locations.interactions.createStream(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts3.Projects.Locations.Interactions.Request.CreateStream(background: background, interaction: interaction, store: store, stream: stream)
+            Self.createStreamRequest(background: background, interaction: interaction, store: store, stream: stream)
         )
+    }
+
+    @inline(never)
+    private static func createStreamRequest(
+        background: Bool? = nil,
+        interaction: Google.VertexAI.GenaiVertexV1Interaction? = nil,
+        store: Bool? = nil,
+        stream: Bool? = nil
+    ) -> GoogleVertexAIContracts3.Projects.Locations.Interactions.Request.CreateStream {
+        GoogleVertexAIContracts3.Projects.Locations.Interactions.Request.CreateStream(background: background, interaction: interaction, store: store, stream: stream)
     }
 }

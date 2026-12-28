@@ -5,16 +5,26 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1FindNeighborsResponseNeighbor: Hashable, Sendable, JSON.Coded {
-        public var datapoint: Google.VertexAI.GoogleCloudAiplatformV1IndexDatapoint?
-        public var distance: Double?
-        @Named("sparseDistance")
-        public var sparseDistance: Double?
+    public struct GoogleCloudAiplatformV1StudySpecParameterSpecConditionalParameterSpec: Hashable, Sendable, JSON.Coded {
+        @Named("parameterSpec")
+        public var parameterSpec: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpec?
+        @Named("parentCategoricalValues")
+        public var parentCategoricalValues: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpecConditionalParameterSpecCategoricalValueCondition?
+        @Named("parentDiscreteValues")
+        public var parentDiscreteValues: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpecConditionalParameterSpecDiscreteValueCondition?
+        @Named("parentIntValues")
+        public var parentIntValues: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpecConditionalParameterSpecIntValueCondition?
 
-        public init(datapoint: Google.VertexAI.GoogleCloudAiplatformV1IndexDatapoint? = nil, distance: Double? = nil, sparseDistance: Double? = nil) {
-            self.datapoint = datapoint
-            self.distance = distance
-            self.sparseDistance = sparseDistance
+        public init(
+            parameterSpec: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpec? = nil,
+            parentCategoricalValues: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpecConditionalParameterSpecCategoricalValueCondition? = nil,
+            parentDiscreteValues: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpecConditionalParameterSpecDiscreteValueCondition? = nil,
+            parentIntValues: Google.VertexAI.GoogleCloudAiplatformV1StudySpecParameterSpecConditionalParameterSpecIntValueCondition? = nil
+        ) {
+            self.parameterSpec = parameterSpec
+            self.parentCategoricalValues = parentCategoricalValues
+            self.parentDiscreteValues = parentDiscreteValues
+            self.parentIntValues = parentIntValues
         }
     }
 }

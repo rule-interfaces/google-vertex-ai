@@ -5,7 +5,6 @@ import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 public import IETF_RFC_3339
 public import JSON
 
@@ -57,7 +56,7 @@ extension Google.VertexAI.Path.Project.Location.TrainingPipelines {
         try await self.contract.projects.locations.trainingPipelines.create(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Request.Create(
+            Self.createRequest(
                 createTime: createTime,
                 displayName: displayName,
                 encryptionSpec: encryptionSpec,
@@ -76,6 +75,47 @@ extension Google.VertexAI.Path.Project.Location.TrainingPipelines {
                 trainingTaskMetadata: trainingTaskMetadata,
                 updateTime: updateTime
             )
+        )
+    }
+
+    @inline(never)
+    private static func createRequest(
+        createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        displayName: String? = nil,
+        encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec? = nil,
+        endTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        error: Google.VertexAI.GoogleRpcStatus? = nil,
+        inputDataConfig: Google.VertexAI.GoogleCloudAiplatformV1InputDataConfig? = nil,
+        labels: [String: String]? = nil,
+        modelId: String? = nil,
+        modelToUpload: Google.VertexAI.GoogleCloudAiplatformV1Model? = nil,
+        name: String? = nil,
+        parentModel: String? = nil,
+        startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        state: GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Request.Create.State? = nil,
+        trainingTaskDefinition: String? = nil,
+        trainingTaskInputs: JSON? = nil,
+        trainingTaskMetadata: JSON? = nil,
+        updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+    ) -> GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Request.Create {
+        GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Request.Create(
+            createTime: createTime,
+            displayName: displayName,
+            encryptionSpec: encryptionSpec,
+            endTime: endTime,
+            error: error,
+            inputDataConfig: inputDataConfig,
+            labels: labels,
+            modelId: modelId,
+            modelToUpload: modelToUpload,
+            name: name,
+            parentModel: parentModel,
+            startTime: startTime,
+            state: state,
+            trainingTaskDefinition: trainingTaskDefinition,
+            trainingTaskInputs: trainingTaskInputs,
+            trainingTaskMetadata: trainingTaskMetadata,
+            updateTime: updateTime
         )
     }
 }

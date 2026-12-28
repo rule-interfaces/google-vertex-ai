@@ -5,66 +5,18 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1DetectContentResponse: Hashable, Sendable, JSON.Coded {
-        @Named("aiGeneratedLikelihood")
-        public var aiGeneratedLikelihood: Google.VertexAI.GoogleCloudAiplatformV1DetectContentResponse.AiGeneratedLikelihood?
-        public var c2pa: [Google.VertexAI.GoogleCloudAiplatformV1DetectContentResponseC2paResult]?
-        @Named("modelVersion")
-        public var modelVersion: String?
-        @Named("responseId")
-        public var responseId: String?
+    public struct GoogleCloudAiplatformV1CountTokensResponse: Hashable, Sendable, JSON.Coded {
+        @Named("promptTokensDetails")
+        public var promptTokensDetails: [Google.VertexAI.GoogleCloudAiplatformV1ModalityTokenCount]?
+        @Named("totalBillableCharacters")
+        public var totalBillableCharacters: Int32?
+        @Named("totalTokens")
+        public var totalTokens: Int32?
 
-        public init(
-            aiGeneratedLikelihood: Google.VertexAI.GoogleCloudAiplatformV1DetectContentResponse.AiGeneratedLikelihood? = nil,
-            c2pa: [Google.VertexAI.GoogleCloudAiplatformV1DetectContentResponseC2paResult]? = nil,
-            modelVersion: String? = nil,
-            responseId: String? = nil
-        ) {
-            self.aiGeneratedLikelihood = aiGeneratedLikelihood
-            self.c2pa = c2pa
-            self.modelVersion = modelVersion
-            self.responseId = responseId
+        public init(promptTokensDetails: [Google.VertexAI.GoogleCloudAiplatformV1ModalityTokenCount]? = nil, totalBillableCharacters: Int32? = nil, totalTokens: Int32? = nil) {
+            self.promptTokensDetails = promptTokensDetails
+            self.totalBillableCharacters = totalBillableCharacters
+            self.totalTokens = totalTokens
         }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1DetectContentResponse.AiGeneratedLikelihood {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "AI_GENERATED_LIKELIHOOD_UNSPECIFIED": .aiGeneratedLikelihoodUnspecified
-            case "VERY_LOW": .veryLow
-            case "LOW": .low
-            case "MEDIUM": .medium
-            case "HIGH": .high
-            case "VERY_HIGH": .veryHigh
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .aiGeneratedLikelihoodUnspecified: "AI_GENERATED_LIKELIHOOD_UNSPECIFIED"
-        case .veryLow: "VERY_LOW"
-        case .low: "LOW"
-        case .medium: "MEDIUM"
-        case .high: "HIGH"
-        case .veryHigh: "VERY_HIGH"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1DetectContentResponse {
-    public enum AiGeneratedLikelihood: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case aiGeneratedLikelihoodUnspecified
-        case veryLow
-        case low
-        case medium
-        case high
-        case veryHigh
-        case other(String)
     }
 }

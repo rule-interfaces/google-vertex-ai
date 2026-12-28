@@ -1,20 +1,53 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1GroundingChunkMapsPlaceAnswerSourcesReviewSnippet: Hashable, Sendable, JSON.Coded {
-        @Named("googleMapsUri")
-        public var googleMapsUri: String?
-        @Named("reviewId")
-        public var reviewId: String?
-        public var title: String?
+    public struct GenaiVertexV1UrlContextResultContentUrlContextResult: Hashable, Sendable, JSON.Coded {
+        public var status: Google.VertexAI.GenaiVertexV1UrlContextResultContentUrlContextResult.Status?
+        public var url: String?
 
-        public init(googleMapsUri: String? = nil, reviewId: String? = nil, title: String? = nil) {
-            self.googleMapsUri = googleMapsUri
-            self.reviewId = reviewId
-            self.title = title
+        public init(status: Google.VertexAI.GenaiVertexV1UrlContextResultContentUrlContextResult.Status? = nil, url: String? = nil) {
+            self.status = status
+            self.url = url
         }
+    }
+}
+
+extension Google.VertexAI.GenaiVertexV1UrlContextResultContentUrlContextResult.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "STATUS_UNSPECIFIED": .statusUnspecified
+            case "SUCCESS": .success
+            case "ERROR": .error
+            case "PAYWALL": .paywall
+            case "UNSAFE": .unsafe
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .statusUnspecified: "STATUS_UNSPECIFIED"
+        case .success: "SUCCESS"
+        case .error: "ERROR"
+        case .paywall: "PAYWALL"
+        case .unsafe: "UNSAFE"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Google.VertexAI.GenaiVertexV1UrlContextResultContentUrlContextResult {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case statusUnspecified
+        case success
+        case error
+        case paywall
+        case unsafe
+        case other(String)
     }
 }

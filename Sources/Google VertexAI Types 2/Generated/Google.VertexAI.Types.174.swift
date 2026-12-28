@@ -5,15 +5,14 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1RetrieveContextsRequestVertexRagStore: Hashable, Sendable, JSON.Coded {
-        @Named("ragResources")
-        public var ragResources: [Google.VertexAI.GoogleCloudAiplatformV1RetrieveContextsRequestVertexRagStoreRagResource]?
-        @Named("vectorDistanceThreshold")
-        public var vectorDistanceThreshold: Double?
+    public struct GoogleCloudLocationListLocationsResponse: Hashable, Sendable, JSON.Coded {
+        public var locations: [Google.VertexAI.GoogleCloudLocationLocation]?
+        @Named("nextPageToken")
+        public var nextPageToken: String?
 
-        public init(ragResources: [Google.VertexAI.GoogleCloudAiplatformV1RetrieveContextsRequestVertexRagStoreRagResource]? = nil, vectorDistanceThreshold: Double? = nil) {
-            self.ragResources = ragResources
-            self.vectorDistanceThreshold = vectorDistanceThreshold
+        public init(locations: [Google.VertexAI.GoogleCloudLocationLocation]? = nil, nextPageToken: String? = nil) {
+            self.locations = locations
+            self.nextPageToken = nextPageToken
         }
     }
 }

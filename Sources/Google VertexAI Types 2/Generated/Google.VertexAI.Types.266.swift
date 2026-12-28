@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ToolParameterKeyMatchInstance: Hashable, Sendable, JSON.Coded {
+    public struct GoogleCloudAiplatformV1ToolCallValidInstance: Hashable, Sendable, JSON.Coded {
         public var prediction: String?
         public var reference: String?
 

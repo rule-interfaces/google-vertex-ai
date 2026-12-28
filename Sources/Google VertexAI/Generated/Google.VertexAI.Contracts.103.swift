@@ -1,27 +1,28 @@
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_7
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_3
 
-extension Google.VertexAI.Path {
-    public struct Interaction: Sendable {
+extension Google.VertexAI.Path.IndexEndpoint {
+    public struct Operations: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let interactionId: String
+        package let indexEndpointId: String
     }
 }
 
-extension Google.VertexAI.Path {
-    public func interaction(_ interactionId: String) -> Google.VertexAI.Path.Interaction { .init(contract: contract, interactionId: interactionId) }
+extension Google.VertexAI.Path.IndexEndpoint {
+    public var operations: Google.VertexAI.Path.IndexEndpoint.Operations { .init(contract: contract, indexEndpointId: indexEndpointId) }
 }
 
-extension Google.VertexAI.Path.Interaction {
-    public func cancel() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GenaiVertexV1Interaction { try await self.contract.interactions.cancel(interactionId: self.interactionId) }
-
-    public func poll(lastEventId: String? = nil, stream: Bool? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GenaiVertexV1Interaction {
-        try await self.contract.interactions.poll(interactionId: self.interactionId, GoogleVertexAIContracts7.Interactions.Request.PollQuery(lastEventId: lastEventId, stream: stream))
-    }
-
-    public func stream(lastEventId: String? = nil, stream: Bool? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GenaiVertexV1InteractionStreamingEvent {
-        try await self.contract.interactions.stream(interactionId: self.interactionId, GoogleVertexAIContracts7.Interactions.Request.StreamQuery(lastEventId: lastEventId, stream: stream))
+extension Google.VertexAI.Path.IndexEndpoint.Operations {
+    public func list(
+        filter: String? = nil,
+        pageSize: Int32? = nil,
+        pageToken: String? = nil,
+        returnPartialSuccess: Bool? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
+        try await self.contract.indexEndpoints.operations.list(
+            indexEndpointId: self.indexEndpointId,
+            GoogleVertexAIContracts7.IndexEndpoints.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
+        )
     }
 }

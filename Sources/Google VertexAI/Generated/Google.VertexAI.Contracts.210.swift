@@ -1,12 +1,12 @@
 public import Google_VertexAI_Calls_1
 
-extension Google.VertexAI.Path.Study {
-    public struct Trials: Sendable {
+extension Google.VertexAI.Path {
+    public struct SpecialistPool: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let studyId: String
+        package let specialistPoolId: String
     }
 }
 
-extension Google.VertexAI.Path.Study {
-    public var trials: Google.VertexAI.Path.Study.Trials { .init(contract: contract, studyId: studyId) }
+extension Google.VertexAI.Path {
+    public func specialistPool(_ specialistPoolId: String) -> Google.VertexAI.Path.SpecialistPool { .init(contract: contract, specialistPoolId: specialistPoolId) }
 }

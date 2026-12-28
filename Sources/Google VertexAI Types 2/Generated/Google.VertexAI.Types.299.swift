@@ -5,18 +5,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1LogprobsResult: Hashable, Sendable, JSON.Coded {
-        @Named("chosenCandidates")
-        public var chosenCandidates: [Google.VertexAI.GoogleCloudAiplatformV1LogprobsResultCandidate]?
-        @Named("topCandidates")
-        public var topCandidates: [Google.VertexAI.GoogleCloudAiplatformV1LogprobsResultTopCandidates]?
+    public struct GoogleCloudAiplatformV1ToolGoogleSearchSearchTypes: Hashable, Sendable, JSON.Coded {
+        @Named("imageSearch")
+        public var imageSearch: JSON?
+        @Named("webSearch")
+        public var webSearch: JSON?
 
-        public init(
-            chosenCandidates: [Google.VertexAI.GoogleCloudAiplatformV1LogprobsResultCandidate]? = nil,
-            topCandidates: [Google.VertexAI.GoogleCloudAiplatformV1LogprobsResultTopCandidates]? = nil
-        ) {
-            self.chosenCandidates = chosenCandidates
-            self.topCandidates = topCandidates
+        public init(imageSearch: JSON? = nil, webSearch: JSON? = nil) {
+            self.imageSearch = imageSearch
+            self.webSearch = webSearch
         }
     }
 }

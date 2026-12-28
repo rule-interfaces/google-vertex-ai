@@ -5,33 +5,22 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigTrainingDataset: Hashable, Sendable, JSON.Coded {
-        @Named("bigquerySource")
-        public var bigquerySource: Google.VertexAI.GoogleCloudAiplatformV1BigQuerySource?
-        @Named("dataFormat")
-        public var dataFormat: String?
-        public var dataset: String?
-        @Named("gcsSource")
-        public var gcsSource: Google.VertexAI.GoogleCloudAiplatformV1GcsSource?
-        @Named("loggingSamplingStrategy")
-        public var loggingSamplingStrategy: Google.VertexAI.GoogleCloudAiplatformV1SamplingStrategy?
-        @Named("targetField")
-        public var targetField: String?
+    public struct GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigPredictionDriftDetectionConfig: Hashable, Sendable, JSON.Coded {
+        @Named("attributionScoreDriftThresholds")
+        public var attributionScoreDriftThresholds: [String: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig]?
+        @Named("defaultDriftThreshold")
+        public var defaultDriftThreshold: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig?
+        @Named("driftThresholds")
+        public var driftThresholds: [String: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig]?
 
         public init(
-            bigquerySource: Google.VertexAI.GoogleCloudAiplatformV1BigQuerySource? = nil,
-            dataFormat: String? = nil,
-            dataset: String? = nil,
-            gcsSource: Google.VertexAI.GoogleCloudAiplatformV1GcsSource? = nil,
-            loggingSamplingStrategy: Google.VertexAI.GoogleCloudAiplatformV1SamplingStrategy? = nil,
-            targetField: String? = nil
+            attributionScoreDriftThresholds: [String: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig]? = nil,
+            defaultDriftThreshold: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig? = nil,
+            driftThresholds: [String: Google.VertexAI.GoogleCloudAiplatformV1ThresholdConfig]? = nil
         ) {
-            self.bigquerySource = bigquerySource
-            self.dataFormat = dataFormat
-            self.dataset = dataset
-            self.gcsSource = gcsSource
-            self.loggingSamplingStrategy = loggingSamplingStrategy
-            self.targetField = targetField
+            self.attributionScoreDriftThresholds = attributionScoreDriftThresholds
+            self.defaultDriftThreshold = defaultDriftThreshold
+            self.driftThresholds = driftThresholds
         }
     }
 }

@@ -1,108 +1,23 @@
+public import Coder
 import Coder_Macros
 public import Google_VertexAI_Types_1
+public import IETF_RFC_4648
 public import JSON
+import JSON_IETF_RFC_4648
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1FunctionDeclaration: Hashable, Sendable, JSON.Coded {
-        public var behavior: Google.VertexAI.GoogleCloudAiplatformV1FunctionDeclaration.Behavior?
-        public var description: String?
-        @Named("interimResponse")
-        public var interimResponse: Google.VertexAI.GoogleCloudAiplatformV1FunctionDeclaration.InterimResponse?
-        public var name: String?
-        public var parameters: Google.VertexAI.GoogleCloudAiplatformV1Schema?
-        @Named("parametersJsonSchema")
-        public var parametersJsonSchema: JSON?
-        public var response: Google.VertexAI.GoogleCloudAiplatformV1Schema?
-        @Named("responseJsonSchema")
-        public var responseJsonSchema: JSON?
+    public struct GoogleCloudAiplatformV1TokensInfo: Hashable, Sendable, JSON.Coded {
+        public var role: String?
+        @Named("tokenIds")
+        public var tokenIds: [Coder::Coder.Text<Int64>]?
+        public var tokens: [IETF.RFC.`4648`.Base64.Bytes]?
 
-        public init(
-            behavior: Google.VertexAI.GoogleCloudAiplatformV1FunctionDeclaration.Behavior? = nil,
-            description: String? = nil,
-            interimResponse: Google.VertexAI.GoogleCloudAiplatformV1FunctionDeclaration.InterimResponse? = nil,
-            name: String? = nil,
-            parameters: Google.VertexAI.GoogleCloudAiplatformV1Schema? = nil,
-            parametersJsonSchema: JSON? = nil,
-            response: Google.VertexAI.GoogleCloudAiplatformV1Schema? = nil,
-            responseJsonSchema: JSON? = nil
-        ) {
-            self.behavior = behavior
-            self.description = description
-            self.interimResponse = interimResponse
-            self.name = name
-            self.parameters = parameters
-            self.parametersJsonSchema = parametersJsonSchema
-            self.response = response
-            self.responseJsonSchema = responseJsonSchema
+        public init(role: String? = nil, tokenIds: [Coder::Coder.Text<Int64>]? = nil, tokens: [IETF.RFC.`4648`.Base64.Bytes]? = nil) {
+            self.role = role
+            self.tokenIds = tokenIds
+            self.tokens = tokens
         }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1FunctionDeclaration.Behavior {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "UNSPECIFIED": .unspecified
-            case "BLOCKING": .blocking
-            case "NON_BLOCKING": .nonBlocking
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .unspecified: "UNSPECIFIED"
-        case .blocking: "BLOCKING"
-        case .nonBlocking: "NON_BLOCKING"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1FunctionDeclaration.InterimResponse {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "INTERIM_RESPONSE_UNSPECIFIED": .interimResponseUnspecified
-            case "AUTO": .auto
-            case "ENABLED": .enabled
-            case "DISABLED": .disabled
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .interimResponseUnspecified: "INTERIM_RESPONSE_UNSPECIFIED"
-        case .auto: "AUTO"
-        case .enabled: "ENABLED"
-        case .disabled: "DISABLED"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1FunctionDeclaration {
-    public enum Behavior: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case unspecified
-        case blocking
-        case nonBlocking
-        case other(String)
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1FunctionDeclaration {
-    public enum InterimResponse: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case interimResponseUnspecified
-        case auto
-        case enabled
-        case disabled
-        case other(String)
     }
 }

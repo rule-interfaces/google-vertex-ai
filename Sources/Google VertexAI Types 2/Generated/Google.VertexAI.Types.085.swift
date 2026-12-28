@@ -5,14 +5,14 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ListMetadataStoresResponse: Hashable, Sendable, JSON.Coded {
-        @Named("metadataStores")
-        public var metadataStores: [Google.VertexAI.GoogleCloudAiplatformV1MetadataStore]?
+    public struct GoogleCloudAiplatformV1ListMetadataSchemasResponse: Hashable, Sendable, JSON.Coded {
+        @Named("metadataSchemas")
+        public var metadataSchemas: [Google.VertexAI.GoogleCloudAiplatformV1MetadataSchema]?
         @Named("nextPageToken")
         public var nextPageToken: String?
 
-        public init(metadataStores: [Google.VertexAI.GoogleCloudAiplatformV1MetadataStore]? = nil, nextPageToken: String? = nil) {
-            self.metadataStores = metadataStores
+        public init(metadataSchemas: [Google.VertexAI.GoogleCloudAiplatformV1MetadataSchema]? = nil, nextPageToken: String? = nil) {
+            self.metadataSchemas = metadataSchemas
             self.nextPageToken = nextPageToken
         }
     }

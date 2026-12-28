@@ -4,25 +4,28 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1FileStatus: Hashable, Sendable, JSON.Coded {
-        @Named("errorStatus")
-        public var errorStatus: String?
-        public var state: Google.VertexAI.GoogleCloudAiplatformV1FileStatus.State?
+    public struct GoogleCloudAiplatformV1ModalityTokenCount: Hashable, Sendable, JSON.Coded {
+        public var modality: Google.VertexAI.GoogleCloudAiplatformV1ModalityTokenCount.Modality?
+        @Named("tokenCount")
+        public var tokenCount: Int32?
 
-        public init(errorStatus: String? = nil, state: Google.VertexAI.GoogleCloudAiplatformV1FileStatus.State? = nil) {
-            self.errorStatus = errorStatus
-            self.state = state
+        public init(modality: Google.VertexAI.GoogleCloudAiplatformV1ModalityTokenCount.Modality? = nil, tokenCount: Int32? = nil) {
+            self.modality = modality
+            self.tokenCount = tokenCount
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1FileStatus.State {
+extension Google.VertexAI.GoogleCloudAiplatformV1ModalityTokenCount.Modality {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "STATE_UNSPECIFIED": .stateUnspecified
-            case "ACTIVE": .active
-            case "ERROR": .error
+            case "MODALITY_UNSPECIFIED": .modalityUnspecified
+            case "TEXT": .text
+            case "IMAGE": .image
+            case "VIDEO": .video
+            case "AUDIO": .audio
+            case "DOCUMENT": .document
             default: .other(rawValue)
             }
     }
@@ -31,19 +34,25 @@ extension Google.VertexAI.GoogleCloudAiplatformV1FileStatus.State {
 
     public var description: String {
         switch self {
-        case .stateUnspecified: "STATE_UNSPECIFIED"
-        case .active: "ACTIVE"
-        case .error: "ERROR"
+        case .modalityUnspecified: "MODALITY_UNSPECIFIED"
+        case .text: "TEXT"
+        case .image: "IMAGE"
+        case .video: "VIDEO"
+        case .audio: "AUDIO"
+        case .document: "DOCUMENT"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1FileStatus {
-    public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case stateUnspecified
-        case active
-        case error
+extension Google.VertexAI.GoogleCloudAiplatformV1ModalityTokenCount {
+    public enum Modality: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case modalityUnspecified
+        case text
+        case image
+        case video
+        case audio
+        case document
         case other(String)
     }
 }

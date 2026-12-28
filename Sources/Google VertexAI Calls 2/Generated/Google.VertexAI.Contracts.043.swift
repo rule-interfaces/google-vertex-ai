@@ -1,51 +1,59 @@
+public import Coder
+public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
 public import Google_VertexAI_Contracts_3
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
+public import IETF_RFC_3339
 
-extension Google.VertexAI.Path.Project.Location.MetadataStore {
-    public struct Contexts: Sendable {
+extension Google.VertexAI.Path.Project.Location {
+    public struct MemoryBank: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let metadataStoreId: String
+        package let memoryBankId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.MetadataStore {
-    public var contexts: Google.VertexAI.Path.Project.Location.MetadataStore.Contexts { .init(contract: contract, projectId: projectId, locationId: locationId, metadataStoreId: metadataStoreId) }
+extension Google.VertexAI.Path.Project.Location {
+    public func memoryBank(_ memoryBankId: String) -> Google.VertexAI.Path.Project.Location.MemoryBank {
+        .init(contract: contract, projectId: projectId, locationId: locationId, memoryBankId: memoryBankId)
+    }
 }
 
-extension Google.VertexAI.Path.Project.Location.MetadataStore.Contexts {
-    public func list(
-        filter: String? = nil,
-        orderBy: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListContextsResponse {
-        try await self.contract.projects.locations.metadataStores.contexts.list(
+extension Google.VertexAI.Path.Project.Location.MemoryBank {
+    public func ingestEvents(
+        scope: [String: String],
+        directContentsSource: Google.VertexAI.GoogleCloudAiplatformV1IngestionDirectContentsSource? = nil,
+        disableMemoryRevisions: Bool? = nil,
+        forceFlush: Bool? = nil,
+        generationTriggerConfig: Google.VertexAI.GoogleCloudAiplatformV1MemoryGenerationTriggerConfig? = nil,
+        metadata: [String: Google.VertexAI.GoogleCloudAiplatformV1MemoryMetadataValue]? = nil,
+        metadataMergeStrategy: GoogleVertexAIContracts3.Projects.Locations.MemoryBanks.Request.IngestEvents.MetadataMergeStrategy? = nil,
+        revisionExpireTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        revisionLabels: [String: String]? = nil,
+        revisionTtl: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
+        streamId: String? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.memoryBanks.ingestEvents(
             projectId: self.projectId,
             locationId: self.locationId,
-            metadataStoreId: self.metadataStoreId,
-            GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken)
-        )
-    }
-
-    public func create(
-        _ query: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.CreateQuery,
-        _ request: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.Create
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Context {
-        try await self.contract.projects.locations.metadataStores.contexts.create(projectId: self.projectId, locationId: self.locationId, metadataStoreId: self.metadataStoreId, query, request)
-    }
-
-    public func purge(filter: String, force: Bool? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.metadataStores.contexts.purge(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            metadataStoreId: self.metadataStoreId,
-            GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.Purge(filter: filter, force: force)
+            memoryBankId: self.memoryBankId,
+            GoogleVertexAIContracts3.Projects.Locations.MemoryBanks.Request.IngestEvents(
+                scope: scope,
+                directContentsSource: directContentsSource,
+                disableMemoryRevisions: disableMemoryRevisions,
+                forceFlush: forceFlush,
+                generationTriggerConfig: generationTriggerConfig,
+                metadata: metadata,
+                metadataMergeStrategy: metadataMergeStrategy,
+                revisionExpireTime: revisionExpireTime,
+                revisionLabels: revisionLabels,
+                revisionTtl: revisionTtl,
+                streamId: streamId
+            )
         )
     }
 }

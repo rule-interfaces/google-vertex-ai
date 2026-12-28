@@ -5,14 +5,23 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ListArtifactsResponse: Hashable, Sendable, JSON.Coded {
-        public var artifacts: [Google.VertexAI.GoogleCloudAiplatformV1Artifact]?
-        @Named("nextPageToken")
-        public var nextPageToken: String?
+    public struct GoogleCloudAiplatformV1MemoryConjunctionFilter: Hashable, Sendable, JSON.Coded {
+        public var filters: [Google.VertexAI.GoogleCloudAiplatformV1MemoryFilter]?
 
-        public init(artifacts: [Google.VertexAI.GoogleCloudAiplatformV1Artifact]? = nil, nextPageToken: String? = nil) {
-            self.artifacts = artifacts
-            self.nextPageToken = nextPageToken
+        public init(filters: [Google.VertexAI.GoogleCloudAiplatformV1MemoryFilter]? = nil) {
+            self.filters = filters
+        }
+    }
+}
+
+extension Google.VertexAI {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct GoogleCloudAiplatformV1MemoryGenerationTriggerConfig: Hashable, Sendable, JSON.Coded {
+        @Named("generationRule")
+        public var generationRule: Google.VertexAI.GoogleCloudAiplatformV1MemoryGenerationTriggerConfigGenerationTriggerRule?
+
+        public init(generationRule: Google.VertexAI.GoogleCloudAiplatformV1MemoryGenerationTriggerConfigGenerationTriggerRule? = nil) {
+            self.generationRule = generationRule
         }
     }
 }

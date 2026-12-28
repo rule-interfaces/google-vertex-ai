@@ -5,19 +5,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1AudioTranscription: Hashable, Sendable, JSON.Coded {
-        @Named("languageCode")
-        public var languageCode: String?
-        @Named("speakerLabel")
-        public var speakerLabel: String?
-        public var text: String?
-        public var words: [Google.VertexAI.GoogleCloudAiplatformV1AudioTranscriptionWordInfo]?
+    public struct GoogleCloudAiplatformV1TrajectorySingleToolUseResults: Hashable, Sendable, JSON.Coded {
+        @Named("trajectorySingleToolUseMetricValues")
+        public var trajectorySingleToolUseMetricValues: [Google.VertexAI.GoogleCloudAiplatformV1TrajectorySingleToolUseMetricValue]?
 
-        public init(languageCode: String? = nil, speakerLabel: String? = nil, text: String? = nil, words: [Google.VertexAI.GoogleCloudAiplatformV1AudioTranscriptionWordInfo]? = nil) {
-            self.languageCode = languageCode
-            self.speakerLabel = speakerLabel
-            self.text = text
-            self.words = words
+        public init(trajectorySingleToolUseMetricValues: [Google.VertexAI.GoogleCloudAiplatformV1TrajectorySingleToolUseMetricValue]? = nil) {
+            self.trajectorySingleToolUseMetricValues = trajectorySingleToolUseMetricValues
         }
     }
 }

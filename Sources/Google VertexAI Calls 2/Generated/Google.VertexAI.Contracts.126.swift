@@ -2,42 +2,41 @@ public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_5
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_3
+public import Google_VertexAI_Types_1
+public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.Project.Location.ReasoningEngine.Session {
-    public struct Operations: Sendable {
+extension Google.VertexAI.Path.Project.Location.ReasoningEngine {
+    public struct SandboxEnvironmentSnapshot: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
         package let reasoningEngineId: String
-        package let sessionId: String
+        package let sandboxEnvironmentSnapshotId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.ReasoningEngine.Session {
-    public var operations: Google.VertexAI.Path.Project.Location.ReasoningEngine.Session.Operations {
-        .init(contract: contract, projectId: projectId, locationId: locationId, reasoningEngineId: reasoningEngineId, sessionId: sessionId)
+extension Google.VertexAI.Path.Project.Location.ReasoningEngine {
+    public func sandboxEnvironmentSnapshot(_ sandboxEnvironmentSnapshotId: String) -> Google.VertexAI.Path.Project.Location.ReasoningEngine.SandboxEnvironmentSnapshot {
+        .init(contract: contract, projectId: projectId, locationId: locationId, reasoningEngineId: reasoningEngineId, sandboxEnvironmentSnapshotId: sandboxEnvironmentSnapshotId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.ReasoningEngine.Session.Operations {
-    public func list(
-        filter: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.projects.locations.reasoningEngines.sessions.operations.list(
+extension Google.VertexAI.Path.Project.Location.ReasoningEngine.SandboxEnvironmentSnapshot {
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentSnapshot {
+        try await self.contract.projects.locations.reasoningEngines.sandboxEnvironmentSnapshots.get(
             projectId: self.projectId,
             locationId: self.locationId,
             reasoningEngineId: self.reasoningEngineId,
-            sessionId: self.sessionId,
-            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Operations.Request.ListQuery(
-                filter: filter,
-                pageSize: pageSize,
-                pageToken: pageToken,
-                returnPartialSuccess: returnPartialSuccess
-            )
+            sandboxEnvironmentSnapshotId: self.sandboxEnvironmentSnapshotId
+        )
+    }
+
+    public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.reasoningEngines.sandboxEnvironmentSnapshots.delete(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            reasoningEngineId: self.reasoningEngineId,
+            sandboxEnvironmentSnapshotId: self.sandboxEnvironmentSnapshotId
         )
     }
 }

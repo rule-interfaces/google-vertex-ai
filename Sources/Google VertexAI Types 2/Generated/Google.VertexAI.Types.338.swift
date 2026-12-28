@@ -5,15 +5,18 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1KeepAliveProbe: Hashable, Sendable, JSON.Coded {
-        @Named("httpGet")
-        public var httpGet: Google.VertexAI.GoogleCloudAiplatformV1KeepAliveProbeHttpGet?
-        @Named("maxSeconds")
-        public var maxSeconds: Int32?
+    public struct GoogleCloudAiplatformV1ReasoningEngineSpecDeploymentSpecAgentGatewayConfig: Hashable, Sendable, JSON.Coded {
+        @Named("agentToAnywhereConfig")
+        public var agentToAnywhereConfig: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecDeploymentSpecAgentGatewayConfigAgentToAnywhereConfig?
+        @Named("clientToAgentConfig")
+        public var clientToAgentConfig: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecDeploymentSpecAgentGatewayConfigClientToAgentConfig?
 
-        public init(httpGet: Google.VertexAI.GoogleCloudAiplatformV1KeepAliveProbeHttpGet? = nil, maxSeconds: Int32? = nil) {
-            self.httpGet = httpGet
-            self.maxSeconds = maxSeconds
+        public init(
+            agentToAnywhereConfig: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecDeploymentSpecAgentGatewayConfigAgentToAnywhereConfig? = nil,
+            clientToAgentConfig: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecDeploymentSpecAgentGatewayConfigClientToAgentConfig? = nil
+        ) {
+            self.agentToAnywhereConfig = agentToAnywhereConfig
+            self.clientToAgentConfig = clientToAgentConfig
         }
     }
 }

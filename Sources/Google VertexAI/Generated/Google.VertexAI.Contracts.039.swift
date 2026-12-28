@@ -1,36 +1,12 @@
-public import Coder
-public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
-import Google_VertexAI_Contracts_6
-public import Google_VertexAI_Types
-public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.DataLabelingJob {
-    public struct Operation: Sendable {
+extension Google.VertexAI.Path {
+    public struct CustomJob: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let dataLabelingJobId: String
-        package let operationId: String
+        package let customJobId: String
     }
 }
 
-extension Google.VertexAI.Path.DataLabelingJob {
-    public func operation(_ operationId: String) -> Google.VertexAI.Path.DataLabelingJob.Operation { .init(contract: contract, dataLabelingJobId: dataLabelingJobId, operationId: operationId) }
-}
-
-extension Google.VertexAI.Path.DataLabelingJob.Operation {
-    public func cancel() async throws(Google.VertexAI.Failure) { try await self.contract.dataLabelingJobs.operations.cancel(dataLabelingJobId: self.dataLabelingJobId, operationId: self.operationId) }
-
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.dataLabelingJobs.operations.get(dataLabelingJobId: self.dataLabelingJobId, operationId: self.operationId)
-    }
-
-    public func delete() async throws(Google.VertexAI.Failure) { try await self.contract.dataLabelingJobs.operations.delete(dataLabelingJobId: self.dataLabelingJobId, operationId: self.operationId) }
-
-    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.dataLabelingJobs.operations.wait(
-            dataLabelingJobId: self.dataLabelingJobId,
-            operationId: self.operationId,
-            GoogleVertexAIContracts6.DataLabelingJobs.Operations.Request.WaitQuery(timeout: timeout)
-        )
-    }
+extension Google.VertexAI.Path {
+    public func customJob(_ customJobId: String) -> Google.VertexAI.Path.CustomJob { .init(contract: contract, customJobId: customJobId) }
 }

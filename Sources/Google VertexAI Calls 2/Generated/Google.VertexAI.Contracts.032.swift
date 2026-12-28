@@ -1,60 +1,40 @@
-public import Coder
-public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
-public import Google_VertexAI_Contracts_3
+import Google_VertexAI_Contracts_3
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
-public import IETF_RFC_3339
+public import JSON
 
 extension Google.VertexAI.Path.Project.Location {
-    public struct MemoryBank: Sendable {
+    public struct HyperparameterTuningJob: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let memoryBankId: String
+        package let hyperparameterTuningJobId: String
     }
 }
 
 extension Google.VertexAI.Path.Project.Location {
-    public func memoryBank(_ memoryBankId: String) -> Google.VertexAI.Path.Project.Location.MemoryBank {
-        .init(contract: contract, projectId: projectId, locationId: locationId, memoryBankId: memoryBankId)
+    public func hyperparameterTuningJob(_ hyperparameterTuningJobId: String) -> Google.VertexAI.Path.Project.Location.HyperparameterTuningJob {
+        .init(contract: contract, projectId: projectId, locationId: locationId, hyperparameterTuningJobId: hyperparameterTuningJobId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.MemoryBank {
-    public func ingestEvents(
-        scope: [String: String],
-        directContentsSource: Google.VertexAI.GoogleCloudAiplatformV1IngestionDirectContentsSource? = nil,
-        disableMemoryRevisions: Bool? = nil,
-        forceFlush: Bool? = nil,
-        generationTriggerConfig: Google.VertexAI.GoogleCloudAiplatformV1MemoryGenerationTriggerConfig? = nil,
-        metadata: [String: Google.VertexAI.GoogleCloudAiplatformV1MemoryMetadataValue]? = nil,
-        metadataMergeStrategy: GoogleVertexAIContracts3.Projects.Locations.MemoryBanks.Request.IngestEvents.MetadataMergeStrategy? = nil,
-        revisionExpireTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        revisionLabels: [String: String]? = nil,
-        revisionTtl: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
-        streamId: String? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.memoryBanks.ingestEvents(
+extension Google.VertexAI.Path.Project.Location.HyperparameterTuningJob {
+    public func cancel(_ request: JSON) async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.hyperparameterTuningJobs.cancel(
             projectId: self.projectId,
             locationId: self.locationId,
-            memoryBankId: self.memoryBankId,
-            GoogleVertexAIContracts3.Projects.Locations.MemoryBanks.Request.IngestEvents(
-                scope: scope,
-                directContentsSource: directContentsSource,
-                disableMemoryRevisions: disableMemoryRevisions,
-                forceFlush: forceFlush,
-                generationTriggerConfig: generationTriggerConfig,
-                metadata: metadata,
-                metadataMergeStrategy: metadataMergeStrategy,
-                revisionExpireTime: revisionExpireTime,
-                revisionLabels: revisionLabels,
-                revisionTtl: revisionTtl,
-                streamId: streamId
-            )
+            hyperparameterTuningJobId: self.hyperparameterTuningJobId,
+            request
         )
+    }
+
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1HyperparameterTuningJob {
+        try await self.contract.projects.locations.hyperparameterTuningJobs.get(projectId: self.projectId, locationId: self.locationId, hyperparameterTuningJobId: self.hyperparameterTuningJobId)
+    }
+
+    public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.hyperparameterTuningJobs.delete(projectId: self.projectId, locationId: self.locationId, hyperparameterTuningJobId: self.hyperparameterTuningJobId)
     }
 }

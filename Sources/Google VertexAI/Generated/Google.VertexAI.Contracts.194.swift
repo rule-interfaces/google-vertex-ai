@@ -1,29 +1,56 @@
+public import Coder
+public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_8
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_3
+public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.Schedule {
-    public struct Operations: Sendable {
+extension Google.VertexAI.Path.ReasoningEngine.SandboxEnvironment {
+    public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let scheduleId: String
+        package let reasoningEngineId: String
+        package let sandboxEnvironmentId: String
+        package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.Schedule {
-    public var operations: Google.VertexAI.Path.Schedule.Operations { .init(contract: contract, scheduleId: scheduleId) }
+extension Google.VertexAI.Path.ReasoningEngine.SandboxEnvironment {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.ReasoningEngine.SandboxEnvironment.Operation {
+        .init(contract: contract, reasoningEngineId: reasoningEngineId, sandboxEnvironmentId: sandboxEnvironmentId, operationId: operationId)
+    }
 }
 
-extension Google.VertexAI.Path.Schedule.Operations {
-    public func list(
-        filter: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.schedules.operations.list(
-            scheduleId: self.scheduleId,
-            GoogleVertexAIContracts8.Schedules.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
+extension Google.VertexAI.Path.ReasoningEngine.SandboxEnvironment.Operation {
+    public func cancel() async throws(Google.VertexAI.Failure) {
+        try await self.contract.reasoningEngines.sandboxEnvironments.operations.cancel(
+            reasoningEngineId: self.reasoningEngineId,
+            sandboxEnvironmentId: self.sandboxEnvironmentId,
+            operationId: self.operationId
+        )
+    }
+
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.reasoningEngines.sandboxEnvironments.operations.get(
+            reasoningEngineId: self.reasoningEngineId,
+            sandboxEnvironmentId: self.sandboxEnvironmentId,
+            operationId: self.operationId
+        )
+    }
+
+    public func delete() async throws(Google.VertexAI.Failure) {
+        try await self.contract.reasoningEngines.sandboxEnvironments.operations.delete(
+            reasoningEngineId: self.reasoningEngineId,
+            sandboxEnvironmentId: self.sandboxEnvironmentId,
+            operationId: self.operationId
+        )
+    }
+
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.reasoningEngines.sandboxEnvironments.operations.wait(
+            reasoningEngineId: self.reasoningEngineId,
+            sandboxEnvironmentId: self.sandboxEnvironmentId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts8.ReasoningEngines.SandboxEnvironments.Operations.Request.WaitQuery(timeout: timeout)
         )
     }
 }

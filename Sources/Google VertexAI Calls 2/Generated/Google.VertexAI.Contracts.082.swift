@@ -2,40 +2,46 @@ public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_4
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_3
+public import Google_VertexAI_Types_1
 
-extension Google.VertexAI.Path.Project.Location.NotebookExecutionJob {
-    public struct Operations: Sendable {
+extension Google.VertexAI.Path.Project.Location.Model.Evaluation {
+    public struct Slice: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let notebookExecutionJobId: String
+        package let modelId: String
+        package let evaluationId: String
+        package let sliceId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.NotebookExecutionJob {
-    public var operations: Google.VertexAI.Path.Project.Location.NotebookExecutionJob.Operations {
-        .init(contract: contract, projectId: projectId, locationId: locationId, notebookExecutionJobId: notebookExecutionJobId)
+extension Google.VertexAI.Path.Project.Location.Model.Evaluation {
+    public func slice(_ sliceId: String) -> Google.VertexAI.Path.Project.Location.Model.Evaluation.Slice {
+        .init(contract: contract, projectId: projectId, locationId: locationId, modelId: modelId, evaluationId: evaluationId, sliceId: sliceId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.NotebookExecutionJob.Operations {
-    public func list(
-        filter: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.projects.locations.notebookExecutionJobs.operations.list(
+extension Google.VertexAI.Path.Project.Location.Model.Evaluation.Slice {
+    public func batchImport(
+        evaluatedAnnotations: [Google.VertexAI.GoogleCloudAiplatformV1EvaluatedAnnotation]
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1BatchImportEvaluatedAnnotationsResponse {
+        try await self.contract.projects.locations.models.evaluations.slices.batchImport(
             projectId: self.projectId,
             locationId: self.locationId,
-            notebookExecutionJobId: self.notebookExecutionJobId,
-            GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Operations.Request.ListQuery(
-                filter: filter,
-                pageSize: pageSize,
-                pageToken: pageToken,
-                returnPartialSuccess: returnPartialSuccess
-            )
+            modelId: self.modelId,
+            evaluationId: self.evaluationId,
+            sliceId: self.sliceId,
+            GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Slices.Request.BatchImport(evaluatedAnnotations: evaluatedAnnotations)
+        )
+    }
+
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluationSlice {
+        try await self.contract.projects.locations.models.evaluations.slices.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            modelId: self.modelId,
+            evaluationId: self.evaluationId,
+            sliceId: self.sliceId
         )
     }
 }

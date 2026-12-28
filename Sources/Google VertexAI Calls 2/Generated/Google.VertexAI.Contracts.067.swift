@@ -1,27 +1,32 @@
 public import Google_VertexAI_Calls_1
-import Google_VertexAI_Contracts_4
+import Google_VertexAI_Contracts_3
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_3
+public import Google_VertexAI_Types_1
 
-extension Google.VertexAI.Path.Project.Location.Model {
-    public struct Evaluation: Sendable {
+extension Google.VertexAI.Path.Project.Location.MetadataStore {
+    public struct MetadataSchema: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let modelId: String
-        package let evaluationId: String
+        package let metadataStoreId: String
+        package let metadataSchemaId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.Model {
-    public func evaluation(_ evaluationId: String) -> Google.VertexAI.Path.Project.Location.Model.Evaluation {
-        .init(contract: contract, projectId: projectId, locationId: locationId, modelId: modelId, evaluationId: evaluationId)
+extension Google.VertexAI.Path.Project.Location.MetadataStore {
+    public func metadataSchema(_ metadataSchemaId: String) -> Google.VertexAI.Path.Project.Location.MetadataStore.MetadataSchema {
+        .init(contract: contract, projectId: projectId, locationId: locationId, metadataStoreId: metadataStoreId, metadataSchemaId: metadataSchemaId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.Model.Evaluation {
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluation {
-        try await self.contract.projects.locations.models.evaluations.get(projectId: self.projectId, locationId: self.locationId, modelId: self.modelId, evaluationId: self.evaluationId)
+extension Google.VertexAI.Path.Project.Location.MetadataStore.MetadataSchema {
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1MetadataSchema {
+        try await self.contract.projects.locations.metadataStores.metadataSchemas.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            metadataStoreId: self.metadataStoreId,
+            metadataSchemaId: self.metadataSchemaId
+        )
     }
 }

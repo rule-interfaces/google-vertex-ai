@@ -5,28 +5,27 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1JiraSourceJiraQueries: Hashable, Sendable, JSON.Coded {
-        @Named("apiKeyConfig")
-        public var apiKeyConfig: Google.VertexAI.GoogleCloudAiplatformV1ApiAuthApiKeyConfig?
-        @Named("customQueries")
-        public var customQueries: [String]?
-        public var email: String?
-        public var projects: [String]?
-        @Named("serverUri")
-        public var serverUri: String?
+    public struct GoogleCloudAiplatformV1VertexAISearch: Hashable, Sendable, JSON.Coded {
+        @Named("dataStoreSpecs")
+        public var dataStoreSpecs: [Google.VertexAI.GoogleCloudAiplatformV1VertexAISearchDataStoreSpec]?
+        public var datastore: String?
+        public var engine: String?
+        public var filter: String?
+        @Named("maxResults")
+        public var maxResults: Int32?
 
         public init(
-            apiKeyConfig: Google.VertexAI.GoogleCloudAiplatformV1ApiAuthApiKeyConfig? = nil,
-            customQueries: [String]? = nil,
-            email: String? = nil,
-            projects: [String]? = nil,
-            serverUri: String? = nil
+            dataStoreSpecs: [Google.VertexAI.GoogleCloudAiplatformV1VertexAISearchDataStoreSpec]? = nil,
+            datastore: String? = nil,
+            engine: String? = nil,
+            filter: String? = nil,
+            maxResults: Int32? = nil
         ) {
-            self.apiKeyConfig = apiKeyConfig
-            self.customQueries = customQueries
-            self.email = email
-            self.projects = projects
-            self.serverUri = serverUri
+            self.dataStoreSpecs = dataStoreSpecs
+            self.datastore = datastore
+            self.engine = engine
+            self.filter = filter
+            self.maxResults = maxResults
         }
     }
 }

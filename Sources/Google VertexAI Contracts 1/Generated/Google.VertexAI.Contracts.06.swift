@@ -5,61 +5,87 @@ public import Form_Macros
 public import Google_VertexAI_Types
 public import HTTP
 public import HTTP_Router
-import HTTP_Router_Form
+public import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_Reply
 import IETF_RFC_9110
 public import Interface
 
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.V1 {
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Content {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Decisions: Decisions.Interface, Sendable {
+    public struct Download: Download.Interface, Sendable {
         public protocol Interface {
-            func create(
+            func media(
                 projectId: String,
                 locationId: String,
                 publisherId: String,
-                _ query: GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Decisions.Request.CreateQuery,
-                _ request: HTTP.Body.Media
-            ) async throws(Google.VertexAI.Failure) -> [Byte]
+                fileId: String,
+                _ headers: GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Content.Download.Request.MediaHeaders
+            ) async throws(Google.VertexAI.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, [Byte]>
         }
     }
 }
 
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Decisions: HTTP.Interface {}
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Content.Download: HTTP.Interface {}
 
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Decisions.Create: HTTP.Operation {
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Content.Download.Media: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
+        .get
         "v1/projects"
         \.projectId
         "locations"
         \.locationId
         "publishers"
         \.publisherId
-        "v1/decisions"
-        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Decisions.Request.CreateQuery.self)
-        HTTP.Body.Media.Coder()
+        "files"
+        \.fileId
+        "content"
+        HTTP.Query.Pair("alt", "media")
+        HTTP.Header.record(GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Content.Download.Request.MediaHeaders.self)
     }
 
-    public static var reply: HTTP.Reply.Answer<HTTP.Reply.Octets, Google.VertexAI.Failure.Refusal> {
-        .init(HTTP.Reply.Octets(), or: Google.VertexAI.Failure.refusal)
+    public static var reply: HTTP.Reply.Answer<HTTP.Reply.Parts<HTTP.Reply.Nothing, HTTP.Reply.Octets>, Google.VertexAI.Failure.Refusal> {
+        .init(HTTP.Reply.Parts(HTTP.Reply.Nothing(), HTTP.Reply.Octets()), or: Google.VertexAI.Failure.refusal)
     }
 }
 
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Decisions {
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Content.Download {
     public enum Request {}
 }
 
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.V1.Decisions.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct CreateQuery: Hashable, Sendable, Form.Coded {
-        @Named("deployedModelId")
-        public var deployedModelId: String?
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Content.Download.Request {
+    public struct MediaHeaders: Hashable, Sendable, HTTP.Header.Record {
+        public var range: String?
 
-        public init(deployedModelId: String? = nil) {
-            self.deployedModelId = deployedModelId
+        public init(range: String? = nil) {
+            self.range = range
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Content.Download.Request.MediaHeaders {
+    public static var names: [String] { ["Range"] }
+    public static var lists: [String] { [] }
+    public static var prefixes: [String] { [] }
+
+    public init(values: Values, prefixed: [String: [String: String]]) {
+        self.init(range: values.range)
+    }
+
+    public var values: Values { .init(range: range) }
+
+    public var prefixed: [String: [String: String]] { [:] }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Content.Download.Request.MediaHeaders {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Values: Hashable, Sendable, Form.Coded {
+        @Named("Range")
+        public var range: String?
+
+        public init(range: String? = nil) {
+            self.range = range
         }
     }
 }

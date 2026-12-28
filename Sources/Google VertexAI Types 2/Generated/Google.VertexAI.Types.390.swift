@@ -5,21 +5,20 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1GroundingChunkRetrievedContext: Hashable, Sendable, JSON.Coded {
-        @Named("documentName")
-        public var documentName: String?
-        @Named("ragChunk")
-        public var ragChunk: Google.VertexAI.GoogleCloudAiplatformV1RagChunk?
-        public var text: String?
-        public var title: String?
-        public var uri: String?
+    public struct GoogleCloudAiplatformV1ModelEvaluationSliceSliceSliceSpecSliceConfig: Hashable, Sendable, JSON.Coded {
+        @Named("allValues")
+        public var allValues: Bool?
+        public var range: Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluationSliceSliceSliceSpecRange?
+        public var value: Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluationSliceSliceSliceSpecValue?
 
-        public init(documentName: String? = nil, ragChunk: Google.VertexAI.GoogleCloudAiplatformV1RagChunk? = nil, text: String? = nil, title: String? = nil, uri: String? = nil) {
-            self.documentName = documentName
-            self.ragChunk = ragChunk
-            self.text = text
-            self.title = title
-            self.uri = uri
+        public init(
+            allValues: Bool? = nil,
+            range: Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluationSliceSliceSliceSpecRange? = nil,
+            value: Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluationSliceSliceSliceSpecValue? = nil
+        ) {
+            self.allValues = allValues
+            self.range = range
+            self.value = value
         }
     }
 }

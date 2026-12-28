@@ -1,36 +1,14 @@
-public import Coder
-public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
-import Google_VertexAI_Contracts_8
-public import Google_VertexAI_Types
-public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.Tensorboard {
-    public struct Operation: Sendable {
+extension Google.VertexAI.Path.Tensorboard.Experiment.Run {
+    public struct TimeSeries: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let tensorboardId: String
-        package let operationId: String
+        package let experimentId: String
+        package let runId: String
     }
 }
 
-extension Google.VertexAI.Path.Tensorboard {
-    public func operation(_ operationId: String) -> Google.VertexAI.Path.Tensorboard.Operation { .init(contract: contract, tensorboardId: tensorboardId, operationId: operationId) }
-}
-
-extension Google.VertexAI.Path.Tensorboard.Operation {
-    public func cancel() async throws(Google.VertexAI.Failure) { try await self.contract.tensorboards.operations.cancel(tensorboardId: self.tensorboardId, operationId: self.operationId) }
-
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.tensorboards.operations.get(tensorboardId: self.tensorboardId, operationId: self.operationId)
-    }
-
-    public func delete() async throws(Google.VertexAI.Failure) { try await self.contract.tensorboards.operations.delete(tensorboardId: self.tensorboardId, operationId: self.operationId) }
-
-    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.tensorboards.operations.wait(
-            tensorboardId: self.tensorboardId,
-            operationId: self.operationId,
-            GoogleVertexAIContracts8.Tensorboards.Operations.Request.WaitQuery(timeout: timeout)
-        )
-    }
+extension Google.VertexAI.Path.Tensorboard.Experiment.Run {
+    public var timeSeries: Google.VertexAI.Path.Tensorboard.Experiment.Run.TimeSeries { .init(contract: contract, tensorboardId: tensorboardId, experimentId: experimentId, runId: runId) }
 }

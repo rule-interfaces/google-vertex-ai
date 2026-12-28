@@ -5,7 +5,6 @@ import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 public import IETF_RFC_3339
 
 extension Google.VertexAI.Path.Project.Location {
@@ -54,7 +53,7 @@ extension Google.VertexAI.Path.Project.Location.NasJobs {
         try await self.contract.projects.locations.nasJobs.create(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts4.Projects.Locations.NasJobs.Request.Create(
+            Self.createRequest(
                 createTime: createTime,
                 displayName: displayName,
                 enableRestrictedImageTraining: enableRestrictedImageTraining,
@@ -71,6 +70,43 @@ extension Google.VertexAI.Path.Project.Location.NasJobs {
                 state: state,
                 updateTime: updateTime
             )
+        )
+    }
+
+    @inline(never)
+    private static func createRequest(
+        createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        displayName: String? = nil,
+        enableRestrictedImageTraining: Bool? = nil,
+        encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec? = nil,
+        endTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        error: Google.VertexAI.GoogleRpcStatus? = nil,
+        labels: [String: String]? = nil,
+        name: String? = nil,
+        nasJobOutput: Google.VertexAI.GoogleCloudAiplatformV1NasJobOutput? = nil,
+        nasJobSpec: Google.VertexAI.GoogleCloudAiplatformV1NasJobSpec? = nil,
+        satisfiesPzi: Bool? = nil,
+        satisfiesPzs: Bool? = nil,
+        startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        state: GoogleVertexAIContracts4.Projects.Locations.NasJobs.Request.Create.State? = nil,
+        updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+    ) -> GoogleVertexAIContracts4.Projects.Locations.NasJobs.Request.Create {
+        GoogleVertexAIContracts4.Projects.Locations.NasJobs.Request.Create(
+            createTime: createTime,
+            displayName: displayName,
+            enableRestrictedImageTraining: enableRestrictedImageTraining,
+            encryptionSpec: encryptionSpec,
+            endTime: endTime,
+            error: error,
+            labels: labels,
+            name: name,
+            nasJobOutput: nasJobOutput,
+            nasJobSpec: nasJobSpec,
+            satisfiesPzi: satisfiesPzi,
+            satisfiesPzs: satisfiesPzs,
+            startTime: startTime,
+            state: state,
+            updateTime: updateTime
         )
     }
 }

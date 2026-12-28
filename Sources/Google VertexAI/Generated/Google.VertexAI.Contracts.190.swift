@@ -1,13 +1,15 @@
 public import Google_VertexAI_Calls_1
 
-extension Google.VertexAI.Path.ReasoningEngine {
-    public struct Session: Sendable {
+extension Google.VertexAI.Path.ReasoningEngine.SandboxEnvironmentTemplate {
+    public struct Operations: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let reasoningEngineId: String
-        package let sessionId: String
+        package let sandboxEnvironmentTemplateId: String
     }
 }
 
-extension Google.VertexAI.Path.ReasoningEngine {
-    public func session(_ sessionId: String) -> Google.VertexAI.Path.ReasoningEngine.Session { .init(contract: contract, reasoningEngineId: reasoningEngineId, sessionId: sessionId) }
+extension Google.VertexAI.Path.ReasoningEngine.SandboxEnvironmentTemplate {
+    public var operations: Google.VertexAI.Path.ReasoningEngine.SandboxEnvironmentTemplate.Operations {
+        .init(contract: contract, reasoningEngineId: reasoningEngineId, sandboxEnvironmentTemplateId: sandboxEnvironmentTemplateId)
+    }
 }

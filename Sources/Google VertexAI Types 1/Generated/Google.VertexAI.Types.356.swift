@@ -4,21 +4,17 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ExplanationMetadataInputMetadataFeatureValueDomain: Hashable, Sendable, JSON.Coded {
-        @Named("maxValue")
-        public var maxValue: Double?
-        @Named("minValue")
-        public var minValue: Double?
-        @Named("originalMean")
-        public var originalMean: Double?
-        @Named("originalStddev")
-        public var originalStddev: Double?
+    public struct GoogleCloudAiplatformV1LogprobsResultCandidate: Hashable, Sendable, JSON.Coded {
+        @Named("logProbability")
+        public var logProbability: Double?
+        public var token: String?
+        @Named("tokenId")
+        public var tokenId: Int32?
 
-        public init(maxValue: Double? = nil, minValue: Double? = nil, originalMean: Double? = nil, originalStddev: Double? = nil) {
-            self.maxValue = maxValue
-            self.minValue = minValue
-            self.originalMean = originalMean
-            self.originalStddev = originalStddev
+        public init(logProbability: Double? = nil, token: String? = nil, tokenId: Int32? = nil) {
+            self.logProbability = logProbability
+            self.token = token
+            self.tokenId = tokenId
         }
     }
 }

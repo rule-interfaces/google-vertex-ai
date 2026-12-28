@@ -1,29 +1,32 @@
+public import Coder
+public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_7
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_3
+public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.NotebookRuntimeTemplate {
-    public struct Operations: Sendable {
+extension Google.VertexAI.Path.Model {
+    public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let notebookRuntimeTemplateId: String
+        package let modelId: String
+        package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.NotebookRuntimeTemplate {
-    public var operations: Google.VertexAI.Path.NotebookRuntimeTemplate.Operations { .init(contract: contract, notebookRuntimeTemplateId: notebookRuntimeTemplateId) }
+extension Google.VertexAI.Path.Model {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Model.Operation { .init(contract: contract, modelId: modelId, operationId: operationId) }
 }
 
-extension Google.VertexAI.Path.NotebookRuntimeTemplate.Operations {
-    public func list(
-        filter: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.notebookRuntimeTemplates.operations.list(
-            notebookRuntimeTemplateId: self.notebookRuntimeTemplateId,
-            GoogleVertexAIContracts7.NotebookRuntimeTemplates.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
-        )
+extension Google.VertexAI.Path.Model.Operation {
+    public func cancel() async throws(Google.VertexAI.Failure) { try await self.contract.models.operations.cancel(modelId: self.modelId, operationId: self.operationId) }
+
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.models.operations.get(modelId: self.modelId, operationId: self.operationId)
+    }
+
+    public func delete() async throws(Google.VertexAI.Failure) { try await self.contract.models.operations.delete(modelId: self.modelId, operationId: self.operationId) }
+
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.models.operations.wait(modelId: self.modelId, operationId: self.operationId, GoogleVertexAIContracts7.Models.Operations.Request.WaitQuery(timeout: timeout))
     }
 }

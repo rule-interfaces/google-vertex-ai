@@ -6,16 +6,26 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleTypeMoney: Hashable, Sendable, JSON.Coded {
-        @Named("currencyCode")
-        public var currencyCode: String?
-        public var nanos: Int32?
-        public var units: Coder::Coder.Text<Int64>?
+    public struct GoogleCloudAiplatformV1ActiveLearningConfig: Hashable, Sendable, JSON.Coded {
+        @Named("maxDataItemCount")
+        public var maxDataItemCount: Coder::Coder.Text<Int64>?
+        @Named("maxDataItemPercentage")
+        public var maxDataItemPercentage: Int32?
+        @Named("sampleConfig")
+        public var sampleConfig: Google.VertexAI.GoogleCloudAiplatformV1SampleConfig?
+        @Named("trainingConfig")
+        public var trainingConfig: Google.VertexAI.GoogleCloudAiplatformV1TrainingConfig?
 
-        public init(currencyCode: String? = nil, nanos: Int32? = nil, units: Coder::Coder.Text<Int64>? = nil) {
-            self.currencyCode = currencyCode
-            self.nanos = nanos
-            self.units = units
+        public init(
+            maxDataItemCount: Coder::Coder.Text<Int64>? = nil,
+            maxDataItemPercentage: Int32? = nil,
+            sampleConfig: Google.VertexAI.GoogleCloudAiplatformV1SampleConfig? = nil,
+            trainingConfig: Google.VertexAI.GoogleCloudAiplatformV1TrainingConfig? = nil
+        ) {
+            self.maxDataItemCount = maxDataItemCount
+            self.maxDataItemPercentage = maxDataItemPercentage
+            self.sampleConfig = sampleConfig
+            self.trainingConfig = trainingConfig
         }
     }
 }

@@ -4,13 +4,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1TranscriptionMode: Hashable, Sendable, JSON.Coded {
-        public var smart: Google.VertexAI.GenaiVertexV1SmartTranscriptionMode?
-        public var verbatim: Google.VertexAI.GenaiVertexV1VerbatimTranscriptionMode?
+    public struct GoogleTypeDate: Hashable, Sendable, JSON.Coded {
+        public var day: Int32?
+        public var month: Int32?
+        public var year: Int32?
 
-        public init(smart: Google.VertexAI.GenaiVertexV1SmartTranscriptionMode? = nil, verbatim: Google.VertexAI.GenaiVertexV1VerbatimTranscriptionMode? = nil) {
-            self.smart = smart
-            self.verbatim = verbatim
+        public init(day: Int32? = nil, month: Int32? = nil, year: Int32? = nil) {
+            self.day = day
+            self.month = month
+            self.year = year
         }
     }
 }

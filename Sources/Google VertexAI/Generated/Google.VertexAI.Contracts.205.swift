@@ -1,12 +1,28 @@
 public import Google_VertexAI_Calls_1
+import Google_VertexAI_Contracts_8
+public import Google_VertexAI_Types
 
-extension Google.VertexAI.Path {
-    public struct SpecialistPool: Sendable {
+extension Google.VertexAI.Path.ServingProfile {
+    public struct Operations: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let specialistPoolId: String
+        package let servingProfileId: String
     }
 }
 
-extension Google.VertexAI.Path {
-    public func specialistPool(_ specialistPoolId: String) -> Google.VertexAI.Path.SpecialistPool { .init(contract: contract, specialistPoolId: specialistPoolId) }
+extension Google.VertexAI.Path.ServingProfile {
+    public var operations: Google.VertexAI.Path.ServingProfile.Operations { .init(contract: contract, servingProfileId: servingProfileId) }
+}
+
+extension Google.VertexAI.Path.ServingProfile.Operations {
+    public func list(
+        filter: String? = nil,
+        pageSize: Int32? = nil,
+        pageToken: String? = nil,
+        returnPartialSuccess: Bool? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
+        try await self.contract.servingProfiles.operations.list(
+            servingProfileId: self.servingProfileId,
+            GoogleVertexAIContracts8.ServingProfiles.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
+        )
+    }
 }

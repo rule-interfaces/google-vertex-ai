@@ -5,12 +5,32 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1DeployedIndexAuthConfig: Hashable, Sendable, JSON.Coded {
-        @Named("authProvider")
-        public var authProvider: Google.VertexAI.GoogleCloudAiplatformV1DeployedIndexAuthConfigAuthProvider?
+    public struct GoogleCloudAiplatformV1FindNeighborsRequestQuery: Hashable, Sendable, JSON.Coded {
+        @Named("approximateNeighborCount")
+        public var approximateNeighborCount: Int32?
+        public var datapoint: Google.VertexAI.GoogleCloudAiplatformV1IndexDatapoint?
+        @Named("fractionLeafNodesToSearchOverride")
+        public var fractionLeafNodesToSearchOverride: Double?
+        @Named("neighborCount")
+        public var neighborCount: Int32?
+        @Named("perCrowdingAttributeNeighborCount")
+        public var perCrowdingAttributeNeighborCount: Int32?
+        public var rrf: Google.VertexAI.GoogleCloudAiplatformV1FindNeighborsRequestQueryRRF?
 
-        public init(authProvider: Google.VertexAI.GoogleCloudAiplatformV1DeployedIndexAuthConfigAuthProvider? = nil) {
-            self.authProvider = authProvider
+        public init(
+            approximateNeighborCount: Int32? = nil,
+            datapoint: Google.VertexAI.GoogleCloudAiplatformV1IndexDatapoint? = nil,
+            fractionLeafNodesToSearchOverride: Double? = nil,
+            neighborCount: Int32? = nil,
+            perCrowdingAttributeNeighborCount: Int32? = nil,
+            rrf: Google.VertexAI.GoogleCloudAiplatformV1FindNeighborsRequestQueryRRF? = nil
+        ) {
+            self.approximateNeighborCount = approximateNeighborCount
+            self.datapoint = datapoint
+            self.fractionLeafNodesToSearchOverride = fractionLeafNodesToSearchOverride
+            self.neighborCount = neighborCount
+            self.perCrowdingAttributeNeighborCount = perCrowdingAttributeNeighborCount
+            self.rrf = rrf
         }
     }
 }

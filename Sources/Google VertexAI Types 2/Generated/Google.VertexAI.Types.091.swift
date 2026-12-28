@@ -5,15 +5,18 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ModelBaseModelSource: Hashable, Sendable, JSON.Coded {
-        @Named("genieSource")
-        public var genieSource: Google.VertexAI.GoogleCloudAiplatformV1GenieSource?
-        @Named("modelGardenSource")
-        public var modelGardenSource: Google.VertexAI.GoogleCloudAiplatformV1ModelGardenSource?
+    public struct GoogleCloudAiplatformV1ModelMonitoringAlertConfig: Hashable, Sendable, JSON.Coded {
+        @Named("emailAlertConfig")
+        public var emailAlertConfig: Google.VertexAI.GoogleCloudAiplatformV1ModelMonitoringAlertConfigEmailAlertConfig?
+        @Named("enableLogging")
+        public var enableLogging: Bool?
+        @Named("notificationChannels")
+        public var notificationChannels: [String]?
 
-        public init(genieSource: Google.VertexAI.GoogleCloudAiplatformV1GenieSource? = nil, modelGardenSource: Google.VertexAI.GoogleCloudAiplatformV1ModelGardenSource? = nil) {
-            self.genieSource = genieSource
-            self.modelGardenSource = modelGardenSource
+        public init(emailAlertConfig: Google.VertexAI.GoogleCloudAiplatformV1ModelMonitoringAlertConfigEmailAlertConfig? = nil, enableLogging: Bool? = nil, notificationChannels: [String]? = nil) {
+            self.emailAlertConfig = emailAlertConfig
+            self.enableLogging = enableLogging
+            self.notificationChannels = notificationChannels
         }
     }
 }

@@ -4,14 +4,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1MigratableResourceAutomlDataset: Hashable, Sendable, JSON.Coded {
-        public var dataset: String?
-        @Named("datasetDisplayName")
-        public var datasetDisplayName: String?
+    public struct GoogleCloudAiplatformV1MigrateResourceRequestMigrateDataLabelingDatasetConfigMigrateDataLabelingAnnotatedDatasetConfig: Hashable, Sendable, JSON.Coded {
+        @Named("annotatedDataset")
+        public var annotatedDataset: String?
 
-        public init(dataset: String? = nil, datasetDisplayName: String? = nil) {
-            self.dataset = dataset
-            self.datasetDisplayName = datasetDisplayName
+        public init(annotatedDataset: String? = nil) {
+            self.annotatedDataset = annotatedDataset
         }
     }
 }

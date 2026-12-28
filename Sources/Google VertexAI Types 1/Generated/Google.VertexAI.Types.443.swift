@@ -1,15 +1,15 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1SmartTranscriptionMode: Hashable, Sendable, JSON.Coded {
-        @Named("sourceText")
-        public var sourceText: String?
+    public struct GoogleCloudAiplatformV1FeatureNoiseSigmaNoiseSigmaForFeature: Hashable, Sendable, JSON.Coded {
+        public var name: String?
+        public var sigma: Double?
 
-        public init(sourceText: String? = nil) {
-            self.sourceText = sourceText
+        public init(name: String? = nil, sigma: Double? = nil) {
+            self.name = name
+            self.sigma = sigma
         }
     }
 }

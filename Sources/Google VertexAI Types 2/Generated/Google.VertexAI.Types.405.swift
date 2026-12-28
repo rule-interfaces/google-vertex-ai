@@ -5,12 +5,14 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1GroundingChunkMapsPlaceAnswerSources: Hashable, Sendable, JSON.Coded {
-        @Named("reviewSnippets")
-        public var reviewSnippets: [Google.VertexAI.GoogleCloudAiplatformV1GroundingChunkMapsPlaceAnswerSourcesReviewSnippet]?
+    public struct GenaiVertexV1GoogleSearchResultDelta: Hashable, Sendable, JSON.Coded {
+        @Named("isError")
+        public var isError: Bool?
+        public var result: [Google.VertexAI.GenaiVertexV1GoogleSearchResultContentGoogleSearchResult]?
 
-        public init(reviewSnippets: [Google.VertexAI.GoogleCloudAiplatformV1GroundingChunkMapsPlaceAnswerSourcesReviewSnippet]? = nil) {
-            self.reviewSnippets = reviewSnippets
+        public init(isError: Bool? = nil, result: [Google.VertexAI.GenaiVertexV1GoogleSearchResultContentGoogleSearchResult]? = nil) {
+            self.isError = isError
+            self.result = result
         }
     }
 }

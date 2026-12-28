@@ -4,7 +4,6 @@ import Google_VertexAI_Contracts_4
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 
 extension Google.VertexAI.Path.Project.Location {
     public struct NotebookRuntimes: Sendable {
@@ -27,11 +26,20 @@ extension Google.VertexAI.Path.Project.Location.NotebookRuntimes {
         try await self.contract.projects.locations.notebookRuntimes.assign(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.Assign(
-                notebookRuntime: notebookRuntime,
-                notebookRuntimeTemplate: notebookRuntimeTemplate,
-                notebookRuntimeId: notebookRuntimeId
-            )
+            Self.assignRequest(notebookRuntime: notebookRuntime, notebookRuntimeTemplate: notebookRuntimeTemplate, notebookRuntimeId: notebookRuntimeId)
+        )
+    }
+
+    @inline(never)
+    private static func assignRequest(
+        notebookRuntime: Google.VertexAI.GoogleCloudAiplatformV1NotebookRuntime,
+        notebookRuntimeTemplate: String,
+        notebookRuntimeId: String? = nil
+    ) -> GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.Assign {
+        GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.Assign(
+            notebookRuntime: notebookRuntime,
+            notebookRuntimeTemplate: notebookRuntimeTemplate,
+            notebookRuntimeId: notebookRuntimeId
         )
     }
 

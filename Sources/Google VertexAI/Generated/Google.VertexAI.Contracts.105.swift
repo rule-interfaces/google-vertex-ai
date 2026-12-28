@@ -1,12 +1,12 @@
 public import Google_VertexAI_Calls_1
 
-extension Google.VertexAI.Path.MemoryBank {
-    public struct Memories: Sendable {
+extension Google.VertexAI.Path {
+    public struct Index: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let memoryBankId: String
+        package let indexId: String
     }
 }
 
-extension Google.VertexAI.Path.MemoryBank {
-    public var memories: Google.VertexAI.Path.MemoryBank.Memories { .init(contract: contract, memoryBankId: memoryBankId) }
+extension Google.VertexAI.Path {
+    public func index(_ indexId: String) -> Google.VertexAI.Path.Index { .init(contract: contract, indexId: indexId) }
 }

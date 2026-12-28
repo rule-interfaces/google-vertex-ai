@@ -5,15 +5,21 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigExplanationConfig: Hashable, Sendable, JSON.Coded {
-        @Named("enableFeatureAttributes")
-        public var enableFeatureAttributes: Bool?
-        @Named("explanationBaseline")
-        public var explanationBaseline: Google.VertexAI.GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigExplanationConfigExplanationBaseline?
+    public struct GoogleCloudAiplatformV1MigratableResourceDataLabelingDataset: Hashable, Sendable, JSON.Coded {
+        @Named("dataLabelingAnnotatedDatasets")
+        public var dataLabelingAnnotatedDatasets: [Google.VertexAI.GoogleCloudAiplatformV1MigratableResourceDataLabelingDatasetDataLabelingAnnotatedDataset]?
+        public var dataset: String?
+        @Named("datasetDisplayName")
+        public var datasetDisplayName: String?
 
-        public init(enableFeatureAttributes: Bool? = nil, explanationBaseline: Google.VertexAI.GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigExplanationConfigExplanationBaseline? = nil) {
-            self.enableFeatureAttributes = enableFeatureAttributes
-            self.explanationBaseline = explanationBaseline
+        public init(
+            dataLabelingAnnotatedDatasets: [Google.VertexAI.GoogleCloudAiplatformV1MigratableResourceDataLabelingDatasetDataLabelingAnnotatedDataset]? = nil,
+            dataset: String? = nil,
+            datasetDisplayName: String? = nil
+        ) {
+            self.dataLabelingAnnotatedDatasets = dataLabelingAnnotatedDatasets
+            self.dataset = dataset
+            self.datasetDisplayName = datasetDisplayName
         }
     }
 }

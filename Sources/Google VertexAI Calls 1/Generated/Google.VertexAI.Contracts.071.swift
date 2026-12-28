@@ -5,7 +5,6 @@ import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 
 extension Google.VertexAI.Path.Project.Location {
     public struct Models: Sendable {
@@ -63,7 +62,17 @@ extension Google.VertexAI.Path.Project.Location.Models {
         try await self.contract.projects.locations.models.upload(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts4.Projects.Locations.Models.Request.Upload(model: model, modelId: modelId, parentModel: parentModel, serviceAccount: serviceAccount)
+            Self.uploadRequest(model: model, modelId: modelId, parentModel: parentModel, serviceAccount: serviceAccount)
         )
+    }
+
+    @inline(never)
+    private static func uploadRequest(
+        model: Google.VertexAI.GoogleCloudAiplatformV1Model,
+        modelId: String? = nil,
+        parentModel: String? = nil,
+        serviceAccount: String? = nil
+    ) -> GoogleVertexAIContracts4.Projects.Locations.Models.Request.Upload {
+        GoogleVertexAIContracts4.Projects.Locations.Models.Request.Upload(model: model, modelId: modelId, parentModel: parentModel, serviceAccount: serviceAccount)
     }
 }

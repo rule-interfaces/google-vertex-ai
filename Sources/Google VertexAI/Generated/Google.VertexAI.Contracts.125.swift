@@ -1,36 +1,30 @@
-public import Coder
-public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_7
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.MetadataStore {
-    public struct Operation: Sendable {
+extension Google.VertexAI.Path.MetadataStore.Context {
+    public struct Operations: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let metadataStoreId: String
-        package let operationId: String
+        package let contextId: String
     }
 }
 
-extension Google.VertexAI.Path.MetadataStore {
-    public func operation(_ operationId: String) -> Google.VertexAI.Path.MetadataStore.Operation { .init(contract: contract, metadataStoreId: metadataStoreId, operationId: operationId) }
+extension Google.VertexAI.Path.MetadataStore.Context {
+    public var operations: Google.VertexAI.Path.MetadataStore.Context.Operations { .init(contract: contract, metadataStoreId: metadataStoreId, contextId: contextId) }
 }
 
-extension Google.VertexAI.Path.MetadataStore.Operation {
-    public func cancel() async throws(Google.VertexAI.Failure) { try await self.contract.metadataStores.operations.cancel(metadataStoreId: self.metadataStoreId, operationId: self.operationId) }
-
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.metadataStores.operations.get(metadataStoreId: self.metadataStoreId, operationId: self.operationId)
-    }
-
-    public func delete() async throws(Google.VertexAI.Failure) { try await self.contract.metadataStores.operations.delete(metadataStoreId: self.metadataStoreId, operationId: self.operationId) }
-
-    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.metadataStores.operations.wait(
+extension Google.VertexAI.Path.MetadataStore.Context.Operations {
+    public func list(
+        filter: String? = nil,
+        pageSize: Int32? = nil,
+        pageToken: String? = nil,
+        returnPartialSuccess: Bool? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
+        try await self.contract.metadataStores.contexts.operations.list(
             metadataStoreId: self.metadataStoreId,
-            operationId: self.operationId,
-            GoogleVertexAIContracts7.MetadataStores.Operations.Request.WaitQuery(timeout: timeout)
+            contextId: self.contextId,
+            GoogleVertexAIContracts7.MetadataStores.Contexts.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
         )
     }
 }

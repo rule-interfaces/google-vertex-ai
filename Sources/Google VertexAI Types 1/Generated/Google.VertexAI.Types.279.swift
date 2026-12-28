@@ -3,29 +3,25 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1CustomDetectorConfigFilterOperation: Hashable, Sendable, JSON.Coded {
-        public var type: Google.VertexAI.GoogleCloudAiplatformV1CustomDetectorConfigFilterOperation.TypeValue?
+    public struct GenaiVertexV1InteractionUsageGroundingToolCount: Hashable, Sendable, JSON.Coded {
+        public var count: Int32?
+        public var type: Google.VertexAI.GenaiVertexV1InteractionUsageGroundingToolCount.TypeValue?
 
-        public init(type: Google.VertexAI.GoogleCloudAiplatformV1CustomDetectorConfigFilterOperation.TypeValue? = nil) {
+        public init(count: Int32? = nil, type: Google.VertexAI.GenaiVertexV1InteractionUsageGroundingToolCount.TypeValue? = nil) {
+            self.count = count
             self.type = type
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1CustomDetectorConfigFilterOperation.TypeValue {
+extension Google.VertexAI.GenaiVertexV1InteractionUsageGroundingToolCount.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "TYPE_UNSPECIFIED": .typeUnspecified
-            case "CONTAINS": .contains
-            case "NOT_CONTAINS": .notContains
-            case "MATCH_REGEX": .matchRegex
-            case "GREATER_THAN": .greaterThan
-            case "GREATER_THAN_OR_EQUALS": .greaterThanOrEquals
-            case "LESS_THAN": .lessThan
-            case "LESS_THAN_OR_EQUALS": .lessThanOrEquals
-            case "EQUALS": .equals
-            case "NOT_EQUALS": .notEquals
+            case "GOOGLE_SEARCH": .googleSearch
+            case "GOOGLE_MAPS": .googleMaps
+            case "RETRIEVAL": .retrieval
             default: .other(rawValue)
             }
     }
@@ -35,32 +31,20 @@ extension Google.VertexAI.GoogleCloudAiplatformV1CustomDetectorConfigFilterOpera
     public var description: String {
         switch self {
         case .typeUnspecified: "TYPE_UNSPECIFIED"
-        case .contains: "CONTAINS"
-        case .notContains: "NOT_CONTAINS"
-        case .matchRegex: "MATCH_REGEX"
-        case .greaterThan: "GREATER_THAN"
-        case .greaterThanOrEquals: "GREATER_THAN_OR_EQUALS"
-        case .lessThan: "LESS_THAN"
-        case .lessThanOrEquals: "LESS_THAN_OR_EQUALS"
-        case .equals: "EQUALS"
-        case .notEquals: "NOT_EQUALS"
+        case .googleSearch: "GOOGLE_SEARCH"
+        case .googleMaps: "GOOGLE_MAPS"
+        case .retrieval: "RETRIEVAL"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1CustomDetectorConfigFilterOperation {
+extension Google.VertexAI.GenaiVertexV1InteractionUsageGroundingToolCount {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case typeUnspecified
-        case contains
-        case notContains
-        case matchRegex
-        case greaterThan
-        case greaterThanOrEquals
-        case lessThan
-        case lessThanOrEquals
-        case equals
-        case notEquals
+        case googleSearch
+        case googleMaps
+        case retrieval
         case other(String)
     }
 }

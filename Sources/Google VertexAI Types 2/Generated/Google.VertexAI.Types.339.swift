@@ -5,14 +5,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1SecretEnvVar: Hashable, Sendable, JSON.Coded {
-        public var name: String?
-        @Named("secretRef")
-        public var secretRef: Google.VertexAI.GoogleCloudAiplatformV1SecretRef?
+    public struct GoogleCloudAiplatformV1KeepAliveProbe: Hashable, Sendable, JSON.Coded {
+        @Named("httpGet")
+        public var httpGet: Google.VertexAI.GoogleCloudAiplatformV1KeepAliveProbeHttpGet?
+        @Named("maxSeconds")
+        public var maxSeconds: Int32?
 
-        public init(name: String? = nil, secretRef: Google.VertexAI.GoogleCloudAiplatformV1SecretRef? = nil) {
-            self.name = name
-            self.secretRef = secretRef
+        public init(httpGet: Google.VertexAI.GoogleCloudAiplatformV1KeepAliveProbeHttpGet? = nil, maxSeconds: Int32? = nil) {
+            self.httpGet = httpGet
+            self.maxSeconds = maxSeconds
         }
     }
 }

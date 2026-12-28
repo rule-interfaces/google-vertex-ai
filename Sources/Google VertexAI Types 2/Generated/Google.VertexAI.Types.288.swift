@@ -5,21 +5,18 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1FunctionCall: Hashable, Sendable, JSON.Coded {
-        public var args: [String: JSON]?
-        public var id: String?
-        public var name: String?
-        @Named("partialArgs")
-        public var partialArgs: [Google.VertexAI.GoogleCloudAiplatformV1PartialArg]?
-        @Named("willContinue")
-        public var willContinue: Bool?
+    public struct GoogleCloudAiplatformV1UserScenario: Hashable, Sendable, JSON.Coded {
+        @Named("conversationPlan")
+        public var conversationPlan: String?
+        @Named("startingPrompt")
+        public var startingPrompt: String?
+        @Named("testCaseTitle")
+        public var testCaseTitle: String?
 
-        public init(args: [String: JSON]? = nil, id: String? = nil, name: String? = nil, partialArgs: [Google.VertexAI.GoogleCloudAiplatformV1PartialArg]? = nil, willContinue: Bool? = nil) {
-            self.args = args
-            self.id = id
-            self.name = name
-            self.partialArgs = partialArgs
-            self.willContinue = willContinue
+        public init(conversationPlan: String? = nil, startingPrompt: String? = nil, testCaseTitle: String? = nil) {
+            self.conversationPlan = conversationPlan
+            self.startingPrompt = startingPrompt
+            self.testCaseTitle = testCaseTitle
         }
     }
 }

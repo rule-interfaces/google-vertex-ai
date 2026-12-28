@@ -1,48 +1,62 @@
+public import Coder
+public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_4
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_1
-public import Google_VertexAI_Types_3
+public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.Project.Location.Model.Evaluation {
-    public struct Slice: Sendable {
+extension Google.VertexAI.Path.Project.Location.MigratableResource {
+    public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let modelId: String
-        package let evaluationId: String
-        package let sliceId: String
+        package let migratableResourceId: String
+        package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.Model.Evaluation {
-    public func slice(_ sliceId: String) -> Google.VertexAI.Path.Project.Location.Model.Evaluation.Slice {
-        .init(contract: contract, projectId: projectId, locationId: locationId, modelId: modelId, evaluationId: evaluationId, sliceId: sliceId)
+extension Google.VertexAI.Path.Project.Location.MigratableResource {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.MigratableResource.Operation {
+        .init(contract: contract, projectId: projectId, locationId: locationId, migratableResourceId: migratableResourceId, operationId: operationId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.Model.Evaluation.Slice {
-    public func batchImport(
-        evaluatedAnnotations: [Google.VertexAI.GoogleCloudAiplatformV1EvaluatedAnnotation]
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1BatchImportEvaluatedAnnotationsResponse {
-        try await self.contract.projects.locations.models.evaluations.slices.batchImport(
+extension Google.VertexAI.Path.Project.Location.MigratableResource.Operation {
+    public func cancel() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.migratableResources.operations.cancel(
             projectId: self.projectId,
             locationId: self.locationId,
-            modelId: self.modelId,
-            evaluationId: self.evaluationId,
-            sliceId: self.sliceId,
-            GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Slices.Request.BatchImport(evaluatedAnnotations: evaluatedAnnotations)
+            migratableResourceId: self.migratableResourceId,
+            operationId: self.operationId
         )
     }
 
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluationSlice {
-        try await self.contract.projects.locations.models.evaluations.slices.get(
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.migratableResources.operations.get(
             projectId: self.projectId,
             locationId: self.locationId,
-            modelId: self.modelId,
-            evaluationId: self.evaluationId,
-            sliceId: self.sliceId
+            migratableResourceId: self.migratableResourceId,
+            operationId: self.operationId
+        )
+    }
+
+    public func delete() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.migratableResources.operations.delete(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            migratableResourceId: self.migratableResourceId,
+            operationId: self.operationId
+        )
+    }
+
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.migratableResources.operations.wait(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            migratableResourceId: self.migratableResourceId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts4.Projects.Locations.MigratableResources.Operations.Request.WaitQuery(timeout: timeout)
         )
     }
 }

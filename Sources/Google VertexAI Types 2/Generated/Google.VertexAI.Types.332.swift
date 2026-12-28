@@ -5,18 +5,21 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1PipelineTaskExecutorDetail: Hashable, Sendable, JSON.Coded {
-        @Named("containerDetail")
-        public var containerDetail: Google.VertexAI.GoogleCloudAiplatformV1PipelineTaskExecutorDetailContainerDetail?
-        @Named("customJobDetail")
-        public var customJobDetail: Google.VertexAI.GoogleCloudAiplatformV1PipelineTaskExecutorDetailCustomJobDetail?
+    public struct GoogleCloudAiplatformV1OnlineEvaluatorCloudObservabilityTraceScopePredicate: Hashable, Sendable, JSON.Coded {
+        public var duration: Google.VertexAI.GoogleCloudAiplatformV1OnlineEvaluatorCloudObservabilityNumericPredicate?
+        @Named("serviceVersion")
+        public var serviceVersion: Google.VertexAI.GoogleCloudAiplatformV1OnlineEvaluatorCloudObservabilityStringPredicate?
+        @Named("totalTokenUsage")
+        public var totalTokenUsage: Google.VertexAI.GoogleCloudAiplatformV1OnlineEvaluatorCloudObservabilityNumericPredicate?
 
         public init(
-            containerDetail: Google.VertexAI.GoogleCloudAiplatformV1PipelineTaskExecutorDetailContainerDetail? = nil,
-            customJobDetail: Google.VertexAI.GoogleCloudAiplatformV1PipelineTaskExecutorDetailCustomJobDetail? = nil
+            duration: Google.VertexAI.GoogleCloudAiplatformV1OnlineEvaluatorCloudObservabilityNumericPredicate? = nil,
+            serviceVersion: Google.VertexAI.GoogleCloudAiplatformV1OnlineEvaluatorCloudObservabilityStringPredicate? = nil,
+            totalTokenUsage: Google.VertexAI.GoogleCloudAiplatformV1OnlineEvaluatorCloudObservabilityNumericPredicate? = nil
         ) {
-            self.containerDetail = containerDetail
-            self.customJobDetail = customJobDetail
+            self.duration = duration
+            self.serviceVersion = serviceVersion
+            self.totalTokenUsage = totalTokenUsage
         }
     }
 }

@@ -4,12 +4,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1AuthConfigHttpBasicAuthConfig: Hashable, Sendable, JSON.Coded {
-        @Named("credentialSecret")
-        public var credentialSecret: String?
+    public struct GoogleCloudAiplatformV1AuthConfigGoogleServiceAccountConfig: Hashable, Sendable, JSON.Coded {
+        @Named("serviceAccount")
+        public var serviceAccount: String?
 
-        public init(credentialSecret: String? = nil) {
-            self.credentialSecret = credentialSecret
+        public init(serviceAccount: String? = nil) {
+            self.serviceAccount = serviceAccount
         }
     }
 }

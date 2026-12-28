@@ -1,39 +1,52 @@
-public import Coder
-public import IETF_RFC_3339
+import Coder_Macros
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ClaudeFile: Hashable, Sendable, JSON.Coded {
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var downloadable: Bool?
-        public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var filename: String?
-        public var id: String?
-        public var mimeType: String?
-        public var sizeBytes: Int32?
-        public var type: String?
+    public struct GoogleCloudAiplatformV1CorpusStatus: Hashable, Sendable, JSON.Coded {
+        @Named("errorStatus")
+        public var errorStatus: String?
+        public var state: Google.VertexAI.GoogleCloudAiplatformV1CorpusStatus.State?
 
-        public init(
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            downloadable: Bool? = nil,
-            expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            filename: String? = nil,
-            id: String? = nil,
-            mimeType: String? = nil,
-            sizeBytes: Int32? = nil,
-            type: String? = nil
-        ) {
-            self.createdAt = createdAt
-            self.downloadable = downloadable
-            self.expiresAt = expiresAt
-            self.filename = filename
-            self.id = id
-            self.mimeType = mimeType
-            self.sizeBytes = sizeBytes
-            self.type = type
+        public init(errorStatus: String? = nil, state: Google.VertexAI.GoogleCloudAiplatformV1CorpusStatus.State? = nil) {
+            self.errorStatus = errorStatus
+            self.state = state
         }
+    }
+}
+
+extension Google.VertexAI.GoogleCloudAiplatformV1CorpusStatus.State {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "UNKNOWN": .unknown
+            case "INITIALIZED": .initialized
+            case "ACTIVE": .active
+            case "ERROR": .error
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .unknown: "UNKNOWN"
+        case .initialized: "INITIALIZED"
+        case .active: "ACTIVE"
+        case .error: "ERROR"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Google.VertexAI.GoogleCloudAiplatformV1CorpusStatus {
+    public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case unknown
+        case initialized
+        case active
+        case error
+        case other(String)
     }
 }

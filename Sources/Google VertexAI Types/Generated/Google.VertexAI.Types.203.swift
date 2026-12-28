@@ -12,7 +12,7 @@ extension Google.VertexAI {
         public var llmBasedMetricSpec: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunMetricLLMBasedMetricSpec?
         public var metric: String?
         @Named("metricConfig")
-        public var metricConfig: Google.VertexAI.GoogleCloudAiplatformV1Metric?
+        public var metricConfig: Google.VertexAI.Indirect<Google.VertexAI.GoogleCloudAiplatformV1Metric>?
         @Named("metricResourceName")
         public var metricResourceName: String?
         @Named("predefinedMetricSpec")
@@ -24,7 +24,7 @@ extension Google.VertexAI {
             computationBasedMetricSpec: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunMetricComputationBasedMetricSpec? = nil,
             llmBasedMetricSpec: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunMetricLLMBasedMetricSpec? = nil,
             metric: String? = nil,
-            metricConfig: Google.VertexAI.GoogleCloudAiplatformV1Metric? = nil,
+            metricConfig: Google.VertexAI.Indirect<Google.VertexAI.GoogleCloudAiplatformV1Metric>? = nil,
             metricResourceName: String? = nil,
             predefinedMetricSpec: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunMetricPredefinedMetricSpec? = nil,
             rubricBasedMetricSpec: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunMetricRubricBasedMetricSpec? = nil

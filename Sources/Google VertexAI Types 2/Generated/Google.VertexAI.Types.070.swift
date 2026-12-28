@@ -5,18 +5,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1IndexPrivateEndpoints: Hashable, Sendable, JSON.Coded {
-        @Named("matchGrpcAddress")
-        public var matchGrpcAddress: String?
-        @Named("pscAutomatedEndpoints")
-        public var pscAutomatedEndpoints: [Google.VertexAI.GoogleCloudAiplatformV1PscAutomatedEndpoints]?
-        @Named("serviceAttachment")
-        public var serviceAttachment: String?
+    public struct GoogleCloudAiplatformV1DeployedIndexAuthConfig: Hashable, Sendable, JSON.Coded {
+        @Named("authProvider")
+        public var authProvider: Google.VertexAI.GoogleCloudAiplatformV1DeployedIndexAuthConfigAuthProvider?
 
-        public init(matchGrpcAddress: String? = nil, pscAutomatedEndpoints: [Google.VertexAI.GoogleCloudAiplatformV1PscAutomatedEndpoints]? = nil, serviceAttachment: String? = nil) {
-            self.matchGrpcAddress = matchGrpcAddress
-            self.pscAutomatedEndpoints = pscAutomatedEndpoints
-            self.serviceAttachment = serviceAttachment
+        public init(authProvider: Google.VertexAI.GoogleCloudAiplatformV1DeployedIndexAuthConfigAuthProvider? = nil) {
+            self.authProvider = authProvider
         }
     }
 }

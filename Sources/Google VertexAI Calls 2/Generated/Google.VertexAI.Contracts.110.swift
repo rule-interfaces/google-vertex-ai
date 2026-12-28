@@ -1,37 +1,57 @@
+public import Coder
+public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
-import Google_VertexAI_Contracts_5
+import Google_VertexAI_Contracts_4
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.Project.Location.ReasoningEngine.Memory {
-    public struct Revisions: Sendable {
+extension Google.VertexAI.Path.Project.Location.PipelineJob {
+    public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let reasoningEngineId: String
-        package let memoryId: String
+        package let pipelineJobId: String
+        package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.ReasoningEngine.Memory {
-    public var revisions: Google.VertexAI.Path.Project.Location.ReasoningEngine.Memory.Revisions {
-        .init(contract: contract, projectId: projectId, locationId: locationId, reasoningEngineId: reasoningEngineId, memoryId: memoryId)
+extension Google.VertexAI.Path.Project.Location.PipelineJob {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.PipelineJob.Operation {
+        .init(contract: contract, projectId: projectId, locationId: locationId, pipelineJobId: pipelineJobId, operationId: operationId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.ReasoningEngine.Memory.Revisions {
-    public func list(
-        filter: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListMemoryRevisionsResponse {
-        try await self.contract.projects.locations.reasoningEngines.memories.revisions.list(
+extension Google.VertexAI.Path.Project.Location.PipelineJob.Operation {
+    public func cancel() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.pipelineJobs.operations.cancel(
             projectId: self.projectId,
             locationId: self.locationId,
-            reasoningEngineId: self.reasoningEngineId,
-            memoryId: self.memoryId,
-            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Revisions.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken)
+            pipelineJobId: self.pipelineJobId,
+            operationId: self.operationId
+        )
+    }
+
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.pipelineJobs.operations.get(projectId: self.projectId, locationId: self.locationId, pipelineJobId: self.pipelineJobId, operationId: self.operationId)
+    }
+
+    public func delete() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.pipelineJobs.operations.delete(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            pipelineJobId: self.pipelineJobId,
+            operationId: self.operationId
+        )
+    }
+
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.pipelineJobs.operations.wait(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            pipelineJobId: self.pipelineJobId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Operations.Request.WaitQuery(timeout: timeout)
         )
     }
 }

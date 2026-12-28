@@ -5,15 +5,20 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1VoiceReplicatedVoice: Hashable, Sendable, JSON.Coded {
-        @Named("consentAudio")
-        public var consentAudio: Google.VertexAI.GenaiVertexV1AudioData?
-        @Named("sourceAudio")
-        public var sourceAudio: Google.VertexAI.GenaiVertexV1AudioData?
+    public struct GoogleCloudAiplatformV1TimestampSplit: Hashable, Sendable, JSON.Coded {
+        public var key: String?
+        @Named("testFraction")
+        public var testFraction: Double?
+        @Named("trainingFraction")
+        public var trainingFraction: Double?
+        @Named("validationFraction")
+        public var validationFraction: Double?
 
-        public init(consentAudio: Google.VertexAI.GenaiVertexV1AudioData? = nil, sourceAudio: Google.VertexAI.GenaiVertexV1AudioData? = nil) {
-            self.consentAudio = consentAudio
-            self.sourceAudio = sourceAudio
+        public init(key: String? = nil, testFraction: Double? = nil, trainingFraction: Double? = nil, validationFraction: Double? = nil) {
+            self.key = key
+            self.testFraction = testFraction
+            self.trainingFraction = trainingFraction
+            self.validationFraction = validationFraction
         }
     }
 }

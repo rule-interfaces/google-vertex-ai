@@ -4,11 +4,11 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1TensorboardBlobSequence: Hashable, Sendable, JSON.Coded {
-        public var values: [Google.VertexAI.GoogleCloudAiplatformV1TensorboardBlob]?
+    public struct GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecDeveloperConnectSource: Hashable, Sendable, JSON.Coded {
+        public var config: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecDeveloperConnectConfig?
 
-        public init(values: [Google.VertexAI.GoogleCloudAiplatformV1TensorboardBlob]? = nil) {
-            self.values = values
+        public init(config: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecDeveloperConnectConfig? = nil) {
+            self.config = config
         }
     }
 }

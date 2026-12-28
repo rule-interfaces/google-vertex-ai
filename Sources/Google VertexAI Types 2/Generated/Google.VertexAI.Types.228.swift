@@ -5,15 +5,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ReadFeatureValuesResponseHeader: Hashable, Sendable, JSON.Coded {
-        @Named("entityType")
-        public var entityType: String?
-        @Named("featureDescriptors")
-        public var featureDescriptors: [Google.VertexAI.GoogleCloudAiplatformV1ReadFeatureValuesResponseFeatureDescriptor]?
+    public struct GoogleCloudAiplatformV1CsvDestination: Hashable, Sendable, JSON.Coded {
+        @Named("gcsDestination")
+        public var gcsDestination: Google.VertexAI.GoogleCloudAiplatformV1GcsDestination?
 
-        public init(entityType: String? = nil, featureDescriptors: [Google.VertexAI.GoogleCloudAiplatformV1ReadFeatureValuesResponseFeatureDescriptor]? = nil) {
-            self.entityType = entityType
-            self.featureDescriptors = featureDescriptors
+        public init(gcsDestination: Google.VertexAI.GoogleCloudAiplatformV1GcsDestination? = nil) {
+            self.gcsDestination = gcsDestination
         }
     }
 }

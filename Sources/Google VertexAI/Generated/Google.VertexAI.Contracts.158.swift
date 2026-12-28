@@ -1,12 +1,28 @@
 public import Google_VertexAI_Calls_1
+import Google_VertexAI_Contracts_7
+public import Google_VertexAI_Types
 
-extension Google.VertexAI.Path {
-    public struct Publisher: Sendable {
+extension Google.VertexAI.Path.PersistentResource {
+    public struct Operations: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let publisherId: String
+        package let persistentResourceId: String
     }
 }
 
-extension Google.VertexAI.Path {
-    public func publisher(_ publisherId: String) -> Google.VertexAI.Path.Publisher { .init(contract: contract, publisherId: publisherId) }
+extension Google.VertexAI.Path.PersistentResource {
+    public var operations: Google.VertexAI.Path.PersistentResource.Operations { .init(contract: contract, persistentResourceId: persistentResourceId) }
+}
+
+extension Google.VertexAI.Path.PersistentResource.Operations {
+    public func list(
+        filter: String? = nil,
+        pageSize: Int32? = nil,
+        pageToken: String? = nil,
+        returnPartialSuccess: Bool? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
+        try await self.contract.persistentResources.operations.list(
+            persistentResourceId: self.persistentResourceId,
+            GoogleVertexAIContracts7.PersistentResources.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
+        )
+    }
 }

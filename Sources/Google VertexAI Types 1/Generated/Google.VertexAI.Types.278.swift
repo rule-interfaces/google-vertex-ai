@@ -3,25 +3,27 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1InteractionUsageGroundingToolCount: Hashable, Sendable, JSON.Coded {
-        public var count: Int32?
-        public var type: Google.VertexAI.GenaiVertexV1InteractionUsageGroundingToolCount.TypeValue?
+    public struct GenaiVertexV1InteractionUsageModalityTokens: Hashable, Sendable, JSON.Coded {
+        public var modality: Google.VertexAI.GenaiVertexV1InteractionUsageModalityTokens.Modality?
+        public var tokens: Int32?
 
-        public init(count: Int32? = nil, type: Google.VertexAI.GenaiVertexV1InteractionUsageGroundingToolCount.TypeValue? = nil) {
-            self.count = count
-            self.type = type
+        public init(modality: Google.VertexAI.GenaiVertexV1InteractionUsageModalityTokens.Modality? = nil, tokens: Int32? = nil) {
+            self.modality = modality
+            self.tokens = tokens
         }
     }
 }
 
-extension Google.VertexAI.GenaiVertexV1InteractionUsageGroundingToolCount.TypeValue {
+extension Google.VertexAI.GenaiVertexV1InteractionUsageModalityTokens.Modality {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "TYPE_UNSPECIFIED": .typeUnspecified
-            case "GOOGLE_SEARCH": .googleSearch
-            case "GOOGLE_MAPS": .googleMaps
-            case "RETRIEVAL": .retrieval
+            case "RESPONSE_MODALITY_UNSPECIFIED": .responseModalityUnspecified
+            case "TEXT": .text
+            case "IMAGE": .image
+            case "AUDIO": .audio
+            case "VIDEO": .video
+            case "DOCUMENT": .document
             default: .other(rawValue)
             }
     }
@@ -30,21 +32,25 @@ extension Google.VertexAI.GenaiVertexV1InteractionUsageGroundingToolCount.TypeVa
 
     public var description: String {
         switch self {
-        case .typeUnspecified: "TYPE_UNSPECIFIED"
-        case .googleSearch: "GOOGLE_SEARCH"
-        case .googleMaps: "GOOGLE_MAPS"
-        case .retrieval: "RETRIEVAL"
+        case .responseModalityUnspecified: "RESPONSE_MODALITY_UNSPECIFIED"
+        case .text: "TEXT"
+        case .image: "IMAGE"
+        case .audio: "AUDIO"
+        case .video: "VIDEO"
+        case .document: "DOCUMENT"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GenaiVertexV1InteractionUsageGroundingToolCount {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case typeUnspecified
-        case googleSearch
-        case googleMaps
-        case retrieval
+extension Google.VertexAI.GenaiVertexV1InteractionUsageModalityTokens {
+    public enum Modality: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case responseModalityUnspecified
+        case text
+        case image
+        case audio
+        case video
+        case document
         case other(String)
     }
 }

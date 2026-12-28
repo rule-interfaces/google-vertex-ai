@@ -1,6 +1,5 @@
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
-public import Google_VertexAI_Types_3
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON

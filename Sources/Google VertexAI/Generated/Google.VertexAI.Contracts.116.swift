@@ -1,13 +1,12 @@
 public import Google_VertexAI_Calls_1
 
-extension Google.VertexAI.Path.MetadataStore {
-    public struct Artifact: Sendable {
+extension Google.VertexAI.Path {
+    public struct MetadataStore: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let metadataStoreId: String
-        package let artifactId: String
     }
 }
 
-extension Google.VertexAI.Path.MetadataStore {
-    public func artifact(_ artifactId: String) -> Google.VertexAI.Path.MetadataStore.Artifact { .init(contract: contract, metadataStoreId: metadataStoreId, artifactId: artifactId) }
+extension Google.VertexAI.Path {
+    public func metadataStore(_ metadataStoreId: String) -> Google.VertexAI.Path.MetadataStore { .init(contract: contract, metadataStoreId: metadataStoreId) }
 }

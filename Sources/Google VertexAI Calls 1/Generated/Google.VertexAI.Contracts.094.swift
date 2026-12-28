@@ -1,34 +1,37 @@
 import Google_VertexAI_Contracts_1
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import JSON
 
-extension Google.VertexAI.Path.Project.Location.Publisher {
-    public struct Files: Sendable {
+extension Google.VertexAI.Path.Project.Location.RagCorpus {
+    public struct RagFiles: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let publisherId: String
+        package let ragCorporaId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.Publisher {
-    public var files: Google.VertexAI.Path.Project.Location.Publisher.Files { .init(contract: contract, projectId: projectId, locationId: locationId, publisherId: publisherId) }
+extension Google.VertexAI.Path.Project.Location.RagCorpus {
+    public var ragFiles: Google.VertexAI.Path.Project.Location.RagCorpus.RagFiles { .init(contract: contract, projectId: projectId, locationId: locationId, ragCorporaId: ragCorporaId) }
 }
 
-extension Google.VertexAI.Path.Project.Location.Publisher.Files {
-    public func list(limit: Int32? = nil, page: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListFilesResponse {
-        try await self.contract.projects.locations.publishers.files.list(
+extension Google.VertexAI.Path.Project.Location.RagCorpus.RagFiles {
+    public func `import`(importRagFilesConfig: Google.VertexAI.GoogleCloudAiplatformV1ImportRagFilesConfig) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.ragCorpora.ragFiles.`import`(
             projectId: self.projectId,
             locationId: self.locationId,
-            publisherId: self.publisherId,
-            GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Request.ListQuery(limit: limit, page: page)
+            ragCorporaId: self.ragCorporaId,
+            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request.Import(importRagFilesConfig: importRagFilesConfig)
         )
     }
 
-    public func create(_ request: JSON) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ClaudeFile {
-        try await self.contract.projects.locations.publishers.files.create(projectId: self.projectId, locationId: self.locationId, publisherId: self.publisherId, request)
+    public func list(pageSize: Int32? = nil, pageToken: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListRagFilesResponse {
+        try await self.contract.projects.locations.ragCorpora.ragFiles.list(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            ragCorporaId: self.ragCorporaId,
+            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request.ListQuery(pageSize: pageSize, pageToken: pageToken)
+        )
     }
 }

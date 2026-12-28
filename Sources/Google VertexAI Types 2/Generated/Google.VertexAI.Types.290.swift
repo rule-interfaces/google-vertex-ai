@@ -1,67 +1,50 @@
-public import Coder
 import Coder_Macros
-public import Google_Protocol_Buffers
-import Google_Protocol_Buffers_JSON
 public import Google_VertexAI_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1VideoMetadata: Hashable, Sendable, JSON.Coded {
-        @Named("contentLayers")
-        public var contentLayers: [Google.VertexAI.GoogleCloudAiplatformV1VideoMetadata.ContentLayers]?
-        @Named("endOffset")
-        public var endOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
-        public var fps: Double?
-        @Named("startOffset")
-        public var startOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
+    public struct GoogleCloudAiplatformV1SharePointSourcesSharePointSource: Hashable, Sendable, JSON.Coded {
+        @Named("clientId")
+        public var clientId: String?
+        @Named("clientSecret")
+        public var clientSecret: Google.VertexAI.GoogleCloudAiplatformV1ApiAuthApiKeyConfig?
+        @Named("driveId")
+        public var driveId: String?
+        @Named("driveName")
+        public var driveName: String?
+        @Named("fileId")
+        public var fileId: String?
+        @Named("sharepointFolderId")
+        public var sharepointFolderId: String?
+        @Named("sharepointFolderPath")
+        public var sharepointFolderPath: String?
+        @Named("sharepointSiteName")
+        public var sharepointSiteName: String?
+        @Named("tenantId")
+        public var tenantId: String?
 
         public init(
-            contentLayers: [Google.VertexAI.GoogleCloudAiplatformV1VideoMetadata.ContentLayers]? = nil,
-            endOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
-            fps: Double? = nil,
-            startOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil
+            clientId: String? = nil,
+            clientSecret: Google.VertexAI.GoogleCloudAiplatformV1ApiAuthApiKeyConfig? = nil,
+            driveId: String? = nil,
+            driveName: String? = nil,
+            fileId: String? = nil,
+            sharepointFolderId: String? = nil,
+            sharepointFolderPath: String? = nil,
+            sharepointSiteName: String? = nil,
+            tenantId: String? = nil
         ) {
-            self.contentLayers = contentLayers
-            self.endOffset = endOffset
-            self.fps = fps
-            self.startOffset = startOffset
+            self.clientId = clientId
+            self.clientSecret = clientSecret
+            self.driveId = driveId
+            self.driveName = driveName
+            self.fileId = fileId
+            self.sharepointFolderId = sharepointFolderId
+            self.sharepointFolderPath = sharepointFolderPath
+            self.sharepointSiteName = sharepointSiteName
+            self.tenantId = tenantId
         }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1VideoMetadata.ContentLayers {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "CONTENT_LAYER_UNSPECIFIED": .contentLayerUnspecified
-            case "FRAMES": .frames
-            case "AUDIO": .audio
-            case "TRANSCRIPT": .transcript
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .contentLayerUnspecified: "CONTENT_LAYER_UNSPECIFIED"
-        case .frames: "FRAMES"
-        case .audio: "AUDIO"
-        case .transcript: "TRANSCRIPT"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1VideoMetadata {
-    public enum ContentLayers: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case contentLayerUnspecified
-        case frames
-        case audio
-        case transcript
-        case other(String)
     }
 }

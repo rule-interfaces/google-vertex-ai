@@ -1,15 +1,38 @@
+public import Byte
 public import Google_VertexAI_Calls_1
+import Google_VertexAI_Contracts_8
+public import Google_VertexAI_Types
+public import Google_VertexAI_Types_1
+public import JSON
 
-extension Google.VertexAI.Path.ReasoningEngine.SandboxEnvironmentTemplate {
-    public struct Operations: Sendable {
+extension Google.VertexAI.Path.ReasoningEngine {
+    public struct RuntimeRevision: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let reasoningEngineId: String
-        package let sandboxEnvironmentTemplateId: String
+        package let runtimeRevisionId: String
     }
 }
 
-extension Google.VertexAI.Path.ReasoningEngine.SandboxEnvironmentTemplate {
-    public var operations: Google.VertexAI.Path.ReasoningEngine.SandboxEnvironmentTemplate.Operations {
-        .init(contract: contract, reasoningEngineId: reasoningEngineId, sandboxEnvironmentTemplateId: sandboxEnvironmentTemplateId)
+extension Google.VertexAI.Path.ReasoningEngine {
+    public func runtimeRevision(_ runtimeRevisionId: String) -> Google.VertexAI.Path.ReasoningEngine.RuntimeRevision {
+        .init(contract: contract, reasoningEngineId: reasoningEngineId, runtimeRevisionId: runtimeRevisionId)
+    }
+}
+
+extension Google.VertexAI.Path.ReasoningEngine.RuntimeRevision {
+    public func query(classMethod: String? = nil, input: [String: JSON]? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1QueryReasoningEngineResponse {
+        try await self.contract.reasoningEngines.runtimeRevisions.query(
+            reasoningEngineId: self.reasoningEngineId,
+            runtimeRevisionId: self.runtimeRevisionId,
+            GoogleVertexAIContracts8.ReasoningEngines.RuntimeRevisions.Request.Query(classMethod: classMethod, input: input)
+        )
+    }
+
+    public func streamQuery(classMethod: String? = nil, input: [String: JSON]? = nil) async throws(Google.VertexAI.Failure) -> [Byte] {
+        try await self.contract.reasoningEngines.runtimeRevisions.streamQuery(
+            reasoningEngineId: self.reasoningEngineId,
+            runtimeRevisionId: self.runtimeRevisionId,
+            GoogleVertexAIContracts8.ReasoningEngines.RuntimeRevisions.Request.StreamQuery(classMethod: classMethod, input: input)
+        )
     }
 }
