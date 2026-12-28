@@ -1,50 +1,47 @@
+public import Coder
+public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
-public import Google_VertexAI_Contracts_4
+import Google_VertexAI_Contracts_4
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.Project.Location.MonitoredAgent {
-    public struct AnalyzedSessions: Sendable {
+extension Google.VertexAI.Path.Project.Location.Model {
+    public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let monitoredAgentId: String
+        package let modelId: String
+        package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.MonitoredAgent {
-    public var analyzedSessions: Google.VertexAI.Path.Project.Location.MonitoredAgent.AnalyzedSessions {
-        .init(contract: contract, projectId: projectId, locationId: locationId, monitoredAgentId: monitoredAgentId)
+extension Google.VertexAI.Path.Project.Location.Model {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.Model.Operation {
+        .init(contract: contract, projectId: projectId, locationId: locationId, modelId: modelId, operationId: operationId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.MonitoredAgent.AnalyzedSessions {
-    public func aggregate(
-        filter: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponse {
-        try await self.contract.projects.locations.monitoredAgents.analyzedSessions.aggregate(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            monitoredAgentId: self.monitoredAgentId,
-            GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.AnalyzedSessions.Request.AggregateQuery(filter: filter, pageSize: pageSize, pageToken: pageToken)
-        )
+extension Google.VertexAI.Path.Project.Location.Model.Operation {
+    public func cancel() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.models.operations.cancel(projectId: self.projectId, locationId: self.locationId, modelId: self.modelId, operationId: self.operationId)
     }
 
-    public func list(
-        filter: String? = nil,
-        orderBy: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil,
-        view: GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.AnalyzedSessions.Request.ListQuery.View? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListAnalyzedSessionsResponse {
-        try await self.contract.projects.locations.monitoredAgents.analyzedSessions.list(
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.models.operations.get(projectId: self.projectId, locationId: self.locationId, modelId: self.modelId, operationId: self.operationId)
+    }
+
+    public func delete() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.models.operations.delete(projectId: self.projectId, locationId: self.locationId, modelId: self.modelId, operationId: self.operationId)
+    }
+
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.models.operations.wait(
             projectId: self.projectId,
             locationId: self.locationId,
-            monitoredAgentId: self.monitoredAgentId,
-            GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.AnalyzedSessions.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken, view: view)
+            modelId: self.modelId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts4.Projects.Locations.Models.Operations.Request.WaitQuery(timeout: timeout)
         )
     }
 }

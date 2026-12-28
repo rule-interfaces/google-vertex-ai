@@ -1,21 +1,21 @@
 public import Google_VertexAI_Types
 
 extension Google.VertexAI.Path {
-    public struct ModelDeploymentMonitoringJobs: Sendable {
+    public struct MetadataStores: Sendable {
         package let contract: GoogleVertexAIContracts.API
     }
 }
 
 extension Google.VertexAI.Path {
-    public var modelDeploymentMonitoringJobs: Google.VertexAI.Path.ModelDeploymentMonitoringJobs { .init(contract: contract) }
+    public var metadataStores: Google.VertexAI.Path.MetadataStores { .init(contract: contract) }
 }
 
 extension Google.VertexAI.Path {
-    public struct Models: Sendable {
+    public struct MigratableResources: Sendable {
         package let contract: GoogleVertexAIContracts.API
     }
 }
 
 extension Google.VertexAI.Path {
-    public var models: Google.VertexAI.Path.Models { .init(contract: contract) }
+    public var migratableResources: Google.VertexAI.Path.MigratableResources { .init(contract: contract) }
 }

@@ -1,9 +1,9 @@
-import Google_VertexAI_Contracts_1
-import Google_VertexAI_Contracts_2
-import Google_VertexAI_Contracts_3
-import Google_VertexAI_Contracts_4
-import Google_VertexAI_Contracts_5
-import Google_VertexAI_Contracts_6
+public import Google_VertexAI_Contracts_1
+public import Google_VertexAI_Contracts_2
+public import Google_VertexAI_Contracts_3
+public import Google_VertexAI_Contracts_4
+public import Google_VertexAI_Contracts_5
+public import Google_VertexAI_Contracts_6
 public import HTTP
 public import HTTP_Router_Interface
 public import Interface

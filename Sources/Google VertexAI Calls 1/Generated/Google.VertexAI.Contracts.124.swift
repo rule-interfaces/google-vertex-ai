@@ -1,34 +1,46 @@
+public import Coder
+public import Google_Protocol_Buffers
 import Google_VertexAI_Contracts_1
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
-public import JSON
 
-extension Google.VertexAI.Path.Project.Location {
-    public struct DataLabelingJob: Sendable {
+extension Google.VertexAI.Path.Project.Location.CustomJob {
+    public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let dataLabelingJobId: String
+        package let customJobId: String
+        package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location {
-    public func dataLabelingJob(_ dataLabelingJobId: String) -> Google.VertexAI.Path.Project.Location.DataLabelingJob {
-        .init(contract: contract, projectId: projectId, locationId: locationId, dataLabelingJobId: dataLabelingJobId)
+extension Google.VertexAI.Path.Project.Location.CustomJob {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.CustomJob.Operation {
+        .init(contract: contract, projectId: projectId, locationId: locationId, customJobId: customJobId, operationId: operationId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.DataLabelingJob {
-    public func cancel(_ request: JSON) async throws(Google.VertexAI.Failure) {
-        try await self.contract.projects.locations.dataLabelingJobs.cancel(projectId: self.projectId, locationId: self.locationId, dataLabelingJobId: self.dataLabelingJobId, request)
+extension Google.VertexAI.Path.Project.Location.CustomJob.Operation {
+    public func cancel() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.customJobs.operations.cancel(projectId: self.projectId, locationId: self.locationId, customJobId: self.customJobId, operationId: self.operationId)
     }
 
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1DataLabelingJob {
-        try await self.contract.projects.locations.dataLabelingJobs.get(projectId: self.projectId, locationId: self.locationId, dataLabelingJobId: self.dataLabelingJobId)
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.customJobs.operations.get(projectId: self.projectId, locationId: self.locationId, customJobId: self.customJobId, operationId: self.operationId)
     }
 
-    public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.dataLabelingJobs.delete(projectId: self.projectId, locationId: self.locationId, dataLabelingJobId: self.dataLabelingJobId)
+    public func delete() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.customJobs.operations.delete(projectId: self.projectId, locationId: self.locationId, customJobId: self.customJobId, operationId: self.operationId)
+    }
+
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.customJobs.operations.wait(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            customJobId: self.customJobId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts1.Projects.Locations.CustomJobs.Operations.Request.WaitQuery(timeout: timeout)
+        )
     }
 }

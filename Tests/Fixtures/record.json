@@ -1174,7 +1174,10 @@
     "POST /v1/trainingPipelines/{trainingPipeline_id}/operations/{operation_id}:cancel": "trainingPipeline(_:).operation(_:).cancel",
     "POST /v1/trainingPipelines/{trainingPipeline_id}/operations/{operation_id}:wait": "trainingPipeline(_:).operation(_:).wait",
     "POST /v1/tuningJobs/{tuningJob_id}/operations/{operation_id}:cancel": "tuningJob(_:).operation(_:).cancel",
-    "POST /v1/tuningJobs/{tuningJob_id}/operations/{operation_id}:wait": "tuningJob(_:).operation(_:).wait"
+    "POST /v1/tuningJobs/{tuningJob_id}/operations/{operation_id}:wait": "tuningJob(_:).operation(_:).wait",
+    "POST /v1:evaluateDataset": "evaluateDataset",
+    "POST /v1:evaluateInstances": "evaluateInstances",
+    "POST /v1:generateInstanceRubrics": "generateInstanceRubrics"
   },
   "cases": {
     "Google.VertexAI.API.BatchPredictionJobs.Request.Create.State": {
@@ -4464,6 +4467,9 @@
     "Google.VertexAI.API.ReasoningEngines.SandboxEnvironments.Request.Snapshot.PostSnapshotAction",
     "Google.VertexAI.API.ReasoningEngines.Sessions.Operations.Request.ListQuery",
     "Google.VertexAI.API.ReasoningEngines.Sessions.Operations.Request.WaitQuery",
+    "Google.VertexAI.API.Request.EvaluateDataset",
+    "Google.VertexAI.API.Request.EvaluateInstances",
+    "Google.VertexAI.API.Request.GenerateInstanceRubrics",
     "Google.VertexAI.API.Schedules.Operations.Request.ListQuery",
     "Google.VertexAI.API.Schedules.Operations.Request.WaitQuery",
     "Google.VertexAI.API.SemanticGovernancePolicies.Operations.Request.ListQuery",
@@ -5932,7 +5938,10 @@
     "POST /v1/trainingPipelines/{trainingPipeline_id}/operations/{operation_id}:cancel": "trainingPipelines.operations.cancel(trainingPipelineId:operationId:)",
     "POST /v1/trainingPipelines/{trainingPipeline_id}/operations/{operation_id}:wait": "trainingPipelines.operations.wait(trainingPipelineId:operationId:_:)",
     "POST /v1/tuningJobs/{tuningJob_id}/operations/{operation_id}:cancel": "tuningJobs.operations.cancel(tuningJobId:operationId:)",
-    "POST /v1/tuningJobs/{tuningJob_id}/operations/{operation_id}:wait": "tuningJobs.operations.wait(tuningJobId:operationId:_:)"
+    "POST /v1/tuningJobs/{tuningJob_id}/operations/{operation_id}:wait": "tuningJobs.operations.wait(tuningJobId:operationId:_:)",
+    "POST /v1:evaluateDataset": "evaluateDataset(_:)",
+    "POST /v1:evaluateInstances": "evaluateInstances(_:)",
+    "POST /v1:generateInstanceRubrics": "generateInstanceRubrics(_:)"
   },
   "types": {
     "GenaiVertexV1AgentInteraction": "GenaiVertexV1AgentInteraction",

@@ -1,12 +1,13 @@
 public import Coder
-public import Google_VertexAI_Contracts_5
+import Google_VertexAI_Contracts_5
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
+public import Google_VertexAI_Types_2
 public import IETF_RFC_3339
 
 extension Google.VertexAI.Path.Project.Location {
-    public struct Schedules: Sendable {
+    public struct ReasoningEngines: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
@@ -14,68 +15,47 @@ extension Google.VertexAI.Path.Project.Location {
 }
 
 extension Google.VertexAI.Path.Project.Location {
-    public var schedules: Google.VertexAI.Path.Project.Location.Schedules { .init(contract: contract, projectId: projectId, locationId: locationId) }
+    public var reasoningEngines: Google.VertexAI.Path.Project.Location.ReasoningEngines { .init(contract: contract, projectId: projectId, locationId: locationId) }
 }
 
-extension Google.VertexAI.Path.Project.Location.Schedules {
+extension Google.VertexAI.Path.Project.Location.ReasoningEngines {
     public func list(
         filter: String? = nil,
-        orderBy: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListSchedulesResponse {
-        try await self.contract.projects.locations.schedules.list(
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListReasoningEnginesResponse {
+        try await self.contract.projects.locations.reasoningEngines.list(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts5.Projects.Locations.Schedules.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken)
+            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken)
         )
     }
 
     public func create(
-        allowQueueing: Bool? = nil,
-        catchUp: Bool? = nil,
-        createNotebookExecutionJobRequest: Google.VertexAI.GoogleCloudAiplatformV1CreateNotebookExecutionJobRequest? = nil,
-        createPipelineJobRequest: Google.VertexAI.GoogleCloudAiplatformV1CreatePipelineJobRequest? = nil,
+        contextSpec: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineContextSpec? = nil,
         createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        cron: String? = nil,
+        description: String? = nil,
         displayName: String? = nil,
-        endTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        lastPauseTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        lastResumeTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        lastScheduledRunResponse: Google.VertexAI.GoogleCloudAiplatformV1ScheduleRunResponse? = nil,
-        maxConcurrentActiveRunCount: Coder::Coder.Text<Int64>? = nil,
-        maxConcurrentRunCount: Coder::Coder.Text<Int64>? = nil,
-        maxRunCount: Coder::Coder.Text<Int64>? = nil,
+        encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec? = nil,
+        etag: String? = nil,
+        labels: [String: String]? = nil,
         name: String? = nil,
-        nextRunTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        startedRunCount: Coder::Coder.Text<Int64>? = nil,
-        state: GoogleVertexAIContracts5.Projects.Locations.Schedules.Request.Create.State? = nil,
+        spec: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpec? = nil,
         updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Schedule {
-        try await self.contract.projects.locations.schedules.create(
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.reasoningEngines.create(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts5.Projects.Locations.Schedules.Request.Create(
-                allowQueueing: allowQueueing,
-                catchUp: catchUp,
-                createNotebookExecutionJobRequest: createNotebookExecutionJobRequest,
-                createPipelineJobRequest: createPipelineJobRequest,
+            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.Create(
+                contextSpec: contextSpec,
                 createTime: createTime,
-                cron: cron,
+                description: description,
                 displayName: displayName,
-                endTime: endTime,
-                lastPauseTime: lastPauseTime,
-                lastResumeTime: lastResumeTime,
-                lastScheduledRunResponse: lastScheduledRunResponse,
-                maxConcurrentActiveRunCount: maxConcurrentActiveRunCount,
-                maxConcurrentRunCount: maxConcurrentRunCount,
-                maxRunCount: maxRunCount,
+                encryptionSpec: encryptionSpec,
+                etag: etag,
+                labels: labels,
                 name: name,
-                nextRunTime: nextRunTime,
-                startTime: startTime,
-                startedRunCount: startedRunCount,
-                state: state,
+                spec: spec,
                 updateTime: updateTime
             )
         )

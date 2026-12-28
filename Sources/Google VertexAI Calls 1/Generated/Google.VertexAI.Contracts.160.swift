@@ -1,7 +1,7 @@
 public import Google_VertexAI_Types
 
-extension Google.VertexAI.Path.Project.Location.Endpoint.DeployedModel {
-    public struct Invoke: Sendable {
+extension Google.VertexAI.Path.Project.Location.Endpoint {
+    public struct DeployedModel: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
@@ -10,8 +10,8 @@ extension Google.VertexAI.Path.Project.Location.Endpoint.DeployedModel {
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.Endpoint.DeployedModel {
-    public var invoke: Google.VertexAI.Path.Project.Location.Endpoint.DeployedModel.Invoke {
+extension Google.VertexAI.Path.Project.Location.Endpoint {
+    public func deployedModel(_ deployedModelId: String) -> Google.VertexAI.Path.Project.Location.Endpoint.DeployedModel {
         .init(contract: contract, projectId: projectId, locationId: locationId, endpointId: endpointId, deployedModelId: deployedModelId)
     }
 }

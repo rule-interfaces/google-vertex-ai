@@ -1,67 +1,66 @@
 public import Coder
 public import Google_Protocol_Buffers
-public import Google_VertexAI_Contracts_1
+import Google_VertexAI_Contracts_1
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.Project.Location.Dataset {
-    public struct DatasetVersion: Sendable {
+extension Google.VertexAI.Path.Project.Location.Dataset.DataItem {
+    public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
         package let datasetId: String
-        package let datasetVersionId: String
+        package let dataItemId: String
+        package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.Dataset {
-    public func datasetVersion(_ datasetVersionId: String) -> Google.VertexAI.Path.Project.Location.Dataset.DatasetVersion {
-        .init(contract: contract, projectId: projectId, locationId: locationId, datasetId: datasetId, datasetVersionId: datasetVersionId)
+extension Google.VertexAI.Path.Project.Location.Dataset.DataItem {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.Dataset.DataItem.Operation {
+        .init(contract: contract, projectId: projectId, locationId: locationId, datasetId: datasetId, dataItemId: dataItemId, operationId: operationId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.Dataset.DatasetVersion {
-    public func get(readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1DatasetVersion {
-        try await self.contract.projects.locations.datasets.datasetVersions.get(
+extension Google.VertexAI.Path.Project.Location.Dataset.DataItem.Operation {
+    public func cancel() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.datasets.dataItems.operations.cancel(
             projectId: self.projectId,
             locationId: self.locationId,
             datasetId: self.datasetId,
-            datasetVersionId: self.datasetVersionId,
-            GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.Request.GetQuery(readMask: readMask)
+            dataItemId: self.dataItemId,
+            operationId: self.operationId
         )
     }
 
-    public func update(
-        _ query: GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.Request.UpdateQuery,
-        _ request: GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.Request.Update
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1DatasetVersion {
-        try await self.contract.projects.locations.datasets.datasetVersions.update(
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.datasets.dataItems.operations.get(
             projectId: self.projectId,
             locationId: self.locationId,
             datasetId: self.datasetId,
-            datasetVersionId: self.datasetVersionId,
-            query,
-            request
+            dataItemId: self.dataItemId,
+            operationId: self.operationId
         )
     }
 
-    public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.datasets.datasetVersions.delete(
+    public func delete() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.datasets.dataItems.operations.delete(
             projectId: self.projectId,
             locationId: self.locationId,
             datasetId: self.datasetId,
-            datasetVersionId: self.datasetVersionId
+            dataItemId: self.dataItemId,
+            operationId: self.operationId
         )
     }
 
-    public func restore() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.datasets.datasetVersions.restore(
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.datasets.dataItems.operations.wait(
             projectId: self.projectId,
             locationId: self.locationId,
             datasetId: self.datasetId,
-            datasetVersionId: self.datasetVersionId
+            dataItemId: self.dataItemId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts1.Projects.Locations.Datasets.DataItems.Operations.Request.WaitQuery(timeout: timeout)
         )
     }
 }

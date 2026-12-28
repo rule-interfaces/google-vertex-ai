@@ -34,6 +34,12 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ## Operations
 
+### `Google.VertexAI.API`
+
+- `evaluateDataset(_:)`: `POST /v1:evaluateDataset`
+- `evaluateInstances(_:)`: `POST /v1:evaluateInstances`
+- `generateInstanceRubrics(_:)`: `POST /v1:generateInstanceRubrics`
+
 ### `GoogleVertexAIContracts1.Projects.Locations.AgentAnomalyDetectionScopes`
 
 - `list(projectId:locationId:_:)`: `GET /v1/projects/{projectId}/locations/{locationId}/agentAnomalyDetectionScopes`
@@ -1913,7 +1919,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ## Left out
 
-- The three methods that Google's description declares without a project (`v1:evaluateDataset`, `v1:evaluateInstances`, `v1:generateInstanceRubrics`): the generator writes no call for an address that is only a version and a verb. The same three under `projects/{project}/locations/{location}` are here.
 - The calls that Google offers over gRPC alone, both directions streamed (`StreamDirectPredict`, `StreamDirectRawPredict`, `StreamingPredict`, `StreamingRawPredict`, `FeatureViewDirectWrite`), and the Live API: the description of the REST API does not hold them.
 - Parts as they arrive from `streamRawPredict` and `streamQuery`: their replies are the bytes of the model's own answer, given whole.
 - A word that marks the end of `streamGenerateContent`: Google states none, so a stream ends where Google closes it, and one that is cut between two parts is not told apart from a whole one.

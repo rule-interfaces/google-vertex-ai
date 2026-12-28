@@ -1,11 +1,12 @@
 public import Coder
-public import Google_VertexAI_Contracts_5
+public import Google_Protocol_Buffers
+import Google_VertexAI_Contracts_5
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
-public import IETF_RFC_3339
+public import Google_VertexAI_Types_2
 
 extension Google.VertexAI.Path.Project.Location {
-    public struct Studies: Sendable {
+    public struct SpecialistPools: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
@@ -13,45 +14,41 @@ extension Google.VertexAI.Path.Project.Location {
 }
 
 extension Google.VertexAI.Path.Project.Location {
-    public var studies: Google.VertexAI.Path.Project.Location.Studies { .init(contract: contract, projectId: projectId, locationId: locationId) }
+    public var specialistPools: Google.VertexAI.Path.Project.Location.SpecialistPools { .init(contract: contract, projectId: projectId, locationId: locationId) }
 }
 
-extension Google.VertexAI.Path.Project.Location.Studies {
-    public func list(pageSize: Int32? = nil, pageToken: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListStudiesResponse {
-        try await self.contract.projects.locations.studies.list(
+extension Google.VertexAI.Path.Project.Location.SpecialistPools {
+    public func list(
+        pageSize: Int32? = nil,
+        pageToken: String? = nil,
+        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListSpecialistPoolsResponse {
+        try await self.contract.projects.locations.specialistPools.list(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts5.Projects.Locations.Studies.Request.ListQuery(pageSize: pageSize, pageToken: pageToken)
+            GoogleVertexAIContracts5.Projects.Locations.SpecialistPools.Request.ListQuery(pageSize: pageSize, pageToken: pageToken, readMask: readMask)
         )
     }
 
     public func create(
-        createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         displayName: String? = nil,
-        inactiveReason: String? = nil,
         name: String? = nil,
-        state: GoogleVertexAIContracts5.Projects.Locations.Studies.Request.Create.State? = nil,
-        studySpec: Google.VertexAI.GoogleCloudAiplatformV1StudySpec? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Study {
-        try await self.contract.projects.locations.studies.create(
+        pendingDataLabelingJobs: [String]? = nil,
+        specialistManagerEmails: [String]? = nil,
+        specialistManagersCount: Int32? = nil,
+        specialistWorkerEmails: [String]? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.specialistPools.create(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts5.Projects.Locations.Studies.Request.Create(
-                createTime: createTime,
+            GoogleVertexAIContracts5.Projects.Locations.SpecialistPools.Request.Create(
                 displayName: displayName,
-                inactiveReason: inactiveReason,
                 name: name,
-                state: state,
-                studySpec: studySpec
+                pendingDataLabelingJobs: pendingDataLabelingJobs,
+                specialistManagerEmails: specialistManagerEmails,
+                specialistManagersCount: specialistManagersCount,
+                specialistWorkerEmails: specialistWorkerEmails
             )
-        )
-    }
-
-    public func lookup(displayName: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Study {
-        try await self.contract.projects.locations.studies.lookup(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            GoogleVertexAIContracts5.Projects.Locations.Studies.Request.Lookup(displayName: displayName)
         )
     }
 }

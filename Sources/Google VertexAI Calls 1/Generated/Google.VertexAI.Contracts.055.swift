@@ -1,64 +1,27 @@
-public import Coder
+public import Byte
 public import Google_VertexAI_Contracts_2
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_2
-public import IETF_RFC_3339
-public import JSON
+public import HTTP
+public import HTTP_Router
 
-extension Google.VertexAI.Path.Project.Location {
-    public struct EvaluationItems: Sendable {
+extension Google.VertexAI.Path.Project.Location.Endpoints.Openapi {
+    public struct Responses: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location {
-    public var evaluationItems: Google.VertexAI.Path.Project.Location.EvaluationItems { .init(contract: contract, projectId: projectId, locationId: locationId) }
+extension Google.VertexAI.Path.Project.Location.Endpoints.Openapi {
+    public var responses: Google.VertexAI.Path.Project.Location.Endpoints.Openapi.Responses { .init(contract: contract, projectId: projectId, locationId: locationId) }
 }
 
-extension Google.VertexAI.Path.Project.Location.EvaluationItems {
-    public func list(
-        filter: String? = nil,
-        orderBy: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListEvaluationItemsResponse {
-        try await self.contract.projects.locations.evaluationItems.list(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            GoogleVertexAIContracts2.Projects.Locations.EvaluationItems.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken)
-        )
-    }
-
+extension Google.VertexAI.Path.Project.Location.Endpoints.Openapi.Responses {
     public func create(
-        createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        displayName: String? = nil,
-        error: Google.VertexAI.GoogleRpcStatus? = nil,
-        evaluationItemType: GoogleVertexAIContracts2.Projects.Locations.EvaluationItems.Request.Create.EvaluationItemType? = nil,
-        evaluationRequest: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRequest? = nil,
-        evaluationResponse: Google.VertexAI.GoogleCloudAiplatformV1EvaluationResult? = nil,
-        gcsUri: String? = nil,
-        labels: [String: String]? = nil,
-        metadata: JSON? = nil,
-        name: String? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluationItem {
-        try await self.contract.projects.locations.evaluationItems.create(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            GoogleVertexAIContracts2.Projects.Locations.EvaluationItems.Request.Create(
-                createTime: createTime,
-                displayName: displayName,
-                error: error,
-                evaluationItemType: evaluationItemType,
-                evaluationRequest: evaluationRequest,
-                evaluationResponse: evaluationResponse,
-                gcsUri: gcsUri,
-                labels: labels,
-                metadata: metadata,
-                name: name
-            )
-        )
+        _ query: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Openapi.Responses.Request.CreateQuery,
+        _ request: HTTP.Body.Media
+    ) async throws(Google.VertexAI.Failure) -> [Byte] {
+        try await self.contract.projects.locations.endpoints.openapi.responses.create(projectId: self.projectId, locationId: self.locationId, query, request)
     }
 }

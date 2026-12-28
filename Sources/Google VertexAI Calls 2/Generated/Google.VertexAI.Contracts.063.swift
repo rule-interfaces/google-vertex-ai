@@ -1,40 +1,62 @@
+public import Coder
+public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_4
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
+public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.Project.Location.ModelDeploymentMonitoringJob {
-    public struct Operations: Sendable {
+extension Google.VertexAI.Path.Project.Location.MigratableResource {
+    public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let modelDeploymentMonitoringJobId: String
+        package let migratableResourceId: String
+        package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.ModelDeploymentMonitoringJob {
-    public var operations: Google.VertexAI.Path.Project.Location.ModelDeploymentMonitoringJob.Operations {
-        .init(contract: contract, projectId: projectId, locationId: locationId, modelDeploymentMonitoringJobId: modelDeploymentMonitoringJobId)
+extension Google.VertexAI.Path.Project.Location.MigratableResource {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.MigratableResource.Operation {
+        .init(contract: contract, projectId: projectId, locationId: locationId, migratableResourceId: migratableResourceId, operationId: operationId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.ModelDeploymentMonitoringJob.Operations {
-    public func list(
-        filter: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.projects.locations.modelDeploymentMonitoringJobs.operations.list(
+extension Google.VertexAI.Path.Project.Location.MigratableResource.Operation {
+    public func cancel() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.migratableResources.operations.cancel(
             projectId: self.projectId,
             locationId: self.locationId,
-            modelDeploymentMonitoringJobId: self.modelDeploymentMonitoringJobId,
-            GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Operations.Request.ListQuery(
-                filter: filter,
-                pageSize: pageSize,
-                pageToken: pageToken,
-                returnPartialSuccess: returnPartialSuccess
-            )
+            migratableResourceId: self.migratableResourceId,
+            operationId: self.operationId
+        )
+    }
+
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.migratableResources.operations.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            migratableResourceId: self.migratableResourceId,
+            operationId: self.operationId
+        )
+    }
+
+    public func delete() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.migratableResources.operations.delete(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            migratableResourceId: self.migratableResourceId,
+            operationId: self.operationId
+        )
+    }
+
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.migratableResources.operations.wait(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            migratableResourceId: self.migratableResourceId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts4.Projects.Locations.MigratableResources.Operations.Request.WaitQuery(timeout: timeout)
         )
     }
 }

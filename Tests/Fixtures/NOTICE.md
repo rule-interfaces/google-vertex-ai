@@ -25,3 +25,6 @@ commit. The vendor repository has no NOTICE file, so none is copied here.
 - The two `serverStreamingPredict` methods, `streamingReadFeatureValues` and
   `readBlobData` are server streams in the same proto files. Over HTTP Google
   answers such a method with a list of the messages, so their reply is a list.
+- `evaluateDataset`, `evaluateInstances` and `generateInstanceRubrics` are also
+  declared without a project, as `/v1:` and the verb. `x-place` puts each below
+  the root `/v1`, so that it is generated; its address is unchanged.

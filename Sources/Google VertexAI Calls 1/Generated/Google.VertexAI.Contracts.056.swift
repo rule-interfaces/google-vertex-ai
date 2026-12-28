@@ -1,9 +1,13 @@
+public import Coder
 public import Google_VertexAI_Contracts_2
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
+public import Google_VertexAI_Types_2
+public import IETF_RFC_3339
+public import JSON
 
 extension Google.VertexAI.Path.Project.Location {
-    public struct EvaluationMetrics: Sendable {
+    public struct EvaluationItems: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
@@ -11,27 +15,50 @@ extension Google.VertexAI.Path.Project.Location {
 }
 
 extension Google.VertexAI.Path.Project.Location {
-    public var evaluationMetrics: Google.VertexAI.Path.Project.Location.EvaluationMetrics { .init(contract: contract, projectId: projectId, locationId: locationId) }
+    public var evaluationItems: Google.VertexAI.Path.Project.Location.EvaluationItems { .init(contract: contract, projectId: projectId, locationId: locationId) }
 }
 
-extension Google.VertexAI.Path.Project.Location.EvaluationMetrics {
+extension Google.VertexAI.Path.Project.Location.EvaluationItems {
     public func list(
         filter: String? = nil,
         orderBy: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListEvaluationMetricsResponse {
-        try await self.contract.projects.locations.evaluationMetrics.list(
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListEvaluationItemsResponse {
+        try await self.contract.projects.locations.evaluationItems.list(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts2.Projects.Locations.EvaluationMetrics.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken)
+            GoogleVertexAIContracts2.Projects.Locations.EvaluationItems.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken)
         )
     }
 
     public func create(
-        _ query: GoogleVertexAIContracts2.Projects.Locations.EvaluationMetrics.Request.CreateQuery,
-        _ request: GoogleVertexAIContracts2.Projects.Locations.EvaluationMetrics.Request.Create
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluationMetric {
-        try await self.contract.projects.locations.evaluationMetrics.create(projectId: self.projectId, locationId: self.locationId, query, request)
+        createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        displayName: String? = nil,
+        error: Google.VertexAI.GoogleRpcStatus? = nil,
+        evaluationItemType: GoogleVertexAIContracts2.Projects.Locations.EvaluationItems.Request.Create.EvaluationItemType? = nil,
+        evaluationRequest: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRequest? = nil,
+        evaluationResponse: Google.VertexAI.GoogleCloudAiplatformV1EvaluationResult? = nil,
+        gcsUri: String? = nil,
+        labels: [String: String]? = nil,
+        metadata: JSON? = nil,
+        name: String? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluationItem {
+        try await self.contract.projects.locations.evaluationItems.create(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            GoogleVertexAIContracts2.Projects.Locations.EvaluationItems.Request.Create(
+                createTime: createTime,
+                displayName: displayName,
+                error: error,
+                evaluationItemType: evaluationItemType,
+                evaluationRequest: evaluationRequest,
+                evaluationResponse: evaluationResponse,
+                gcsUri: gcsUri,
+                labels: labels,
+                metadata: metadata,
+                name: name
+            )
+        )
     }
 }

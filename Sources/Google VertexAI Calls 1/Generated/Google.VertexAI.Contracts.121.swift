@@ -1,34 +1,35 @@
-import Google_VertexAI_Contracts_1
+public import Google_VertexAI_Contracts_1
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_2
-public import JSON
 
 extension Google.VertexAI.Path.Project.Location {
-    public struct CustomJob: Sendable {
+    public struct CachedContent: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let customJobId: String
+        package let cachedContentId: String
     }
 }
 
 extension Google.VertexAI.Path.Project.Location {
-    public func customJob(_ customJobId: String) -> Google.VertexAI.Path.Project.Location.CustomJob {
-        .init(contract: contract, projectId: projectId, locationId: locationId, customJobId: customJobId)
+    public func cachedContent(_ cachedContentId: String) -> Google.VertexAI.Path.Project.Location.CachedContent {
+        .init(contract: contract, projectId: projectId, locationId: locationId, cachedContentId: cachedContentId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.CustomJob {
-    public func cancel(_ request: JSON) async throws(Google.VertexAI.Failure) {
-        try await self.contract.projects.locations.customJobs.cancel(projectId: self.projectId, locationId: self.locationId, customJobId: self.customJobId, request)
+extension Google.VertexAI.Path.Project.Location.CachedContent {
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1CachedContent {
+        try await self.contract.projects.locations.cachedContents.get(projectId: self.projectId, locationId: self.locationId, cachedContentId: self.cachedContentId)
     }
 
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1CustomJob {
-        try await self.contract.projects.locations.customJobs.get(projectId: self.projectId, locationId: self.locationId, customJobId: self.customJobId)
+    public func update(
+        _ query: GoogleVertexAIContracts1.Projects.Locations.CachedContents.Request.UpdateQuery,
+        _ request: GoogleVertexAIContracts1.Projects.Locations.CachedContents.Request.Update
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1CachedContent {
+        try await self.contract.projects.locations.cachedContents.update(projectId: self.projectId, locationId: self.locationId, cachedContentId: self.cachedContentId, query, request)
     }
 
-    public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.customJobs.delete(projectId: self.projectId, locationId: self.locationId, customJobId: self.customJobId)
+    public func delete() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.cachedContents.delete(projectId: self.projectId, locationId: self.locationId, cachedContentId: self.cachedContentId)
     }
 }

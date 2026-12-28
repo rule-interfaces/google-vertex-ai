@@ -1,7 +1,6 @@
 public import Coder
 public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
-public import Google_VertexAI_Calls_3
 import Google_VertexAI_Contracts_8
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2

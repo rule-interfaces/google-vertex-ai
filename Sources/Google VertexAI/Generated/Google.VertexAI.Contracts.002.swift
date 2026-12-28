@@ -1,5 +1,4 @@
 public import Google_VertexAI_Calls_1
-public import Google_VertexAI_Calls_2
 import Google_VertexAI_Contracts_5
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types

@@ -1,21 +1,21 @@
 public import Google_VertexAI_Types
 
 extension Google.VertexAI.Path {
-    public struct ServingProfiles: Sendable {
+    public struct Schedules: Sendable {
         package let contract: GoogleVertexAIContracts.API
     }
 }
 
 extension Google.VertexAI.Path {
-    public var servingProfiles: Google.VertexAI.Path.ServingProfiles { .init(contract: contract) }
+    public var schedules: Google.VertexAI.Path.Schedules { .init(contract: contract) }
 }
 
 extension Google.VertexAI.Path {
-    public struct Skills: Sendable {
+    public struct SemanticGovernancePolicies: Sendable {
         package let contract: GoogleVertexAIContracts.API
     }
 }
 
 extension Google.VertexAI.Path {
-    public var skills: Google.VertexAI.Path.Skills { .init(contract: contract) }
+    public var semanticGovernancePolicies: Google.VertexAI.Path.SemanticGovernancePolicies { .init(contract: contract) }
 }

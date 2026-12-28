@@ -1,13 +1,15 @@
 public import Coder
 public import Google_Protocol_Buffers
-import Google_VertexAI_Contracts_4
+public import Google_VertexAI_Contracts_4
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
+public import IETF_RFC_3339
+public import JSON
 
 extension Google.VertexAI.Path.Project.Location {
-    public struct Models: Sendable {
+    public struct ModelDeploymentMonitoringJobs: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
@@ -15,54 +17,80 @@ extension Google.VertexAI.Path.Project.Location {
 }
 
 extension Google.VertexAI.Path.Project.Location {
-    public var models: Google.VertexAI.Path.Project.Location.Models { .init(contract: contract, projectId: projectId, locationId: locationId) }
+    public var modelDeploymentMonitoringJobs: Google.VertexAI.Path.Project.Location.ModelDeploymentMonitoringJobs { .init(contract: contract, projectId: projectId, locationId: locationId) }
 }
 
-extension Google.VertexAI.Path.Project.Location.Models {
-    public func copy(
-        sourceModel: String,
-        customServiceAccount: String? = nil,
-        encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec? = nil,
-        modelId: String? = nil,
-        parentModel: String? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.models.copy(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            GoogleVertexAIContracts4.Projects.Locations.Models.Request.Copy(
-                sourceModel: sourceModel,
-                customServiceAccount: customServiceAccount,
-                encryptionSpec: encryptionSpec,
-                modelId: modelId,
-                parentModel: parentModel
-            )
-        )
-    }
-
+extension Google.VertexAI.Path.Project.Location.ModelDeploymentMonitoringJobs {
     public func list(
         filter: String? = nil,
-        orderBy: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
         readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListModelsResponse {
-        try await self.contract.projects.locations.models.list(
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListModelDeploymentMonitoringJobsResponse {
+        try await self.contract.projects.locations.modelDeploymentMonitoringJobs.list(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts4.Projects.Locations.Models.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken, readMask: readMask)
+            GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, readMask: readMask)
         )
     }
 
-    public func upload(
-        model: Google.VertexAI.GoogleCloudAiplatformV1Model,
-        modelId: String? = nil,
-        parentModel: String? = nil,
-        serviceAccount: String? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.models.upload(
+    public func create(
+        analysisInstanceSchemaUri: String? = nil,
+        bigqueryTables: [Google.VertexAI.GoogleCloudAiplatformV1ModelDeploymentMonitoringBigQueryTable]? = nil,
+        createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        displayName: String? = nil,
+        enableMonitoringPipelineLogs: Bool? = nil,
+        encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec? = nil,
+        endpoint: String? = nil,
+        error: Google.VertexAI.GoogleRpcStatus? = nil,
+        labels: [String: String]? = nil,
+        latestMonitoringPipelineMetadata: Google.VertexAI.GoogleCloudAiplatformV1ModelDeploymentMonitoringJobLatestMonitoringPipelineMetadata? = nil,
+        logTtl: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
+        loggingSamplingStrategy: Google.VertexAI.GoogleCloudAiplatformV1SamplingStrategy? = nil,
+        modelDeploymentMonitoringObjectiveConfigs: [Google.VertexAI.GoogleCloudAiplatformV1ModelDeploymentMonitoringObjectiveConfig]? = nil,
+        modelDeploymentMonitoringScheduleConfig: Google.VertexAI.GoogleCloudAiplatformV1ModelDeploymentMonitoringScheduleConfig? = nil,
+        modelMonitoringAlertConfig: Google.VertexAI.GoogleCloudAiplatformV1ModelMonitoringAlertConfig? = nil,
+        name: String? = nil,
+        nextScheduleTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        predictInstanceSchemaUri: String? = nil,
+        samplePredictInstance: JSON? = nil,
+        satisfiesPzi: Bool? = nil,
+        satisfiesPzs: Bool? = nil,
+        scheduleState: GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Request.Create.ScheduleState? = nil,
+        state: GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Request.Create.State? = nil,
+        statsAnomaliesBaseDirectory: Google.VertexAI.GoogleCloudAiplatformV1GcsDestination? = nil,
+        updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ModelDeploymentMonitoringJob {
+        try await self.contract.projects.locations.modelDeploymentMonitoringJobs.create(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts4.Projects.Locations.Models.Request.Upload(model: model, modelId: modelId, parentModel: parentModel, serviceAccount: serviceAccount)
+            GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Request.Create(
+                analysisInstanceSchemaUri: analysisInstanceSchemaUri,
+                bigqueryTables: bigqueryTables,
+                createTime: createTime,
+                displayName: displayName,
+                enableMonitoringPipelineLogs: enableMonitoringPipelineLogs,
+                encryptionSpec: encryptionSpec,
+                endpoint: endpoint,
+                error: error,
+                labels: labels,
+                latestMonitoringPipelineMetadata: latestMonitoringPipelineMetadata,
+                logTtl: logTtl,
+                loggingSamplingStrategy: loggingSamplingStrategy,
+                modelDeploymentMonitoringObjectiveConfigs: modelDeploymentMonitoringObjectiveConfigs,
+                modelDeploymentMonitoringScheduleConfig: modelDeploymentMonitoringScheduleConfig,
+                modelMonitoringAlertConfig: modelMonitoringAlertConfig,
+                name: name,
+                nextScheduleTime: nextScheduleTime,
+                predictInstanceSchemaUri: predictInstanceSchemaUri,
+                samplePredictInstance: samplePredictInstance,
+                satisfiesPzi: satisfiesPzi,
+                satisfiesPzs: satisfiesPzs,
+                scheduleState: scheduleState,
+                state: state,
+                statsAnomaliesBaseDirectory: statsAnomaliesBaseDirectory,
+                updateTime: updateTime
+            )
         )
     }
 }

@@ -1,35 +1,33 @@
 import Google_VertexAI_Contracts_1
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
+public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.Project.Location.RagEngineConfig {
-    public struct Operations: Sendable {
+extension Google.VertexAI.Path.Project.Location {
+    public struct RagEngineConfig: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.RagEngineConfig {
-    public var operations: Google.VertexAI.Path.Project.Location.RagEngineConfig.Operations { .init(contract: contract, projectId: projectId, locationId: locationId) }
+extension Google.VertexAI.Path.Project.Location {
+    public var ragEngineConfig: Google.VertexAI.Path.Project.Location.RagEngineConfig { .init(contract: contract, projectId: projectId, locationId: locationId) }
 }
 
-extension Google.VertexAI.Path.Project.Location.RagEngineConfig.Operations {
-    public func list(
-        filter: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.projects.locations.ragEngineConfig.operations.list(
+extension Google.VertexAI.Path.Project.Location.RagEngineConfig {
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1RagEngineConfig {
+        try await self.contract.projects.locations.ragEngineConfig.get(projectId: self.projectId, locationId: self.locationId)
+    }
+
+    public func update(
+        name: String? = nil,
+        ragManagedDbConfig: Google.VertexAI.GoogleCloudAiplatformV1RagManagedDbConfig? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.ragEngineConfig.update(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts1.Projects.Locations.RagEngineConfig.Operations.Request.ListQuery(
-                filter: filter,
-                pageSize: pageSize,
-                pageToken: pageToken,
-                returnPartialSuccess: returnPartialSuccess
-            )
+            GoogleVertexAIContracts1.Projects.Locations.RagEngineConfig.Request.Update(name: name, ragManagedDbConfig: ragManagedDbConfig)
         )
     }
 }

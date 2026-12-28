@@ -1,13 +1,12 @@
 public import Coder
-import Google_VertexAI_Contracts_5
+public import Google_Protocol_Buffers
+public import Google_VertexAI_Contracts_4
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
-public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import IETF_RFC_3339
 
 extension Google.VertexAI.Path.Project.Location {
-    public struct ReasoningEngines: Sendable {
+    public struct PipelineJobs: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
@@ -15,49 +14,44 @@ extension Google.VertexAI.Path.Project.Location {
 }
 
 extension Google.VertexAI.Path.Project.Location {
-    public var reasoningEngines: Google.VertexAI.Path.Project.Location.ReasoningEngines { .init(contract: contract, projectId: projectId, locationId: locationId) }
+    public var pipelineJobs: Google.VertexAI.Path.Project.Location.PipelineJobs { .init(contract: contract, projectId: projectId, locationId: locationId) }
 }
 
-extension Google.VertexAI.Path.Project.Location.ReasoningEngines {
-    public func list(
-        filter: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListReasoningEnginesResponse {
-        try await self.contract.projects.locations.reasoningEngines.list(
+extension Google.VertexAI.Path.Project.Location.PipelineJobs {
+    public func batchCancel(names: [String]) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.pipelineJobs.batchCancel(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken)
+            GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request.BatchCancel(names: names)
+        )
+    }
+
+    public func batchDelete(names: [String]) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.pipelineJobs.batchDelete(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request.BatchDelete(names: names)
+        )
+    }
+
+    public func list(
+        filter: String? = nil,
+        orderBy: String? = nil,
+        pageSize: Int32? = nil,
+        pageToken: String? = nil,
+        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListPipelineJobsResponse {
+        try await self.contract.projects.locations.pipelineJobs.list(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken, readMask: readMask)
         )
     }
 
     public func create(
-        contextSpec: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineContextSpec? = nil,
-        createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        description: String? = nil,
-        displayName: String? = nil,
-        encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec? = nil,
-        etag: String? = nil,
-        labels: [String: String]? = nil,
-        name: String? = nil,
-        spec: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpec? = nil,
-        updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.reasoningEngines.create(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.Create(
-                contextSpec: contextSpec,
-                createTime: createTime,
-                description: description,
-                displayName: displayName,
-                encryptionSpec: encryptionSpec,
-                etag: etag,
-                labels: labels,
-                name: name,
-                spec: spec,
-                updateTime: updateTime
-            )
-        )
+        _ query: GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request.CreateQuery,
+        _ request: GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request.Create
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1PipelineJob {
+        try await self.contract.projects.locations.pipelineJobs.create(projectId: self.projectId, locationId: self.locationId, query, request)
     }
 }

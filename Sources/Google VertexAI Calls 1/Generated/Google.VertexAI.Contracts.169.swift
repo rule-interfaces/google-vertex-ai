@@ -4,65 +4,33 @@ public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
 
 extension Google.VertexAI.Path.Project.Location {
-    public struct FeatureGroup: Sendable {
+    public struct EvaluationSet: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let featureGroupId: String
+        package let evaluationSetId: String
     }
 }
 
 extension Google.VertexAI.Path.Project.Location {
-    public func featureGroup(_ featureGroupId: String) -> Google.VertexAI.Path.Project.Location.FeatureGroup {
-        .init(contract: contract, projectId: projectId, locationId: locationId, featureGroupId: featureGroupId)
+    public func evaluationSet(_ evaluationSetId: String) -> Google.VertexAI.Path.Project.Location.EvaluationSet {
+        .init(contract: contract, projectId: projectId, locationId: locationId, evaluationSetId: evaluationSetId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.FeatureGroup {
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1FeatureGroup {
-        try await self.contract.projects.locations.featureGroups.get(projectId: self.projectId, locationId: self.locationId, featureGroupId: self.featureGroupId)
+extension Google.VertexAI.Path.Project.Location.EvaluationSet {
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluationSet {
+        try await self.contract.projects.locations.evaluationSets.get(projectId: self.projectId, locationId: self.locationId, evaluationSetId: self.evaluationSetId)
     }
 
     public func update(
-        _ query: GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Request.UpdateQuery,
-        _ request: GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Request.Update
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.featureGroups.update(projectId: self.projectId, locationId: self.locationId, featureGroupId: self.featureGroupId, query, request)
+        _ query: GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request.UpdateQuery,
+        _ request: GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request.Update
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluationSet {
+        try await self.contract.projects.locations.evaluationSets.update(projectId: self.projectId, locationId: self.locationId, evaluationSetId: self.evaluationSetId, query, request)
     }
 
-    public func delete(force: Bool? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.featureGroups.delete(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            featureGroupId: self.featureGroupId,
-            GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Request.DeleteQuery(force: force)
-        )
-    }
-
-    public func getIamPolicy(optionsRequestedPolicyVersion: Int32? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleIamV1Policy {
-        try await self.contract.projects.locations.featureGroups.getIamPolicy(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            featureGroupId: self.featureGroupId,
-            GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Request.GetIamPolicyQuery(optionsRequestedPolicyVersion: optionsRequestedPolicyVersion)
-        )
-    }
-
-    public func setIamPolicy(policy: Google.VertexAI.GoogleIamV1Policy) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleIamV1Policy {
-        try await self.contract.projects.locations.featureGroups.setIamPolicy(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            featureGroupId: self.featureGroupId,
-            GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Request.SetIamPolicy(policy: policy)
-        )
-    }
-
-    public func testIamPermissions(permissions: [String]? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleIamV1TestIamPermissionsResponse {
-        try await self.contract.projects.locations.featureGroups.testIamPermissions(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            featureGroupId: self.featureGroupId,
-            GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Request.TestIamPermissionsQuery(permissions: permissions)
-        )
+    public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.evaluationSets.delete(projectId: self.projectId, locationId: self.locationId, evaluationSetId: self.evaluationSetId)
     }
 }

@@ -1,10 +1,15 @@
+public import Coder
+public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
-import Google_VertexAI_Contracts_3
+public import Google_VertexAI_Contracts_3
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
+public import Google_VertexAI_Types_1
+public import Google_VertexAI_Types_2
+public import IETF_RFC_3339
 
-extension Google.VertexAI.Path.Project.Location.MemoryBank {
-    public struct Operations: Sendable {
+extension Google.VertexAI.Path.Project.Location {
+    public struct MemoryBank: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
@@ -12,22 +17,43 @@ extension Google.VertexAI.Path.Project.Location.MemoryBank {
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.MemoryBank {
-    public var operations: Google.VertexAI.Path.Project.Location.MemoryBank.Operations { .init(contract: contract, projectId: projectId, locationId: locationId, memoryBankId: memoryBankId) }
+extension Google.VertexAI.Path.Project.Location {
+    public func memoryBank(_ memoryBankId: String) -> Google.VertexAI.Path.Project.Location.MemoryBank {
+        .init(contract: contract, projectId: projectId, locationId: locationId, memoryBankId: memoryBankId)
+    }
 }
 
-extension Google.VertexAI.Path.Project.Location.MemoryBank.Operations {
-    public func list(
-        filter: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.projects.locations.memoryBanks.operations.list(
+extension Google.VertexAI.Path.Project.Location.MemoryBank {
+    public func ingestEvents(
+        scope: [String: String],
+        directContentsSource: Google.VertexAI.GoogleCloudAiplatformV1IngestionDirectContentsSource? = nil,
+        disableMemoryRevisions: Bool? = nil,
+        forceFlush: Bool? = nil,
+        generationTriggerConfig: Google.VertexAI.GoogleCloudAiplatformV1MemoryGenerationTriggerConfig? = nil,
+        metadata: [String: Google.VertexAI.GoogleCloudAiplatformV1MemoryMetadataValue]? = nil,
+        metadataMergeStrategy: GoogleVertexAIContracts3.Projects.Locations.MemoryBanks.Request.IngestEvents.MetadataMergeStrategy? = nil,
+        revisionExpireTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        revisionLabels: [String: String]? = nil,
+        revisionTtl: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
+        streamId: String? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.memoryBanks.ingestEvents(
             projectId: self.projectId,
             locationId: self.locationId,
             memoryBankId: self.memoryBankId,
-            GoogleVertexAIContracts3.Projects.Locations.MemoryBanks.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
+            GoogleVertexAIContracts3.Projects.Locations.MemoryBanks.Request.IngestEvents(
+                scope: scope,
+                directContentsSource: directContentsSource,
+                disableMemoryRevisions: disableMemoryRevisions,
+                forceFlush: forceFlush,
+                generationTriggerConfig: generationTriggerConfig,
+                metadata: metadata,
+                metadataMergeStrategy: metadataMergeStrategy,
+                revisionExpireTime: revisionExpireTime,
+                revisionLabels: revisionLabels,
+                revisionTtl: revisionTtl,
+                streamId: streamId
+            )
         )
     }
 }

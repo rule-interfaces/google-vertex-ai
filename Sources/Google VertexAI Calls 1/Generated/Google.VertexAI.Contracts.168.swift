@@ -1,36 +1,34 @@
-public import Google_VertexAI_Contracts_2
+import Google_VertexAI_Contracts_2
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
+public import JSON
 
 extension Google.VertexAI.Path.Project.Location {
-    public struct EvaluationSet: Sendable {
+    public struct EvaluationRun: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let evaluationSetId: String
+        package let evaluationRunId: String
     }
 }
 
 extension Google.VertexAI.Path.Project.Location {
-    public func evaluationSet(_ evaluationSetId: String) -> Google.VertexAI.Path.Project.Location.EvaluationSet {
-        .init(contract: contract, projectId: projectId, locationId: locationId, evaluationSetId: evaluationSetId)
+    public func evaluationRun(_ evaluationRunId: String) -> Google.VertexAI.Path.Project.Location.EvaluationRun {
+        .init(contract: contract, projectId: projectId, locationId: locationId, evaluationRunId: evaluationRunId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.EvaluationSet {
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluationSet {
-        try await self.contract.projects.locations.evaluationSets.get(projectId: self.projectId, locationId: self.locationId, evaluationSetId: self.evaluationSetId)
+extension Google.VertexAI.Path.Project.Location.EvaluationRun {
+    public func cancel(_ request: JSON) async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.evaluationRuns.cancel(projectId: self.projectId, locationId: self.locationId, evaluationRunId: self.evaluationRunId, request)
     }
 
-    public func update(
-        _ query: GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request.UpdateQuery,
-        _ request: GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request.Update
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluationSet {
-        try await self.contract.projects.locations.evaluationSets.update(projectId: self.projectId, locationId: self.locationId, evaluationSetId: self.evaluationSetId, query, request)
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluationRun {
+        try await self.contract.projects.locations.evaluationRuns.get(projectId: self.projectId, locationId: self.locationId, evaluationRunId: self.evaluationRunId)
     }
 
     public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.evaluationSets.delete(projectId: self.projectId, locationId: self.locationId, evaluationSetId: self.evaluationSetId)
+        try await self.contract.projects.locations.evaluationRuns.delete(projectId: self.projectId, locationId: self.locationId, evaluationRunId: self.evaluationRunId)
     }
 }

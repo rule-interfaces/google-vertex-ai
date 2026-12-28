@@ -20,6 +20,9 @@
   },
   "corrections": {
     "paths": {
+      "/v1:evaluateDataset": {"x-place": "/v1/evaluateDataset"},
+      "/v1:evaluateInstances": {"x-place": "/v1/evaluateInstances"},
+      "/v1:generateInstanceRubrics": {"x-place": "/v1/generateInstanceRubrics"},
       "/v1/endpoints/{endpoint_id}:streamGenerateContent": {
         "post": {
           "parameters": [

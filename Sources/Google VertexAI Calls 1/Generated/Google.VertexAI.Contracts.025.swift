@@ -1,21 +1,21 @@
 public import Google_VertexAI_Types
 
 extension Google.VertexAI.Path {
-    public struct TaskStores: Sendable {
+    public struct SpecialistPools: Sendable {
         package let contract: GoogleVertexAIContracts.API
     }
 }
 
 extension Google.VertexAI.Path {
-    public var taskStores: Google.VertexAI.Path.TaskStores { .init(contract: contract) }
+    public var specialistPools: Google.VertexAI.Path.SpecialistPools { .init(contract: contract) }
 }
 
 extension Google.VertexAI.Path {
-    public struct Tensorboards: Sendable {
+    public struct Studies: Sendable {
         package let contract: GoogleVertexAIContracts.API
     }
 }
 
 extension Google.VertexAI.Path {
-    public var tensorboards: Google.VertexAI.Path.Tensorboards { .init(contract: contract) }
+    public var studies: Google.VertexAI.Path.Studies { .init(contract: contract) }
 }

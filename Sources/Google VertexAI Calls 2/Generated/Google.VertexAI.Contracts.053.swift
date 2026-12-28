@@ -1,67 +1,92 @@
-public import Coder
-public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
-import Google_VertexAI_Contracts_3
+public import Google_VertexAI_Contracts_3
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
+public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
+public import JSON
 
-extension Google.VertexAI.Path.Project.Location.MetadataStore.Context {
-    public struct Operation: Sendable {
+extension Google.VertexAI.Path.Project.Location.MetadataStore {
+    public struct Context: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
         package let metadataStoreId: String
         package let contextId: String
-        package let operationId: String
+    }
+}
+
+extension Google.VertexAI.Path.Project.Location.MetadataStore {
+    public func context(_ contextId: String) -> Google.VertexAI.Path.Project.Location.MetadataStore.Context {
+        .init(contract: contract, projectId: projectId, locationId: locationId, metadataStoreId: metadataStoreId, contextId: contextId)
     }
 }
 
 extension Google.VertexAI.Path.Project.Location.MetadataStore.Context {
-    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.MetadataStore.Context.Operation {
-        .init(contract: contract, projectId: projectId, locationId: locationId, metadataStoreId: metadataStoreId, contextId: contextId, operationId: operationId)
-    }
-}
-
-extension Google.VertexAI.Path.Project.Location.MetadataStore.Context.Operation {
-    public func cancel() async throws(Google.VertexAI.Failure) {
-        try await self.contract.projects.locations.metadataStores.contexts.operations.cancel(
+    public func addContextArtifactsAndExecutions(artifacts: [String]? = nil, executions: [String]? = nil) async throws(Google.VertexAI.Failure) -> JSON {
+        try await self.contract.projects.locations.metadataStores.contexts.addContextArtifactsAndExecutions(
             projectId: self.projectId,
             locationId: self.locationId,
             metadataStoreId: self.metadataStoreId,
             contextId: self.contextId,
-            operationId: self.operationId
+            GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.AddContextArtifactsAndExecutions(artifacts: artifacts, executions: executions)
         )
     }
 
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.metadataStores.contexts.operations.get(
+    public func addContextChildren(childContexts: [String]? = nil) async throws(Google.VertexAI.Failure) -> JSON {
+        try await self.contract.projects.locations.metadataStores.contexts.addContextChildren(
             projectId: self.projectId,
             locationId: self.locationId,
             metadataStoreId: self.metadataStoreId,
             contextId: self.contextId,
-            operationId: self.operationId
+            GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.AddContextChildren(childContexts: childContexts)
         )
     }
 
-    public func delete() async throws(Google.VertexAI.Failure) {
-        try await self.contract.projects.locations.metadataStores.contexts.operations.delete(
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Context {
+        try await self.contract.projects.locations.metadataStores.contexts.get(projectId: self.projectId, locationId: self.locationId, metadataStoreId: self.metadataStoreId, contextId: self.contextId)
+    }
+
+    public func update(
+        _ query: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.UpdateQuery,
+        _ request: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.Update
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Context {
+        try await self.contract.projects.locations.metadataStores.contexts.update(
             projectId: self.projectId,
             locationId: self.locationId,
             metadataStoreId: self.metadataStoreId,
             contextId: self.contextId,
-            operationId: self.operationId
+            query,
+            request
         )
     }
 
-    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.metadataStores.contexts.operations.wait(
+    public func delete(etag: String? = nil, force: Bool? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.metadataStores.contexts.delete(
             projectId: self.projectId,
             locationId: self.locationId,
             metadataStoreId: self.metadataStoreId,
             contextId: self.contextId,
-            operationId: self.operationId,
-            GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Operations.Request.WaitQuery(timeout: timeout)
+            GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.DeleteQuery(etag: etag, force: force)
+        )
+    }
+
+    public func queryContextLineageSubgraph() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1LineageSubgraph {
+        try await self.contract.projects.locations.metadataStores.contexts.queryContextLineageSubgraph(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            metadataStoreId: self.metadataStoreId,
+            contextId: self.contextId
+        )
+    }
+
+    public func removeContextChildren(childContexts: [String]? = nil) async throws(Google.VertexAI.Failure) -> JSON {
+        try await self.contract.projects.locations.metadataStores.contexts.removeContextChildren(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            metadataStoreId: self.metadataStoreId,
+            contextId: self.contextId,
+            GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.RemoveContextChildren(childContexts: childContexts)
         )
     }
 }

@@ -6,10 +6,9 @@ public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
 public import IETF_RFC_3339
-public import JSON
 
 extension Google.VertexAI.Path.Project.Location {
-    public struct DataLabelingJobs: Sendable {
+    public struct CustomJobs: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
@@ -17,66 +16,57 @@ extension Google.VertexAI.Path.Project.Location {
 }
 
 extension Google.VertexAI.Path.Project.Location {
-    public var dataLabelingJobs: Google.VertexAI.Path.Project.Location.DataLabelingJobs { .init(contract: contract, projectId: projectId, locationId: locationId) }
+    public var customJobs: Google.VertexAI.Path.Project.Location.CustomJobs { .init(contract: contract, projectId: projectId, locationId: locationId) }
 }
 
-extension Google.VertexAI.Path.Project.Location.DataLabelingJobs {
+extension Google.VertexAI.Path.Project.Location.CustomJobs {
     public func list(
         filter: String? = nil,
-        orderBy: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
         readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListDataLabelingJobsResponse {
-        try await self.contract.projects.locations.dataLabelingJobs.list(
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListCustomJobsResponse {
+        try await self.contract.projects.locations.customJobs.list(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken, readMask: readMask)
+            GoogleVertexAIContracts1.Projects.Locations.CustomJobs.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, readMask: readMask)
         )
     }
 
     public func create(
-        activeLearningConfig: Google.VertexAI.GoogleCloudAiplatformV1ActiveLearningConfig? = nil,
-        annotationLabels: [String: String]? = nil,
         createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        currentSpend: Google.VertexAI.GoogleTypeMoney? = nil,
-        datasets: [String]? = nil,
         displayName: String? = nil,
         encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec? = nil,
+        endTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         error: Google.VertexAI.GoogleRpcStatus? = nil,
-        inputs: JSON? = nil,
-        inputsSchemaUri: String? = nil,
-        instructionUri: String? = nil,
-        labelerCount: Int32? = nil,
-        labelingProgress: Int32? = nil,
+        jobSpec: Google.VertexAI.GoogleCloudAiplatformV1CustomJobSpec? = nil,
         labels: [String: String]? = nil,
         name: String? = nil,
-        specialistPools: [String]? = nil,
-        state: GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Request.Create.State? = nil,
-        updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1DataLabelingJob {
-        try await self.contract.projects.locations.dataLabelingJobs.create(
+        satisfiesPzi: Bool? = nil,
+        satisfiesPzs: Bool? = nil,
+        startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        state: GoogleVertexAIContracts1.Projects.Locations.CustomJobs.Request.Create.State? = nil,
+        updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        webAccessUris: [String: String]? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1CustomJob {
+        try await self.contract.projects.locations.customJobs.create(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Request.Create(
-                activeLearningConfig: activeLearningConfig,
-                annotationLabels: annotationLabels,
+            GoogleVertexAIContracts1.Projects.Locations.CustomJobs.Request.Create(
                 createTime: createTime,
-                currentSpend: currentSpend,
-                datasets: datasets,
                 displayName: displayName,
                 encryptionSpec: encryptionSpec,
+                endTime: endTime,
                 error: error,
-                inputs: inputs,
-                inputsSchemaUri: inputsSchemaUri,
-                instructionUri: instructionUri,
-                labelerCount: labelerCount,
-                labelingProgress: labelingProgress,
+                jobSpec: jobSpec,
                 labels: labels,
                 name: name,
-                specialistPools: specialistPools,
+                satisfiesPzi: satisfiesPzi,
+                satisfiesPzs: satisfiesPzs,
+                startTime: startTime,
                 state: state,
-                updateTime: updateTime
+                updateTime: updateTime,
+                webAccessUris: webAccessUris
             )
         )
     }

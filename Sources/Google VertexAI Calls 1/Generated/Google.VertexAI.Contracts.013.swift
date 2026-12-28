@@ -1,21 +1,21 @@
 public import Google_VertexAI_Types
 
 extension Google.VertexAI.Path {
-    public struct NotebookExecutionJobs: Sendable {
+    public struct ModelDeploymentMonitoringJobs: Sendable {
         package let contract: GoogleVertexAIContracts.API
     }
 }
 
 extension Google.VertexAI.Path {
-    public var notebookExecutionJobs: Google.VertexAI.Path.NotebookExecutionJobs { .init(contract: contract) }
+    public var modelDeploymentMonitoringJobs: Google.VertexAI.Path.ModelDeploymentMonitoringJobs { .init(contract: contract) }
 }
 
 extension Google.VertexAI.Path {
-    public struct NotebookRuntimeTemplates: Sendable {
+    public struct Models: Sendable {
         package let contract: GoogleVertexAIContracts.API
     }
 }
 
 extension Google.VertexAI.Path {
-    public var notebookRuntimeTemplates: Google.VertexAI.Path.NotebookRuntimeTemplates { .init(contract: contract) }
+    public var models: Google.VertexAI.Path.Models { .init(contract: contract) }
 }

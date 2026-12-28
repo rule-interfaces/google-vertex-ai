@@ -1,7 +1,10 @@
+public import Google_VertexAI_Contracts_5
+import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
+public import Google_VertexAI_Types_2
 
 extension Google.VertexAI.Path.Project.Location {
-    public struct Skills: Sendable {
+    public struct ServingProfiles: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
@@ -9,5 +12,22 @@ extension Google.VertexAI.Path.Project.Location {
 }
 
 extension Google.VertexAI.Path.Project.Location {
-    public var skills: Google.VertexAI.Path.Project.Location.Skills { .init(contract: contract, projectId: projectId, locationId: locationId) }
+    public var servingProfiles: Google.VertexAI.Path.Project.Location.ServingProfiles { .init(contract: contract, projectId: projectId, locationId: locationId) }
+}
+
+extension Google.VertexAI.Path.Project.Location.ServingProfiles {
+    public func list(pageSize: Int32? = nil, pageToken: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListServingProfilesResponse {
+        try await self.contract.projects.locations.servingProfiles.list(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            GoogleVertexAIContracts5.Projects.Locations.ServingProfiles.Request.ListQuery(pageSize: pageSize, pageToken: pageToken)
+        )
+    }
+
+    public func create(
+        _ query: GoogleVertexAIContracts5.Projects.Locations.ServingProfiles.Request.CreateQuery,
+        _ request: GoogleVertexAIContracts5.Projects.Locations.ServingProfiles.Request.Create
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.servingProfiles.create(projectId: self.projectId, locationId: self.locationId, query, request)
+    }
 }

@@ -1,21 +1,21 @@
 public import Google_VertexAI_Types
 
 extension Google.VertexAI.Path {
-    public struct IndexEndpoints: Sendable {
+    public struct Featurestores: Sendable {
         package let contract: GoogleVertexAIContracts.API
     }
 }
 
 extension Google.VertexAI.Path {
-    public var indexEndpoints: Google.VertexAI.Path.IndexEndpoints { .init(contract: contract) }
+    public var featurestores: Google.VertexAI.Path.Featurestores { .init(contract: contract) }
 }
 
 extension Google.VertexAI.Path {
-    public struct Indexes: Sendable {
+    public struct HyperparameterTuningJobs: Sendable {
         package let contract: GoogleVertexAIContracts.API
     }
 }
 
 extension Google.VertexAI.Path {
-    public var indexes: Google.VertexAI.Path.Indexes { .init(contract: contract) }
+    public var hyperparameterTuningJobs: Google.VertexAI.Path.HyperparameterTuningJobs { .init(contract: contract) }
 }

@@ -1,9 +1,10 @@
 import Google_VertexAI_Contracts_1
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
+public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.Project.Location.RagCorpus.RagFile {
-    public struct Operations: Sendable {
+extension Google.VertexAI.Path.Project.Location.RagCorpus {
+    public struct RagFile: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
@@ -12,30 +13,24 @@ extension Google.VertexAI.Path.Project.Location.RagCorpus.RagFile {
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.RagCorpus.RagFile {
-    public var operations: Google.VertexAI.Path.Project.Location.RagCorpus.RagFile.Operations {
+extension Google.VertexAI.Path.Project.Location.RagCorpus {
+    public func ragFile(_ ragFileId: String) -> Google.VertexAI.Path.Project.Location.RagCorpus.RagFile {
         .init(contract: contract, projectId: projectId, locationId: locationId, ragCorporaId: ragCorporaId, ragFileId: ragFileId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.RagCorpus.RagFile.Operations {
-    public func list(
-        filter: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.projects.locations.ragCorpora.ragFiles.operations.list(
+extension Google.VertexAI.Path.Project.Location.RagCorpus.RagFile {
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1RagFile {
+        try await self.contract.projects.locations.ragCorpora.ragFiles.get(projectId: self.projectId, locationId: self.locationId, ragCorporaId: self.ragCorporaId, ragFileId: self.ragFileId)
+    }
+
+    public func delete(forceDelete: Bool? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.ragCorpora.ragFiles.delete(
             projectId: self.projectId,
             locationId: self.locationId,
             ragCorporaId: self.ragCorporaId,
             ragFileId: self.ragFileId,
-            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Request.ListQuery(
-                filter: filter,
-                pageSize: pageSize,
-                pageToken: pageToken,
-                returnPartialSuccess: returnPartialSuccess
-            )
+            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request.DeleteQuery(forceDelete: forceDelete)
         )
     }
 }

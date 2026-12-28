@@ -6,7 +6,7 @@ public import HTTP
 public import HTTP_Router
 
 extension Google.VertexAI.Path.Project.Location.Endpoints.Openapi {
-    public struct Embeddings: Sendable {
+    public struct Completions: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
@@ -14,14 +14,14 @@ extension Google.VertexAI.Path.Project.Location.Endpoints.Openapi {
 }
 
 extension Google.VertexAI.Path.Project.Location.Endpoints.Openapi {
-    public var embeddings: Google.VertexAI.Path.Project.Location.Endpoints.Openapi.Embeddings { .init(contract: contract, projectId: projectId, locationId: locationId) }
+    public var completions: Google.VertexAI.Path.Project.Location.Endpoints.Openapi.Completions { .init(contract: contract, projectId: projectId, locationId: locationId) }
 }
 
-extension Google.VertexAI.Path.Project.Location.Endpoints.Openapi.Embeddings {
+extension Google.VertexAI.Path.Project.Location.Endpoints.Openapi.Completions {
     public func create(
-        _ query: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Openapi.Embeddings.Request.CreateQuery,
+        _ query: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Openapi.Completions.Request.CreateQuery,
         _ request: HTTP.Body.Media
     ) async throws(Google.VertexAI.Failure) -> [Byte] {
-        try await self.contract.projects.locations.endpoints.openapi.embeddings.create(projectId: self.projectId, locationId: self.locationId, query, request)
+        try await self.contract.projects.locations.endpoints.openapi.completions.create(projectId: self.projectId, locationId: self.locationId, query, request)
     }
 }

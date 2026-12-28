@@ -4,26 +4,26 @@ public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
 
 extension Google.VertexAI.Path.Project.Location {
-    public struct EvaluationMetric: Sendable {
+    public struct EvaluationItem: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let evaluationMetricId: String
+        package let evaluationItemId: String
     }
 }
 
 extension Google.VertexAI.Path.Project.Location {
-    public func evaluationMetric(_ evaluationMetricId: String) -> Google.VertexAI.Path.Project.Location.EvaluationMetric {
-        .init(contract: contract, projectId: projectId, locationId: locationId, evaluationMetricId: evaluationMetricId)
+    public func evaluationItem(_ evaluationItemId: String) -> Google.VertexAI.Path.Project.Location.EvaluationItem {
+        .init(contract: contract, projectId: projectId, locationId: locationId, evaluationItemId: evaluationItemId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.EvaluationMetric {
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluationMetric {
-        try await self.contract.projects.locations.evaluationMetrics.get(projectId: self.projectId, locationId: self.locationId, evaluationMetricId: self.evaluationMetricId)
+extension Google.VertexAI.Path.Project.Location.EvaluationItem {
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluationItem {
+        try await self.contract.projects.locations.evaluationItems.get(projectId: self.projectId, locationId: self.locationId, evaluationItemId: self.evaluationItemId)
     }
 
     public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.evaluationMetrics.delete(projectId: self.projectId, locationId: self.locationId, evaluationMetricId: self.evaluationMetricId)
+        try await self.contract.projects.locations.evaluationItems.delete(projectId: self.projectId, locationId: self.locationId, evaluationItemId: self.evaluationItemId)
     }
 }

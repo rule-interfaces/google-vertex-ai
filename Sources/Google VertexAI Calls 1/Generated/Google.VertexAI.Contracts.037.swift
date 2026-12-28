@@ -4,7 +4,7 @@ public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
 
 extension Google.VertexAI.Path.Project.Location {
-    public struct AgentAnomalyDetectionScopes: Sendable {
+    public struct SemanticGovernancePolicyEngine: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
@@ -12,22 +12,26 @@ extension Google.VertexAI.Path.Project.Location {
 }
 
 extension Google.VertexAI.Path.Project.Location {
-    public var agentAnomalyDetectionScopes: Google.VertexAI.Path.Project.Location.AgentAnomalyDetectionScopes { .init(contract: contract, projectId: projectId, locationId: locationId) }
+    public var semanticGovernancePolicyEngine: Google.VertexAI.Path.Project.Location.SemanticGovernancePolicyEngine { .init(contract: contract, projectId: projectId, locationId: locationId) }
 }
 
-extension Google.VertexAI.Path.Project.Location.AgentAnomalyDetectionScopes {
-    public func list(pageSize: Int32? = nil, pageToken: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListAgentAnomalyDetectionScopesResponse {
-        try await self.contract.projects.locations.agentAnomalyDetectionScopes.list(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            GoogleVertexAIContracts1.Projects.Locations.AgentAnomalyDetectionScopes.Request.ListQuery(pageSize: pageSize, pageToken: pageToken)
-        )
+extension Google.VertexAI.Path.Project.Location.SemanticGovernancePolicyEngine {
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1SemanticGovernancePolicyEngine {
+        try await self.contract.projects.locations.semanticGovernancePolicyEngine.get(projectId: self.projectId, locationId: self.locationId)
     }
 
-    public func create(
-        _ query: GoogleVertexAIContracts1.Projects.Locations.AgentAnomalyDetectionScopes.Request.CreateQuery,
-        _ request: GoogleVertexAIContracts1.Projects.Locations.AgentAnomalyDetectionScopes.Request.Create
+    public func update(
+        _ query: GoogleVertexAIContracts1.Projects.Locations.SemanticGovernancePolicyEngine.Request.UpdateQuery,
+        _ request: GoogleVertexAIContracts1.Projects.Locations.SemanticGovernancePolicyEngine.Request.Update
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.agentAnomalyDetectionScopes.create(projectId: self.projectId, locationId: self.locationId, query, request)
+        try await self.contract.projects.locations.semanticGovernancePolicyEngine.update(projectId: self.projectId, locationId: self.locationId, query, request)
+    }
+
+    public func deprovision(force: Bool? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.semanticGovernancePolicyEngine.deprovision(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            GoogleVertexAIContracts1.Projects.Locations.SemanticGovernancePolicyEngine.Request.Deprovision(force: force)
+        )
     }
 }

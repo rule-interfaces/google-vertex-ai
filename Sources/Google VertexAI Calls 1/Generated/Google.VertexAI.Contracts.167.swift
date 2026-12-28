@@ -2,33 +2,28 @@ import Google_VertexAI_Contracts_2
 import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
-public import JSON
 
 extension Google.VertexAI.Path.Project.Location {
-    public struct EvaluationRun: Sendable {
+    public struct EvaluationMetric: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let evaluationRunId: String
+        package let evaluationMetricId: String
     }
 }
 
 extension Google.VertexAI.Path.Project.Location {
-    public func evaluationRun(_ evaluationRunId: String) -> Google.VertexAI.Path.Project.Location.EvaluationRun {
-        .init(contract: contract, projectId: projectId, locationId: locationId, evaluationRunId: evaluationRunId)
+    public func evaluationMetric(_ evaluationMetricId: String) -> Google.VertexAI.Path.Project.Location.EvaluationMetric {
+        .init(contract: contract, projectId: projectId, locationId: locationId, evaluationMetricId: evaluationMetricId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.EvaluationRun {
-    public func cancel(_ request: JSON) async throws(Google.VertexAI.Failure) {
-        try await self.contract.projects.locations.evaluationRuns.cancel(projectId: self.projectId, locationId: self.locationId, evaluationRunId: self.evaluationRunId, request)
-    }
-
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluationRun {
-        try await self.contract.projects.locations.evaluationRuns.get(projectId: self.projectId, locationId: self.locationId, evaluationRunId: self.evaluationRunId)
+extension Google.VertexAI.Path.Project.Location.EvaluationMetric {
+    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluationMetric {
+        try await self.contract.projects.locations.evaluationMetrics.get(projectId: self.projectId, locationId: self.locationId, evaluationMetricId: self.evaluationMetricId)
     }
 
     public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.evaluationRuns.delete(projectId: self.projectId, locationId: self.locationId, evaluationRunId: self.evaluationRunId)
+        try await self.contract.projects.locations.evaluationMetrics.delete(projectId: self.projectId, locationId: self.locationId, evaluationMetricId: self.evaluationMetricId)
     }
 }
