@@ -9,10 +9,7 @@
 extension Entry {
     #if Generator
         static func main() async throws(Google.Discovery.Command.Failure) {
-            if CommandLine.arguments.contains("generate") {
-                var discovery = Google.Discovery.Command()
-                try await discovery.run()
-            }
+            try await Google.Discovery.Command.generate(arguments: CommandLine.arguments)
             await OpenAPI.Generator.Command.main()
         }
     #else
