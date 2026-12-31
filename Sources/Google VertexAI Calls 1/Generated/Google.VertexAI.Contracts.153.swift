@@ -8,7 +8,7 @@ public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
 public import HTTP
 public import HTTP_Router
-public import HTTP_Router_Stream
+public import HTTP_Router_Interface
 public import IETF_RFC_4648
 public import JSON
 
