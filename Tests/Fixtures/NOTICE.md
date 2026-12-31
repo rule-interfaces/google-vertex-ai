@@ -1,14 +1,15 @@
 # Notice
 
 `discovery.json` in this folder is a copy of `discoveries/aiplatform.v1.json` in
-https://github.com/googleapis/discovery-artifact-manager at commit
-`74974bffca749de796f2156a42beba36873053a6` (committed 23 December 2026,
-revision 20261216), fetched on 27 December 2026. It is licensed under the
-Apache License 2.0, the text of which is in `LICENSE`, unchanged from that
-commit.
+https://github.com/googleapis/discovery-artifact-manager, on its `master`
+branch. The weekly update (`.github/workflows/update.yml`) copies it again, from
+the address in `source.json`, so the history of the file says when its copy was
+made. It is licensed under the Apache License 2.0, the text of which is in
+`LICENSE`, unchanged from `LICENSE` there; the update stops when that text
+changes.
 
-The file was not changed: it is byte-identical to the vendor's file at that
-commit. The vendor repository has no NOTICE file, so none is copied here.
+The file was not changed by us. The vendor repository has no NOTICE file, so
+none is copied here.
 
 `openapi.json` in this folder is made from `discovery.json` by
 [rule-codes/google-discovery](https://github.com/rule-codes/google-discovery).
