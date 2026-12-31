@@ -22,16 +22,18 @@ extension Google.VertexAI.Path.Project.Location.ReasoningEngines {
     public func list(
         filter: String? = nil,
         pageSize: Int32? = nil,
-        pageToken: String? = nil
+        pageToken: String? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListReasoningEnginesResponse {
         try await self.contract.projects.locations.reasoningEngines.list(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken)
+            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, fields: fields)
         )
     }
 
     public func create(
+        fields: String? = nil,
         contextSpec: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineContextSpec? = nil,
         createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         description: String? = nil,
@@ -46,6 +48,7 @@ extension Google.VertexAI.Path.Project.Location.ReasoningEngines {
         try await self.contract.projects.locations.reasoningEngines.create(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.CreateQuery(fields: fields),
             GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.Create(
                 contextSpec: contextSpec,
                 createTime: createTime,

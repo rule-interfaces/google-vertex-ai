@@ -1,14 +1,12 @@
 public import Google_VertexAI_Calls_1
 
-extension Google.VertexAI.Path {
-    public struct HyperparameterTuningJob: Sendable {
+extension Google.VertexAI.Path.Featurestore {
+    public struct EntityTypes: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let hyperparameterTuningJobId: String
+        package let featurestoreId: String
     }
 }
 
-extension Google.VertexAI.Path {
-    public func hyperparameterTuningJob(_ hyperparameterTuningJobId: String) -> Google.VertexAI.Path.HyperparameterTuningJob {
-        .init(contract: contract, hyperparameterTuningJobId: hyperparameterTuningJobId)
-    }
+extension Google.VertexAI.Path.Featurestore {
+    public var entityTypes: Google.VertexAI.Path.Featurestore.EntityTypes { .init(contract: contract, featurestoreId: featurestoreId) }
 }

@@ -1,9 +1,13 @@
 import Coder_Macros
+public import Form
+import Form_IETF_RFC_4648
+public import Form_Macros
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
 public import HTTP
 import HTTP_Router
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 public import HTTP_Router_Reply
@@ -23,26 +27,32 @@ extension GoogleVertexAIContracts6 {
             var operations: GoogleVertexAIContracts6.Endpoints.Operations { get }
             func computeTokens(
                 endpointId: String,
+                _ query: GoogleVertexAIContracts6.Endpoints.Request.ComputeTokensQuery,
                 _ request: GoogleVertexAIContracts6.Endpoints.Request.ComputeTokens
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ComputeTokensResponse
             func countTokens(
                 endpointId: String,
+                _ query: GoogleVertexAIContracts6.Endpoints.Request.CountTokensQuery,
                 _ request: GoogleVertexAIContracts6.Endpoints.Request.CountTokens
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1CountTokensResponse
             func fetchPredictOperation(
                 endpointId: String,
+                _ query: GoogleVertexAIContracts6.Endpoints.Request.FetchPredictOperationQuery,
                 _ request: GoogleVertexAIContracts6.Endpoints.Request.FetchPredictOperation
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func generateContent(
                 endpointId: String,
+                _ query: GoogleVertexAIContracts6.Endpoints.Request.GenerateContentQuery,
                 _ request: GoogleVertexAIContracts6.Endpoints.Request.GenerateContent
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1GenerateContentResponse
             func predict(
                 endpointId: String,
+                _ query: GoogleVertexAIContracts6.Endpoints.Request.PredictQuery,
                 _ request: GoogleVertexAIContracts6.Endpoints.Request.Predict
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1PredictResponse
             func predictLongRunning(
                 endpointId: String,
+                _ query: GoogleVertexAIContracts6.Endpoints.Request.PredictLongRunningQuery,
                 _ request: GoogleVertexAIContracts6.Endpoints.Request.PredictLongRunning
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func streamGenerateContent(
@@ -61,6 +71,7 @@ extension GoogleVertexAIContracts6.Endpoints.ComputeTokens: HTTP.Operation {
         .post
         "v1/endpoints"
         HTTP.Segment.Value<String>(ending: ":computeTokens")
+        HTTP.Query.form(GoogleVertexAIContracts6.Endpoints.Request.ComputeTokensQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts6.Endpoints.Request.ComputeTokens.self)
     }
 }
@@ -71,6 +82,7 @@ extension GoogleVertexAIContracts6.Endpoints.CountTokens: HTTP.Operation {
         .post
         "v1/endpoints"
         HTTP.Segment.Value<String>(ending: ":countTokens")
+        HTTP.Query.form(GoogleVertexAIContracts6.Endpoints.Request.CountTokensQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts6.Endpoints.Request.CountTokens.self)
     }
 }
@@ -81,6 +93,7 @@ extension GoogleVertexAIContracts6.Endpoints.FetchPredictOperation: HTTP.Operati
         .post
         "v1/endpoints"
         HTTP.Segment.Value<String>(ending: ":fetchPredictOperation")
+        HTTP.Query.form(GoogleVertexAIContracts6.Endpoints.Request.FetchPredictOperationQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts6.Endpoints.Request.FetchPredictOperation.self)
     }
 }
@@ -91,6 +104,7 @@ extension GoogleVertexAIContracts6.Endpoints.GenerateContent: HTTP.Operation {
         .post
         "v1/endpoints"
         HTTP.Segment.Value<String>(ending: ":generateContent")
+        HTTP.Query.form(GoogleVertexAIContracts6.Endpoints.Request.GenerateContentQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts6.Endpoints.Request.GenerateContent.self)
     }
 }
@@ -101,6 +115,7 @@ extension GoogleVertexAIContracts6.Endpoints.Predict: HTTP.Operation {
         .post
         "v1/endpoints"
         HTTP.Segment.Value<String>(ending: ":predict")
+        HTTP.Query.form(GoogleVertexAIContracts6.Endpoints.Request.PredictQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts6.Endpoints.Request.Predict.self)
     }
 }
@@ -111,6 +126,7 @@ extension GoogleVertexAIContracts6.Endpoints.PredictLongRunning: HTTP.Operation 
         .post
         "v1/endpoints"
         HTTP.Segment.Value<String>(ending: ":predictLongRunning")
+        HTTP.Query.form(GoogleVertexAIContracts6.Endpoints.Request.PredictLongRunningQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts6.Endpoints.Request.PredictLongRunning.self)
     }
 }
@@ -136,6 +152,17 @@ extension GoogleVertexAIContracts6.Endpoints {
 }
 
 extension GoogleVertexAIContracts6.Endpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ComputeTokensQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.Endpoints.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct ComputeTokens: Hashable, Sendable, JSON.Coded {
         public var contents: [Google.VertexAI.GoogleCloudAiplatformV1Content]?
@@ -146,6 +173,17 @@ extension GoogleVertexAIContracts6.Endpoints.Request {
             self.contents = contents
             self.instances = instances
             self.model = model
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.Endpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CountTokensQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -182,6 +220,17 @@ extension GoogleVertexAIContracts6.Endpoints.Request {
 }
 
 extension GoogleVertexAIContracts6.Endpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct FetchPredictOperationQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.Endpoints.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct FetchPredictOperation: Hashable, Sendable, JSON.Coded {
         @Named("operationName")
@@ -189,6 +238,17 @@ extension GoogleVertexAIContracts6.Endpoints.Request {
 
         public init(operationName: String) {
             self.operationName = operationName
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.Endpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GenerateContentQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -246,6 +306,17 @@ extension GoogleVertexAIContracts6.Endpoints.Request {
 }
 
 extension GoogleVertexAIContracts6.Endpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct PredictQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.Endpoints.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Predict: Hashable, Sendable, JSON.Coded {
         public var instances: [JSON]
@@ -256,6 +327,17 @@ extension GoogleVertexAIContracts6.Endpoints.Request {
             self.instances = instances
             self.labels = labels
             self.parameters = parameters
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.Endpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct PredictLongRunningQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

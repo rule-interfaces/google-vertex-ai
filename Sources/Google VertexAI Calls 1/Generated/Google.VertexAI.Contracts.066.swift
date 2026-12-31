@@ -16,6 +16,7 @@ extension Google.VertexAI.Path.Project.Location {
 
 extension Google.VertexAI.Path.Project.Location.Interactions {
     public func create(
+        fields: String? = nil,
         background: Bool? = nil,
         interaction: Google.VertexAI.GenaiVertexV1Interaction? = nil,
         store: Bool? = nil,
@@ -24,11 +25,13 @@ extension Google.VertexAI.Path.Project.Location.Interactions {
         try await self.contract.projects.locations.interactions.create(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts3.Projects.Locations.Interactions.Request.CreateQuery(fields: fields),
             GoogleVertexAIContracts3.Projects.Locations.Interactions.Request.Create(background: background, interaction: interaction, store: store, stream: stream)
         )
     }
 
     public func createStream(
+        fields: String? = nil,
         background: Bool? = nil,
         interaction: Google.VertexAI.GenaiVertexV1Interaction? = nil,
         store: Bool? = nil,
@@ -37,6 +40,7 @@ extension Google.VertexAI.Path.Project.Location.Interactions {
         try await self.contract.projects.locations.interactions.createStream(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts3.Projects.Locations.Interactions.Request.CreateStreamQuery(fields: fields),
             GoogleVertexAIContracts3.Projects.Locations.Interactions.Request.CreateStream(background: background, interaction: interaction, store: store, stream: stream)
         )
     }

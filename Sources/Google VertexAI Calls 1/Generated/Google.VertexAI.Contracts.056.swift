@@ -1,7 +1,6 @@
 public import Coder
 public import Google_VertexAI_Contracts_2
 import Google_VertexAI_Contracts_9
-public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
 public import IETF_RFC_3339
 public import JSON
@@ -23,16 +22,18 @@ extension Google.VertexAI.Path.Project.Location.EvaluationItems {
         filter: String? = nil,
         orderBy: String? = nil,
         pageSize: Int32? = nil,
-        pageToken: String? = nil
+        pageToken: String? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListEvaluationItemsResponse {
         try await self.contract.projects.locations.evaluationItems.list(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts2.Projects.Locations.EvaluationItems.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken)
+            GoogleVertexAIContracts2.Projects.Locations.EvaluationItems.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken, fields: fields)
         )
     }
 
     public func create(
+        fields: String? = nil,
         createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         displayName: String? = nil,
         error: Google.VertexAI.GoogleRpcStatus? = nil,
@@ -47,6 +48,7 @@ extension Google.VertexAI.Path.Project.Location.EvaluationItems {
         try await self.contract.projects.locations.evaluationItems.create(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts2.Projects.Locations.EvaluationItems.Request.CreateQuery(fields: fields),
             GoogleVertexAIContracts2.Projects.Locations.EvaluationItems.Request.Create(
                 createTime: createTime,
                 displayName: displayName,

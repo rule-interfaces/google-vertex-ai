@@ -41,7 +41,8 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Features {
                 locationId: String,
                 featureGroupId: String,
                 featureId: String,
-                operationId: String
+                operationId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Features.Operations.Request.GetQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func delete(projectId: String, locationId: String, featureGroupId: String, featureId: String, operationId: String) async throws(Google.VertexAI.Failure)
         }
@@ -60,6 +61,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Features.Ope
         HTTP.Segment.Value<String>(after: "featureGroups")
         HTTP.Segment.Value<String>(after: "features")
         HTTP.Segment.Value<String>(after: "operations")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Features.Operations.Request.GetQuery.self)
     }
 }
 
@@ -110,6 +112,17 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Features.Ope
 
 extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Features.Operations.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Features.Operations.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct WaitQuery: Hashable, Sendable, Form.Coded {
         public var filter: String?
         @Named("pageSize")
@@ -118,12 +131,14 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Features.Ope
         public var pageToken: String?
         @Named("returnPartialSuccess")
         public var returnPartialSuccess: Bool?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, returnPartialSuccess: Bool? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, returnPartialSuccess: Bool? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.returnPartialSuccess = returnPartialSuccess
+            self.fields = fields
         }
     }
 }
@@ -132,9 +147,11 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Features.Ope
     @Form(keys: .snake, arrays: .repeated)
     public struct WaitOperationIdQuery: Hashable, Sendable, Form.Coded {
         public var timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
+        public var fields: String?
 
-        public init(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) {
+        public init(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, fields: String? = nil) {
             self.timeout = timeout
+            self.fields = fields
         }
     }
 }

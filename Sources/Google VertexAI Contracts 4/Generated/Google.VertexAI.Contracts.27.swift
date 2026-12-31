@@ -30,11 +30,13 @@ extension GoogleVertexAIContracts4.Projects.Locations {
             func batchCancel(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request.BatchCancelQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request.BatchCancel
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func batchDelete(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request.BatchDeleteQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request.BatchDelete
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func list(
@@ -48,8 +50,18 @@ extension GoogleVertexAIContracts4.Projects.Locations {
                 _ query: GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1PipelineJob
-            func get(projectId: String, locationId: String, pipelineJobId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1PipelineJob
-            func delete(projectId: String, locationId: String, pipelineJobId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func get(
+                projectId: String,
+                locationId: String,
+                pipelineJobId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1PipelineJob
+            func delete(
+                projectId: String,
+                locationId: String,
+                pipelineJobId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
 }
@@ -65,6 +77,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.BatchCancel: 
         "locations"
         \.locationId
         "pipelineJobs:batchCancel"
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request.BatchCancelQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request.BatchCancel.self)
     }
 }
@@ -78,6 +91,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.BatchDelete: 
         "locations"
         \.locationId
         "pipelineJobs:batchDelete"
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request.BatchDeleteQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request.BatchDelete.self)
     }
 }
@@ -133,6 +147,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Get: HTTP.Ope
         \.locationId
         "pipelineJobs"
         \.pipelineJobId
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request.GetQuery.self)
     }
 }
 
@@ -146,11 +161,23 @@ extension GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Delete: HTTP.
         \.locationId
         "pipelineJobs"
         \.pipelineJobId
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request.DeleteQuery.self)
     }
 }
 
 extension GoogleVertexAIContracts4.Projects.Locations.PipelineJobs {
     public enum Request {}
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct BatchCancelQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request {
@@ -160,6 +187,17 @@ extension GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request {
 
         public init(names: [String]) {
             self.names = names
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct BatchDeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -187,13 +225,22 @@ extension GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request {
         public var pageToken: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(
+            filter: String? = nil,
+            orderBy: String? = nil,
+            pageSize: Int32? = nil,
+            pageToken: String? = nil,
+            readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+            fields: String? = nil
+        ) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.readMask = readMask
+            self.fields = fields
         }
     }
 }
@@ -203,9 +250,11 @@ extension GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request {
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("pipelineJobId")
         public var pipelineJobId: String?
+        public var fields: String?
 
-        public init(pipelineJobId: String? = nil) {
+        public init(pipelineJobId: String? = nil, fields: String? = nil) {
             self.pipelineJobId = pipelineJobId
+            self.fields = fields
         }
     }
 }
@@ -296,6 +345,28 @@ extension GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request {
             self.templateMetadata = templateMetadata
             self.templateUri = templateUri
             self.updateTime = updateTime
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.PipelineJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

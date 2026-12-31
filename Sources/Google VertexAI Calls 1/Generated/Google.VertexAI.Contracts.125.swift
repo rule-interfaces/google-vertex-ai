@@ -24,11 +24,21 @@ extension Google.VertexAI.Path.Project.Location.DataLabelingJob {
         try await self.contract.projects.locations.dataLabelingJobs.cancel(projectId: self.projectId, locationId: self.locationId, dataLabelingJobId: self.dataLabelingJobId, request)
     }
 
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1DataLabelingJob {
-        try await self.contract.projects.locations.dataLabelingJobs.get(projectId: self.projectId, locationId: self.locationId, dataLabelingJobId: self.dataLabelingJobId)
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1DataLabelingJob {
+        try await self.contract.projects.locations.dataLabelingJobs.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            dataLabelingJobId: self.dataLabelingJobId,
+            GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Request.GetQuery(fields: fields)
+        )
     }
 
-    public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.dataLabelingJobs.delete(projectId: self.projectId, locationId: self.locationId, dataLabelingJobId: self.dataLabelingJobId)
+    public func delete(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.dataLabelingJobs.delete(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            dataLabelingJobId: self.dataLabelingJobId,
+            GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Request.DeleteQuery(fields: fields)
+        )
     }
 }

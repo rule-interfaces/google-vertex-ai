@@ -37,7 +37,12 @@ extension GoogleVertexAIContracts3.Projects.Locations {
                 _ query: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func get(projectId: String, locationId: String, metadataStoreId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1MetadataStore
+            func get(
+                projectId: String,
+                locationId: String,
+                metadataStoreId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1MetadataStore
             func delete(
                 projectId: String,
                 locationId: String,
@@ -87,6 +92,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Get: HTTP.O
         \.locationId
         "metadataStores"
         \.metadataStoreId
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Request.GetQuery.self)
     }
 }
 
@@ -115,10 +121,12 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }
@@ -128,9 +136,11 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Request {
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("metadataStoreId")
         public var metadataStoreId: String?
+        public var fields: String?
 
-        public init(metadataStoreId: String? = nil) {
+        public init(metadataStoreId: String? = nil, fields: String? = nil) {
             self.metadataStoreId = metadataStoreId
+            self.fields = fields
         }
     }
 }
@@ -172,11 +182,24 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Request {
 
 extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct DeleteQuery: Hashable, Sendable, Form.Coded {
         public var force: Bool?
+        public var fields: String?
 
-        public init(force: Bool? = nil) {
+        public init(force: Bool? = nil, fields: String? = nil) {
             self.force = force
+            self.fields = fields
         }
     }
 }

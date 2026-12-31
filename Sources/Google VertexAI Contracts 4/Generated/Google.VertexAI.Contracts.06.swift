@@ -27,6 +27,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations {
                 modelId: String,
                 evaluationId: String,
                 sliceId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Slices.Request.BatchImportQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Slices.Request.BatchImport
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1BatchImportEvaluatedAnnotationsResponse
             func get(
@@ -34,7 +35,8 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations {
                 locationId: String,
                 modelId: String,
                 evaluationId: String,
-                sliceId: String
+                sliceId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Slices.Request.GetQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluationSlice
             func list(
                 projectId: String,
@@ -59,6 +61,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Slices.
         HTTP.Segment.Value<String>(after: "models")
         HTTP.Segment.Value<String>(after: "evaluations")
         HTTP.Segment.Value<String>(after: "slices", ending: ":batchImport")
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Slices.Request.BatchImportQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Slices.Request.BatchImport.self)
     }
 }
@@ -73,6 +76,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Slices.
         HTTP.Segment.Value<String>(after: "models")
         HTTP.Segment.Value<String>(after: "evaluations")
         HTTP.Segment.Value<String>(after: "slices")
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Slices.Request.GetQuery.self)
     }
 }
 
@@ -98,6 +102,17 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Slices 
 }
 
 extension GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Slices.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct BatchImportQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Slices.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct BatchImport: Hashable, Sendable, JSON.Coded {
         @Named("evaluatedAnnotations")
@@ -105,6 +120,17 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Slices.
 
         public init(evaluatedAnnotations: [Google.VertexAI.GoogleCloudAiplatformV1EvaluatedAnnotation]) {
             self.evaluatedAnnotations = evaluatedAnnotations
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Slices.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -119,12 +145,14 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Slices.
         public var pageToken: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.readMask = readMask
+            self.fields = fields
         }
     }
 }

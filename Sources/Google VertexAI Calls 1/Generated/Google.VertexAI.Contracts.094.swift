@@ -22,11 +22,17 @@ extension Google.VertexAI.Path.Project.Location {
 }
 
 extension Google.VertexAI.Path.Project.Location.RagCorpus {
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1RagCorpus {
-        try await self.contract.projects.locations.ragCorpora.get(projectId: self.projectId, locationId: self.locationId, ragCorporaId: self.ragCorporaId)
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1RagCorpus {
+        try await self.contract.projects.locations.ragCorpora.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            ragCorporaId: self.ragCorporaId,
+            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request.GetQuery(fields: fields)
+        )
     }
 
     public func update(
+        fields: String? = nil,
         corpusStatus: Google.VertexAI.GoogleCloudAiplatformV1CorpusStatus? = nil,
         createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         description: String? = nil,
@@ -43,6 +49,7 @@ extension Google.VertexAI.Path.Project.Location.RagCorpus {
             projectId: self.projectId,
             locationId: self.locationId,
             ragCorporaId: self.ragCorporaId,
+            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request.UpdateQuery(fields: fields),
             GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request.Update(
                 corpusStatus: corpusStatus,
                 createTime: createTime,
@@ -59,12 +66,12 @@ extension Google.VertexAI.Path.Project.Location.RagCorpus {
         )
     }
 
-    public func delete(force: Bool? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+    public func delete(force: Bool? = nil, fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.ragCorpora.delete(
             projectId: self.projectId,
             locationId: self.locationId,
             ragCorporaId: self.ragCorporaId,
-            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request.DeleteQuery(force: force)
+            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request.DeleteQuery(force: force, fields: fields)
         )
     }
 }

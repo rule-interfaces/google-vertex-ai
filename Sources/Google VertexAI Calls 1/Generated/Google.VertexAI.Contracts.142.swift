@@ -35,14 +35,15 @@ extension Google.VertexAI.Path.Project.Location.Dataset.DataItem.Annotation.Oper
         )
     }
 
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.datasets.dataItems.annotations.operations.get(
             projectId: self.projectId,
             locationId: self.locationId,
             datasetId: self.datasetId,
             dataItemId: self.dataItemId,
             annotationId: self.annotationId,
-            operationId: self.operationId
+            operationId: self.operationId,
+            GoogleVertexAIContracts1.Projects.Locations.Datasets.DataItems.Annotations.Operations.Request.GetQuery(fields: fields)
         )
     }
 
@@ -57,7 +58,7 @@ extension Google.VertexAI.Path.Project.Location.Dataset.DataItem.Annotation.Oper
         )
     }
 
-    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.datasets.dataItems.annotations.operations.wait(
             projectId: self.projectId,
             locationId: self.locationId,
@@ -65,7 +66,7 @@ extension Google.VertexAI.Path.Project.Location.Dataset.DataItem.Annotation.Oper
             dataItemId: self.dataItemId,
             annotationId: self.annotationId,
             operationId: self.operationId,
-            GoogleVertexAIContracts1.Projects.Locations.Datasets.DataItems.Annotations.Operations.Request.WaitQuery(timeout: timeout)
+            GoogleVertexAIContracts1.Projects.Locations.Datasets.DataItems.Annotations.Operations.Request.WaitQuery(timeout: timeout, fields: fields)
         )
     }
 }

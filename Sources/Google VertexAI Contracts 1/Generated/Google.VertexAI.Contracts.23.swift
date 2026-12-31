@@ -31,9 +31,15 @@ extension GoogleVertexAIContracts1.Projects.Locations {
             func create(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.CachedContents.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts1.Projects.Locations.CachedContents.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1CachedContent
-            func get(projectId: String, locationId: String, cachedContentId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1CachedContent
+            func get(
+                projectId: String,
+                locationId: String,
+                cachedContentId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.CachedContents.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1CachedContent
             func update(
                 projectId: String,
                 locationId: String,
@@ -70,6 +76,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.CachedContents.Create: HTT
         "locations"
         \.locationId
         "cachedContents"
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.CachedContents.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts1.Projects.Locations.CachedContents.Request.Create.self)
     }
 }
@@ -84,6 +91,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.CachedContents.Get: HTTP.O
         \.locationId
         "cachedContents"
         \.cachedContentId
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.CachedContents.Request.GetQuery.self)
     }
 }
 
@@ -126,10 +134,23 @@ extension GoogleVertexAIContracts1.Projects.Locations.CachedContents.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.CachedContents.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -193,12 +214,25 @@ extension GoogleVertexAIContracts1.Projects.Locations.CachedContents.Request {
 
 extension GoogleVertexAIContracts1.Projects.Locations.CachedContents.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.CachedContents.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }

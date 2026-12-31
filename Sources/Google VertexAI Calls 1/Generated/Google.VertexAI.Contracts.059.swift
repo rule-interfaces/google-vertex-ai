@@ -24,16 +24,18 @@ extension Google.VertexAI.Path.Project.Location.EvaluationSets {
         filter: String? = nil,
         orderBy: String? = nil,
         pageSize: Int32? = nil,
-        pageToken: String? = nil
+        pageToken: String? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListEvaluationSetsResponse {
         try await self.contract.projects.locations.evaluationSets.list(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken)
+            GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken, fields: fields)
         )
     }
 
     public func create(
+        fields: String? = nil,
         agentConfigs: [String: Google.VertexAI.GoogleCloudAiplatformV1AgentConfig]? = nil,
         createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         displayName: String? = nil,
@@ -47,6 +49,7 @@ extension Google.VertexAI.Path.Project.Location.EvaluationSets {
         try await self.contract.projects.locations.evaluationSets.create(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request.CreateQuery(fields: fields),
             GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request.Create(
                 agentConfigs: agentConfigs,
                 createTime: createTime,
@@ -63,6 +66,7 @@ extension Google.VertexAI.Path.Project.Location.EvaluationSets {
 
     public func `import`(
         evaluationSet: Google.VertexAI.GoogleCloudAiplatformV1EvaluationSet,
+        fields: String? = nil,
         agentEngineSource: Google.VertexAI.GoogleCloudAiplatformV1ImportEvaluationSetRequestAgentEngineSource? = nil,
         bigquerySource: Google.VertexAI.GoogleCloudAiplatformV1BigQueryRequestSet? = nil,
         cloudTraceSource: Google.VertexAI.GoogleCloudAiplatformV1ImportEvaluationSetRequestCloudTraceSource? = nil,
@@ -74,6 +78,7 @@ extension Google.VertexAI.Path.Project.Location.EvaluationSets {
         try await self.contract.projects.locations.evaluationSets.`import`(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request.ImportQuery(fields: fields),
             GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request.Import(
                 evaluationSet: evaluationSet,
                 agentEngineSource: agentEngineSource,

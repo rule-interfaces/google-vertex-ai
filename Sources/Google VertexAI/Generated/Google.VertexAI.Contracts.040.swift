@@ -1,12 +1,41 @@
 public import Google_VertexAI_Calls_1
+import Google_VertexAI_Contracts_6
+import Google_VertexAI_Contracts_9
 
-extension Google.VertexAI.Path {
-    public struct DataLabelingJob: Sendable {
+extension Google.VertexAI.Path.Project.Location.TrainingPipeline {
+    public struct Operations: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let dataLabelingJobId: String
+        package let projectId: String
+        package let locationId: String
+        package let trainingPipelineId: String
     }
 }
 
-extension Google.VertexAI.Path {
-    public func dataLabelingJob(_ dataLabelingJobId: String) -> Google.VertexAI.Path.DataLabelingJob { .init(contract: contract, dataLabelingJobId: dataLabelingJobId) }
+extension Google.VertexAI.Path.Project.Location.TrainingPipeline {
+    public var operations: Google.VertexAI.Path.Project.Location.TrainingPipeline.Operations {
+        .init(contract: contract, projectId: projectId, locationId: locationId, trainingPipelineId: trainingPipelineId)
+    }
+}
+
+extension Google.VertexAI.Path.Project.Location.TrainingPipeline.Operations {
+    public func list(
+        filter: String? = nil,
+        pageSize: Int32? = nil,
+        pageToken: String? = nil,
+        returnPartialSuccess: Bool? = nil,
+        fields: String? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
+        try await self.contract.projects.locations.trainingPipelines.operations.list(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            trainingPipelineId: self.trainingPipelineId,
+            GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Operations.Request.ListQuery(
+                filter: filter,
+                pageSize: pageSize,
+                pageToken: pageToken,
+                returnPartialSuccess: returnPartialSuccess,
+                fields: fields
+            )
+        )
+    }
 }

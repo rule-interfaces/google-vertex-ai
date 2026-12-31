@@ -1,28 +1,36 @@
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_7
-public import Google_VertexAI_Types
 
-extension Google.VertexAI.Path.NotebookRuntime {
+extension Google.VertexAI.Path.Model.Evaluation {
     public struct Operations: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let notebookRuntimeId: String
+        package let modelId: String
+        package let evaluationId: String
     }
 }
 
-extension Google.VertexAI.Path.NotebookRuntime {
-    public var operations: Google.VertexAI.Path.NotebookRuntime.Operations { .init(contract: contract, notebookRuntimeId: notebookRuntimeId) }
+extension Google.VertexAI.Path.Model.Evaluation {
+    public var operations: Google.VertexAI.Path.Model.Evaluation.Operations { .init(contract: contract, modelId: modelId, evaluationId: evaluationId) }
 }
 
-extension Google.VertexAI.Path.NotebookRuntime.Operations {
+extension Google.VertexAI.Path.Model.Evaluation.Operations {
     public func list(
         filter: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
+        returnPartialSuccess: Bool? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.notebookRuntimes.operations.list(
-            notebookRuntimeId: self.notebookRuntimeId,
-            GoogleVertexAIContracts7.NotebookRuntimes.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
+        try await self.contract.models.evaluations.operations.list(
+            modelId: self.modelId,
+            evaluationId: self.evaluationId,
+            GoogleVertexAIContracts7.Models.Evaluations.Operations.Request.ListQuery(
+                filter: filter,
+                pageSize: pageSize,
+                pageToken: pageToken,
+                returnPartialSuccess: returnPartialSuccess,
+                fields: fields
+            )
         )
     }
 }

@@ -21,11 +21,13 @@ extension Google.VertexAI.Path.Project.Location.NotebookRuntimes {
     public func assign(
         notebookRuntime: Google.VertexAI.GoogleCloudAiplatformV1NotebookRuntime,
         notebookRuntimeTemplate: String,
+        fields: String? = nil,
         notebookRuntimeId: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.notebookRuntimes.assign(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.AssignQuery(fields: fields),
             GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.Assign(
                 notebookRuntime: notebookRuntime,
                 notebookRuntimeTemplate: notebookRuntimeTemplate,
@@ -39,12 +41,20 @@ extension Google.VertexAI.Path.Project.Location.NotebookRuntimes {
         orderBy: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
-        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil
+        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListNotebookRuntimesResponse {
         try await self.contract.projects.locations.notebookRuntimes.list(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken, readMask: readMask)
+            GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.ListQuery(
+                filter: filter,
+                orderBy: orderBy,
+                pageSize: pageSize,
+                pageToken: pageToken,
+                readMask: readMask,
+                fields: fields
+            )
         )
     }
 }

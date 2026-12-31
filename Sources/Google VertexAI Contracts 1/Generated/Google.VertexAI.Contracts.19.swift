@@ -31,9 +31,15 @@ extension GoogleVertexAIContracts1.Projects.Locations {
             func get(
                 projectId: String,
                 locationId: String,
-                agentAnomalyDetectionScopeId: String
+                agentAnomalyDetectionScopeId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.AgentAnomalyDetectionScopes.Request.GetQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1AgentAnomalyDetectionScope
-            func delete(projectId: String, locationId: String, agentAnomalyDetectionScopeId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func delete(
+                projectId: String,
+                locationId: String,
+                agentAnomalyDetectionScopeId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.AgentAnomalyDetectionScopes.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
 }
@@ -77,6 +83,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.AgentAnomalyDetectionScope
         \.locationId
         "agentAnomalyDetectionScopes"
         \.agentAnomalyDetectionScopeId
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.AgentAnomalyDetectionScopes.Request.GetQuery.self)
     }
 }
 
@@ -90,6 +97,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.AgentAnomalyDetectionScope
         \.locationId
         "agentAnomalyDetectionScopes"
         \.agentAnomalyDetectionScopeId
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.AgentAnomalyDetectionScopes.Request.DeleteQuery.self)
     }
 }
 
@@ -104,10 +112,12 @@ extension GoogleVertexAIContracts1.Projects.Locations.AgentAnomalyDetectionScope
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }
@@ -117,9 +127,11 @@ extension GoogleVertexAIContracts1.Projects.Locations.AgentAnomalyDetectionScope
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("agentAnomalyDetectionScopeId")
         public var agentAnomalyDetectionScopeId: String?
+        public var fields: String?
 
-        public init(agentAnomalyDetectionScopeId: String? = nil) {
+        public init(agentAnomalyDetectionScopeId: String? = nil, fields: String? = nil) {
             self.agentAnomalyDetectionScopeId = agentAnomalyDetectionScopeId
+            self.fields = fields
         }
     }
 }
@@ -156,6 +168,28 @@ extension GoogleVertexAIContracts1.Projects.Locations.AgentAnomalyDetectionScope
             self.name = name
             self.observabilityBuckets = observabilityBuckets
             self.state = state
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.AgentAnomalyDetectionScopes.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.AgentAnomalyDetectionScopes.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

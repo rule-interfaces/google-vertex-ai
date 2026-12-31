@@ -16,10 +16,11 @@ extension Google.VertexAI.Path.Project.Location {
 }
 
 extension Google.VertexAI.Path.Project.Location.Voices {
-    public func create(voice: Google.VertexAI.GenaiVertexV1Voice, store: Bool? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GenaiVertexV1Voice {
+    public func create(voice: Google.VertexAI.GenaiVertexV1Voice, fields: String? = nil, store: Bool? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GenaiVertexV1Voice {
         try await self.contract.projects.locations.voices.create(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts6.Projects.Locations.Voices.Request.CreateQuery(fields: fields),
             GoogleVertexAIContracts6.Projects.Locations.Voices.Request.Create(voice: voice, store: store)
         )
     }
@@ -35,7 +36,8 @@ extension Google.VertexAI.Path.Project.Location.Voices {
         pitch: [String]? = nil,
         regionCode: [String]? = nil,
         search: String? = nil,
-        type: [String]? = nil
+        type: [String]? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLearningVertexApiInteractionsV1ListVoicesResponse {
         try await self.contract.projects.locations.voices.list(
             projectId: self.projectId,
@@ -51,7 +53,8 @@ extension Google.VertexAI.Path.Project.Location.Voices {
                 pitch: pitch,
                 regionCode: regionCode,
                 search: search,
-                type: type
+                type: type,
+                fields: fields
             )
         )
     }

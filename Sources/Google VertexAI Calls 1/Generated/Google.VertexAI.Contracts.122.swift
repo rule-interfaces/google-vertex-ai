@@ -24,11 +24,21 @@ extension Google.VertexAI.Path.Project.Location.CustomJob {
         try await self.contract.projects.locations.customJobs.cancel(projectId: self.projectId, locationId: self.locationId, customJobId: self.customJobId, request)
     }
 
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1CustomJob {
-        try await self.contract.projects.locations.customJobs.get(projectId: self.projectId, locationId: self.locationId, customJobId: self.customJobId)
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1CustomJob {
+        try await self.contract.projects.locations.customJobs.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            customJobId: self.customJobId,
+            GoogleVertexAIContracts1.Projects.Locations.CustomJobs.Request.GetQuery(fields: fields)
+        )
     }
 
-    public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.customJobs.delete(projectId: self.projectId, locationId: self.locationId, customJobId: self.customJobId)
+    public func delete(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.customJobs.delete(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            customJobId: self.customJobId,
+            GoogleVertexAIContracts1.Projects.Locations.CustomJobs.Request.DeleteQuery(fields: fields)
+        )
     }
 }

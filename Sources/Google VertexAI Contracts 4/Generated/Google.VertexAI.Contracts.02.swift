@@ -1,7 +1,10 @@
 import Coder_Macros
+public import Form
+public import Form_Macros
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -17,11 +20,13 @@ extension GoogleVertexAIContracts4.Projects.Locations {
             func batchMigrate(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.MigratableResources.Request.BatchMigrateQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.MigratableResources.Request.BatchMigrate
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func search(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.MigratableResources.Request.SearchQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.MigratableResources.Request.Search
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1SearchMigratableResourcesResponse
         }
@@ -39,6 +44,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.MigratableResources.BatchM
         "locations"
         \.locationId
         "migratableResources:batchMigrate"
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.MigratableResources.Request.BatchMigrateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts4.Projects.Locations.MigratableResources.Request.BatchMigrate.self)
     }
 }
@@ -52,12 +58,24 @@ extension GoogleVertexAIContracts4.Projects.Locations.MigratableResources.Search
         "locations"
         \.locationId
         "migratableResources:search"
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.MigratableResources.Request.SearchQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts4.Projects.Locations.MigratableResources.Request.Search.self)
     }
 }
 
 extension GoogleVertexAIContracts4.Projects.Locations.MigratableResources {
     public enum Request {}
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.MigratableResources.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct BatchMigrateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleVertexAIContracts4.Projects.Locations.MigratableResources.Request {
@@ -68,6 +86,17 @@ extension GoogleVertexAIContracts4.Projects.Locations.MigratableResources.Reques
 
         public init(migrateResourceRequests: [Google.VertexAI.GoogleCloudAiplatformV1MigrateResourceRequest]) {
             self.migrateResourceRequests = migrateResourceRequests
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.MigratableResources.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct SearchQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

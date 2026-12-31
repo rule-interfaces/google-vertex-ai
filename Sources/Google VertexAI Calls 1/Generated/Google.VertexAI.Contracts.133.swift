@@ -24,13 +24,21 @@ extension Google.VertexAI.Path.Project.Location.Dataset.SavedQueries {
         orderBy: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
-        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil
+        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListSavedQueriesResponse {
         try await self.contract.projects.locations.datasets.savedQueries.list(
             projectId: self.projectId,
             locationId: self.locationId,
             datasetId: self.datasetId,
-            GoogleVertexAIContracts1.Projects.Locations.Datasets.SavedQueries.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken, readMask: readMask)
+            GoogleVertexAIContracts1.Projects.Locations.Datasets.SavedQueries.Request.ListQuery(
+                filter: filter,
+                orderBy: orderBy,
+                pageSize: pageSize,
+                pageToken: pageToken,
+                readMask: readMask,
+                fields: fields
+            )
         )
     }
 }

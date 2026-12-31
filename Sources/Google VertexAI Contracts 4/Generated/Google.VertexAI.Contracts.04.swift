@@ -32,6 +32,7 @@ extension GoogleVertexAIContracts4.Projects.Locations {
                 projectId: String,
                 locationId: String,
                 modelDeploymentMonitoringJobId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Request.SearchModelDeploymentMonitoringStatsAnomaliesQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Request.SearchModelDeploymentMonitoringStatsAnomalies
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1SearchModelDeploymentMonitoringStatsAnomaliesResponse
             func list(
@@ -42,12 +43,14 @@ extension GoogleVertexAIContracts4.Projects.Locations {
             func create(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ModelDeploymentMonitoringJob
             func get(
                 projectId: String,
                 locationId: String,
-                modelDeploymentMonitoringJobId: String
+                modelDeploymentMonitoringJobId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Request.GetQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ModelDeploymentMonitoringJob
             func update(
                 projectId: String,
@@ -56,7 +59,12 @@ extension GoogleVertexAIContracts4.Projects.Locations {
                 _ query: GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Request.UpdateQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Request.Update
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func delete(projectId: String, locationId: String, modelDeploymentMonitoringJobId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func delete(
+                projectId: String,
+                locationId: String,
+                modelDeploymentMonitoringJobId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
 }
@@ -85,6 +93,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJ
         "locations"
         \.locationId
         "modelDeploymentMonitoringJobs"
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Request.Create.self)
     }
 }
@@ -99,6 +108,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJ
         \.locationId
         "modelDeploymentMonitoringJobs"
         \.modelDeploymentMonitoringJobId
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Request.GetQuery.self)
     }
 }
 
@@ -127,6 +137,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJ
         \.locationId
         "modelDeploymentMonitoringJobs"
         \.modelDeploymentMonitoringJobId
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Request.DeleteQuery.self)
     }
 }
 
@@ -168,6 +179,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJ
         \.locationId
         "modelDeploymentMonitoringJobs"
         HTTP.Segment.Value<String>(ending: ":searchModelDeploymentMonitoringStatsAnomalies")
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Request.SearchModelDeploymentMonitoringStatsAnomaliesQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Request.SearchModelDeploymentMonitoringStatsAnomalies.self)
     }
 }
@@ -186,12 +198,25 @@ extension GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJ
         public var pageToken: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.readMask = readMask
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -303,12 +328,25 @@ extension GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJ
 
 extension GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -414,6 +452,28 @@ extension GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJ
             self.state = state
             self.statsAnomaliesBaseDirectory = statsAnomaliesBaseDirectory
             self.updateTime = updateTime
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct SearchModelDeploymentMonitoringStatsAnomaliesQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

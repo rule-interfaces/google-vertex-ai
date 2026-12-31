@@ -2,35 +2,47 @@ public import Coder
 public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_7
-public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.NotebookRuntime {
+extension Google.VertexAI.Path.Model.Evaluation {
     public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let notebookRuntimeId: String
+        package let modelId: String
+        package let evaluationId: String
         package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.NotebookRuntime {
-    public func operation(_ operationId: String) -> Google.VertexAI.Path.NotebookRuntime.Operation { .init(contract: contract, notebookRuntimeId: notebookRuntimeId, operationId: operationId) }
+extension Google.VertexAI.Path.Model.Evaluation {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Model.Evaluation.Operation {
+        .init(contract: contract, modelId: modelId, evaluationId: evaluationId, operationId: operationId)
+    }
 }
 
-extension Google.VertexAI.Path.NotebookRuntime.Operation {
-    public func cancel() async throws(Google.VertexAI.Failure) { try await self.contract.notebookRuntimes.operations.cancel(notebookRuntimeId: self.notebookRuntimeId, operationId: self.operationId) }
-
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.notebookRuntimes.operations.get(notebookRuntimeId: self.notebookRuntimeId, operationId: self.operationId)
+extension Google.VertexAI.Path.Model.Evaluation.Operation {
+    public func cancel() async throws(Google.VertexAI.Failure) {
+        try await self.contract.models.evaluations.operations.cancel(modelId: self.modelId, evaluationId: self.evaluationId, operationId: self.operationId)
     }
 
-    public func delete() async throws(Google.VertexAI.Failure) { try await self.contract.notebookRuntimes.operations.delete(notebookRuntimeId: self.notebookRuntimeId, operationId: self.operationId) }
-
-    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.notebookRuntimes.operations.wait(
-            notebookRuntimeId: self.notebookRuntimeId,
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.models.evaluations.operations.get(
+            modelId: self.modelId,
+            evaluationId: self.evaluationId,
             operationId: self.operationId,
-            GoogleVertexAIContracts7.NotebookRuntimes.Operations.Request.WaitQuery(timeout: timeout)
+            GoogleVertexAIContracts7.Models.Evaluations.Operations.Request.GetQuery(fields: fields)
+        )
+    }
+
+    public func delete() async throws(Google.VertexAI.Failure) {
+        try await self.contract.models.evaluations.operations.delete(modelId: self.modelId, evaluationId: self.evaluationId, operationId: self.operationId)
+    }
+
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.models.evaluations.operations.wait(
+            modelId: self.modelId,
+            evaluationId: self.evaluationId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts7.Models.Evaluations.Operations.Request.WaitQuery(timeout: timeout, fields: fields)
         )
     }
 }

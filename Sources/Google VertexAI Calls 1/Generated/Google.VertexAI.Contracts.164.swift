@@ -26,21 +26,27 @@ extension Google.VertexAI.Path.Project.Location.Endpoint.Operation {
         try await self.contract.projects.locations.endpoints.operations.cancel(projectId: self.projectId, locationId: self.locationId, endpointId: self.endpointId, operationId: self.operationId)
     }
 
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.endpoints.operations.get(projectId: self.projectId, locationId: self.locationId, endpointId: self.endpointId, operationId: self.operationId)
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.endpoints.operations.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            endpointId: self.endpointId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts2.Projects.Locations.Endpoints.Operations.Request.GetQuery(fields: fields)
+        )
     }
 
     public func delete() async throws(Google.VertexAI.Failure) {
         try await self.contract.projects.locations.endpoints.operations.delete(projectId: self.projectId, locationId: self.locationId, endpointId: self.endpointId, operationId: self.operationId)
     }
 
-    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.endpoints.operations.wait(
             projectId: self.projectId,
             locationId: self.locationId,
             endpointId: self.endpointId,
             operationId: self.operationId,
-            GoogleVertexAIContracts2.Projects.Locations.Endpoints.Operations.Request.WaitQuery(timeout: timeout)
+            GoogleVertexAIContracts2.Projects.Locations.Endpoints.Operations.Request.WaitQuery(timeout: timeout, fields: fields)
         )
     }
 }

@@ -22,16 +22,45 @@ extension GoogleVertexAIContracts4.Projects.Locations {
     public struct NotebookRuntimes: NotebookRuntimes.Interface, Sendable {
         public protocol Interface {
             var operations: GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Operations { get }
-            func start(projectId: String, locationId: String, notebookRuntimeId: String, _ request: JSON) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func stop(projectId: String, locationId: String, notebookRuntimeId: String, _ request: JSON) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func upgrade(projectId: String, locationId: String, notebookRuntimeId: String, _ request: JSON) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func start(
+                projectId: String,
+                locationId: String,
+                notebookRuntimeId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.StartQuery,
+                _ request: JSON
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func stop(
+                projectId: String,
+                locationId: String,
+                notebookRuntimeId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.StopQuery,
+                _ request: JSON
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func upgrade(
+                projectId: String,
+                locationId: String,
+                notebookRuntimeId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.UpgradeQuery,
+                _ request: JSON
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func assign(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.AssignQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.Assign
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func get(projectId: String, locationId: String, notebookRuntimeId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1NotebookRuntime
-            func delete(projectId: String, locationId: String, notebookRuntimeId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func get(
+                projectId: String,
+                locationId: String,
+                notebookRuntimeId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1NotebookRuntime
+            func delete(
+                projectId: String,
+                locationId: String,
+                notebookRuntimeId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func list(
                 projectId: String,
                 locationId: String,
@@ -52,6 +81,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Assign: H
         "locations"
         \.locationId
         "notebookRuntimes:assign"
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.AssignQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.Assign.self)
     }
 }
@@ -66,6 +96,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Get: HTTP
         \.locationId
         "notebookRuntimes"
         \.notebookRuntimeId
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.GetQuery.self)
     }
 }
 
@@ -79,6 +110,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Delete: H
         \.locationId
         "notebookRuntimes"
         \.notebookRuntimeId
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.DeleteQuery.self)
     }
 }
 
@@ -105,6 +137,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Start: HT
         \.locationId
         "notebookRuntimes"
         HTTP.Segment.Value<String>(ending: ":start")
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.StartQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
@@ -119,6 +152,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Stop: HTT
         \.locationId
         "notebookRuntimes"
         HTTP.Segment.Value<String>(ending: ":stop")
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.StopQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
@@ -133,12 +167,24 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Upgrade: 
         \.locationId
         "notebookRuntimes"
         HTTP.Segment.Value<String>(ending: ":upgrade")
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.UpgradeQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
 
 extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes {
     public enum Request {}
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct AssignQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request {
@@ -162,6 +208,28 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request {
 
 extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         public var filter: String?
         @Named("orderBy")
@@ -172,13 +240,55 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request {
         public var pageToken: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(
+            filter: String? = nil,
+            orderBy: String? = nil,
+            pageSize: Int32? = nil,
+            pageToken: String? = nil,
+            readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+            fields: String? = nil
+        ) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.readMask = readMask
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct StartQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct StopQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct UpgradeQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

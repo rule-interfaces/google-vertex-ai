@@ -17,6 +17,13 @@
                     do { Benchmark.consume(try Google.VertexAI.Indirect<Swift.Int64>.coder.parse(&events)) } catch {}
                 }
             }
+            do {
+                let coder = Google.VertexAI.Indirect<Swift.Int64>.coder
+                let value = Google.VertexAI.Indirect<Swift.Int64>(1)
+                var buffer = Google.VertexAI.Indirect<Swift.Int64>.Codec.Buffer()
+                buffer.reserveCapacity(64)
+                Self.record("Google.VertexAI.Indirect.Codec.serialize(_:into:)", expected: 0) { do { Benchmark.consume(try coder.serialize(value, into: &buffer)) } catch {} }
+            }
         }
     }
 #endif

@@ -26,8 +26,20 @@ extension GoogleVertexAIContracts4.Projects.Locations {
     public struct OnlineEvaluators: OnlineEvaluators.Interface, Sendable {
         public protocol Interface {
             var operations: GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Operations { get }
-            func activate(projectId: String, locationId: String, onlineEvaluatorId: String, _ request: JSON) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func suspend(projectId: String, locationId: String, onlineEvaluatorId: String, _ request: JSON) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func activate(
+                projectId: String,
+                locationId: String,
+                onlineEvaluatorId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Request.ActivateQuery,
+                _ request: JSON
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func suspend(
+                projectId: String,
+                locationId: String,
+                onlineEvaluatorId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Request.SuspendQuery,
+                _ request: JSON
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func list(
                 projectId: String,
                 locationId: String,
@@ -36,9 +48,15 @@ extension GoogleVertexAIContracts4.Projects.Locations {
             func create(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func get(projectId: String, locationId: String, onlineEvaluatorId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1OnlineEvaluator
+            func get(
+                projectId: String,
+                locationId: String,
+                onlineEvaluatorId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1OnlineEvaluator
             func update(
                 projectId: String,
                 locationId: String,
@@ -46,7 +64,12 @@ extension GoogleVertexAIContracts4.Projects.Locations {
                 _ query: GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Request.UpdateQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Request.Update
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func delete(projectId: String, locationId: String, onlineEvaluatorId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func delete(
+                projectId: String,
+                locationId: String,
+                onlineEvaluatorId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
 }
@@ -63,6 +86,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Activate:
         \.locationId
         "onlineEvaluators"
         HTTP.Segment.Value<String>(ending: ":activate")
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Request.ActivateQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
@@ -89,6 +113,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Create: H
         "locations"
         \.locationId
         "onlineEvaluators"
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Request.Create.self)
     }
 }
@@ -103,6 +128,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Get: HTTP
         \.locationId
         "onlineEvaluators"
         \.onlineEvaluatorId
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Request.GetQuery.self)
     }
 }
 
@@ -131,6 +157,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Delete: H
         \.locationId
         "onlineEvaluators"
         \.onlineEvaluatorId
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Request.DeleteQuery.self)
     }
 }
 
@@ -144,12 +171,24 @@ extension GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Suspend: 
         \.locationId
         "onlineEvaluators"
         HTTP.Segment.Value<String>(ending: ":suspend")
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Request.SuspendQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
 
 extension GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators {
     public enum Request {}
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ActivateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Request {
@@ -162,12 +201,25 @@ extension GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -225,12 +277,25 @@ extension GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Request {
 
 extension GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -282,6 +347,28 @@ extension GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Request {
             self.state = state
             self.stateDetails = stateDetails
             self.updateTime = updateTime
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.OnlineEvaluators.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct SuspendQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

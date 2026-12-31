@@ -17,10 +17,11 @@ extension Google.VertexAI.Path.Operations {
         name: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
+        returnPartialSuccess: Bool? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
         try await self.contract.operations.list(
-            GoogleVertexAIContracts7.Operations.Request.ListQuery(filter: filter, name: name, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
+            GoogleVertexAIContracts7.Operations.Request.ListQuery(filter: filter, name: name, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess, fields: fields)
         )
     }
 }

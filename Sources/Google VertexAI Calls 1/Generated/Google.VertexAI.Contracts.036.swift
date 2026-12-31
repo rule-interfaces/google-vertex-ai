@@ -25,20 +25,25 @@ extension Google.VertexAI.Path.Project.Location.RagEngineConfig.Operation {
         try await self.contract.projects.locations.ragEngineConfig.operations.cancel(projectId: self.projectId, locationId: self.locationId, operationId: self.operationId)
     }
 
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.ragEngineConfig.operations.get(projectId: self.projectId, locationId: self.locationId, operationId: self.operationId)
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.ragEngineConfig.operations.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts1.Projects.Locations.RagEngineConfig.Operations.Request.GetQuery(fields: fields)
+        )
     }
 
     public func delete() async throws(Google.VertexAI.Failure) {
         try await self.contract.projects.locations.ragEngineConfig.operations.delete(projectId: self.projectId, locationId: self.locationId, operationId: self.operationId)
     }
 
-    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.ragEngineConfig.operations.wait(
             projectId: self.projectId,
             locationId: self.locationId,
             operationId: self.operationId,
-            GoogleVertexAIContracts1.Projects.Locations.RagEngineConfig.Operations.Request.WaitQuery(timeout: timeout)
+            GoogleVertexAIContracts1.Projects.Locations.RagEngineConfig.Operations.Request.WaitQuery(timeout: timeout, fields: fields)
         )
     }
 }

@@ -46,7 +46,13 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores {
                 _ query: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Artifacts.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Artifacts.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Artifact
-            func get(projectId: String, locationId: String, metadataStoreId: String, artifactId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Artifact
+            func get(
+                projectId: String,
+                locationId: String,
+                metadataStoreId: String,
+                artifactId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Artifacts.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Artifact
             func update(
                 projectId: String,
                 locationId: String,
@@ -66,6 +72,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores {
                 projectId: String,
                 locationId: String,
                 metadataStoreId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Artifacts.Request.PurgeQuery,
                 _ request: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Artifacts.Request.Purge
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
@@ -117,6 +124,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Artifacts.G
         \.metadataStoreId
         "artifacts"
         \.artifactId
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Artifacts.Request.GetQuery.self)
     }
 }
 
@@ -164,6 +172,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Artifacts.P
         "metadataStores"
         \.metadataStoreId
         "artifacts:purge"
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Artifacts.Request.PurgeQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Artifacts.Request.Purge.self)
     }
 }
@@ -198,12 +207,14 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Artifacts.R
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }
@@ -213,9 +224,11 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Artifacts.R
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("artifactId")
         public var artifactId: String?
+        public var fields: String?
 
-        public init(artifactId: String? = nil) {
+        public init(artifactId: String? = nil, fields: String? = nil) {
             self.artifactId = artifactId
+            self.fields = fields
         }
     }
 }
@@ -273,15 +286,28 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Artifacts.R
 
 extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Artifacts.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Artifacts.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("allowMissing")
         public var allowMissing: Bool?
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(allowMissing: Bool? = nil, updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(allowMissing: Bool? = nil, updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.allowMissing = allowMissing
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -341,9 +367,22 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Artifacts.R
     @Form(keys: .snake, arrays: .repeated)
     public struct DeleteQuery: Hashable, Sendable, Form.Coded {
         public var etag: String?
+        public var fields: String?
 
-        public init(etag: String? = nil) {
+        public init(etag: String? = nil, fields: String? = nil) {
             self.etag = etag
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Artifacts.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct PurgeQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -367,10 +406,12 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Artifacts.R
         public var filter: String?
         @Named("maxHops")
         public var maxHops: Int32?
+        public var fields: String?
 
-        public init(filter: String? = nil, maxHops: Int32? = nil) {
+        public init(filter: String? = nil, maxHops: Int32? = nil, fields: String? = nil) {
             self.filter = filter
             self.maxHops = maxHops
+            self.fields = fields
         }
     }
 }

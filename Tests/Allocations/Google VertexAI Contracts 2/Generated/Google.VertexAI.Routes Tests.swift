@@ -101,9 +101,7 @@
             Self.record("GoogleVertexAIContracts2.Projects.Locations.Endpoints.List.route", expected: 4) { Benchmark.consume(GoogleVertexAIContracts2.Projects.Locations.Endpoints.List.route) }
             Self.record("GoogleVertexAIContracts2.Projects.Locations.Endpoints.Create.route", expected: 4) { Benchmark.consume(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Create.route) }
             Self.record("GoogleVertexAIContracts2.Projects.Locations.Endpoints.Get.route", expected: 4) { Benchmark.consume(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Get.route) }
-            Self.record("GoogleVertexAIContracts2.Projects.Locations.Endpoints.UpdateProjectIdLocationIdEndpointIdQuery.route", expected: 4) {
-                Benchmark.consume(GoogleVertexAIContracts2.Projects.Locations.Endpoints.UpdateProjectIdLocationIdEndpointIdQuery.route)
-            }
+            Self.record("GoogleVertexAIContracts2.Projects.Locations.Endpoints.Update.route", expected: 4) { Benchmark.consume(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Update.route) }
             Self.record("GoogleVertexAIContracts2.Projects.Locations.Endpoints.Delete.route", expected: 4) { Benchmark.consume(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Delete.route) }
             Self.record("GoogleVertexAIContracts2.Projects.Locations.Endpoints.DeployModel.route", expected: 4) {
                 Benchmark.consume(GoogleVertexAIContracts2.Projects.Locations.Endpoints.DeployModel.route)
@@ -147,8 +145,8 @@
             Self.record("GoogleVertexAIContracts2.Projects.Locations.Endpoints.UndeployModel.route", expected: 4) {
                 Benchmark.consume(GoogleVertexAIContracts2.Projects.Locations.Endpoints.UndeployModel.route)
             }
-            Self.record("GoogleVertexAIContracts2.Projects.Locations.Endpoints.UpdateProjectIdLocationIdEndpointIdRequest.route", expected: 4) {
-                Benchmark.consume(GoogleVertexAIContracts2.Projects.Locations.Endpoints.UpdateProjectIdLocationIdEndpointIdRequest.route)
+            Self.record("GoogleVertexAIContracts2.Projects.Locations.Endpoints.UpdateEndpointId.route", expected: 4) {
+                Benchmark.consume(GoogleVertexAIContracts2.Projects.Locations.Endpoints.UpdateEndpointId.route)
             }
             Self.record("GoogleVertexAIContracts2.Projects.Locations.EvaluationItems.List.route", expected: 4) {
                 Benchmark.consume(GoogleVertexAIContracts2.Projects.Locations.EvaluationItems.List.route)

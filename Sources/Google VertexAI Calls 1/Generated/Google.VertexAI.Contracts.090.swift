@@ -25,16 +25,18 @@ extension Google.VertexAI.Path.Project.Location.Tensorboards {
         orderBy: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
-        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil
+        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListTensorboardsResponse {
         try await self.contract.projects.locations.tensorboards.list(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken, readMask: readMask)
+            GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken, readMask: readMask, fields: fields)
         )
     }
 
     public func create(
+        fields: String? = nil,
         blobStoragePathPrefix: String? = nil,
         createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         description: String? = nil,
@@ -52,6 +54,7 @@ extension Google.VertexAI.Path.Project.Location.Tensorboards {
         try await self.contract.projects.locations.tensorboards.create(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Request.CreateQuery(fields: fields),
             GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Request.Create(
                 blobStoragePathPrefix: blobStoragePathPrefix,
                 createTime: createTime,

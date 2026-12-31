@@ -38,7 +38,8 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores {
                 projectId: String,
                 locationId: String,
                 metadataStoreId: String,
-                metadataSchemaId: String
+                metadataSchemaId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.MetadataSchemas.Request.GetQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1MetadataSchema
         }
     }
@@ -89,6 +90,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.MetadataSch
         \.metadataStoreId
         "metadataSchemas"
         \.metadataSchemaId
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.MetadataStores.MetadataSchemas.Request.GetQuery.self)
     }
 }
 
@@ -104,11 +106,13 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.MetadataSch
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }
@@ -118,9 +122,11 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.MetadataSch
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("metadataSchemaId")
         public var metadataSchemaId: String?
+        public var fields: String?
 
-        public init(metadataSchemaId: String? = nil) {
+        public init(metadataSchemaId: String? = nil, fields: String? = nil) {
             self.metadataSchemaId = metadataSchemaId
+            self.fields = fields
         }
     }
 }
@@ -152,6 +158,17 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.MetadataSch
             self.schema = schema
             self.schemaType = schemaType
             self.schemaVersion = schemaVersion
+        }
+    }
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.MetadataSchemas.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

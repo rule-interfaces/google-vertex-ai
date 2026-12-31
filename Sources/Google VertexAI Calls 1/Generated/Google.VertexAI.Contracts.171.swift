@@ -2,8 +2,8 @@ public import Coder
 public import Google_Protocol_Buffers
 public import Google_VertexAI_Contracts_2
 import Google_VertexAI_Contracts_9
-public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
+public import IETF_RFC_3339
 
 extension Google.VertexAI.Path.Project.Location.FeatureGroup {
     public struct Features: Sendable {
@@ -19,11 +19,15 @@ extension Google.VertexAI.Path.Project.Location.FeatureGroup {
 }
 
 extension Google.VertexAI.Path.Project.Location.FeatureGroup.Features {
-    public func batchCreate(requests: [Google.VertexAI.GoogleCloudAiplatformV1CreateFeatureRequest]) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+    public func batchCreate(
+        requests: [Google.VertexAI.GoogleCloudAiplatformV1CreateFeatureRequest],
+        fields: String? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.featureGroups.features.batchCreate(
             projectId: self.projectId,
             locationId: self.locationId,
             featureGroupId: self.featureGroupId,
+            GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Features.Request.BatchCreateQuery(fields: fields),
             GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Features.Request.BatchCreate(requests: requests)
         )
     }
@@ -34,7 +38,8 @@ extension Google.VertexAI.Path.Project.Location.FeatureGroup.Features {
         orderBy: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
-        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil
+        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListFeaturesResponse {
         try await self.contract.projects.locations.featureGroups.features.list(
             projectId: self.projectId,
@@ -46,15 +51,45 @@ extension Google.VertexAI.Path.Project.Location.FeatureGroup.Features {
                 orderBy: orderBy,
                 pageSize: pageSize,
                 pageToken: pageToken,
-                readMask: readMask
+                readMask: readMask,
+                fields: fields
             )
         )
     }
 
     public func create(
-        _ query: GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Features.Request.CreateQuery,
-        _ request: GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Features.Request.Create
+        featureId: String? = nil,
+        fields: String? = nil,
+        createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        description: String? = nil,
+        disableMonitoring: Bool? = nil,
+        etag: String? = nil,
+        labels: [String: String]? = nil,
+        monitoringStatsAnomalies: [Google.VertexAI.GoogleCloudAiplatformV1FeatureMonitoringStatsAnomaly]? = nil,
+        name: String? = nil,
+        pointOfContact: String? = nil,
+        updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        valueType: GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Features.Request.Create.ValueType? = nil,
+        versionColumnName: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.featureGroups.features.create(projectId: self.projectId, locationId: self.locationId, featureGroupId: self.featureGroupId, query, request)
+        try await self.contract.projects.locations.featureGroups.features.create(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            featureGroupId: self.featureGroupId,
+            GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Features.Request.CreateQuery(featureId: featureId, fields: fields),
+            GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Features.Request.Create(
+                createTime: createTime,
+                description: description,
+                disableMonitoring: disableMonitoring,
+                etag: etag,
+                labels: labels,
+                monitoringStatsAnomalies: monitoringStatsAnomalies,
+                name: name,
+                pointOfContact: pointOfContact,
+                updateTime: updateTime,
+                valueType: valueType,
+                versionColumnName: versionColumnName
+            )
+        )
     }
 }

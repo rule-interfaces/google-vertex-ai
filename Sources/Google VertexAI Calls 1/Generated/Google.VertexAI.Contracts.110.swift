@@ -20,11 +20,23 @@ extension Google.VertexAI.Path.Project.Location.Publisher {
 }
 
 extension Google.VertexAI.Path.Project.Location.Publisher.File {
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ClaudeFile {
-        try await self.contract.projects.locations.publishers.files.get(projectId: self.projectId, locationId: self.locationId, publisherId: self.publisherId, fileId: self.fileId)
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ClaudeFile {
+        try await self.contract.projects.locations.publishers.files.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            publisherId: self.publisherId,
+            fileId: self.fileId,
+            GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Request.GetQuery(fields: fields)
+        )
     }
 
-    public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1DeleteFileResponse {
-        try await self.contract.projects.locations.publishers.files.delete(projectId: self.projectId, locationId: self.locationId, publisherId: self.publisherId, fileId: self.fileId)
+    public func delete(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1DeleteFileResponse {
+        try await self.contract.projects.locations.publishers.files.delete(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            publisherId: self.publisherId,
+            fileId: self.fileId,
+            GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Request.DeleteQuery(fields: fields)
+        )
     }
 }

@@ -21,7 +21,8 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Featur
                 locationId: String,
                 featureOnlineStoreId: String,
                 featureViewId: String,
-                featureViewSyncId: String
+                featureViewSyncId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.FeatureViewSyncs.Request.GetQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1FeatureViewSync
             func list(
                 projectId: String,
@@ -46,6 +47,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Featur
         HTTP.Segment.Value<String>(after: "featureOnlineStores")
         HTTP.Segment.Value<String>(after: "featureViews")
         HTTP.Segment.Value<String>(after: "featureViewSyncs")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.FeatureViewSyncs.Request.GetQuery.self)
     }
 }
 
@@ -72,6 +74,17 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Featur
 
 extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.FeatureViewSyncs.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.FeatureViewSyncs.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         public var filter: String?
         @Named("orderBy")
@@ -80,12 +93,14 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Featur
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }

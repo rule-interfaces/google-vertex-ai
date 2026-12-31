@@ -4,11 +4,11 @@ public import Interface
 
 extension GoogleVertexAIContracts8 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct TrainingPipelines: TrainingPipelines.Interface, Sendable {
+    public struct TuningJobs: TuningJobs.Interface, Sendable {
         public protocol Interface {
-            var operations: GoogleVertexAIContracts8.TrainingPipelines.Operations { get }
+            var operations: GoogleVertexAIContracts8.TuningJobs.Operations { get }
         }
     }
 }
 
-extension GoogleVertexAIContracts8.TrainingPipelines: HTTP.Interface {}
+extension GoogleVertexAIContracts8.TuningJobs: HTTP.Interface {}

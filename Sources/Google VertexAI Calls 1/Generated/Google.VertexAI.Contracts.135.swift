@@ -23,7 +23,8 @@ extension Google.VertexAI.Path.Project.Location.Dataset.AnnotationSpec.Operation
         filter: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
+        returnPartialSuccess: Bool? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
         try await self.contract.projects.locations.datasets.annotationSpecs.operations.list(
             projectId: self.projectId,
@@ -34,7 +35,8 @@ extension Google.VertexAI.Path.Project.Location.Dataset.AnnotationSpec.Operation
                 filter: filter,
                 pageSize: pageSize,
                 pageToken: pageToken,
-                returnPartialSuccess: returnPartialSuccess
+                returnPartialSuccess: returnPartialSuccess,
+                fields: fields
             )
         )
     }

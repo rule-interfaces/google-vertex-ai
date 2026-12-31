@@ -1,12 +1,28 @@
 public import Google_VertexAI_Calls_1
+import Google_VertexAI_Contracts_7
 
-extension Google.VertexAI.Path {
-    public struct MetadataStore: Sendable {
+extension Google.VertexAI.Path.Index {
+    public struct Operations: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let metadataStoreId: String
+        package let indexId: String
     }
 }
 
-extension Google.VertexAI.Path {
-    public func metadataStore(_ metadataStoreId: String) -> Google.VertexAI.Path.MetadataStore { .init(contract: contract, metadataStoreId: metadataStoreId) }
+extension Google.VertexAI.Path.Index {
+    public var operations: Google.VertexAI.Path.Index.Operations { .init(contract: contract, indexId: indexId) }
+}
+
+extension Google.VertexAI.Path.Index.Operations {
+    public func list(
+        filter: String? = nil,
+        pageSize: Int32? = nil,
+        pageToken: String? = nil,
+        returnPartialSuccess: Bool? = nil,
+        fields: String? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
+        try await self.contract.indexes.operations.list(
+            indexId: self.indexId,
+            GoogleVertexAIContracts7.Indexes.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess, fields: fields)
+        )
+    }
 }

@@ -30,6 +30,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes 
                 locationId: String,
                 featurestoreId: String,
                 entityTypeId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Features.Request.BatchCreateQuery,
                 _ request: GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Features.Request.BatchCreate
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func list(
@@ -52,7 +53,8 @@ extension GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes 
                 locationId: String,
                 featurestoreId: String,
                 entityTypeId: String,
-                featureId: String
+                featureId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Features.Request.GetQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Feature
             func update(
                 projectId: String,
@@ -68,7 +70,8 @@ extension GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes 
                 locationId: String,
                 featurestoreId: String,
                 entityTypeId: String,
-                featureId: String
+                featureId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Features.Request.DeleteQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
@@ -89,6 +92,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.
         "entityTypes"
         \.entityTypeId
         "features:batchCreate"
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Features.Request.BatchCreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Features.Request.BatchCreate.self)
     }
 }
@@ -138,6 +142,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.
         HTTP.Segment.Value<String>(after: "featurestores")
         HTTP.Segment.Value<String>(after: "entityTypes")
         HTTP.Segment.Value<String>(after: "features")
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Features.Request.GetQuery.self)
     }
 }
 
@@ -166,11 +171,23 @@ extension GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.
         HTTP.Segment.Value<String>(after: "featurestores")
         HTTP.Segment.Value<String>(after: "entityTypes")
         HTTP.Segment.Value<String>(after: "features")
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Features.Request.DeleteQuery.self)
     }
 }
 
 extension GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Features {
     public enum Request {}
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Features.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct BatchCreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Features.Request {
@@ -198,6 +215,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.
         public var pageToken: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
         public init(
             filter: String? = nil,
@@ -205,7 +223,8 @@ extension GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.
             orderBy: String? = nil,
             pageSize: Int32? = nil,
             pageToken: String? = nil,
-            readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil
+            readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+            fields: String? = nil
         ) {
             self.filter = filter
             self.latestStatsCount = latestStatsCount
@@ -213,6 +232,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.readMask = readMask
+            self.fields = fields
         }
     }
 }
@@ -222,9 +242,11 @@ extension GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("featureId")
         public var featureId: String?
+        public var fields: String?
 
-        public init(featureId: String? = nil) {
+        public init(featureId: String? = nil, fields: String? = nil) {
             self.featureId = featureId
+            self.fields = fields
         }
     }
 }
@@ -281,12 +303,25 @@ extension GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.
 
 extension GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Features.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Features.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -337,6 +372,17 @@ extension GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.
             self.updateTime = updateTime
             self.valueType = valueType
             self.versionColumnName = versionColumnName
+        }
+    }
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Features.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

@@ -24,11 +24,21 @@ extension Google.VertexAI.Path.Project.Location.EvaluationRun {
         try await self.contract.projects.locations.evaluationRuns.cancel(projectId: self.projectId, locationId: self.locationId, evaluationRunId: self.evaluationRunId, request)
     }
 
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluationRun {
-        try await self.contract.projects.locations.evaluationRuns.get(projectId: self.projectId, locationId: self.locationId, evaluationRunId: self.evaluationRunId)
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluationRun {
+        try await self.contract.projects.locations.evaluationRuns.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            evaluationRunId: self.evaluationRunId,
+            GoogleVertexAIContracts2.Projects.Locations.EvaluationRuns.Request.GetQuery(fields: fields)
+        )
     }
 
-    public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.evaluationRuns.delete(projectId: self.projectId, locationId: self.locationId, evaluationRunId: self.evaluationRunId)
+    public func delete(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.evaluationRuns.delete(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            evaluationRunId: self.evaluationRunId,
+            GoogleVertexAIContracts2.Projects.Locations.EvaluationRuns.Request.DeleteQuery(fields: fields)
+        )
     }
 }

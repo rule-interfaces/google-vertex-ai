@@ -18,27 +18,32 @@ extension Google.VertexAI.Path.Project {
 extension Google.VertexAI.Path.Project.Location {
     public func askContexts(
         query: Google.VertexAI.GoogleCloudAiplatformV1RagQuery,
+        fields: String? = nil,
         tools: [Google.VertexAI.GoogleCloudAiplatformV1Tool]? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1AskContextsResponse {
         try await self.contract.projects.locations.askContexts(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts9.Projects.Locations.Request.AskContextsQuery(fields: fields),
             GoogleVertexAIContracts9.Projects.Locations.Request.AskContexts(query: query, tools: tools)
         )
     }
 
     public func asyncRetrieveContexts(
         query: Google.VertexAI.GoogleCloudAiplatformV1RagQuery,
+        fields: String? = nil,
         tools: [Google.VertexAI.GoogleCloudAiplatformV1Tool]? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.asyncRetrieveContexts(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts9.Projects.Locations.Request.AsyncRetrieveContextsQuery(fields: fields),
             GoogleVertexAIContracts9.Projects.Locations.Request.AsyncRetrieveContexts(query: query, tools: tools)
         )
     }
 
     public func augmentPrompt(
+        fields: String? = nil,
         contents: [Google.VertexAI.GoogleCloudAiplatformV1Content]? = nil,
         model: Google.VertexAI.GoogleCloudAiplatformV1AugmentPromptRequestModel? = nil,
         vertexRagStore: Google.VertexAI.GoogleCloudAiplatformV1VertexRagStore? = nil
@@ -46,11 +51,13 @@ extension Google.VertexAI.Path.Project.Location {
         try await self.contract.projects.locations.augmentPrompt(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts9.Projects.Locations.Request.AugmentPromptQuery(fields: fields),
             GoogleVertexAIContracts9.Projects.Locations.Request.AugmentPrompt(contents: contents, model: model, vertexRagStore: vertexRagStore)
         )
     }
 
     public func corroborateContent(
+        fields: String? = nil,
         content: Google.VertexAI.GoogleCloudAiplatformV1Content? = nil,
         facts: [Google.VertexAI.GoogleCloudAiplatformV1Fact]? = nil,
         parameters: Google.VertexAI.GoogleCloudAiplatformV1CorroborateContentRequestParameters? = nil
@@ -58,11 +65,13 @@ extension Google.VertexAI.Path.Project.Location {
         try await self.contract.projects.locations.corroborateContent(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts9.Projects.Locations.Request.CorroborateContentQuery(fields: fields),
             GoogleVertexAIContracts9.Projects.Locations.Request.CorroborateContent(content: content, facts: facts, parameters: parameters)
         )
     }
 
     public func deploy(
+        fields: String? = nil,
         deployConfig: Google.VertexAI.GoogleCloudAiplatformV1DeployRequestDeployConfig? = nil,
         endpointConfig: Google.VertexAI.GoogleCloudAiplatformV1DeployRequestEndpointConfig? = nil,
         huggingFaceModelId: String? = nil,
@@ -72,6 +81,7 @@ extension Google.VertexAI.Path.Project.Location {
         try await self.contract.projects.locations.deploy(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts9.Projects.Locations.Request.DeployQuery(fields: fields),
             GoogleVertexAIContracts9.Projects.Locations.Request.Deploy(
                 deployConfig: deployConfig,
                 endpointConfig: endpointConfig,
@@ -87,17 +97,20 @@ extension Google.VertexAI.Path.Project.Location {
         location: String,
         metrics: [Google.VertexAI.GoogleCloudAiplatformV1Metric],
         outputConfig: Google.VertexAI.GoogleCloudAiplatformV1OutputConfig,
+        fields: String? = nil,
         autoraterConfig: Google.VertexAI.GoogleCloudAiplatformV1AutoraterConfig? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.evaluateDataset(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts9.Projects.Locations.Request.EvaluateDatasetQuery(fields: fields),
             GoogleVertexAIContracts9.Projects.Locations.Request.EvaluateDataset(dataset: dataset, location: location, metrics: metrics, outputConfig: outputConfig, autoraterConfig: autoraterConfig)
         )
     }
 
     public func evaluateInstances(
         location: String,
+        fields: String? = nil,
         allowCrossRegionModel: Bool? = nil,
         autoraterConfig: Google.VertexAI.GoogleCloudAiplatformV1AutoraterConfig? = nil,
         bleuInput: Google.VertexAI.GoogleCloudAiplatformV1BleuInput? = nil,
@@ -139,6 +152,7 @@ extension Google.VertexAI.Path.Project.Location {
         try await self.contract.projects.locations.evaluateInstances(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts9.Projects.Locations.Request.EvaluateInstancesQuery(fields: fields),
             GoogleVertexAIContracts9.Projects.Locations.Request.EvaluateInstances(
                 location: location,
                 allowCrossRegionModel: allowCrossRegionModel,
@@ -185,6 +199,7 @@ extension Google.VertexAI.Path.Project.Location {
     public func generateInstanceRubrics(
         contents: [Google.VertexAI.GoogleCloudAiplatformV1Content],
         location: String,
+        fields: String? = nil,
         agentConfig: Google.VertexAI.GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentConfig? = nil,
         allowCrossRegionModel: Bool? = nil,
         metricResourceName: String? = nil,
@@ -194,6 +209,7 @@ extension Google.VertexAI.Path.Project.Location {
         try await self.contract.projects.locations.generateInstanceRubrics(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts9.Projects.Locations.Request.GenerateInstanceRubricsQuery(fields: fields),
             GoogleVertexAIContracts9.Projects.Locations.Request.GenerateInstanceRubrics(
                 contents: contents,
                 location: location,
@@ -208,12 +224,14 @@ extension Google.VertexAI.Path.Project.Location {
 
     public func generateLossClusters(
         configs: [Google.VertexAI.GoogleCloudAiplatformV1LossAnalysisConfig],
+        fields: String? = nil,
         evaluationSet: String? = nil,
         inlineResults: Google.VertexAI.GoogleCloudAiplatformV1GenerateLossClustersRequestEvaluationResultList? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.generateLossClusters(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts9.Projects.Locations.Request.GenerateLossClustersQuery(fields: fields),
             GoogleVertexAIContracts9.Projects.Locations.Request.GenerateLossClusters(configs: configs, evaluationSet: evaluationSet, inlineResults: inlineResults)
         )
     }
@@ -221,18 +239,21 @@ extension Google.VertexAI.Path.Project.Location {
     public func generateSyntheticData(
         count: Int32,
         outputFieldSpecs: [Google.VertexAI.GoogleCloudAiplatformV1OutputFieldSpec],
+        fields: String? = nil,
         examples: [Google.VertexAI.GoogleCloudAiplatformV1SyntheticExample]? = nil,
         taskDescription: Google.VertexAI.GoogleCloudAiplatformV1TaskDescriptionStrategy? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1GenerateSyntheticDataResponse {
         try await self.contract.projects.locations.generateSyntheticData(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts9.Projects.Locations.Request.GenerateSyntheticDataQuery(fields: fields),
             GoogleVertexAIContracts9.Projects.Locations.Request.GenerateSyntheticData(count: count, outputFieldSpecs: outputFieldSpecs, examples: examples, taskDescription: taskDescription)
         )
     }
 
     public func generateUserScenarios(
         userScenarioGenerationConfig: Google.VertexAI.GoogleCloudAiplatformV1UserScenarioGenerationConfig,
+        fields: String? = nil,
         agents: [String: Google.VertexAI.GoogleCloudAiplatformV1AgentConfig]? = nil,
         allowCrossRegionModel: Bool? = nil,
         geminiAgentConfig: Google.VertexAI.GoogleCloudAiplatformV1GeminiAgentConfig? = nil,
@@ -241,6 +262,7 @@ extension Google.VertexAI.Path.Project.Location {
         try await self.contract.projects.locations.generateUserScenarios(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts9.Projects.Locations.Request.GenerateUserScenariosQuery(fields: fields),
             GoogleVertexAIContracts9.Projects.Locations.Request.GenerateUserScenarios(
                 userScenarioGenerationConfig: userScenarioGenerationConfig,
                 agents: agents,
@@ -251,17 +273,19 @@ extension Google.VertexAI.Path.Project.Location {
         )
     }
 
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudLocationLocation {
-        try await self.contract.projects.locations.get(projectId: self.projectId, locationId: self.locationId)
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudLocationLocation {
+        try await self.contract.projects.locations.get(projectId: self.projectId, locationId: self.locationId, GoogleVertexAIContracts9.Projects.Locations.Request.GetQuery(fields: fields))
     }
 
     public func retrieveContexts(
         query: Google.VertexAI.GoogleCloudAiplatformV1RagQuery,
+        fields: String? = nil,
         vertexRagStore: Google.VertexAI.GoogleCloudAiplatformV1RetrieveContextsRequestVertexRagStore? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1RetrieveContextsResponse {
         try await self.contract.projects.locations.retrieveContexts(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts9.Projects.Locations.Request.RetrieveContextsQuery(fields: fields),
             GoogleVertexAIContracts9.Projects.Locations.Request.RetrieveContexts(query: query, vertexRagStore: vertexRagStore)
         )
     }

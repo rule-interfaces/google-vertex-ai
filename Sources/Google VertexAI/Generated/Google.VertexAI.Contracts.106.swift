@@ -1,26 +1,39 @@
+public import Coder
+public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_7
-public import Google_VertexAI_Types
+public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path {
-    public struct Interaction: Sendable {
+extension Google.VertexAI.Path.Featurestore {
+    public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let interactionId: String
+        package let featurestoreId: String
+        package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path {
-    public func interaction(_ interactionId: String) -> Google.VertexAI.Path.Interaction { .init(contract: contract, interactionId: interactionId) }
+extension Google.VertexAI.Path.Featurestore {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Featurestore.Operation { .init(contract: contract, featurestoreId: featurestoreId, operationId: operationId) }
 }
 
-extension Google.VertexAI.Path.Interaction {
-    public func cancel() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GenaiVertexV1Interaction { try await self.contract.interactions.cancel(interactionId: self.interactionId) }
+extension Google.VertexAI.Path.Featurestore.Operation {
+    public func cancel() async throws(Google.VertexAI.Failure) { try await self.contract.featurestores.operations.cancel(featurestoreId: self.featurestoreId, operationId: self.operationId) }
 
-    public func poll(lastEventId: String? = nil, stream: Bool? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GenaiVertexV1Interaction {
-        try await self.contract.interactions.poll(interactionId: self.interactionId, GoogleVertexAIContracts7.Interactions.Request.PollQuery(lastEventId: lastEventId, stream: stream))
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.featurestores.operations.get(
+            featurestoreId: self.featurestoreId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts7.Featurestores.Operations.Request.GetQuery(fields: fields)
+        )
     }
 
-    public func stream(lastEventId: String? = nil, stream: Bool? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GenaiVertexV1InteractionStreamingEvent {
-        try await self.contract.interactions.stream(interactionId: self.interactionId, GoogleVertexAIContracts7.Interactions.Request.StreamQuery(lastEventId: lastEventId, stream: stream))
+    public func delete() async throws(Google.VertexAI.Failure) { try await self.contract.featurestores.operations.delete(featurestoreId: self.featurestoreId, operationId: self.operationId) }
+
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.featurestores.operations.wait(
+            featurestoreId: self.featurestoreId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts7.Featurestores.Operations.Request.WaitQuery(timeout: timeout, fields: fields)
+        )
     }
 }

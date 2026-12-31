@@ -26,21 +26,27 @@ extension Google.VertexAI.Path.Project.Location.CustomJob.Operation {
         try await self.contract.projects.locations.customJobs.operations.cancel(projectId: self.projectId, locationId: self.locationId, customJobId: self.customJobId, operationId: self.operationId)
     }
 
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.customJobs.operations.get(projectId: self.projectId, locationId: self.locationId, customJobId: self.customJobId, operationId: self.operationId)
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.customJobs.operations.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            customJobId: self.customJobId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts1.Projects.Locations.CustomJobs.Operations.Request.GetQuery(fields: fields)
+        )
     }
 
     public func delete() async throws(Google.VertexAI.Failure) {
         try await self.contract.projects.locations.customJobs.operations.delete(projectId: self.projectId, locationId: self.locationId, customJobId: self.customJobId, operationId: self.operationId)
     }
 
-    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.customJobs.operations.wait(
             projectId: self.projectId,
             locationId: self.locationId,
             customJobId: self.customJobId,
             operationId: self.operationId,
-            GoogleVertexAIContracts1.Projects.Locations.CustomJobs.Operations.Request.WaitQuery(timeout: timeout)
+            GoogleVertexAIContracts1.Projects.Locations.CustomJobs.Operations.Request.WaitQuery(timeout: timeout, fields: fields)
         )
     }
 }

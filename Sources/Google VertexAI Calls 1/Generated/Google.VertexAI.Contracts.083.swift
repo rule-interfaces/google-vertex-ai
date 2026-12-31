@@ -1,7 +1,6 @@
 public import Coder
 public import Google_VertexAI_Contracts_5
 import Google_VertexAI_Contracts_9
-public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import IETF_RFC_3339
 
@@ -22,16 +21,18 @@ extension Google.VertexAI.Path.Project.Location.Schedules {
         filter: String? = nil,
         orderBy: String? = nil,
         pageSize: Int32? = nil,
-        pageToken: String? = nil
+        pageToken: String? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListSchedulesResponse {
         try await self.contract.projects.locations.schedules.list(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts5.Projects.Locations.Schedules.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken)
+            GoogleVertexAIContracts5.Projects.Locations.Schedules.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken, fields: fields)
         )
     }
 
     public func create(
+        fields: String? = nil,
         allowQueueing: Bool? = nil,
         catchUp: Bool? = nil,
         createNotebookExecutionJobRequest: Google.VertexAI.GoogleCloudAiplatformV1CreateNotebookExecutionJobRequest? = nil,
@@ -56,6 +57,7 @@ extension Google.VertexAI.Path.Project.Location.Schedules {
         try await self.contract.projects.locations.schedules.create(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts5.Projects.Locations.Schedules.Request.CreateQuery(fields: fields),
             GoogleVertexAIContracts5.Projects.Locations.Schedules.Request.Create(
                 allowQueueing: allowQueueing,
                 catchUp: catchUp,

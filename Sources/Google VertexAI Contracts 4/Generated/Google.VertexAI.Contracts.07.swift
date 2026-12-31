@@ -21,11 +21,18 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models {
         public protocol Interface {
             var operations: GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Operations { get }
             var slices: GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Slices { get }
-            func get(projectId: String, locationId: String, modelId: String, evaluationId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluation
+            func get(
+                projectId: String,
+                locationId: String,
+                modelId: String,
+                evaluationId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluation
             func `import`(
                 projectId: String,
                 locationId: String,
                 modelId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Request.ImportQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Request.Import
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluation
             func list(
@@ -52,6 +59,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Get: HT
         \.modelId
         "evaluations"
         \.evaluationId
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Request.GetQuery.self)
     }
 }
 
@@ -66,6 +74,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Import:
         "models"
         \.modelId
         "evaluations:import"
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Request.ImportQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Request.Import.self)
     }
 }
@@ -90,6 +99,28 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations {
 }
 
 extension GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ImportQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Import: Hashable, Sendable, JSON.Coded {
         @Named("modelEvaluation")
@@ -111,12 +142,14 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Request
         public var pageToken: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.readMask = readMask
+            self.fields = fields
         }
     }
 }

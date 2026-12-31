@@ -35,10 +35,21 @@ extension GoogleVertexAIContracts6.Projects.Locations {
             func create(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1TrainingPipeline
-            func get(projectId: String, locationId: String, trainingPipelineId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1TrainingPipeline
-            func delete(projectId: String, locationId: String, trainingPipelineId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func get(
+                projectId: String,
+                locationId: String,
+                trainingPipelineId: String,
+                _ query: GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1TrainingPipeline
+            func delete(
+                projectId: String,
+                locationId: String,
+                trainingPipelineId: String,
+                _ query: GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
 }
@@ -81,6 +92,7 @@ extension GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Create: 
         "locations"
         \.locationId
         "trainingPipelines"
+        HTTP.Query.form(GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Request.Create.self)
     }
 }
@@ -95,6 +107,7 @@ extension GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Get: HTT
         \.locationId
         "trainingPipelines"
         \.trainingPipelineId
+        HTTP.Query.form(GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Request.GetQuery.self)
     }
 }
 
@@ -108,6 +121,7 @@ extension GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Delete: 
         \.locationId
         "trainingPipelines"
         \.trainingPipelineId
+        HTTP.Query.form(GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Request.DeleteQuery.self)
     }
 }
 
@@ -125,12 +139,25 @@ extension GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Request 
         public var pageToken: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.readMask = readMask
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -206,6 +233,28 @@ extension GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Request 
             self.trainingTaskInputs = trainingTaskInputs
             self.trainingTaskMetadata = trainingTaskMetadata
             self.updateTime = updateTime
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

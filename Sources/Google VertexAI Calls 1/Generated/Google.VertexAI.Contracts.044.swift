@@ -26,16 +26,18 @@ extension Google.VertexAI.Path.Project.Location.Datasets {
         orderBy: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
-        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil
+        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListDatasetsResponse {
         try await self.contract.projects.locations.datasets.list(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts1.Projects.Locations.Datasets.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken, readMask: readMask)
+            GoogleVertexAIContracts1.Projects.Locations.Datasets.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken, readMask: readMask, fields: fields)
         )
     }
 
     public func create(
+        fields: String? = nil,
         createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         dataItemCount: Coder::Coder.Text<Int64>? = nil,
         description: String? = nil,
@@ -56,6 +58,7 @@ extension Google.VertexAI.Path.Project.Location.Datasets {
         try await self.contract.projects.locations.datasets.create(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts1.Projects.Locations.Datasets.Request.CreateQuery(fields: fields),
             GoogleVertexAIContracts1.Projects.Locations.Datasets.Request.Create(
                 createTime: createTime,
                 dataItemCount: dataItemCount,

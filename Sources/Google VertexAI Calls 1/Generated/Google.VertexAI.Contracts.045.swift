@@ -19,11 +19,13 @@ extension Google.VertexAI.Path.Project.Location.Decisions {
     public func create(
         input: [Google.VertexAI.GenaiVertexV1Content],
         model: String,
-        questions: [String: Google.VertexAI.GenaiVertexV1CreateDecisionRequestQuestion]
+        questions: [String: Google.VertexAI.GenaiVertexV1CreateDecisionRequestQuestion],
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GenaiVertexV1CreateDecisionResponse {
         try await self.contract.projects.locations.decisions.create(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts2.Projects.Locations.Decisions.Request.CreateQuery(fields: fields),
             GoogleVertexAIContracts2.Projects.Locations.Decisions.Request.Create(input: input, model: model, questions: questions)
         )
     }

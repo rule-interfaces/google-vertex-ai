@@ -18,7 +18,13 @@ extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora {
         public protocol Interface {
             var upload: GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Upload { get }
             var operations: GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations { get }
-            func get(projectId: String, locationId: String, ragCorporaId: String, ragFileId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1RagFile
+            func get(
+                projectId: String,
+                locationId: String,
+                ragCorporaId: String,
+                ragFileId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1RagFile
             func delete(
                 projectId: String,
                 locationId: String,
@@ -30,6 +36,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora {
                 projectId: String,
                 locationId: String,
                 ragCorporaId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request.ImportQuery,
                 _ request: GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request.Import
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func list(
@@ -56,6 +63,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Get: H
         \.ragCorporaId
         "ragFiles"
         \.ragFileId
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request.GetQuery.self)
     }
 }
 
@@ -86,6 +94,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Import
         "ragCorpora"
         \.ragCorporaId
         "ragFiles:import"
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request.ImportQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request.Import.self)
     }
 }
@@ -111,12 +120,36 @@ extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles {
 
 extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct DeleteQuery: Hashable, Sendable, Form.Coded {
         @Named("forceDelete")
         public var forceDelete: Bool?
+        public var fields: String?
 
-        public init(forceDelete: Bool? = nil) {
+        public init(forceDelete: Bool? = nil, fields: String? = nil) {
             self.forceDelete = forceDelete
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ImportQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -140,10 +173,12 @@ extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Reques
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }

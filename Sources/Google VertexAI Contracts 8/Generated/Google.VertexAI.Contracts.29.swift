@@ -4,12 +4,11 @@ public import Interface
 
 extension GoogleVertexAIContracts8 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Studies: Studies.Interface, Sendable {
+    public struct TaskStores: TaskStores.Interface, Sendable {
         public protocol Interface {
-            var operations: GoogleVertexAIContracts8.Studies.Operations { get }
-            var trials: GoogleVertexAIContracts8.Studies.Trials { get }
+            var operations: GoogleVertexAIContracts8.TaskStores.Operations { get }
         }
     }
 }
 
-extension GoogleVertexAIContracts8.Studies: HTTP.Interface {}
+extension GoogleVertexAIContracts8.TaskStores: HTTP.Interface {}

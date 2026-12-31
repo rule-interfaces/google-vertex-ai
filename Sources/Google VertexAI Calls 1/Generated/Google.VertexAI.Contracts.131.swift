@@ -26,17 +26,26 @@ extension Google.VertexAI.Path.Project.Location.Dataset.DatasetVersions {
         orderBy: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
-        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil
+        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListDatasetVersionsResponse {
         try await self.contract.projects.locations.datasets.datasetVersions.list(
             projectId: self.projectId,
             locationId: self.locationId,
             datasetId: self.datasetId,
-            GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken, readMask: readMask)
+            GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.Request.ListQuery(
+                filter: filter,
+                orderBy: orderBy,
+                pageSize: pageSize,
+                pageToken: pageToken,
+                readMask: readMask,
+                fields: fields
+            )
         )
     }
 
     public func create(
+        fields: String? = nil,
         bigQueryDatasetName: String? = nil,
         createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         displayName: String? = nil,
@@ -52,6 +61,7 @@ extension Google.VertexAI.Path.Project.Location.Dataset.DatasetVersions {
             projectId: self.projectId,
             locationId: self.locationId,
             datasetId: self.datasetId,
+            GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.Request.CreateQuery(fields: fields),
             GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.Request.Create(
                 bigQueryDatasetName: bigQueryDatasetName,
                 createTime: createTime,

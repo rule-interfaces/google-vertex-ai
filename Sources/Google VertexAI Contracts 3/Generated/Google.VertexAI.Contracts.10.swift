@@ -30,12 +30,14 @@ extension GoogleVertexAIContracts3.Projects.Locations {
                 projectId: String,
                 locationId: String,
                 indexEndpointId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.DeployIndexQuery,
                 _ request: GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.DeployIndex
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func findNeighbors(
                 projectId: String,
                 locationId: String,
                 indexEndpointId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.FindNeighborsQuery,
                 _ request: GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.FindNeighbors
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1FindNeighborsResponse
             func mutateDeployedIndex(
@@ -49,12 +51,14 @@ extension GoogleVertexAIContracts3.Projects.Locations {
                 projectId: String,
                 locationId: String,
                 indexEndpointId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.ReadIndexDatapointsQuery,
                 _ request: GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.ReadIndexDatapoints
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ReadIndexDatapointsResponse
             func undeployIndex(
                 projectId: String,
                 locationId: String,
                 indexEndpointId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.UndeployIndexQuery,
                 _ request: GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.UndeployIndex
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func list(
@@ -65,9 +69,15 @@ extension GoogleVertexAIContracts3.Projects.Locations {
             func create(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func get(projectId: String, locationId: String, indexEndpointId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1IndexEndpoint
+            func get(
+                projectId: String,
+                locationId: String,
+                indexEndpointId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1IndexEndpoint
             func update(
                 projectId: String,
                 locationId: String,
@@ -75,7 +85,12 @@ extension GoogleVertexAIContracts3.Projects.Locations {
                 _ query: GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.UpdateQuery,
                 _ request: GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.Update
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1IndexEndpoint
-            func delete(projectId: String, locationId: String, indexEndpointId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func delete(
+                projectId: String,
+                locationId: String,
+                indexEndpointId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
 }
@@ -104,6 +119,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Create: HTT
         "locations"
         \.locationId
         "indexEndpoints"
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.Create.self)
     }
 }
@@ -118,6 +134,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Get: HTTP.O
         \.locationId
         "indexEndpoints"
         \.indexEndpointId
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.GetQuery.self)
     }
 }
 
@@ -146,6 +163,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Delete: HTT
         \.locationId
         "indexEndpoints"
         \.indexEndpointId
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.DeleteQuery.self)
     }
 }
 
@@ -159,6 +177,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.DeployIndex
         \.locationId
         "indexEndpoints"
         HTTP.Segment.Value<String>(ending: ":deployIndex")
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.DeployIndexQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.DeployIndex.self)
     }
 }
@@ -173,6 +192,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.FindNeighbo
         \.locationId
         "indexEndpoints"
         HTTP.Segment.Value<String>(ending: ":findNeighbors")
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.FindNeighborsQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.FindNeighbors.self)
     }
 }
@@ -202,6 +222,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.ReadIndexDa
         \.locationId
         "indexEndpoints"
         HTTP.Segment.Value<String>(ending: ":readIndexDatapoints")
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.ReadIndexDatapointsQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.ReadIndexDatapoints.self)
     }
 }
@@ -216,6 +237,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.UndeployInd
         \.locationId
         "indexEndpoints"
         HTTP.Segment.Value<String>(ending: ":undeployIndex")
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.UndeployIndexQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request.UndeployIndex.self)
     }
 }
@@ -234,12 +256,25 @@ extension GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request {
         public var pageToken: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.readMask = readMask
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -315,12 +350,25 @@ extension GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request {
 
 extension GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -395,6 +443,28 @@ extension GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request {
 }
 
 extension GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeployIndexQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct DeployIndex: Hashable, Sendable, JSON.Coded {
         @Named("deployedIndex")
@@ -402,6 +472,17 @@ extension GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request {
 
         public init(deployedIndex: Google.VertexAI.GoogleCloudAiplatformV1DeployedIndex) {
             self.deployedIndex = deployedIndex
+        }
+    }
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct FindNeighborsQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -428,9 +509,11 @@ extension GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request {
     public struct MutateDeployedIndexQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -504,6 +587,17 @@ extension GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request {
 }
 
 extension GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ReadIndexDatapointsQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct ReadIndexDatapoints: Hashable, Sendable, JSON.Coded {
         @Named("deployedIndexId")
@@ -513,6 +607,17 @@ extension GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request {
         public init(deployedIndexId: String? = nil, ids: [String]? = nil) {
             self.deployedIndexId = deployedIndexId
             self.ids = ids
+        }
+    }
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.IndexEndpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct UndeployIndexQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

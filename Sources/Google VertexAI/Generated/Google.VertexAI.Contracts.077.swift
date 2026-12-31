@@ -1,54 +1,155 @@
-public import Coder
-public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
-import Google_VertexAI_Contracts_7
-public import Google_VertexAI_Types
+import Google_VertexAI_Contracts_6
+public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
+public import HTTP
+public import HTTP_Router_Interface
+public import IETF_RFC_4648
+public import JSON
 
-extension Google.VertexAI.Path.FeatureGroup.Feature {
-    public struct Operation: Sendable {
+extension Google.VertexAI.Path {
+    public struct Endpoint: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let featureGroupId: String
-        package let featureId: String
-        package let operationId: String
+        package let endpointId: String
     }
 }
 
-extension Google.VertexAI.Path.FeatureGroup.Feature {
-    public func operation(_ operationId: String) -> Google.VertexAI.Path.FeatureGroup.Feature.Operation {
-        .init(contract: contract, featureGroupId: featureGroupId, featureId: featureId, operationId: operationId)
-    }
+extension Google.VertexAI.Path {
+    public func endpoint(_ endpointId: String) -> Google.VertexAI.Path.Endpoint { .init(contract: contract, endpointId: endpointId) }
 }
 
-extension Google.VertexAI.Path.FeatureGroup.Feature.Operation {
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.featureGroups.features.operations.get(featureGroupId: self.featureGroupId, featureId: self.featureId, operationId: self.operationId)
-    }
-
-    public func delete() async throws(Google.VertexAI.Failure) {
-        try await self.contract.featureGroups.features.operations.delete(featureGroupId: self.featureGroupId, featureId: self.featureId, operationId: self.operationId)
-    }
-
-    public func wait(
-        filter: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.featureGroups.features.operations.wait(
-            featureGroupId: self.featureGroupId,
-            featureId: self.featureId,
-            operationId: self.operationId,
-            GoogleVertexAIContracts7.FeatureGroups.Features.Operations.Request.WaitQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
+extension Google.VertexAI.Path.Endpoint {
+    public func computeTokens(
+        fields: String? = nil,
+        contents: [Google.VertexAI.GoogleCloudAiplatformV1Content]? = nil,
+        instances: [JSON]? = nil,
+        model: String? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ComputeTokensResponse {
+        try await self.contract.endpoints.computeTokens(
+            endpointId: self.endpointId,
+            GoogleVertexAIContracts6.Endpoints.Request.ComputeTokensQuery(fields: fields),
+            GoogleVertexAIContracts6.Endpoints.Request.ComputeTokens(contents: contents, instances: instances, model: model)
         )
     }
 
-    public func waitOperationId(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.featureGroups.features.operations.waitOperationId(
-            featureGroupId: self.featureGroupId,
-            featureId: self.featureId,
-            operationId: self.operationId,
-            GoogleVertexAIContracts7.FeatureGroups.Features.Operations.Request.WaitOperationIdQuery(timeout: timeout)
+    public func countTokens(
+        fields: String? = nil,
+        contents: [Google.VertexAI.GoogleCloudAiplatformV1Content]? = nil,
+        generationConfig: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfig? = nil,
+        instances: [JSON]? = nil,
+        model: String? = nil,
+        systemInstruction: Google.VertexAI.GoogleCloudAiplatformV1Content? = nil,
+        tools: [Google.VertexAI.GoogleCloudAiplatformV1Tool]? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1CountTokensResponse {
+        try await self.contract.endpoints.countTokens(
+            endpointId: self.endpointId,
+            GoogleVertexAIContracts6.Endpoints.Request.CountTokensQuery(fields: fields),
+            GoogleVertexAIContracts6.Endpoints.Request.CountTokens(
+                contents: contents,
+                generationConfig: generationConfig,
+                instances: instances,
+                model: model,
+                systemInstruction: systemInstruction,
+                tools: tools
+            )
+        )
+    }
+
+    public func fetchPredictOperation(operationName: String, fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.endpoints.fetchPredictOperation(
+            endpointId: self.endpointId,
+            GoogleVertexAIContracts6.Endpoints.Request.FetchPredictOperationQuery(fields: fields),
+            GoogleVertexAIContracts6.Endpoints.Request.FetchPredictOperation(operationName: operationName)
+        )
+    }
+
+    public func generateContent(
+        contents: [Google.VertexAI.GoogleCloudAiplatformV1Content],
+        fields: String? = nil,
+        cachedContent: String? = nil,
+        continuationToken: IETF.RFC.`4648`.Base64.Bytes? = nil,
+        generationConfig: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfig? = nil,
+        labels: [String: String]? = nil,
+        modelArmorConfig: Google.VertexAI.GoogleCloudAiplatformV1ModelArmorConfig? = nil,
+        outputConfig: Google.VertexAI.GoogleCloudAiplatformV1GenerateContentRequestOutputConfig? = nil,
+        safetySettings: [Google.VertexAI.GoogleCloudAiplatformV1SafetySetting]? = nil,
+        systemInstruction: Google.VertexAI.GoogleCloudAiplatformV1Content? = nil,
+        toolConfig: Google.VertexAI.GoogleCloudAiplatformV1ToolConfig? = nil,
+        tools: [Google.VertexAI.GoogleCloudAiplatformV1Tool]? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1GenerateContentResponse {
+        try await self.contract.endpoints.generateContent(
+            endpointId: self.endpointId,
+            GoogleVertexAIContracts6.Endpoints.Request.GenerateContentQuery(fields: fields),
+            GoogleVertexAIContracts6.Endpoints.Request.GenerateContent(
+                contents: contents,
+                cachedContent: cachedContent,
+                continuationToken: continuationToken,
+                generationConfig: generationConfig,
+                labels: labels,
+                modelArmorConfig: modelArmorConfig,
+                outputConfig: outputConfig,
+                safetySettings: safetySettings,
+                systemInstruction: systemInstruction,
+                toolConfig: toolConfig,
+                tools: tools
+            )
+        )
+    }
+
+    public func predict(
+        instances: [JSON],
+        fields: String? = nil,
+        labels: [String: String]? = nil,
+        parameters: JSON? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1PredictResponse {
+        try await self.contract.endpoints.predict(
+            endpointId: self.endpointId,
+            GoogleVertexAIContracts6.Endpoints.Request.PredictQuery(fields: fields),
+            GoogleVertexAIContracts6.Endpoints.Request.Predict(instances: instances, labels: labels, parameters: parameters)
+        )
+    }
+
+    public func predictLongRunning(
+        instances: [JSON],
+        fields: String? = nil,
+        labels: [String: String]? = nil,
+        parameters: JSON? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.endpoints.predictLongRunning(
+            endpointId: self.endpointId,
+            GoogleVertexAIContracts6.Endpoints.Request.PredictLongRunningQuery(fields: fields),
+            GoogleVertexAIContracts6.Endpoints.Request.PredictLongRunning(instances: instances, labels: labels, parameters: parameters)
+        )
+    }
+
+    public func streamGenerateContent(
+        contents: [Google.VertexAI.GoogleCloudAiplatformV1Content],
+        cachedContent: String? = nil,
+        continuationToken: IETF.RFC.`4648`.Base64.Bytes? = nil,
+        generationConfig: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfig? = nil,
+        labels: [String: String]? = nil,
+        modelArmorConfig: Google.VertexAI.GoogleCloudAiplatformV1ModelArmorConfig? = nil,
+        outputConfig: Google.VertexAI.GoogleCloudAiplatformV1GenerateContentRequestOutputConfig? = nil,
+        safetySettings: [Google.VertexAI.GoogleCloudAiplatformV1SafetySetting]? = nil,
+        systemInstruction: Google.VertexAI.GoogleCloudAiplatformV1Content? = nil,
+        toolConfig: Google.VertexAI.GoogleCloudAiplatformV1ToolConfig? = nil,
+        tools: [Google.VertexAI.GoogleCloudAiplatformV1Tool]? = nil
+    ) async throws(Google.VertexAI.Failure) -> HTTP.Stream<Google.VertexAI.GoogleCloudAiplatformV1GenerateContentResponse, Google.VertexAI.Failure> {
+        try await self.contract.endpoints.streamGenerateContent(
+            endpointId: self.endpointId,
+            GoogleVertexAIContracts6.Endpoints.Request.StreamGenerateContent(
+                contents: contents,
+                cachedContent: cachedContent,
+                continuationToken: continuationToken,
+                generationConfig: generationConfig,
+                labels: labels,
+                modelArmorConfig: modelArmorConfig,
+                outputConfig: outputConfig,
+                safetySettings: safetySettings,
+                systemInstruction: systemInstruction,
+                toolConfig: toolConfig,
+                tools: tools
+            )
         )
     }
 }

@@ -35,10 +35,21 @@ extension GoogleVertexAIContracts1.Projects.Locations {
             func create(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.CustomJobs.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts1.Projects.Locations.CustomJobs.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1CustomJob
-            func get(projectId: String, locationId: String, customJobId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1CustomJob
-            func delete(projectId: String, locationId: String, customJobId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func get(
+                projectId: String,
+                locationId: String,
+                customJobId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.CustomJobs.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1CustomJob
+            func delete(
+                projectId: String,
+                locationId: String,
+                customJobId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.CustomJobs.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
 }
@@ -81,6 +92,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.CustomJobs.Create: HTTP.Op
         "locations"
         \.locationId
         "customJobs"
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.CustomJobs.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts1.Projects.Locations.CustomJobs.Request.Create.self)
     }
 }
@@ -95,6 +107,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.CustomJobs.Get: HTTP.Opera
         \.locationId
         "customJobs"
         \.customJobId
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.CustomJobs.Request.GetQuery.self)
     }
 }
 
@@ -108,6 +121,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.CustomJobs.Delete: HTTP.Op
         \.locationId
         "customJobs"
         \.customJobId
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.CustomJobs.Request.DeleteQuery.self)
     }
 }
 
@@ -125,12 +139,25 @@ extension GoogleVertexAIContracts1.Projects.Locations.CustomJobs.Request {
         public var pageToken: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.readMask = readMask
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.CustomJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -193,6 +220,28 @@ extension GoogleVertexAIContracts1.Projects.Locations.CustomJobs.Request {
             self.state = state
             self.updateTime = updateTime
             self.webAccessUris = webAccessUris
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.CustomJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.CustomJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

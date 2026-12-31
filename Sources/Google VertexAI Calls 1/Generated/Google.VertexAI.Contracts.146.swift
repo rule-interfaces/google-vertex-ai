@@ -20,7 +20,13 @@ extension Google.VertexAI.Path.Project.Location.Dataset {
 }
 
 extension Google.VertexAI.Path.Project.Location.Dataset.SavedQuery {
-    public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.datasets.savedQueries.delete(projectId: self.projectId, locationId: self.locationId, datasetId: self.datasetId, savedQueryId: self.savedQueryId)
+    public func delete(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.datasets.savedQueries.delete(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            datasetId: self.datasetId,
+            savedQueryId: self.savedQueryId,
+            GoogleVertexAIContracts1.Projects.Locations.Datasets.SavedQueries.Request.DeleteQuery(fields: fields)
+        )
     }
 }

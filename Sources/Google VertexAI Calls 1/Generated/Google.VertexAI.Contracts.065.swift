@@ -2,7 +2,6 @@ public import Coder
 public import Google_Protocol_Buffers
 public import Google_VertexAI_Contracts_3
 import Google_VertexAI_Contracts_9
-public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
 public import IETF_RFC_3339
@@ -25,16 +24,18 @@ extension Google.VertexAI.Path.Project.Location.Indexes {
         filter: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
-        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil
+        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListIndexesResponse {
         try await self.contract.projects.locations.indexes.list(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts3.Projects.Locations.Indexes.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, readMask: readMask)
+            GoogleVertexAIContracts3.Projects.Locations.Indexes.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, readMask: readMask, fields: fields)
         )
     }
 
     public func create(
+        fields: String? = nil,
         createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         deployedIndexes: [Google.VertexAI.GoogleCloudAiplatformV1DeployedIndexRef]? = nil,
         description: String? = nil,
@@ -54,6 +55,7 @@ extension Google.VertexAI.Path.Project.Location.Indexes {
         try await self.contract.projects.locations.indexes.create(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts3.Projects.Locations.Indexes.Request.CreateQuery(fields: fields),
             GoogleVertexAIContracts3.Projects.Locations.Indexes.Request.Create(
                 createTime: createTime,
                 deployedIndexes: deployedIndexes,

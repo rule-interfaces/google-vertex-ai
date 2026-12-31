@@ -1,12 +1,12 @@
 public import Google_VertexAI_Calls_1
 
 extension Google.VertexAI.Path {
-    public struct Publisher: Sendable {
+    public struct OnlineEvaluator: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let publisherId: String
+        package let onlineEvaluatorId: String
     }
 }
 
 extension Google.VertexAI.Path {
-    public func publisher(_ publisherId: String) -> Google.VertexAI.Path.Publisher { .init(contract: contract, publisherId: publisherId) }
+    public func onlineEvaluator(_ onlineEvaluatorId: String) -> Google.VertexAI.Path.OnlineEvaluator { .init(contract: contract, onlineEvaluatorId: onlineEvaluatorId) }
 }

@@ -32,8 +32,18 @@ extension GoogleVertexAIContracts2.Projects.Locations {
                 _ query: GoogleVertexAIContracts2.Projects.Locations.EvaluationMetrics.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.EvaluationMetrics.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluationMetric
-            func get(projectId: String, locationId: String, evaluationMetricId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluationMetric
-            func delete(projectId: String, locationId: String, evaluationMetricId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func get(
+                projectId: String,
+                locationId: String,
+                evaluationMetricId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.EvaluationMetrics.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluationMetric
+            func delete(
+                projectId: String,
+                locationId: String,
+                evaluationMetricId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.EvaluationMetrics.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
 }
@@ -77,6 +87,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.EvaluationMetrics.Get: HTT
         \.locationId
         "evaluationMetrics"
         \.evaluationMetricId
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.EvaluationMetrics.Request.GetQuery.self)
     }
 }
 
@@ -90,6 +101,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.EvaluationMetrics.Delete: 
         \.locationId
         "evaluationMetrics"
         \.evaluationMetricId
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.EvaluationMetrics.Request.DeleteQuery.self)
     }
 }
 
@@ -107,12 +119,14 @@ extension GoogleVertexAIContracts2.Projects.Locations.EvaluationMetrics.Request 
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }
@@ -122,9 +136,11 @@ extension GoogleVertexAIContracts2.Projects.Locations.EvaluationMetrics.Request 
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("evaluationMetricId")
         public var evaluationMetricId: String?
+        public var fields: String?
 
-        public init(evaluationMetricId: String? = nil) {
+        public init(evaluationMetricId: String? = nil, fields: String? = nil) {
             self.evaluationMetricId = evaluationMetricId
+            self.fields = fields
         }
     }
 }
@@ -167,6 +183,28 @@ extension GoogleVertexAIContracts2.Projects.Locations.EvaluationMetrics.Request 
             self.metric = metric
             self.name = name
             self.updateTime = updateTime
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.EvaluationMetrics.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.EvaluationMetrics.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

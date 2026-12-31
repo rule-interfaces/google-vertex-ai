@@ -19,11 +19,21 @@ extension Google.VertexAI.Path.Project.Location {
 }
 
 extension Google.VertexAI.Path.Project.Location.EvaluationItem {
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluationItem {
-        try await self.contract.projects.locations.evaluationItems.get(projectId: self.projectId, locationId: self.locationId, evaluationItemId: self.evaluationItemId)
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluationItem {
+        try await self.contract.projects.locations.evaluationItems.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            evaluationItemId: self.evaluationItemId,
+            GoogleVertexAIContracts2.Projects.Locations.EvaluationItems.Request.GetQuery(fields: fields)
+        )
     }
 
-    public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.evaluationItems.delete(projectId: self.projectId, locationId: self.locationId, evaluationItemId: self.evaluationItemId)
+    public func delete(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.evaluationItems.delete(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            evaluationItemId: self.evaluationItemId,
+            GoogleVertexAIContracts2.Projects.Locations.EvaluationItems.Request.DeleteQuery(fields: fields)
+        )
     }
 }

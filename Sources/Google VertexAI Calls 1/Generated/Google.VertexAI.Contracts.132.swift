@@ -20,13 +20,20 @@ extension Google.VertexAI.Path.Project.Location.Dataset.Operations {
         filter: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
+        returnPartialSuccess: Bool? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
         try await self.contract.projects.locations.datasets.operations.list(
             projectId: self.projectId,
             locationId: self.locationId,
             datasetId: self.datasetId,
-            GoogleVertexAIContracts1.Projects.Locations.Datasets.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
+            GoogleVertexAIContracts1.Projects.Locations.Datasets.Operations.Request.ListQuery(
+                filter: filter,
+                pageSize: pageSize,
+                pageToken: pageToken,
+                returnPartialSuccess: returnPartialSuccess,
+                fields: fields
+            )
         )
     }
 }

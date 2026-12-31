@@ -1,55 +1,31 @@
 public import Google_VertexAI_Calls_1
-public import Google_VertexAI_Contracts_6
+import Google_VertexAI_Contracts_5
 import Google_VertexAI_Contracts_9
-public import Google_VertexAI_Types
-public import Google_VertexAI_Types_1
-public import Google_VertexAI_Types_2
 
 extension Google.VertexAI.Path.Project.Location {
-    public struct Tensorboard: Sendable {
+    public struct Study: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let tensorboardId: String
+        package let studyId: String
     }
 }
 
 extension Google.VertexAI.Path.Project.Location {
-    public func tensorboard(_ tensorboardId: String) -> Google.VertexAI.Path.Project.Location.Tensorboard {
-        .init(contract: contract, projectId: projectId, locationId: locationId, tensorboardId: tensorboardId)
-    }
+    public func study(_ studyId: String) -> Google.VertexAI.Path.Project.Location.Study { .init(contract: contract, projectId: projectId, locationId: locationId, studyId: studyId) }
 }
 
-extension Google.VertexAI.Path.Project.Location.Tensorboard {
-    public func batchRead(timeSeries: [String]? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1BatchReadTensorboardTimeSeriesDataResponse {
-        try await self.contract.projects.locations.tensorboards.batchRead(
+extension Google.VertexAI.Path.Project.Location.Study {
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Study {
+        try await self.contract.projects.locations.studies.get(
             projectId: self.projectId,
             locationId: self.locationId,
-            tensorboardId: self.tensorboardId,
-            GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Request.BatchReadQuery(timeSeries: timeSeries)
+            studyId: self.studyId,
+            GoogleVertexAIContracts5.Projects.Locations.Studies.Request.GetQuery(fields: fields)
         )
     }
 
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Tensorboard {
-        try await self.contract.projects.locations.tensorboards.get(projectId: self.projectId, locationId: self.locationId, tensorboardId: self.tensorboardId)
-    }
-
-    public func update(
-        _ query: GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Request.UpdateQuery,
-        _ request: GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Request.Update
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.tensorboards.update(projectId: self.projectId, locationId: self.locationId, tensorboardId: self.tensorboardId, query, request)
-    }
-
-    public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.tensorboards.delete(projectId: self.projectId, locationId: self.locationId, tensorboardId: self.tensorboardId)
-    }
-
-    public func readSize() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ReadTensorboardSizeResponse {
-        try await self.contract.projects.locations.tensorboards.readSize(projectId: self.projectId, locationId: self.locationId, tensorboardId: self.tensorboardId)
-    }
-
-    public func readUsage() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ReadTensorboardUsageResponse {
-        try await self.contract.projects.locations.tensorboards.readUsage(projectId: self.projectId, locationId: self.locationId, tensorboardId: self.tensorboardId)
+    public func delete() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.studies.delete(projectId: self.projectId, locationId: self.locationId, studyId: self.studyId)
     }
 }

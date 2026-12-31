@@ -1,12 +1,14 @@
 public import Google_VertexAI_Calls_1
 
 extension Google.VertexAI.Path {
-    public struct NotebookExecutionJob: Sendable {
+    public struct ModelDeploymentMonitoringJob: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let notebookExecutionJobId: String
+        package let modelDeploymentMonitoringJobId: String
     }
 }
 
 extension Google.VertexAI.Path {
-    public func notebookExecutionJob(_ notebookExecutionJobId: String) -> Google.VertexAI.Path.NotebookExecutionJob { .init(contract: contract, notebookExecutionJobId: notebookExecutionJobId) }
+    public func modelDeploymentMonitoringJob(_ modelDeploymentMonitoringJobId: String) -> Google.VertexAI.Path.ModelDeploymentMonitoringJob {
+        .init(contract: contract, modelDeploymentMonitoringJobId: modelDeploymentMonitoringJobId)
+    }
 }

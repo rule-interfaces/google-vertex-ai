@@ -1,28 +1,28 @@
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_8
-public import Google_VertexAI_Types
 
-extension Google.VertexAI.Path.TaskStore {
+extension Google.VertexAI.Path.SpecialistPool {
     public struct Operations: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let taskStoreId: String
+        package let specialistPoolId: String
     }
 }
 
-extension Google.VertexAI.Path.TaskStore {
-    public var operations: Google.VertexAI.Path.TaskStore.Operations { .init(contract: contract, taskStoreId: taskStoreId) }
+extension Google.VertexAI.Path.SpecialistPool {
+    public var operations: Google.VertexAI.Path.SpecialistPool.Operations { .init(contract: contract, specialistPoolId: specialistPoolId) }
 }
 
-extension Google.VertexAI.Path.TaskStore.Operations {
+extension Google.VertexAI.Path.SpecialistPool.Operations {
     public func list(
         filter: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
+        returnPartialSuccess: Bool? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.taskStores.operations.list(
-            taskStoreId: self.taskStoreId,
-            GoogleVertexAIContracts8.TaskStores.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
+        try await self.contract.specialistPools.operations.list(
+            specialistPoolId: self.specialistPoolId,
+            GoogleVertexAIContracts8.SpecialistPools.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess, fields: fields)
         )
     }
 }

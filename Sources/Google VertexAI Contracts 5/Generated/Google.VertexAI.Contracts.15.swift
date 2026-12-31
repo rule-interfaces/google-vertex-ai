@@ -38,18 +38,21 @@ extension GoogleVertexAIContracts5.Projects.Locations {
                 projectId: String,
                 locationId: String,
                 reasoningEngineId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.AsyncQuery2,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.AsyncQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func cancelAsyncQuery(
                 projectId: String,
                 locationId: String,
                 reasoningEngineId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.CancelAsyncQuery2,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.CancelAsyncQuery
             ) async throws(Google.VertexAI.Failure) -> JSON
             func executeCode(
                 projectId: String,
                 locationId: String,
                 reasoningEngineId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.ExecuteCodeQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.ExecuteCode
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ExecuteCodeResponse
             func getIamPolicy(
@@ -62,12 +65,14 @@ extension GoogleVertexAIContracts5.Projects.Locations {
                 projectId: String,
                 locationId: String,
                 reasoningEngineId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.Query2,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.Query
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1QueryReasoningEngineResponse
             func setIamPolicy(
                 projectId: String,
                 locationId: String,
                 reasoningEngineId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.SetIamPolicyQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.SetIamPolicy
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleIamV1Policy
             func streamQuery(
@@ -90,9 +95,15 @@ extension GoogleVertexAIContracts5.Projects.Locations {
             func create(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func get(projectId: String, locationId: String, reasoningEngineId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngine
+            func get(
+                projectId: String,
+                locationId: String,
+                reasoningEngineId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngine
             func update(
                 projectId: String,
                 locationId: String,
@@ -122,6 +133,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.AsyncQuer
         \.locationId
         "reasoningEngines"
         HTTP.Segment.Value<String>(ending: ":asyncQuery")
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.AsyncQuery2.self)
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.AsyncQuery.self)
     }
 }
@@ -136,6 +148,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.CancelAsy
         \.locationId
         "reasoningEngines"
         HTTP.Segment.Value<String>(ending: ":cancelAsyncQuery")
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.CancelAsyncQuery2.self)
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.CancelAsyncQuery.self)
     }
 }
@@ -162,6 +175,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Create: H
         "locations"
         \.locationId
         "reasoningEngines"
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.Create.self)
     }
 }
@@ -176,6 +190,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Get: HTTP
         \.locationId
         "reasoningEngines"
         \.reasoningEngineId
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.GetQuery.self)
     }
 }
 
@@ -218,6 +233,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.ExecuteCo
         \.locationId
         "reasoningEngines"
         HTTP.Segment.Value<String>(ending: ":executeCode")
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.ExecuteCodeQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.ExecuteCode.self)
     }
 }
@@ -246,6 +262,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Query: HT
         \.locationId
         "reasoningEngines"
         HTTP.Segment.Value<String>(ending: ":query")
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.Query2.self)
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.Query.self)
     }
 }
@@ -260,6 +277,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SetIamPol
         \.locationId
         "reasoningEngines"
         HTTP.Segment.Value<String>(ending: ":setIamPolicy")
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.SetIamPolicyQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.SetIamPolicy.self)
     }
 }
@@ -301,6 +319,17 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines {
 }
 
 extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct AsyncQuery2: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct AsyncQuery: Hashable, Sendable, JSON.Coded {
         @Named("inputGcsUri")
@@ -311,6 +340,17 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request {
         public init(inputGcsUri: String? = nil, outputGcsUri: String? = nil) {
             self.inputGcsUri = inputGcsUri
             self.outputGcsUri = outputGcsUri
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CancelAsyncQuery2: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -335,11 +375,24 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -392,12 +445,25 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request {
 
 extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -452,9 +518,22 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct DeleteQuery: Hashable, Sendable, Form.Coded {
         public var force: Bool?
+        public var fields: String?
 
-        public init(force: Bool? = nil) {
+        public init(force: Bool? = nil, fields: String? = nil) {
             self.force = force
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ExecuteCodeQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -475,9 +554,22 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request {
     public struct GetIamPolicyQuery: Hashable, Sendable, Form.Coded {
         @Named("options.requestedPolicyVersion")
         public var optionsRequestedPolicyVersion: Int32?
+        public var fields: String?
 
-        public init(optionsRequestedPolicyVersion: Int32? = nil) {
+        public init(optionsRequestedPolicyVersion: Int32? = nil, fields: String? = nil) {
             self.optionsRequestedPolicyVersion = optionsRequestedPolicyVersion
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Query2: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -492,6 +584,17 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request {
         public init(classMethod: String? = nil, input: [String: JSON]? = nil) {
             self.classMethod = classMethod
             self.input = input
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct SetIamPolicyQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -525,9 +628,11 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct TestIamPermissionsQuery: Hashable, Sendable, Form.Coded {
         public var permissions: [String]?
+        public var fields: String?
 
-        public init(permissions: [String]? = nil) {
+        public init(permissions: [String]? = nil, fields: String? = nil) {
             self.permissions = permissions
+            self.fields = fields
         }
     }
 }

@@ -31,6 +31,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores {
                 locationId: String,
                 metadataStoreId: String,
                 contextId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.AddContextArtifactsAndExecutionsQuery,
                 _ request: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.AddContextArtifactsAndExecutions
             ) async throws(Google.VertexAI.Failure) -> JSON
             func addContextChildren(
@@ -38,19 +39,22 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores {
                 locationId: String,
                 metadataStoreId: String,
                 contextId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.AddContextChildrenQuery,
                 _ request: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.AddContextChildren
             ) async throws(Google.VertexAI.Failure) -> JSON
             func queryContextLineageSubgraph(
                 projectId: String,
                 locationId: String,
                 metadataStoreId: String,
-                contextId: String
+                contextId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.QueryContextLineageSubgraphQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1LineageSubgraph
             func removeContextChildren(
                 projectId: String,
                 locationId: String,
                 metadataStoreId: String,
                 contextId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.RemoveContextChildrenQuery,
                 _ request: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.RemoveContextChildren
             ) async throws(Google.VertexAI.Failure) -> JSON
             func list(
@@ -66,7 +70,13 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores {
                 _ query: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Context
-            func get(projectId: String, locationId: String, metadataStoreId: String, contextId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Context
+            func get(
+                projectId: String,
+                locationId: String,
+                metadataStoreId: String,
+                contextId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Context
             func update(
                 projectId: String,
                 locationId: String,
@@ -86,6 +96,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores {
                 projectId: String,
                 locationId: String,
                 metadataStoreId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.PurgeQuery,
                 _ request: GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.Purge
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
@@ -106,6 +117,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Ad
         \.metadataStoreId
         "contexts"
         HTTP.Segment.Value<String>(ending: ":addContextArtifactsAndExecutions")
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.AddContextArtifactsAndExecutionsQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.AddContextArtifactsAndExecutions.self)
     }
 }
@@ -122,6 +134,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Ad
         \.metadataStoreId
         "contexts"
         HTTP.Segment.Value<String>(ending: ":addContextChildren")
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.AddContextChildrenQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.AddContextChildren.self)
     }
 }
@@ -169,6 +182,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Ge
         \.metadataStoreId
         "contexts"
         \.contextId
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.GetQuery.self)
     }
 }
 
@@ -216,6 +230,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Pu
         "metadataStores"
         \.metadataStoreId
         "contexts:purge"
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.PurgeQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.Purge.self)
     }
 }
@@ -232,6 +247,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Qu
         \.metadataStoreId
         "contexts"
         HTTP.Segment.Value<String>(ending: ":queryContextLineageSubgraph")
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.QueryContextLineageSubgraphQuery.self)
     }
 }
 
@@ -247,12 +263,24 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Re
         \.metadataStoreId
         "contexts"
         HTTP.Segment.Value<String>(ending: ":removeContextChildren")
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.RemoveContextChildrenQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request.RemoveContextChildren.self)
     }
 }
 
 extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts {
     public enum Request {}
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct AddContextArtifactsAndExecutionsQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request {
@@ -264,6 +292,17 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Re
         public init(artifacts: [String]? = nil, executions: [String]? = nil) {
             self.artifacts = artifacts
             self.executions = executions
+        }
+    }
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct AddContextChildrenQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -290,12 +329,14 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Re
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }
@@ -305,9 +346,11 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Re
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("contextId")
         public var contextId: String?
+        public var fields: String?
 
-        public init(contextId: String? = nil) {
+        public init(contextId: String? = nil, fields: String? = nil) {
             self.contextId = contextId
+            self.fields = fields
         }
     }
 }
@@ -363,15 +406,28 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Re
 
 extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("allowMissing")
         public var allowMissing: Bool?
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(allowMissing: Bool? = nil, updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(allowMissing: Bool? = nil, updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.allowMissing = allowMissing
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -430,10 +486,23 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Re
     public struct DeleteQuery: Hashable, Sendable, Form.Coded {
         public var etag: String?
         public var force: Bool?
+        public var fields: String?
 
-        public init(etag: String? = nil, force: Bool? = nil) {
+        public init(etag: String? = nil, force: Bool? = nil, fields: String? = nil) {
             self.etag = etag
             self.force = force
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct PurgeQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -447,6 +516,28 @@ extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Re
         public init(filter: String, force: Bool? = nil) {
             self.filter = filter
             self.force = force
+        }
+    }
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct QueryContextLineageSubgraphQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Contexts.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct RemoveContextChildrenQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

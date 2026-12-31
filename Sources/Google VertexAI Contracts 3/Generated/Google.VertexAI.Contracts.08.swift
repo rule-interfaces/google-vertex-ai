@@ -35,10 +35,21 @@ extension GoogleVertexAIContracts3.Projects.Locations {
             func create(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.HyperparameterTuningJobs.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts3.Projects.Locations.HyperparameterTuningJobs.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1HyperparameterTuningJob
-            func get(projectId: String, locationId: String, hyperparameterTuningJobId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1HyperparameterTuningJob
-            func delete(projectId: String, locationId: String, hyperparameterTuningJobId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func get(
+                projectId: String,
+                locationId: String,
+                hyperparameterTuningJobId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.HyperparameterTuningJobs.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1HyperparameterTuningJob
+            func delete(
+                projectId: String,
+                locationId: String,
+                hyperparameterTuningJobId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.HyperparameterTuningJobs.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
 }
@@ -81,6 +92,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.HyperparameterTuningJobs.C
         "locations"
         \.locationId
         "hyperparameterTuningJobs"
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.HyperparameterTuningJobs.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts3.Projects.Locations.HyperparameterTuningJobs.Request.Create.self)
     }
 }
@@ -95,6 +107,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.HyperparameterTuningJobs.G
         \.locationId
         "hyperparameterTuningJobs"
         \.hyperparameterTuningJobId
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.HyperparameterTuningJobs.Request.GetQuery.self)
     }
 }
 
@@ -108,6 +121,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.HyperparameterTuningJobs.D
         \.locationId
         "hyperparameterTuningJobs"
         \.hyperparameterTuningJobId
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.HyperparameterTuningJobs.Request.DeleteQuery.self)
     }
 }
 
@@ -125,12 +139,25 @@ extension GoogleVertexAIContracts3.Projects.Locations.HyperparameterTuningJobs.R
         public var pageToken: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.readMask = readMask
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.HyperparameterTuningJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -209,6 +236,28 @@ extension GoogleVertexAIContracts3.Projects.Locations.HyperparameterTuningJobs.R
             self.trialJobSpec = trialJobSpec
             self.trials = trials
             self.updateTime = updateTime
+        }
+    }
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.HyperparameterTuningJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.HyperparameterTuningJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

@@ -16,17 +16,23 @@ extension Google.VertexAI.Path.Project.Location {
 }
 
 extension Google.VertexAI.Path.Project.Location.RagEngineConfig {
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1RagEngineConfig {
-        try await self.contract.projects.locations.ragEngineConfig.get(projectId: self.projectId, locationId: self.locationId)
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1RagEngineConfig {
+        try await self.contract.projects.locations.ragEngineConfig.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            GoogleVertexAIContracts1.Projects.Locations.RagEngineConfig.Request.GetQuery(fields: fields)
+        )
     }
 
     public func update(
+        fields: String? = nil,
         name: String? = nil,
         ragManagedDbConfig: Google.VertexAI.GoogleCloudAiplatformV1RagManagedDbConfig? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.ragEngineConfig.update(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts1.Projects.Locations.RagEngineConfig.Request.UpdateQuery(fields: fields),
             GoogleVertexAIContracts1.Projects.Locations.RagEngineConfig.Request.Update(name: name, ragManagedDbConfig: ragManagedDbConfig)
         )
     }

@@ -7,7 +7,7 @@ import Testing
 extension `Google.VertexAI.API.Laws Tests` {
     static let calls: [(call: Google.VertexAI.API.Call, method: HTTP.Method, target: String)] = [
         (
-            .publishers(.models(.generateContent(.init(publisherId: "google", modelId: "m", .init(contents: []))))),
+            .publishers(.models(.generateContent(.init(publisherId: "google", modelId: "m", .init(), .init(contents: []))))),
             .post,
             "/v1/publishers/google/models/m:generateContent"
         ),

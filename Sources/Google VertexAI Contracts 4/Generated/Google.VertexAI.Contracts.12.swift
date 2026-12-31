@@ -17,10 +17,33 @@ extension GoogleVertexAIContracts4.Projects.Locations {
     public struct MonitoredAgents: MonitoredAgents.Interface, Sendable {
         public protocol Interface {
             var analyzedSessions: GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.AnalyzedSessions { get }
-            func clearTrainingData(projectId: String, locationId: String, monitoredAgentId: String, _ request: JSON) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func disable(projectId: String, locationId: String, monitoredAgentId: String, _ request: JSON) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func enable(projectId: String, locationId: String, monitoredAgentId: String, _ request: JSON) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func get(projectId: String, locationId: String, monitoredAgentId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1MonitoredAgent
+            func clearTrainingData(
+                projectId: String,
+                locationId: String,
+                monitoredAgentId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.Request.ClearTrainingDataQuery,
+                _ request: JSON
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func disable(
+                projectId: String,
+                locationId: String,
+                monitoredAgentId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.Request.DisableQuery,
+                _ request: JSON
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func enable(
+                projectId: String,
+                locationId: String,
+                monitoredAgentId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.Request.EnableQuery,
+                _ request: JSON
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func get(
+                projectId: String,
+                locationId: String,
+                monitoredAgentId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1MonitoredAgent
             func list(
                 projectId: String,
                 locationId: String,
@@ -42,6 +65,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.ClearTrain
         \.locationId
         "monitoredAgents"
         HTTP.Segment.Value<String>(ending: ":clearTrainingData")
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.Request.ClearTrainingDataQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
@@ -56,6 +80,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.Disable: H
         \.locationId
         "monitoredAgents"
         HTTP.Segment.Value<String>(ending: ":disable")
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.Request.DisableQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
@@ -70,6 +95,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.Enable: HT
         \.locationId
         "monitoredAgents"
         HTTP.Segment.Value<String>(ending: ":enable")
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.Request.EnableQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
@@ -84,6 +110,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.Get: HTTP.
         \.locationId
         "monitoredAgents"
         \.monitoredAgentId
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.Request.GetQuery.self)
     }
 }
 
@@ -106,17 +133,63 @@ extension GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents {
 
 extension GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct ClearTrainingDataQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DisableQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct EnableQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         public var filter: String?
         @Named("pageSize")
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }

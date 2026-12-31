@@ -6,11 +6,6 @@
     extension Allocations {
         @Test
         func `Routes 1`() {
-            Self.record("GoogleVertexAIContracts8.RagEngineConfig.Operations.Cancel.route", expected: 2) { Benchmark.consume(GoogleVertexAIContracts8.RagEngineConfig.Operations.Cancel.route) }
-            Self.record("GoogleVertexAIContracts8.RagEngineConfig.Operations.Get.route", expected: 2) { Benchmark.consume(GoogleVertexAIContracts8.RagEngineConfig.Operations.Get.route) }
-            Self.record("GoogleVertexAIContracts8.RagEngineConfig.Operations.Delete.route", expected: 2) { Benchmark.consume(GoogleVertexAIContracts8.RagEngineConfig.Operations.Delete.route) }
-            Self.record("GoogleVertexAIContracts8.RagEngineConfig.Operations.List.route", expected: 2) { Benchmark.consume(GoogleVertexAIContracts8.RagEngineConfig.Operations.List.route) }
-            Self.record("GoogleVertexAIContracts8.RagEngineConfig.Operations.Wait.route", expected: 2) { Benchmark.consume(GoogleVertexAIContracts8.RagEngineConfig.Operations.Wait.route) }
             Self.record("GoogleVertexAIContracts8.ReasoningEngines.Memories.Operations.Cancel.route", expected: 5) {
                 Benchmark.consume(GoogleVertexAIContracts8.ReasoningEngines.Memories.Operations.Cancel.route)
             }
@@ -136,15 +131,15 @@
             Self.record("GoogleVertexAIContracts8.ReasoningEngines.Sessions.Operations.Wait.route", expected: 5) {
                 Benchmark.consume(GoogleVertexAIContracts8.ReasoningEngines.Sessions.Operations.Wait.route)
             }
-        }
-
-        @Test
-        func `Routes 2`() {
             Self.record("GoogleVertexAIContracts8.ReasoningEngines.AsyncQuery.route", expected: 3) { Benchmark.consume(GoogleVertexAIContracts8.ReasoningEngines.AsyncQuery.route) }
             Self.record("GoogleVertexAIContracts8.ReasoningEngines.CancelAsyncQuery.route", expected: 3) { Benchmark.consume(GoogleVertexAIContracts8.ReasoningEngines.CancelAsyncQuery.route) }
             Self.record("GoogleVertexAIContracts8.ReasoningEngines.List.route", expected: 3) { Benchmark.consume(GoogleVertexAIContracts8.ReasoningEngines.List.route) }
             Self.record("GoogleVertexAIContracts8.ReasoningEngines.Create.route", expected: 3) { Benchmark.consume(GoogleVertexAIContracts8.ReasoningEngines.Create.route) }
             Self.record("GoogleVertexAIContracts8.ReasoningEngines.Get.route", expected: 3) { Benchmark.consume(GoogleVertexAIContracts8.ReasoningEngines.Get.route) }
+        }
+
+        @Test
+        func `Routes 2`() {
             Self.record("GoogleVertexAIContracts8.ReasoningEngines.Update.route", expected: 3) { Benchmark.consume(GoogleVertexAIContracts8.ReasoningEngines.Update.route) }
             Self.record("GoogleVertexAIContracts8.ReasoningEngines.Delete.route", expected: 3) { Benchmark.consume(GoogleVertexAIContracts8.ReasoningEngines.Delete.route) }
             Self.record("GoogleVertexAIContracts8.ReasoningEngines.ExecuteCode.route", expected: 3) { Benchmark.consume(GoogleVertexAIContracts8.ReasoningEngines.ExecuteCode.route) }
@@ -200,10 +195,6 @@
             Self.record("GoogleVertexAIContracts8.TaskStores.Operations.Delete.route", expected: 3) { Benchmark.consume(GoogleVertexAIContracts8.TaskStores.Operations.Delete.route) }
             Self.record("GoogleVertexAIContracts8.TaskStores.Operations.List.route", expected: 3) { Benchmark.consume(GoogleVertexAIContracts8.TaskStores.Operations.List.route) }
             Self.record("GoogleVertexAIContracts8.TaskStores.Operations.Wait.route", expected: 3) { Benchmark.consume(GoogleVertexAIContracts8.TaskStores.Operations.Wait.route) }
-        }
-
-        @Test
-        func `Routes 3`() {
             Self.record("GoogleVertexAIContracts8.Tensorboards.Experiments.Operations.Cancel.route", expected: 4) {
                 Benchmark.consume(GoogleVertexAIContracts8.Tensorboards.Experiments.Operations.Cancel.route)
             }
@@ -219,6 +210,10 @@
             Self.record("GoogleVertexAIContracts8.Tensorboards.Experiments.Operations.Wait.route", expected: 4) {
                 Benchmark.consume(GoogleVertexAIContracts8.Tensorboards.Experiments.Operations.Wait.route)
             }
+        }
+
+        @Test
+        func `Routes 3`() {
             Self.record("GoogleVertexAIContracts8.Tensorboards.Experiments.Runs.Operations.Cancel.route", expected: 5) {
                 Benchmark.consume(GoogleVertexAIContracts8.Tensorboards.Experiments.Runs.Operations.Cancel.route)
             }

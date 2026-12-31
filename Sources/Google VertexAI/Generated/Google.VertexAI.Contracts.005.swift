@@ -1,33 +1,65 @@
+public import Coder
+public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
-import Google_VertexAI_Contracts_5
+public import Google_VertexAI_Contracts_5
 import Google_VertexAI_Contracts_9
-public import Google_VertexAI_Types
+public import Google_VertexAI_Types_2
+public import IETF_RFC_3339
 
-extension Google.VertexAI.Path.Project.Location.Study {
-    public struct Operations: Sendable {
+extension Google.VertexAI.Path.Project.Location {
+    public struct ServingProfile: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let studyId: String
+        package let servingProfileId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.Study {
-    public var operations: Google.VertexAI.Path.Project.Location.Study.Operations { .init(contract: contract, projectId: projectId, locationId: locationId, studyId: studyId) }
+extension Google.VertexAI.Path.Project.Location {
+    public func servingProfile(_ servingProfileId: String) -> Google.VertexAI.Path.Project.Location.ServingProfile {
+        .init(contract: contract, projectId: projectId, locationId: locationId, servingProfileId: servingProfileId)
+    }
 }
 
-extension Google.VertexAI.Path.Project.Location.Study.Operations {
-    public func list(
-        filter: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.projects.locations.studies.operations.list(
+extension Google.VertexAI.Path.Project.Location.ServingProfile {
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ServingProfile {
+        try await self.contract.projects.locations.servingProfiles.get(
             projectId: self.projectId,
             locationId: self.locationId,
-            studyId: self.studyId,
-            GoogleVertexAIContracts5.Projects.Locations.Studies.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
+            servingProfileId: self.servingProfileId,
+            GoogleVertexAIContracts5.Projects.Locations.ServingProfiles.Request.GetQuery(fields: fields)
         )
+    }
+
+    public func update(
+        updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+        fields: String? = nil,
+        cmekConfig: Google.VertexAI.GoogleCloudAiplatformV1ServingProfileCmekConfig? = nil,
+        createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        description: String? = nil,
+        displayName: String? = nil,
+        name: String? = nil,
+        scope: GoogleVertexAIContracts5.Projects.Locations.ServingProfiles.Request.Update.Scope? = nil,
+        updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ServingProfile {
+        try await self.contract.projects.locations.servingProfiles.update(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            servingProfileId: self.servingProfileId,
+            GoogleVertexAIContracts5.Projects.Locations.ServingProfiles.Request.UpdateQuery(updateMask: updateMask, fields: fields),
+            GoogleVertexAIContracts5.Projects.Locations.ServingProfiles.Request.Update(
+                cmekConfig: cmekConfig,
+                createTime: createTime,
+                description: description,
+                displayName: displayName,
+                name: name,
+                scope: scope,
+                updateTime: updateTime
+            )
+        )
+    }
+
+    public func delete() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.servingProfiles.delete(projectId: self.projectId, locationId: self.locationId, servingProfileId: self.servingProfileId)
     }
 }

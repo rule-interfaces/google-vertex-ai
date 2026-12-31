@@ -1,44 +1,36 @@
-public import Coder
-public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_7
-public import Google_VertexAI_Types
-public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.MetadataStore.Artifact {
-    public struct Operation: Sendable {
+extension Google.VertexAI.Path.MemoryBank.Memory {
+    public struct Operations: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let metadataStoreId: String
-        package let artifactId: String
-        package let operationId: String
+        package let memoryBankId: String
+        package let memoryId: String
     }
 }
 
-extension Google.VertexAI.Path.MetadataStore.Artifact {
-    public func operation(_ operationId: String) -> Google.VertexAI.Path.MetadataStore.Artifact.Operation {
-        .init(contract: contract, metadataStoreId: metadataStoreId, artifactId: artifactId, operationId: operationId)
-    }
+extension Google.VertexAI.Path.MemoryBank.Memory {
+    public var operations: Google.VertexAI.Path.MemoryBank.Memory.Operations { .init(contract: contract, memoryBankId: memoryBankId, memoryId: memoryId) }
 }
 
-extension Google.VertexAI.Path.MetadataStore.Artifact.Operation {
-    public func cancel() async throws(Google.VertexAI.Failure) {
-        try await self.contract.metadataStores.artifacts.operations.cancel(metadataStoreId: self.metadataStoreId, artifactId: self.artifactId, operationId: self.operationId)
-    }
-
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.metadataStores.artifacts.operations.get(metadataStoreId: self.metadataStoreId, artifactId: self.artifactId, operationId: self.operationId)
-    }
-
-    public func delete() async throws(Google.VertexAI.Failure) {
-        try await self.contract.metadataStores.artifacts.operations.delete(metadataStoreId: self.metadataStoreId, artifactId: self.artifactId, operationId: self.operationId)
-    }
-
-    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.metadataStores.artifacts.operations.wait(
-            metadataStoreId: self.metadataStoreId,
-            artifactId: self.artifactId,
-            operationId: self.operationId,
-            GoogleVertexAIContracts7.MetadataStores.Artifacts.Operations.Request.WaitQuery(timeout: timeout)
+extension Google.VertexAI.Path.MemoryBank.Memory.Operations {
+    public func list(
+        filter: String? = nil,
+        pageSize: Int32? = nil,
+        pageToken: String? = nil,
+        returnPartialSuccess: Bool? = nil,
+        fields: String? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
+        try await self.contract.memoryBanks.memories.operations.list(
+            memoryBankId: self.memoryBankId,
+            memoryId: self.memoryId,
+            GoogleVertexAIContracts7.MemoryBanks.Memories.Operations.Request.ListQuery(
+                filter: filter,
+                pageSize: pageSize,
+                pageToken: pageToken,
+                returnPartialSuccess: returnPartialSuccess,
+                fields: fields
+            )
         )
     }
 }

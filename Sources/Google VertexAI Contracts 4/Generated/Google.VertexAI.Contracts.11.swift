@@ -99,11 +99,13 @@ extension GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.AnalyzedSe
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }
@@ -112,9 +114,11 @@ extension GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.AnalyzedSe
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         public var view: GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.AnalyzedSessions.Request.GetQuery.View?
+        public var fields: String?
 
-        public init(view: GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.AnalyzedSessions.Request.GetQuery.View? = nil) {
+        public init(view: GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.AnalyzedSessions.Request.GetQuery.View? = nil, fields: String? = nil) {
             self.view = view
+            self.fields = fields
         }
     }
 }
@@ -130,19 +134,22 @@ extension GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.AnalyzedSe
         @Named("pageToken")
         public var pageToken: String?
         public var view: GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.AnalyzedSessions.Request.ListQuery.View?
+        public var fields: String?
 
         public init(
             filter: String? = nil,
             orderBy: String? = nil,
             pageSize: Int32? = nil,
             pageToken: String? = nil,
-            view: GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.AnalyzedSessions.Request.ListQuery.View? = nil
+            view: GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.AnalyzedSessions.Request.ListQuery.View? = nil,
+            fields: String? = nil
         ) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.view = view
+            self.fields = fields
         }
     }
 }

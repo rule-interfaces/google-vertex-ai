@@ -17,16 +17,19 @@ extension Google.VertexAI.Path.Project.Location {
 
 extension Google.VertexAI.Path.Project.Location.MigratableResources {
     public func batchMigrate(
-        migrateResourceRequests: [Google.VertexAI.GoogleCloudAiplatformV1MigrateResourceRequest]
+        migrateResourceRequests: [Google.VertexAI.GoogleCloudAiplatformV1MigrateResourceRequest],
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.migratableResources.batchMigrate(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts4.Projects.Locations.MigratableResources.Request.BatchMigrateQuery(fields: fields),
             GoogleVertexAIContracts4.Projects.Locations.MigratableResources.Request.BatchMigrate(migrateResourceRequests: migrateResourceRequests)
         )
     }
 
     public func search(
+        fields: String? = nil,
         filter: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil
@@ -34,6 +37,7 @@ extension Google.VertexAI.Path.Project.Location.MigratableResources {
         try await self.contract.projects.locations.migratableResources.search(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts4.Projects.Locations.MigratableResources.Request.SearchQuery(fields: fields),
             GoogleVertexAIContracts4.Projects.Locations.MigratableResources.Request.Search(filter: filter, pageSize: pageSize, pageToken: pageToken)
         )
     }

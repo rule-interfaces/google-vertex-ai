@@ -35,7 +35,12 @@ extension GoogleVertexAIContracts5.Projects.Locations {
                 _ query: GoogleVertexAIContracts5.Projects.Locations.ServingProfiles.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.ServingProfiles.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func get(projectId: String, locationId: String, servingProfileId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ServingProfile
+            func get(
+                projectId: String,
+                locationId: String,
+                servingProfileId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ServingProfiles.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ServingProfile
             func update(
                 projectId: String,
                 locationId: String,
@@ -87,6 +92,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ServingProfiles.Get: HTTP.
         \.locationId
         "servingProfiles"
         \.servingProfileId
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ServingProfiles.Request.GetQuery.self)
     }
 }
 
@@ -129,10 +135,12 @@ extension GoogleVertexAIContracts5.Projects.Locations.ServingProfiles.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }
@@ -142,9 +150,11 @@ extension GoogleVertexAIContracts5.Projects.Locations.ServingProfiles.Request {
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("servingProfileId")
         public var servingProfileId: String?
+        public var fields: String?
 
-        public init(servingProfileId: String? = nil) {
+        public init(servingProfileId: String? = nil, fields: String? = nil) {
             self.servingProfileId = servingProfileId
+            self.fields = fields
         }
     }
 }
@@ -186,12 +196,25 @@ extension GoogleVertexAIContracts5.Projects.Locations.ServingProfiles.Request {
 
 extension GoogleVertexAIContracts5.Projects.Locations.ServingProfiles.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ServingProfiles.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }

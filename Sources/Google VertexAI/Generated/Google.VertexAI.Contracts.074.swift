@@ -1,12 +1,14 @@
 public import Google_VertexAI_Calls_1
 
-extension Google.VertexAI.Path.FeatureGroup {
-    public struct Operations: Sendable {
+extension Google.VertexAI.Path {
+    public struct DeploymentResourcePool: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let featureGroupId: String
+        package let deploymentResourcePoolId: String
     }
 }
 
-extension Google.VertexAI.Path.FeatureGroup {
-    public var operations: Google.VertexAI.Path.FeatureGroup.Operations { .init(contract: contract, featureGroupId: featureGroupId) }
+extension Google.VertexAI.Path {
+    public func deploymentResourcePool(_ deploymentResourcePoolId: String) -> Google.VertexAI.Path.DeploymentResourcePool {
+        .init(contract: contract, deploymentResourcePoolId: deploymentResourcePoolId)
+    }
 }

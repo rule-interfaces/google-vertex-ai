@@ -1,5 +1,8 @@
+public import Form
+public import Form_Macros
 public import Google_VertexAI_Types
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -14,14 +17,21 @@ extension GoogleVertexAIContracts3.Projects.Locations {
             func create(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.Interactions.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts3.Projects.Locations.Interactions.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GenaiVertexV1Interaction
             func createStream(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.Interactions.Request.CreateStreamQuery,
                 _ request: GoogleVertexAIContracts3.Projects.Locations.Interactions.Request.CreateStream
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GenaiVertexV1InteractionStreamingEvent
-            func delete(projectId: String, locationId: String, interactionId: String) async throws(Google.VertexAI.Failure) -> JSON
+            func delete(
+                projectId: String,
+                locationId: String,
+                interactionId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.Interactions.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> JSON
         }
     }
 }
@@ -37,6 +47,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.Interactions.Create: HTTP.
         "locations"
         \.locationId
         "interactions:create"
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.Interactions.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts3.Projects.Locations.Interactions.Request.Create.self)
     }
 }
@@ -50,6 +61,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.Interactions.CreateStream:
         "locations"
         \.locationId
         "interactions:createStream"
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.Interactions.Request.CreateStreamQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts3.Projects.Locations.Interactions.Request.CreateStream.self)
     }
 }
@@ -64,11 +76,23 @@ extension GoogleVertexAIContracts3.Projects.Locations.Interactions.Delete: HTTP.
         \.locationId
         "interactions"
         \.interactionId
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.Interactions.Request.DeleteQuery.self)
     }
 }
 
 extension GoogleVertexAIContracts3.Projects.Locations.Interactions {
     public enum Request {}
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.Interactions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleVertexAIContracts3.Projects.Locations.Interactions.Request {
@@ -90,6 +114,17 @@ extension GoogleVertexAIContracts3.Projects.Locations.Interactions.Request {
 }
 
 extension GoogleVertexAIContracts3.Projects.Locations.Interactions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateStreamQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.Interactions.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct CreateStream: Hashable, Sendable, JSON.Coded {
         public var background: Bool?
@@ -103,6 +138,17 @@ extension GoogleVertexAIContracts3.Projects.Locations.Interactions.Request {
             self.interaction = interaction
             self.store = store
             self.stream = stream
+        }
+    }
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.Interactions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

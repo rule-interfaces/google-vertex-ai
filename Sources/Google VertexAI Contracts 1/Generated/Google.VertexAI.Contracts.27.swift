@@ -35,10 +35,21 @@ extension GoogleVertexAIContracts1.Projects.Locations {
             func create(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1DataLabelingJob
-            func get(projectId: String, locationId: String, dataLabelingJobId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1DataLabelingJob
-            func delete(projectId: String, locationId: String, dataLabelingJobId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func get(
+                projectId: String,
+                locationId: String,
+                dataLabelingJobId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1DataLabelingJob
+            func delete(
+                projectId: String,
+                locationId: String,
+                dataLabelingJobId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
 }
@@ -81,6 +92,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Create: H
         "locations"
         \.locationId
         "dataLabelingJobs"
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Request.Create.self)
     }
 }
@@ -95,6 +107,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Get: HTTP
         \.locationId
         "dataLabelingJobs"
         \.dataLabelingJobId
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Request.GetQuery.self)
     }
 }
 
@@ -108,6 +121,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Delete: H
         \.locationId
         "dataLabelingJobs"
         \.dataLabelingJobId
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Request.DeleteQuery.self)
     }
 }
 
@@ -127,13 +141,33 @@ extension GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Request {
         public var pageToken: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(
+            filter: String? = nil,
+            orderBy: String? = nil,
+            pageSize: Int32? = nil,
+            pageToken: String? = nil,
+            readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+            fields: String? = nil
+        ) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.readMask = readMask
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -210,6 +244,28 @@ extension GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Request {
             self.specialistPools = specialistPools
             self.state = state
             self.updateTime = updateTime
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.DataLabelingJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

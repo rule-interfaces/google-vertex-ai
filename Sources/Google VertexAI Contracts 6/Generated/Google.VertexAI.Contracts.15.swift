@@ -17,11 +17,22 @@ extension GoogleVertexAIContracts6.Projects.Locations {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Voices: Voices.Interface, Sendable {
         public protocol Interface {
-            func delete(projectId: String, locationId: String, voiceId: String) async throws(Google.VertexAI.Failure) -> JSON
-            func get(projectId: String, locationId: String, voiceId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GenaiVertexV1Voice
+            func delete(
+                projectId: String,
+                locationId: String,
+                voiceId: String,
+                _ query: GoogleVertexAIContracts6.Projects.Locations.Voices.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> JSON
+            func get(
+                projectId: String,
+                locationId: String,
+                voiceId: String,
+                _ query: GoogleVertexAIContracts6.Projects.Locations.Voices.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GenaiVertexV1Voice
             func create(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts6.Projects.Locations.Voices.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts6.Projects.Locations.Voices.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GenaiVertexV1Voice
             func list(
@@ -44,6 +55,7 @@ extension GoogleVertexAIContracts6.Projects.Locations.Voices.Create: HTTP.Operat
         "locations"
         \.locationId
         "voices:create"
+        HTTP.Query.form(GoogleVertexAIContracts6.Projects.Locations.Voices.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts6.Projects.Locations.Voices.Request.Create.self)
     }
 }
@@ -58,6 +70,7 @@ extension GoogleVertexAIContracts6.Projects.Locations.Voices.Delete: HTTP.Operat
         \.locationId
         "voices"
         HTTP.Segment.Value<String>(ending: ":delete")
+        HTTP.Query.form(GoogleVertexAIContracts6.Projects.Locations.Voices.Request.DeleteQuery.self)
     }
 }
 
@@ -71,6 +84,7 @@ extension GoogleVertexAIContracts6.Projects.Locations.Voices.Get: HTTP.Operation
         \.locationId
         "voices"
         HTTP.Segment.Value<String>(ending: ":get")
+        HTTP.Query.form(GoogleVertexAIContracts6.Projects.Locations.Voices.Request.GetQuery.self)
     }
 }
 
@@ -92,6 +106,17 @@ extension GoogleVertexAIContracts6.Projects.Locations.Voices {
 }
 
 extension GoogleVertexAIContracts6.Projects.Locations.Voices.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.Projects.Locations.Voices.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
         public var voice: Google.VertexAI.GenaiVertexV1Voice
@@ -100,6 +125,28 @@ extension GoogleVertexAIContracts6.Projects.Locations.Voices.Request {
         public init(voice: Google.VertexAI.GenaiVertexV1Voice, store: Bool? = nil) {
             self.voice = voice
             self.store = store
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.Projects.Locations.Voices.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.Projects.Locations.Voices.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -122,6 +169,7 @@ extension GoogleVertexAIContracts6.Projects.Locations.Voices.Request {
         public var regionCode: [String]?
         public var search: String?
         public var type: [String]?
+        public var fields: String?
 
         public init(
             accent: [String]? = nil,
@@ -134,7 +182,8 @@ extension GoogleVertexAIContracts6.Projects.Locations.Voices.Request {
             pitch: [String]? = nil,
             regionCode: [String]? = nil,
             search: String? = nil,
-            type: [String]? = nil
+            type: [String]? = nil,
+            fields: String? = nil
         ) {
             self.accent = accent
             self.context = context
@@ -147,6 +196,7 @@ extension GoogleVertexAIContracts6.Projects.Locations.Voices.Request {
             self.regionCode = regionCode
             self.search = search
             self.type = type
+            self.fields = fields
         }
     }
 }

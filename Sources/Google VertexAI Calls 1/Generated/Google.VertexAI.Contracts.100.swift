@@ -33,13 +33,14 @@ extension Google.VertexAI.Path.Project.Location.RagCorpus.RagFile.Operation {
         )
     }
 
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.ragCorpora.ragFiles.operations.get(
             projectId: self.projectId,
             locationId: self.locationId,
             ragCorporaId: self.ragCorporaId,
             ragFileId: self.ragFileId,
-            operationId: self.operationId
+            operationId: self.operationId,
+            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Request.GetQuery(fields: fields)
         )
     }
 
@@ -53,14 +54,14 @@ extension Google.VertexAI.Path.Project.Location.RagCorpus.RagFile.Operation {
         )
     }
 
-    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.ragCorpora.ragFiles.operations.wait(
             projectId: self.projectId,
             locationId: self.locationId,
             ragCorporaId: self.ragCorporaId,
             ragFileId: self.ragFileId,
             operationId: self.operationId,
-            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Request.WaitQuery(timeout: timeout)
+            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Operations.Request.WaitQuery(timeout: timeout, fields: fields)
         )
     }
 }

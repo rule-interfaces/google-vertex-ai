@@ -1,83 +1,35 @@
-public import Coder
-public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
-public import Google_VertexAI_Contracts_8
-public import Google_VertexAI_Types
-public import Google_VertexAI_Types_2
-public import IETF_RFC_3339
-public import JSON
+import Google_VertexAI_Contracts_8
 
-extension Google.VertexAI.Path.ReasoningEngine {
-    public struct SandboxEnvironment: Sendable {
+extension Google.VertexAI.Path.ReasoningEngine.Memory {
+    public struct Operations: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let reasoningEngineId: String
-        package let sandboxEnvironmentId: String
+        package let memoryId: String
     }
 }
 
-extension Google.VertexAI.Path.ReasoningEngine {
-    public func sandboxEnvironment(_ sandboxEnvironmentId: String) -> Google.VertexAI.Path.ReasoningEngine.SandboxEnvironment {
-        .init(contract: contract, reasoningEngineId: reasoningEngineId, sandboxEnvironmentId: sandboxEnvironmentId)
-    }
+extension Google.VertexAI.Path.ReasoningEngine.Memory {
+    public var operations: Google.VertexAI.Path.ReasoningEngine.Memory.Operations { .init(contract: contract, reasoningEngineId: reasoningEngineId, memoryId: memoryId) }
 }
 
-extension Google.VertexAI.Path.ReasoningEngine.SandboxEnvironment {
-    public func authorizeAccess(_ request: JSON) async throws(Google.VertexAI.Failure) -> JSON {
-        try await self.contract.reasoningEngines.sandboxEnvironments.authorizeAccess(reasoningEngineId: self.reasoningEngineId, sandboxEnvironmentId: self.sandboxEnvironmentId, request)
-    }
-
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironment {
-        try await self.contract.reasoningEngines.sandboxEnvironments.get(reasoningEngineId: self.reasoningEngineId, sandboxEnvironmentId: self.sandboxEnvironmentId)
-    }
-
-    public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.reasoningEngines.sandboxEnvironments.delete(reasoningEngineId: self.reasoningEngineId, sandboxEnvironmentId: self.sandboxEnvironmentId)
-    }
-
-    public func execute(inputs: [Google.VertexAI.GoogleCloudAiplatformV1Chunk]) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ExecuteSandboxEnvironmentResponse {
-        try await self.contract.reasoningEngines.sandboxEnvironments.execute(
+extension Google.VertexAI.Path.ReasoningEngine.Memory.Operations {
+    public func list(
+        filter: String? = nil,
+        pageSize: Int32? = nil,
+        pageToken: String? = nil,
+        returnPartialSuccess: Bool? = nil,
+        fields: String? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
+        try await self.contract.reasoningEngines.memories.operations.list(
             reasoningEngineId: self.reasoningEngineId,
-            sandboxEnvironmentId: self.sandboxEnvironmentId,
-            GoogleVertexAIContracts8.ReasoningEngines.SandboxEnvironments.Request.Execute(inputs: inputs)
-        )
-    }
-
-    public func pause(_ request: JSON) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.reasoningEngines.sandboxEnvironments.pause(reasoningEngineId: self.reasoningEngineId, sandboxEnvironmentId: self.sandboxEnvironmentId, request)
-    }
-
-    public func resume(_ request: JSON) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.reasoningEngines.sandboxEnvironments.resume(reasoningEngineId: self.reasoningEngineId, sandboxEnvironmentId: self.sandboxEnvironmentId, request)
-    }
-
-    public func snapshot(
-        createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        displayName: String? = nil,
-        expireTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        name: String? = nil,
-        owner: String? = nil,
-        parentSnapshot: String? = nil,
-        postSnapshotAction: GoogleVertexAIContracts8.ReasoningEngines.SandboxEnvironments.Request.Snapshot.PostSnapshotAction? = nil,
-        sizeBytes: Coder::Coder.Text<Int64>? = nil,
-        sourceSandboxEnvironment: String? = nil,
-        ttl: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
-        updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.reasoningEngines.sandboxEnvironments.snapshot(
-            reasoningEngineId: self.reasoningEngineId,
-            sandboxEnvironmentId: self.sandboxEnvironmentId,
-            GoogleVertexAIContracts8.ReasoningEngines.SandboxEnvironments.Request.Snapshot(
-                createTime: createTime,
-                displayName: displayName,
-                expireTime: expireTime,
-                name: name,
-                owner: owner,
-                parentSnapshot: parentSnapshot,
-                postSnapshotAction: postSnapshotAction,
-                sizeBytes: sizeBytes,
-                sourceSandboxEnvironment: sourceSandboxEnvironment,
-                ttl: ttl,
-                updateTime: updateTime
+            memoryId: self.memoryId,
+            GoogleVertexAIContracts8.ReasoningEngines.Memories.Operations.Request.ListQuery(
+                filter: filter,
+                pageSize: pageSize,
+                pageToken: pageToken,
+                returnPartialSuccess: returnPartialSuccess,
+                fields: fields
             )
         )
     }

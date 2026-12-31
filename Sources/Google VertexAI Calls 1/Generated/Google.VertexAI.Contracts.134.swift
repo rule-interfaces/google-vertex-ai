@@ -22,13 +22,16 @@ extension Google.VertexAI.Path.Project.Location.Dataset {
 }
 
 extension Google.VertexAI.Path.Project.Location.Dataset.AnnotationSpec {
-    public func get(readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1AnnotationSpec {
+    public func get(
+        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+        fields: String? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1AnnotationSpec {
         try await self.contract.projects.locations.datasets.annotationSpecs.get(
             projectId: self.projectId,
             locationId: self.locationId,
             datasetId: self.datasetId,
             annotationSpecId: self.annotationSpecId,
-            GoogleVertexAIContracts1.Projects.Locations.Datasets.AnnotationSpecs.Request.GetQuery(readMask: readMask)
+            GoogleVertexAIContracts1.Projects.Locations.Datasets.AnnotationSpecs.Request.GetQuery(readMask: readMask, fields: fields)
         )
     }
 }

@@ -20,7 +20,13 @@ extension Google.VertexAI.Path.Project.Location.Publisher.File {
 }
 
 extension Google.VertexAI.Path.Project.Location.Publisher.File.Content {
-    public func get() async throws(Google.VertexAI.Failure) -> JSON {
-        try await self.contract.projects.locations.publishers.files.content.get(projectId: self.projectId, locationId: self.locationId, publisherId: self.publisherId, fileId: self.fileId)
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> JSON {
+        try await self.contract.projects.locations.publishers.files.content.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            publisherId: self.publisherId,
+            fileId: self.fileId,
+            GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Content.Request.GetQuery(fields: fields)
+        )
     }
 }

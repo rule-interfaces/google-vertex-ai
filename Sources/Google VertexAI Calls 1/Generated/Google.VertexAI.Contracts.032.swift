@@ -19,15 +19,16 @@ extension Google.VertexAI.Path.Project.Location {
 }
 
 extension Google.VertexAI.Path.Project.Location.RagCorpora {
-    public func list(pageSize: Int32? = nil, pageToken: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListRagCorporaResponse {
+    public func list(pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListRagCorporaResponse {
         try await self.contract.projects.locations.ragCorpora.list(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request.ListQuery(pageSize: pageSize, pageToken: pageToken)
+            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request.ListQuery(pageSize: pageSize, pageToken: pageToken, fields: fields)
         )
     }
 
     public func create(
+        fields: String? = nil,
         corpusStatus: Google.VertexAI.GoogleCloudAiplatformV1CorpusStatus? = nil,
         createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         description: String? = nil,
@@ -43,6 +44,7 @@ extension Google.VertexAI.Path.Project.Location.RagCorpora {
         try await self.contract.projects.locations.ragCorpora.create(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request.CreateQuery(fields: fields),
             GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request.Create(
                 corpusStatus: corpusStatus,
                 createTime: createTime,

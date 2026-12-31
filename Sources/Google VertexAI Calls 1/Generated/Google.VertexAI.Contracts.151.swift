@@ -31,12 +31,13 @@ extension Google.VertexAI.Path.Project.Location.DeploymentResourcePool.Operation
         )
     }
 
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.deploymentResourcePools.operations.get(
             projectId: self.projectId,
             locationId: self.locationId,
             deploymentResourcePoolId: self.deploymentResourcePoolId,
-            operationId: self.operationId
+            operationId: self.operationId,
+            GoogleVertexAIContracts2.Projects.Locations.DeploymentResourcePools.Operations.Request.GetQuery(fields: fields)
         )
     }
 
@@ -49,13 +50,13 @@ extension Google.VertexAI.Path.Project.Location.DeploymentResourcePool.Operation
         )
     }
 
-    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.deploymentResourcePools.operations.wait(
             projectId: self.projectId,
             locationId: self.locationId,
             deploymentResourcePoolId: self.deploymentResourcePoolId,
             operationId: self.operationId,
-            GoogleVertexAIContracts2.Projects.Locations.DeploymentResourcePools.Operations.Request.WaitQuery(timeout: timeout)
+            GoogleVertexAIContracts2.Projects.Locations.DeploymentResourcePools.Operations.Request.WaitQuery(timeout: timeout, fields: fields)
         )
     }
 }

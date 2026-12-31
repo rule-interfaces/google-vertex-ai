@@ -2,7 +2,6 @@ public import Coder
 public import Google_Protocol_Buffers
 public import Google_VertexAI_Contracts_6
 import Google_VertexAI_Contracts_9
-public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
 public import IETF_RFC_3339
@@ -25,16 +24,18 @@ extension Google.VertexAI.Path.Project.Location.TrainingPipelines {
         filter: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
-        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil
+        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListTrainingPipelinesResponse {
         try await self.contract.projects.locations.trainingPipelines.list(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, readMask: readMask)
+            GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, readMask: readMask, fields: fields)
         )
     }
 
     public func create(
+        fields: String? = nil,
         createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         displayName: String? = nil,
         encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec? = nil,
@@ -56,6 +57,7 @@ extension Google.VertexAI.Path.Project.Location.TrainingPipelines {
         try await self.contract.projects.locations.trainingPipelines.create(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Request.CreateQuery(fields: fields),
             GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Request.Create(
                 createTime: createTime,
                 displayName: displayName,

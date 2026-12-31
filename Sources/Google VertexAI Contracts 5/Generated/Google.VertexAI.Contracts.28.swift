@@ -27,6 +27,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.Studies {
                 locationId: String,
                 studyId: String,
                 trialId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request.AddTrialMeasurementQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request.AddTrialMeasurement
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Trial
             func checkTrialEarlyStoppingState(
@@ -34,6 +35,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.Studies {
                 locationId: String,
                 studyId: String,
                 trialId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request.CheckTrialEarlyStoppingStateQuery,
                 _ request: JSON
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func complete(
@@ -41,9 +43,17 @@ extension GoogleVertexAIContracts5.Projects.Locations.Studies {
                 locationId: String,
                 studyId: String,
                 trialId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request.CompleteQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request.Complete
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Trial
-            func stop(projectId: String, locationId: String, studyId: String, trialId: String, _ request: JSON) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Trial
+            func stop(
+                projectId: String,
+                locationId: String,
+                studyId: String,
+                trialId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request.StopQuery,
+                _ request: JSON
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Trial
             func list(
                 projectId: String,
                 locationId: String,
@@ -54,20 +64,29 @@ extension GoogleVertexAIContracts5.Projects.Locations.Studies {
                 projectId: String,
                 locationId: String,
                 studyId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Trial
-            func get(projectId: String, locationId: String, studyId: String, trialId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Trial
+            func get(
+                projectId: String,
+                locationId: String,
+                studyId: String,
+                trialId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Trial
             func delete(projectId: String, locationId: String, studyId: String, trialId: String) async throws(Google.VertexAI.Failure)
             func listOptimalTrials(
                 projectId: String,
                 locationId: String,
                 studyId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request.ListOptimalTrialsQuery,
                 _ request: JSON
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListOptimalTrialsResponse
             func suggest(
                 projectId: String,
                 locationId: String,
                 studyId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request.SuggestQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request.Suggest
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
@@ -88,6 +107,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.AddTrialMea
         \.studyId
         "trials"
         HTTP.Segment.Value<String>(ending: ":addTrialMeasurement")
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request.AddTrialMeasurementQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request.AddTrialMeasurement.self)
     }
 }
@@ -104,6 +124,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.CheckTrialE
         \.studyId
         "trials"
         HTTP.Segment.Value<String>(ending: ":checkTrialEarlyStoppingState")
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request.CheckTrialEarlyStoppingStateQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
@@ -120,6 +141,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Complete: H
         \.studyId
         "trials"
         HTTP.Segment.Value<String>(ending: ":complete")
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request.CompleteQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request.Complete.self)
     }
 }
@@ -150,6 +172,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Create: HTT
         "studies"
         \.studyId
         "trials"
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request.Create.self)
     }
 }
@@ -166,6 +189,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Get: HTTP.O
         \.studyId
         "trials"
         \.trialId
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request.GetQuery.self)
     }
 }
 
@@ -195,6 +219,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.ListOptimal
         "studies"
         \.studyId
         "trials:listOptimalTrials"
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request.ListOptimalTrialsQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
@@ -211,6 +236,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Stop: HTTP.
         \.studyId
         "trials"
         HTTP.Segment.Value<String>(ending: ":stop")
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request.StopQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
@@ -226,6 +252,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Suggest: HT
         "studies"
         \.studyId
         "trials:suggest"
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request.SuggestQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request.Suggest.self)
     }
 }
@@ -235,12 +262,45 @@ extension GoogleVertexAIContracts5.Projects.Locations.Studies.Trials {
 }
 
 extension GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct AddTrialMeasurementQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct AddTrialMeasurement: Hashable, Sendable, JSON.Coded {
         public var measurement: Google.VertexAI.GoogleCloudAiplatformV1Measurement
 
         public init(measurement: Google.VertexAI.GoogleCloudAiplatformV1Measurement) {
             self.measurement = measurement
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CheckTrialEarlyStoppingStateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CompleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -270,10 +330,23 @@ extension GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -327,6 +400,50 @@ extension GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request {
             self.startTime = startTime
             self.state = state
             self.webAccessUris = webAccessUris
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ListOptimalTrialsQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct StopQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.Studies.Trials.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct SuggestQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

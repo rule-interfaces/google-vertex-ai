@@ -28,7 +28,13 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs {
                 operationId: String,
                 _ query: GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Operations.Request.WaitQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func get(projectId: String, locationId: String, notebookExecutionJobId: String, operationId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func get(
+                projectId: String,
+                locationId: String,
+                notebookExecutionJobId: String,
+                operationId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Operations.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func delete(projectId: String, locationId: String, notebookExecutionJobId: String, operationId: String) async throws(Google.VertexAI.Failure)
             func list(
                 projectId: String,
@@ -69,6 +75,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Oper
         \.notebookExecutionJobId
         "operations"
         \.operationId
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Operations.Request.GetQuery.self)
     }
 }
 
@@ -124,6 +131,17 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Oper
 
 extension GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Operations.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Operations.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         public var filter: String?
         @Named("pageSize")
@@ -132,12 +150,14 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Oper
         public var pageToken: String?
         @Named("returnPartialSuccess")
         public var returnPartialSuccess: Bool?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, returnPartialSuccess: Bool? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, returnPartialSuccess: Bool? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.returnPartialSuccess = returnPartialSuccess
+            self.fields = fields
         }
     }
 }
@@ -146,9 +166,11 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Oper
     @Form(keys: .snake, arrays: .repeated)
     public struct WaitQuery: Hashable, Sendable, Form.Coded {
         public var timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
+        public var fields: String?
 
-        public init(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) {
+        public init(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, fields: String? = nil) {
             self.timeout = timeout
+            self.fields = fields
         }
     }
 }

@@ -300,6 +300,11 @@
         func `Routes 4`() {
             Self.record("GoogleVertexAIContracts7.RagCorpora.RagFiles.Operations.List.route", expected: 4) { Benchmark.consume(GoogleVertexAIContracts7.RagCorpora.RagFiles.Operations.List.route) }
             Self.record("GoogleVertexAIContracts7.RagCorpora.RagFiles.Operations.Wait.route", expected: 4) { Benchmark.consume(GoogleVertexAIContracts7.RagCorpora.RagFiles.Operations.Wait.route) }
+            Self.record("GoogleVertexAIContracts7.RagEngineConfig.Operations.Cancel.route", expected: 2) { Benchmark.consume(GoogleVertexAIContracts7.RagEngineConfig.Operations.Cancel.route) }
+            Self.record("GoogleVertexAIContracts7.RagEngineConfig.Operations.Get.route", expected: 2) { Benchmark.consume(GoogleVertexAIContracts7.RagEngineConfig.Operations.Get.route) }
+            Self.record("GoogleVertexAIContracts7.RagEngineConfig.Operations.Delete.route", expected: 2) { Benchmark.consume(GoogleVertexAIContracts7.RagEngineConfig.Operations.Delete.route) }
+            Self.record("GoogleVertexAIContracts7.RagEngineConfig.Operations.List.route", expected: 2) { Benchmark.consume(GoogleVertexAIContracts7.RagEngineConfig.Operations.List.route) }
+            Self.record("GoogleVertexAIContracts7.RagEngineConfig.Operations.Wait.route", expected: 2) { Benchmark.consume(GoogleVertexAIContracts7.RagEngineConfig.Operations.Wait.route) }
         }
     }
 #endif

@@ -1,44 +1,78 @@
 public import Coder
 public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
-public import Google_VertexAI_Contracts_3
+import Google_VertexAI_Contracts_2
 import Google_VertexAI_Contracts_9
-public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.Project.Location.Featurestore {
-    public struct EntityTypes: Sendable {
+extension Google.VertexAI.Path.Project.Location.FeatureOnlineStore {
+    public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let featurestoreId: String
+        package let featureOnlineStoreId: String
+        package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.Featurestore {
-    public var entityTypes: Google.VertexAI.Path.Project.Location.Featurestore.EntityTypes { .init(contract: contract, projectId: projectId, locationId: locationId, featurestoreId: featurestoreId) }
+extension Google.VertexAI.Path.Project.Location.FeatureOnlineStore {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.FeatureOnlineStore.Operation {
+        .init(contract: contract, projectId: projectId, locationId: locationId, featureOnlineStoreId: featureOnlineStoreId, operationId: operationId)
+    }
 }
 
-extension Google.VertexAI.Path.Project.Location.Featurestore.EntityTypes {
-    public func list(
-        filter: String? = nil,
-        orderBy: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil,
-        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListEntityTypesResponse {
-        try await self.contract.projects.locations.featurestores.entityTypes.list(
+extension Google.VertexAI.Path.Project.Location.FeatureOnlineStore.Operation {
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.featureOnlineStores.operations.get(
             projectId: self.projectId,
             locationId: self.locationId,
-            featurestoreId: self.featurestoreId,
-            GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken, readMask: readMask)
+            featureOnlineStoreId: self.featureOnlineStoreId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Operations.Request.GetQuery(fields: fields)
         )
     }
 
-    public func create(
-        _ query: GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Request.CreateQuery,
-        _ request: GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Request.Create
+    public func delete() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.featureOnlineStores.operations.delete(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            featureOnlineStoreId: self.featureOnlineStoreId,
+            operationId: self.operationId
+        )
+    }
+
+    public func wait(
+        filter: String? = nil,
+        pageSize: Int32? = nil,
+        pageToken: String? = nil,
+        returnPartialSuccess: Bool? = nil,
+        fields: String? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
+        try await self.contract.projects.locations.featureOnlineStores.operations.wait(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            featureOnlineStoreId: self.featureOnlineStoreId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Operations.Request.WaitQuery(
+                filter: filter,
+                pageSize: pageSize,
+                pageToken: pageToken,
+                returnPartialSuccess: returnPartialSuccess,
+                fields: fields
+            )
+        )
+    }
+
+    public func waitOperationId(
+        timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.featurestores.entityTypes.create(projectId: self.projectId, locationId: self.locationId, featurestoreId: self.featurestoreId, query, request)
+        try await self.contract.projects.locations.featureOnlineStores.operations.waitOperationId(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            featureOnlineStoreId: self.featureOnlineStoreId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Operations.Request.WaitOperationIdQuery(timeout: timeout, fields: fields)
+        )
     }
 }

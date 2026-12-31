@@ -1,10 +1,14 @@
 public import Byte
 import Coder_Macros
+public import Form
+import Form_IETF_RFC_4648
+public import Form_Macros
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
 public import HTTP
 public import HTTP_Router
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 public import HTTP_Router_Reply
@@ -26,6 +30,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers {
                 locationId: String,
                 publisherId: String,
                 modelId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.BatchEmbedContentsQuery,
                 _ request: GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.BatchEmbedContents
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1BatchEmbedContentsResponse
             func computeTokens(
@@ -33,6 +38,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers {
                 locationId: String,
                 publisherId: String,
                 modelId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.ComputeTokensQuery,
                 _ request: GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.ComputeTokens
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ComputeTokensResponse
             func countTokens(
@@ -40,6 +46,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers {
                 locationId: String,
                 publisherId: String,
                 modelId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.CountTokensQuery,
                 _ request: GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.CountTokens
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1CountTokensResponse
             func detectContent(
@@ -47,6 +54,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers {
                 locationId: String,
                 publisherId: String,
                 modelId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.DetectContentQuery,
                 _ request: GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.DetectContent
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1DetectContentResponse
             func embedContent(
@@ -54,6 +62,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers {
                 locationId: String,
                 publisherId: String,
                 modelId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.EmbedContentQuery,
                 _ request: GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.EmbedContent
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EmbedContentResponse
             func fetchPredictOperation(
@@ -61,6 +70,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers {
                 locationId: String,
                 publisherId: String,
                 modelId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.FetchPredictOperationQuery,
                 _ request: GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.FetchPredictOperation
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func generateContent(
@@ -68,6 +78,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers {
                 locationId: String,
                 publisherId: String,
                 modelId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.GenerateContentQuery,
                 _ request: GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.GenerateContent
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1GenerateContentResponse
             func predict(
@@ -75,6 +86,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers {
                 locationId: String,
                 publisherId: String,
                 modelId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.PredictQuery,
                 _ request: GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.Predict
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1PredictResponse
             func predictLongRunning(
@@ -82,6 +94,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers {
                 locationId: String,
                 publisherId: String,
                 modelId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.PredictLongRunningQuery,
                 _ request: GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.PredictLongRunning
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func rawPredict(projectId: String, locationId: String, publisherId: String, modelId: String, _ request: HTTP.Body.Media) async throws(Google.VertexAI.Failure) -> [Byte]
@@ -90,6 +103,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers {
                 locationId: String,
                 publisherId: String,
                 modelId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.ServerStreamingPredictQuery,
                 _ request: GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.ServerStreamingPredict
             ) async throws(Google.VertexAI.Failure) -> [Google.VertexAI.GoogleCloudAiplatformV1StreamingPredictResponse]
             func streamGenerateContent(
@@ -118,6 +132,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.BatchEmb
         \.publisherId
         "models"
         HTTP.Segment.Value<String>(ending: ":batchEmbedContents")
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.BatchEmbedContentsQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.BatchEmbedContents.self)
     }
 }
@@ -134,6 +149,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.ComputeT
         \.publisherId
         "models"
         HTTP.Segment.Value<String>(ending: ":computeTokens")
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.ComputeTokensQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.ComputeTokens.self)
     }
 }
@@ -150,6 +166,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.CountTok
         \.publisherId
         "models"
         HTTP.Segment.Value<String>(ending: ":countTokens")
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.CountTokensQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.CountTokens.self)
     }
 }
@@ -166,6 +183,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.DetectCo
         \.publisherId
         "models"
         HTTP.Segment.Value<String>(ending: ":detectContent")
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.DetectContentQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.DetectContent.self)
     }
 }
@@ -182,6 +200,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.EmbedCon
         \.publisherId
         "models"
         HTTP.Segment.Value<String>(ending: ":embedContent")
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.EmbedContentQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.EmbedContent.self)
     }
 }
@@ -198,6 +217,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.FetchPre
         \.publisherId
         "models"
         HTTP.Segment.Value<String>(ending: ":fetchPredictOperation")
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.FetchPredictOperationQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.FetchPredictOperation.self)
     }
 }
@@ -214,6 +234,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Generate
         \.publisherId
         "models"
         HTTP.Segment.Value<String>(ending: ":generateContent")
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.GenerateContentQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.GenerateContent.self)
     }
 }
@@ -230,6 +251,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Predict:
         \.publisherId
         "models"
         HTTP.Segment.Value<String>(ending: ":predict")
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.PredictQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.Predict.self)
     }
 }
@@ -246,6 +268,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.PredictL
         \.publisherId
         "models"
         HTTP.Segment.Value<String>(ending: ":predictLongRunning")
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.PredictLongRunningQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.PredictLongRunning.self)
     }
 }
@@ -282,6 +305,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.ServerSt
         \.publisherId
         "models"
         HTTP.Segment.Value<String>(ending: ":serverStreamingPredict")
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.ServerStreamingPredictQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.ServerStreamingPredict.self)
     }
 }
@@ -333,12 +357,34 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models {
 }
 
 extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct BatchEmbedContentsQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct BatchEmbedContents: Hashable, Sendable, JSON.Coded {
         public var requests: [Google.VertexAI.GoogleCloudAiplatformV1EmbedContentRequest]
 
         public init(requests: [Google.VertexAI.GoogleCloudAiplatformV1EmbedContentRequest]) {
             self.requests = requests
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ComputeTokensQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -354,6 +400,17 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request 
             self.contents = contents
             self.instances = instances
             self.model = model
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CountTokensQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -390,12 +447,34 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request 
 }
 
 extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DetectContentQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct DetectContent: Hashable, Sendable, JSON.Coded {
         public var content: Google.VertexAI.GoogleCloudAiplatformV1Content
 
         public init(content: Google.VertexAI.GoogleCloudAiplatformV1Content) {
             self.content = content
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct EmbedContentQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -439,6 +518,17 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request 
 }
 
 extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct FetchPredictOperationQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct FetchPredictOperation: Hashable, Sendable, JSON.Coded {
         @Named("operationName")
@@ -446,6 +536,17 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request 
 
         public init(operationName: String) {
             self.operationName = operationName
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GenerateContentQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -503,6 +604,17 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request 
 }
 
 extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct PredictQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Predict: Hashable, Sendable, JSON.Coded {
         public var instances: [JSON]
@@ -518,6 +630,17 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request 
 }
 
 extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct PredictLongRunningQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct PredictLongRunning: Hashable, Sendable, JSON.Coded {
         public var instances: [JSON]
@@ -528,6 +651,17 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request 
             self.instances = instances
             self.labels = labels
             self.parameters = parameters
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ServerStreamingPredictQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

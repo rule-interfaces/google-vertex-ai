@@ -3,42 +3,60 @@ public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_4
 import Google_VertexAI_Contracts_9
-public import Google_VertexAI_Types
+public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.Project.Location.Model {
-    public struct Evaluations: Sendable {
+extension Google.VertexAI.Path.Project.Location.ModelDeploymentMonitoringJob {
+    public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let modelId: String
+        package let modelDeploymentMonitoringJobId: String
+        package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.Model {
-    public var evaluations: Google.VertexAI.Path.Project.Location.Model.Evaluations { .init(contract: contract, projectId: projectId, locationId: locationId, modelId: modelId) }
+extension Google.VertexAI.Path.Project.Location.ModelDeploymentMonitoringJob {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.ModelDeploymentMonitoringJob.Operation {
+        .init(contract: contract, projectId: projectId, locationId: locationId, modelDeploymentMonitoringJobId: modelDeploymentMonitoringJobId, operationId: operationId)
+    }
 }
 
-extension Google.VertexAI.Path.Project.Location.Model.Evaluations {
-    public func `import`(modelEvaluation: Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluation) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluation {
-        try await self.contract.projects.locations.models.evaluations.`import`(
+extension Google.VertexAI.Path.Project.Location.ModelDeploymentMonitoringJob.Operation {
+    public func cancel() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.modelDeploymentMonitoringJobs.operations.cancel(
             projectId: self.projectId,
             locationId: self.locationId,
-            modelId: self.modelId,
-            GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Request.Import(modelEvaluation: modelEvaluation)
+            modelDeploymentMonitoringJobId: self.modelDeploymentMonitoringJobId,
+            operationId: self.operationId
         )
     }
 
-    public func list(
-        filter: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil,
-        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListModelEvaluationsResponse {
-        try await self.contract.projects.locations.models.evaluations.list(
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.modelDeploymentMonitoringJobs.operations.get(
             projectId: self.projectId,
             locationId: self.locationId,
-            modelId: self.modelId,
-            GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, readMask: readMask)
+            modelDeploymentMonitoringJobId: self.modelDeploymentMonitoringJobId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Operations.Request.GetQuery(fields: fields)
+        )
+    }
+
+    public func delete() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.modelDeploymentMonitoringJobs.operations.delete(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            modelDeploymentMonitoringJobId: self.modelDeploymentMonitoringJobId,
+            operationId: self.operationId
+        )
+    }
+
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.modelDeploymentMonitoringJobs.operations.wait(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            modelDeploymentMonitoringJobId: self.modelDeploymentMonitoringJobId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts4.Projects.Locations.ModelDeploymentMonitoringJobs.Operations.Request.WaitQuery(timeout: timeout, fields: fields)
         )
     }
 }

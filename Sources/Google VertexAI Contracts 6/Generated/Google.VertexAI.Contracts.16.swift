@@ -31,7 +31,10 @@ extension GoogleVertexAIContracts6 {
                 _ query: GoogleVertexAIContracts6.BatchPredictionJobs.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts6.BatchPredictionJobs.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1BatchPredictionJob
-            func get(batchPredictionJobId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1BatchPredictionJob
+            func get(
+                batchPredictionJobId: String,
+                _ query: GoogleVertexAIContracts6.BatchPredictionJobs.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1BatchPredictionJob
         }
     }
 }
@@ -63,6 +66,7 @@ extension GoogleVertexAIContracts6.BatchPredictionJobs.Get: HTTP.Operation {
         .get
         "v1/batchPredictionJobs"
         \.batchPredictionJobId
+        HTTP.Query.form(GoogleVertexAIContracts6.BatchPredictionJobs.Request.GetQuery.self)
     }
 }
 
@@ -81,13 +85,22 @@ extension GoogleVertexAIContracts6.BatchPredictionJobs.Request {
         public var parent: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, parent: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(
+            filter: String? = nil,
+            pageSize: Int32? = nil,
+            pageToken: String? = nil,
+            parent: String? = nil,
+            readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+            fields: String? = nil
+        ) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.parent = parent
             self.readMask = readMask
+            self.fields = fields
         }
     }
 }
@@ -96,9 +109,11 @@ extension GoogleVertexAIContracts6.BatchPredictionJobs.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         public var parent: String?
+        public var fields: String?
 
-        public init(parent: String? = nil) {
+        public init(parent: String? = nil, fields: String? = nil) {
             self.parent = parent
+            self.fields = fields
         }
     }
 }
@@ -221,6 +236,17 @@ extension GoogleVertexAIContracts6.BatchPredictionJobs.Request {
             self.state = state
             self.unmanagedContainerModel = unmanagedContainerModel
             self.updateTime = updateTime
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.BatchPredictionJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

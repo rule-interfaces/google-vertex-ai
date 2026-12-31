@@ -29,13 +29,20 @@ extension GoogleVertexAIContracts5.Projects.Locations {
             func create(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.Studies.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.Studies.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Study
-            func get(projectId: String, locationId: String, studyId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Study
+            func get(
+                projectId: String,
+                locationId: String,
+                studyId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.Studies.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Study
             func delete(projectId: String, locationId: String, studyId: String) async throws(Google.VertexAI.Failure)
             func lookup(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.Studies.Request.LookupQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.Studies.Request.Lookup
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Study
         }
@@ -66,6 +73,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.Studies.Create: HTTP.Opera
         "locations"
         \.locationId
         "studies"
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.Studies.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.Studies.Request.Create.self)
     }
 }
@@ -80,6 +88,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.Studies.Get: HTTP.Operatio
         \.locationId
         "studies"
         \.studyId
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.Studies.Request.GetQuery.self)
     }
 }
 
@@ -105,6 +114,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.Studies.Lookup: HTTP.Opera
         "locations"
         \.locationId
         "studies:lookup"
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.Studies.Request.LookupQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.Studies.Request.Lookup.self)
     }
 }
@@ -120,10 +130,23 @@ extension GoogleVertexAIContracts5.Projects.Locations.Studies.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.Studies.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -156,6 +179,28 @@ extension GoogleVertexAIContracts5.Projects.Locations.Studies.Request {
             self.name = name
             self.state = state
             self.studySpec = studySpec
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.Studies.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.Studies.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct LookupQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

@@ -1,7 +1,6 @@
 public import Byte
 public import Google_VertexAI_Contracts_1
 import Google_VertexAI_Contracts_9
-public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
 public import HTTP
@@ -28,18 +27,21 @@ extension Google.VertexAI.Path.Project.Location.Publisher {
 
 extension Google.VertexAI.Path.Project.Location.Publisher.Model {
     public func batchEmbedContents(
-        requests: [Google.VertexAI.GoogleCloudAiplatformV1EmbedContentRequest]
+        requests: [Google.VertexAI.GoogleCloudAiplatformV1EmbedContentRequest],
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1BatchEmbedContentsResponse {
         try await self.contract.projects.locations.publishers.models.batchEmbedContents(
             projectId: self.projectId,
             locationId: self.locationId,
             publisherId: self.publisherId,
             modelId: self.modelId,
+            GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.BatchEmbedContentsQuery(fields: fields),
             GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.BatchEmbedContents(requests: requests)
         )
     }
 
     public func computeTokens(
+        fields: String? = nil,
         contents: [Google.VertexAI.GoogleCloudAiplatformV1Content]? = nil,
         instances: [JSON]? = nil,
         model: String? = nil
@@ -49,11 +51,13 @@ extension Google.VertexAI.Path.Project.Location.Publisher.Model {
             locationId: self.locationId,
             publisherId: self.publisherId,
             modelId: self.modelId,
+            GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.ComputeTokensQuery(fields: fields),
             GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.ComputeTokens(contents: contents, instances: instances, model: model)
         )
     }
 
     public func countTokens(
+        fields: String? = nil,
         contents: [Google.VertexAI.GoogleCloudAiplatformV1Content]? = nil,
         generationConfig: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfig? = nil,
         instances: [JSON]? = nil,
@@ -66,6 +70,7 @@ extension Google.VertexAI.Path.Project.Location.Publisher.Model {
             locationId: self.locationId,
             publisherId: self.publisherId,
             modelId: self.modelId,
+            GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.CountTokensQuery(fields: fields),
             GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.CountTokens(
                 contents: contents,
                 generationConfig: generationConfig,
@@ -77,17 +82,22 @@ extension Google.VertexAI.Path.Project.Location.Publisher.Model {
         )
     }
 
-    public func detectContent(content: Google.VertexAI.GoogleCloudAiplatformV1Content) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1DetectContentResponse {
+    public func detectContent(
+        content: Google.VertexAI.GoogleCloudAiplatformV1Content,
+        fields: String? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1DetectContentResponse {
         try await self.contract.projects.locations.publishers.models.detectContent(
             projectId: self.projectId,
             locationId: self.locationId,
             publisherId: self.publisherId,
             modelId: self.modelId,
+            GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.DetectContentQuery(fields: fields),
             GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.DetectContent(content: content)
         )
     }
 
     public func embedContent(
+        fields: String? = nil,
         autoTruncate: Bool? = nil,
         content: Google.VertexAI.GoogleCloudAiplatformV1Content? = nil,
         embedContentConfig: Google.VertexAI.GoogleCloudAiplatformV1EmbedContentRequestEmbedContentConfig? = nil,
@@ -102,6 +112,7 @@ extension Google.VertexAI.Path.Project.Location.Publisher.Model {
             locationId: self.locationId,
             publisherId: self.publisherId,
             modelId: self.modelId,
+            GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.EmbedContentQuery(fields: fields),
             GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.EmbedContent(
                 autoTruncate: autoTruncate,
                 content: content,
@@ -115,18 +126,20 @@ extension Google.VertexAI.Path.Project.Location.Publisher.Model {
         )
     }
 
-    public func fetchPredictOperation(operationName: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+    public func fetchPredictOperation(operationName: String, fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.publishers.models.fetchPredictOperation(
             projectId: self.projectId,
             locationId: self.locationId,
             publisherId: self.publisherId,
             modelId: self.modelId,
+            GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.FetchPredictOperationQuery(fields: fields),
             GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.FetchPredictOperation(operationName: operationName)
         )
     }
 
     public func generateContent(
         contents: [Google.VertexAI.GoogleCloudAiplatformV1Content],
+        fields: String? = nil,
         cachedContent: String? = nil,
         continuationToken: IETF.RFC.`4648`.Base64.Bytes? = nil,
         generationConfig: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfig? = nil,
@@ -143,6 +156,7 @@ extension Google.VertexAI.Path.Project.Location.Publisher.Model {
             locationId: self.locationId,
             publisherId: self.publisherId,
             modelId: self.modelId,
+            GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.GenerateContentQuery(fields: fields),
             GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.GenerateContent(
                 contents: contents,
                 cachedContent: cachedContent,
@@ -159,22 +173,34 @@ extension Google.VertexAI.Path.Project.Location.Publisher.Model {
         )
     }
 
-    public func predict(instances: [JSON], labels: [String: String]? = nil, parameters: JSON? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1PredictResponse {
+    public func predict(
+        instances: [JSON],
+        fields: String? = nil,
+        labels: [String: String]? = nil,
+        parameters: JSON? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1PredictResponse {
         try await self.contract.projects.locations.publishers.models.predict(
             projectId: self.projectId,
             locationId: self.locationId,
             publisherId: self.publisherId,
             modelId: self.modelId,
+            GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.PredictQuery(fields: fields),
             GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.Predict(instances: instances, labels: labels, parameters: parameters)
         )
     }
 
-    public func predictLongRunning(instances: [JSON], labels: [String: String]? = nil, parameters: JSON? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+    public func predictLongRunning(
+        instances: [JSON],
+        fields: String? = nil,
+        labels: [String: String]? = nil,
+        parameters: JSON? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.publishers.models.predictLongRunning(
             projectId: self.projectId,
             locationId: self.locationId,
             publisherId: self.publisherId,
             modelId: self.modelId,
+            GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.PredictLongRunningQuery(fields: fields),
             GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.PredictLongRunning(instances: instances, labels: labels, parameters: parameters)
         )
     }
@@ -184,6 +210,7 @@ extension Google.VertexAI.Path.Project.Location.Publisher.Model {
     }
 
     public func serverStreamingPredict(
+        fields: String? = nil,
         inputs: [Google.VertexAI.GoogleCloudAiplatformV1Tensor]? = nil,
         parameters: Google.VertexAI.GoogleCloudAiplatformV1Tensor? = nil
     ) async throws(Google.VertexAI.Failure) -> [Google.VertexAI.GoogleCloudAiplatformV1StreamingPredictResponse] {
@@ -192,6 +219,7 @@ extension Google.VertexAI.Path.Project.Location.Publisher.Model {
             locationId: self.locationId,
             publisherId: self.publisherId,
             modelId: self.modelId,
+            GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.ServerStreamingPredictQuery(fields: fields),
             GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.ServerStreamingPredict(inputs: inputs, parameters: parameters)
         )
     }

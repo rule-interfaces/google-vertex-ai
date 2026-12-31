@@ -32,12 +32,19 @@ extension GoogleVertexAIContracts6.Projects.Locations {
             func create(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts6.Projects.Locations.TuningJobs.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts6.Projects.Locations.TuningJobs.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1TuningJob
-            func get(projectId: String, locationId: String, tuningJobId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1TuningJob
+            func get(
+                projectId: String,
+                locationId: String,
+                tuningJobId: String,
+                _ query: GoogleVertexAIContracts6.Projects.Locations.TuningJobs.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1TuningJob
             func rebaseTunedModel(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts6.Projects.Locations.TuningJobs.Request.RebaseTunedModelQuery,
                 _ request: GoogleVertexAIContracts6.Projects.Locations.TuningJobs.Request.RebaseTunedModel
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
@@ -82,6 +89,7 @@ extension GoogleVertexAIContracts6.Projects.Locations.TuningJobs.Create: HTTP.Op
         "locations"
         \.locationId
         "tuningJobs"
+        HTTP.Query.form(GoogleVertexAIContracts6.Projects.Locations.TuningJobs.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts6.Projects.Locations.TuningJobs.Request.Create.self)
     }
 }
@@ -96,6 +104,7 @@ extension GoogleVertexAIContracts6.Projects.Locations.TuningJobs.Get: HTTP.Opera
         \.locationId
         "tuningJobs"
         \.tuningJobId
+        HTTP.Query.form(GoogleVertexAIContracts6.Projects.Locations.TuningJobs.Request.GetQuery.self)
     }
 }
 
@@ -108,6 +117,7 @@ extension GoogleVertexAIContracts6.Projects.Locations.TuningJobs.RebaseTunedMode
         "locations"
         \.locationId
         "tuningJobs:rebaseTunedModel"
+        HTTP.Query.form(GoogleVertexAIContracts6.Projects.Locations.TuningJobs.Request.RebaseTunedModelQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts6.Projects.Locations.TuningJobs.Request.RebaseTunedModel.self)
     }
 }
@@ -124,11 +134,24 @@ extension GoogleVertexAIContracts6.Projects.Locations.TuningJobs.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.Projects.Locations.TuningJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -218,6 +241,28 @@ extension GoogleVertexAIContracts6.Projects.Locations.TuningJobs.Request {
             self.tunedModelDisplayName = tunedModelDisplayName
             self.tuningDataStats = tuningDataStats
             self.updateTime = updateTime
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.Projects.Locations.TuningJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.Projects.Locations.TuningJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct RebaseTunedModelQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

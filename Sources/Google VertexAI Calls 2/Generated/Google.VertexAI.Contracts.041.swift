@@ -1,67 +1,43 @@
-public import Coder
-public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_3
 import Google_VertexAI_Contracts_9
-public import Google_VertexAI_Types
-public import Google_VertexAI_Types_2
 
 extension Google.VertexAI.Path.Project.Location.MemoryBank.Memory {
-    public struct Operation: Sendable {
+    public struct Operations: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
         package let memoryBankId: String
         package let memoryId: String
-        package let operationId: String
     }
 }
 
 extension Google.VertexAI.Path.Project.Location.MemoryBank.Memory {
-    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.MemoryBank.Memory.Operation {
-        .init(contract: contract, projectId: projectId, locationId: locationId, memoryBankId: memoryBankId, memoryId: memoryId, operationId: operationId)
+    public var operations: Google.VertexAI.Path.Project.Location.MemoryBank.Memory.Operations {
+        .init(contract: contract, projectId: projectId, locationId: locationId, memoryBankId: memoryBankId, memoryId: memoryId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.MemoryBank.Memory.Operation {
-    public func cancel() async throws(Google.VertexAI.Failure) {
-        try await self.contract.projects.locations.memoryBanks.memories.operations.cancel(
+extension Google.VertexAI.Path.Project.Location.MemoryBank.Memory.Operations {
+    public func list(
+        filter: String? = nil,
+        pageSize: Int32? = nil,
+        pageToken: String? = nil,
+        returnPartialSuccess: Bool? = nil,
+        fields: String? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
+        try await self.contract.projects.locations.memoryBanks.memories.operations.list(
             projectId: self.projectId,
             locationId: self.locationId,
             memoryBankId: self.memoryBankId,
             memoryId: self.memoryId,
-            operationId: self.operationId
-        )
-    }
-
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.memoryBanks.memories.operations.get(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            memoryBankId: self.memoryBankId,
-            memoryId: self.memoryId,
-            operationId: self.operationId
-        )
-    }
-
-    public func delete() async throws(Google.VertexAI.Failure) {
-        try await self.contract.projects.locations.memoryBanks.memories.operations.delete(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            memoryBankId: self.memoryBankId,
-            memoryId: self.memoryId,
-            operationId: self.operationId
-        )
-    }
-
-    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.memoryBanks.memories.operations.wait(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            memoryBankId: self.memoryBankId,
-            memoryId: self.memoryId,
-            operationId: self.operationId,
-            GoogleVertexAIContracts3.Projects.Locations.MemoryBanks.Memories.Operations.Request.WaitQuery(timeout: timeout)
+            GoogleVertexAIContracts3.Projects.Locations.MemoryBanks.Memories.Operations.Request.ListQuery(
+                filter: filter,
+                pageSize: pageSize,
+                pageToken: pageToken,
+                returnPartialSuccess: returnPartialSuccess,
+                fields: fields
+            )
         )
     }
 }

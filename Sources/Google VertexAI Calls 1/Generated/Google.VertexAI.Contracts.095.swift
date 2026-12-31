@@ -17,21 +17,25 @@ extension Google.VertexAI.Path.Project.Location.RagCorpus {
 }
 
 extension Google.VertexAI.Path.Project.Location.RagCorpus.RagFiles {
-    public func `import`(importRagFilesConfig: Google.VertexAI.GoogleCloudAiplatformV1ImportRagFilesConfig) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+    public func `import`(
+        importRagFilesConfig: Google.VertexAI.GoogleCloudAiplatformV1ImportRagFilesConfig,
+        fields: String? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.ragCorpora.ragFiles.`import`(
             projectId: self.projectId,
             locationId: self.locationId,
             ragCorporaId: self.ragCorporaId,
+            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request.ImportQuery(fields: fields),
             GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request.Import(importRagFilesConfig: importRagFilesConfig)
         )
     }
 
-    public func list(pageSize: Int32? = nil, pageToken: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListRagFilesResponse {
+    public func list(pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListRagFilesResponse {
         try await self.contract.projects.locations.ragCorpora.ragFiles.list(
             projectId: self.projectId,
             locationId: self.locationId,
             ragCorporaId: self.ragCorporaId,
-            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request.ListQuery(pageSize: pageSize, pageToken: pageToken)
+            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request.ListQuery(pageSize: pageSize, pageToken: pageToken, fields: fields)
         )
     }
 }

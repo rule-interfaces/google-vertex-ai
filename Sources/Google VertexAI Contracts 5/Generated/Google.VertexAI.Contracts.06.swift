@@ -33,7 +33,8 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEn
                 locationId: String,
                 reasoningEngineId: String,
                 sandboxEnvironmentSnapshotId: String,
-                operationId: String
+                operationId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentSnapshots.Operations.Request.GetQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func delete(projectId: String, locationId: String, reasoningEngineId: String, sandboxEnvironmentSnapshotId: String, operationId: String) async throws(Google.VertexAI.Failure)
         }
@@ -65,6 +66,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEn
         HTTP.Segment.Value<String>(after: "reasoningEngines")
         HTTP.Segment.Value<String>(after: "sandboxEnvironmentSnapshots")
         HTTP.Segment.Value<String>(after: "operations")
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentSnapshots.Operations.Request.GetQuery.self)
     }
 }
 
@@ -101,11 +103,24 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEn
 
 extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentSnapshots.Operations.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentSnapshots.Operations.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct WaitQuery: Hashable, Sendable, Form.Coded {
         public var timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
+        public var fields: String?
 
-        public init(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) {
+        public init(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, fields: String? = nil) {
             self.timeout = timeout
+            self.fields = fields
         }
     }
 }

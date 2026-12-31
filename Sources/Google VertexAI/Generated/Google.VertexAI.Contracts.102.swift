@@ -1,36 +1,16 @@
-public import Coder
-public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
-import Google_VertexAI_Contracts_7
-public import Google_VertexAI_Types
-public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.IndexEndpoint {
-    public struct Operation: Sendable {
+extension Google.VertexAI.Path.Featurestore.EntityType {
+    public struct Feature: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let indexEndpointId: String
-        package let operationId: String
+        package let featurestoreId: String
+        package let entityTypeId: String
+        package let featureId: String
     }
 }
 
-extension Google.VertexAI.Path.IndexEndpoint {
-    public func operation(_ operationId: String) -> Google.VertexAI.Path.IndexEndpoint.Operation { .init(contract: contract, indexEndpointId: indexEndpointId, operationId: operationId) }
-}
-
-extension Google.VertexAI.Path.IndexEndpoint.Operation {
-    public func cancel() async throws(Google.VertexAI.Failure) { try await self.contract.indexEndpoints.operations.cancel(indexEndpointId: self.indexEndpointId, operationId: self.operationId) }
-
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.indexEndpoints.operations.get(indexEndpointId: self.indexEndpointId, operationId: self.operationId)
-    }
-
-    public func delete() async throws(Google.VertexAI.Failure) { try await self.contract.indexEndpoints.operations.delete(indexEndpointId: self.indexEndpointId, operationId: self.operationId) }
-
-    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.indexEndpoints.operations.wait(
-            indexEndpointId: self.indexEndpointId,
-            operationId: self.operationId,
-            GoogleVertexAIContracts7.IndexEndpoints.Operations.Request.WaitQuery(timeout: timeout)
-        )
+extension Google.VertexAI.Path.Featurestore.EntityType {
+    public func feature(_ featureId: String) -> Google.VertexAI.Path.Featurestore.EntityType.Feature {
+        .init(contract: contract, featurestoreId: featurestoreId, entityTypeId: entityTypeId, featureId: featureId)
     }
 }

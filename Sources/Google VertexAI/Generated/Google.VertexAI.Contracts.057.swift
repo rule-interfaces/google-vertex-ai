@@ -1,46 +1,28 @@
-public import Coder
-public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_6
-public import Google_VertexAI_Types
-public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.Dataset.DataItem.Annotation {
-    public struct Operation: Sendable {
+extension Google.VertexAI.Path.Dataset {
+    public struct Operations: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let datasetId: String
-        package let dataItemId: String
-        package let annotationId: String
-        package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.Dataset.DataItem.Annotation {
-    public func operation(_ operationId: String) -> Google.VertexAI.Path.Dataset.DataItem.Annotation.Operation {
-        .init(contract: contract, datasetId: datasetId, dataItemId: dataItemId, annotationId: annotationId, operationId: operationId)
-    }
+extension Google.VertexAI.Path.Dataset {
+    public var operations: Google.VertexAI.Path.Dataset.Operations { .init(contract: contract, datasetId: datasetId) }
 }
 
-extension Google.VertexAI.Path.Dataset.DataItem.Annotation.Operation {
-    public func cancel() async throws(Google.VertexAI.Failure) {
-        try await self.contract.datasets.dataItems.annotations.operations.cancel(datasetId: self.datasetId, dataItemId: self.dataItemId, annotationId: self.annotationId, operationId: self.operationId)
-    }
-
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.datasets.dataItems.annotations.operations.get(datasetId: self.datasetId, dataItemId: self.dataItemId, annotationId: self.annotationId, operationId: self.operationId)
-    }
-
-    public func delete() async throws(Google.VertexAI.Failure) {
-        try await self.contract.datasets.dataItems.annotations.operations.delete(datasetId: self.datasetId, dataItemId: self.dataItemId, annotationId: self.annotationId, operationId: self.operationId)
-    }
-
-    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.datasets.dataItems.annotations.operations.wait(
+extension Google.VertexAI.Path.Dataset.Operations {
+    public func list(
+        filter: String? = nil,
+        pageSize: Int32? = nil,
+        pageToken: String? = nil,
+        returnPartialSuccess: Bool? = nil,
+        fields: String? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
+        try await self.contract.datasets.operations.list(
             datasetId: self.datasetId,
-            dataItemId: self.dataItemId,
-            annotationId: self.annotationId,
-            operationId: self.operationId,
-            GoogleVertexAIContracts6.Datasets.DataItems.Annotations.Operations.Request.WaitQuery(timeout: timeout)
+            GoogleVertexAIContracts6.Datasets.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess, fields: fields)
         )
     }
 }

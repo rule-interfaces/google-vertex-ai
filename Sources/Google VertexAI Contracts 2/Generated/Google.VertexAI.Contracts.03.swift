@@ -40,9 +40,15 @@ extension GoogleVertexAIContracts2.Projects.Locations {
             func create(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.DeploymentResourcePools.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.DeploymentResourcePools.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func get(projectId: String, locationId: String, deploymentResourcePoolId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1DeploymentResourcePool
+            func get(
+                projectId: String,
+                locationId: String,
+                deploymentResourcePoolId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.DeploymentResourcePools.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1DeploymentResourcePool
             func update(
                 projectId: String,
                 locationId: String,
@@ -50,7 +56,12 @@ extension GoogleVertexAIContracts2.Projects.Locations {
                 _ query: GoogleVertexAIContracts2.Projects.Locations.DeploymentResourcePools.Request.UpdateQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.DeploymentResourcePools.Request.Update
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func delete(projectId: String, locationId: String, deploymentResourcePoolId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func delete(
+                projectId: String,
+                locationId: String,
+                deploymentResourcePoolId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.DeploymentResourcePools.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
 }
@@ -79,6 +90,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.DeploymentResourcePools.Cr
         "locations"
         \.locationId
         "deploymentResourcePools"
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.DeploymentResourcePools.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.DeploymentResourcePools.Request.Create.self)
     }
 }
@@ -93,6 +105,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.DeploymentResourcePools.Ge
         \.locationId
         "deploymentResourcePools"
         \.deploymentResourcePoolId
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.DeploymentResourcePools.Request.GetQuery.self)
     }
 }
 
@@ -121,6 +134,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.DeploymentResourcePools.De
         \.locationId
         "deploymentResourcePools"
         \.deploymentResourcePoolId
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.DeploymentResourcePools.Request.DeleteQuery.self)
     }
 }
 
@@ -149,10 +163,23 @@ extension GoogleVertexAIContracts2.Projects.Locations.DeploymentResourcePools.Re
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.DeploymentResourcePools.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -174,12 +201,25 @@ extension GoogleVertexAIContracts2.Projects.Locations.DeploymentResourcePools.Re
 
 extension GoogleVertexAIContracts2.Projects.Locations.DeploymentResourcePools.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.DeploymentResourcePools.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -227,15 +267,28 @@ extension GoogleVertexAIContracts2.Projects.Locations.DeploymentResourcePools.Re
 
 extension GoogleVertexAIContracts2.Projects.Locations.DeploymentResourcePools.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.DeploymentResourcePools.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct QueryDeployedModelsQuery: Hashable, Sendable, Form.Coded {
         @Named("pageSize")
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }

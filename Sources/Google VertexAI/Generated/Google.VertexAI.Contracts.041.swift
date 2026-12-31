@@ -1,28 +1,62 @@
+public import Coder
+public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_6
-public import Google_VertexAI_Types
+import Google_VertexAI_Contracts_9
+public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.DataLabelingJob {
-    public struct Operations: Sendable {
+extension Google.VertexAI.Path.Project.Location.TrainingPipeline {
+    public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let dataLabelingJobId: String
+        package let projectId: String
+        package let locationId: String
+        package let trainingPipelineId: String
+        package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.DataLabelingJob {
-    public var operations: Google.VertexAI.Path.DataLabelingJob.Operations { .init(contract: contract, dataLabelingJobId: dataLabelingJobId) }
+extension Google.VertexAI.Path.Project.Location.TrainingPipeline {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.TrainingPipeline.Operation {
+        .init(contract: contract, projectId: projectId, locationId: locationId, trainingPipelineId: trainingPipelineId, operationId: operationId)
+    }
 }
 
-extension Google.VertexAI.Path.DataLabelingJob.Operations {
-    public func list(
-        filter: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.dataLabelingJobs.operations.list(
-            dataLabelingJobId: self.dataLabelingJobId,
-            GoogleVertexAIContracts6.DataLabelingJobs.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
+extension Google.VertexAI.Path.Project.Location.TrainingPipeline.Operation {
+    public func cancel() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.trainingPipelines.operations.cancel(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            trainingPipelineId: self.trainingPipelineId,
+            operationId: self.operationId
+        )
+    }
+
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.trainingPipelines.operations.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            trainingPipelineId: self.trainingPipelineId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Operations.Request.GetQuery(fields: fields)
+        )
+    }
+
+    public func delete() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.trainingPipelines.operations.delete(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            trainingPipelineId: self.trainingPipelineId,
+            operationId: self.operationId
+        )
+    }
+
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.trainingPipelines.operations.wait(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            trainingPipelineId: self.trainingPipelineId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts6.Projects.Locations.TrainingPipelines.Operations.Request.WaitQuery(timeout: timeout, fields: fields)
         )
     }
 }

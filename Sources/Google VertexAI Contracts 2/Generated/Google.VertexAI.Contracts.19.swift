@@ -42,66 +42,77 @@ extension GoogleVertexAIContracts2.Projects.Locations {
                 projectId: String,
                 locationId: String,
                 endpointId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.ComputeTokensQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.ComputeTokens
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ComputeTokensResponse
             func countTokens(
                 projectId: String,
                 locationId: String,
                 endpointId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.CountTokensQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.CountTokens
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1CountTokensResponse
             func deployModel(
                 projectId: String,
                 locationId: String,
                 endpointId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.DeployModelQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.DeployModel
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func directPredict(
                 projectId: String,
                 locationId: String,
                 endpointId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.DirectPredictQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.DirectPredict
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1DirectPredictResponse
             func directRawPredict(
                 projectId: String,
                 locationId: String,
                 endpointId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.DirectRawPredictQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.DirectRawPredict
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1DirectRawPredictResponse
             func explain(
                 projectId: String,
                 locationId: String,
                 endpointId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.ExplainQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.Explain
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ExplainResponse
             func fetchPredictOperation(
                 projectId: String,
                 locationId: String,
                 endpointId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.FetchPredictOperationQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.FetchPredictOperation
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func generateContent(
                 projectId: String,
                 locationId: String,
                 endpointId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.GenerateContentQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.GenerateContent
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1GenerateContentResponse
             func mutateDeployedModel(
                 projectId: String,
                 locationId: String,
                 endpointId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.MutateDeployedModelQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.MutateDeployedModel
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func predict(
                 projectId: String,
                 locationId: String,
                 endpointId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.PredictQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.Predict
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1PredictResponse
             func predictLongRunning(
                 projectId: String,
                 locationId: String,
                 endpointId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.PredictLongRunningQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.PredictLongRunning
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func rawPredict(projectId: String, locationId: String, endpointId: String, _ request: HTTP.Body.Media) async throws(Google.VertexAI.Failure) -> [Byte]
@@ -109,6 +120,7 @@ extension GoogleVertexAIContracts2.Projects.Locations {
                 projectId: String,
                 locationId: String,
                 endpointId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.ServerStreamingPredictQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.ServerStreamingPredict
             ) async throws(Google.VertexAI.Failure) -> [Google.VertexAI.GoogleCloudAiplatformV1StreamingPredictResponse]
             func streamGenerateContent(
@@ -122,13 +134,15 @@ extension GoogleVertexAIContracts2.Projects.Locations {
                 projectId: String,
                 locationId: String,
                 endpointId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.UndeployModelQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.UndeployModel
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func update(
+            func updateEndpointId(
                 projectId: String,
                 locationId: String,
                 endpointId: String,
-                _ request: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.UpdateProjectIdLocationIdEndpointIdRequest
+                _ query: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.UpdateEndpointIdQuery,
+                _ request: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.UpdateEndpointId
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func list(
                 projectId: String,
@@ -141,15 +155,25 @@ extension GoogleVertexAIContracts2.Projects.Locations {
                 _ query: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func get(projectId: String, locationId: String, endpointId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Endpoint
+            func get(
+                projectId: String,
+                locationId: String,
+                endpointId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Endpoint
             func update(
                 projectId: String,
                 locationId: String,
                 endpointId: String,
-                _ query: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.UpdateProjectIdLocationIdEndpointIdQuery2,
-                _ request: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.UpdateProjectIdLocationIdEndpointIdQuery
+                _ query: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.UpdateQuery,
+                _ request: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.Update
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Endpoint
-            func delete(projectId: String, locationId: String, endpointId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func delete(
+                projectId: String,
+                locationId: String,
+                endpointId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
 }
@@ -166,6 +190,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.ComputeTokens: H
         \.locationId
         "endpoints"
         HTTP.Segment.Value<String>(ending: ":computeTokens")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.ComputeTokensQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.ComputeTokens.self)
     }
 }
@@ -180,6 +205,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.CountTokens: HTT
         \.locationId
         "endpoints"
         HTTP.Segment.Value<String>(ending: ":countTokens")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.CountTokensQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.CountTokens.self)
     }
 }
@@ -221,10 +247,11 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Get: HTTP.Operat
         \.locationId
         "endpoints"
         \.endpointId
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.GetQuery.self)
     }
 }
 
-extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.UpdateProjectIdLocationIdEndpointIdQuery: HTTP.Operation {
+extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .patch
@@ -234,8 +261,8 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.UpdateProjectIdL
         \.locationId
         "endpoints"
         \.endpointId
-        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.UpdateProjectIdLocationIdEndpointIdQuery2.self)
-        HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.UpdateProjectIdLocationIdEndpointIdQuery.self)
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.UpdateQuery.self)
+        HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.Update.self)
     }
 }
 
@@ -249,6 +276,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Delete: HTTP.Ope
         \.locationId
         "endpoints"
         \.endpointId
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.DeleteQuery.self)
     }
 }
 
@@ -262,6 +290,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.DeployModel: HTT
         \.locationId
         "endpoints"
         HTTP.Segment.Value<String>(ending: ":deployModel")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.DeployModelQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.DeployModel.self)
     }
 }
@@ -276,6 +305,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.DirectPredict: H
         \.locationId
         "endpoints"
         HTTP.Segment.Value<String>(ending: ":directPredict")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.DirectPredictQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.DirectPredict.self)
     }
 }
@@ -290,6 +320,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.DirectRawPredict
         \.locationId
         "endpoints"
         HTTP.Segment.Value<String>(ending: ":directRawPredict")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.DirectRawPredictQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.DirectRawPredict.self)
     }
 }
@@ -304,6 +335,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Explain: HTTP.Op
         \.locationId
         "endpoints"
         HTTP.Segment.Value<String>(ending: ":explain")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.ExplainQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.Explain.self)
     }
 }
@@ -318,6 +350,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.FetchPredictOper
         \.locationId
         "endpoints"
         HTTP.Segment.Value<String>(ending: ":fetchPredictOperation")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.FetchPredictOperationQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.FetchPredictOperation.self)
     }
 }
@@ -332,6 +365,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.GenerateContent:
         \.locationId
         "endpoints"
         HTTP.Segment.Value<String>(ending: ":generateContent")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.GenerateContentQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.GenerateContent.self)
     }
 }
@@ -346,6 +380,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.MutateDeployedMo
         \.locationId
         "endpoints"
         HTTP.Segment.Value<String>(ending: ":mutateDeployedModel")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.MutateDeployedModelQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.MutateDeployedModel.self)
     }
 }
@@ -360,6 +395,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Predict: HTTP.Op
         \.locationId
         "endpoints"
         HTTP.Segment.Value<String>(ending: ":predict")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.PredictQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.Predict.self)
     }
 }
@@ -374,6 +410,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.PredictLongRunni
         \.locationId
         "endpoints"
         HTTP.Segment.Value<String>(ending: ":predictLongRunning")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.PredictLongRunningQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.PredictLongRunning.self)
     }
 }
@@ -406,6 +443,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.ServerStreamingP
         \.locationId
         "endpoints"
         HTTP.Segment.Value<String>(ending: ":serverStreamingPredict")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.ServerStreamingPredictQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.ServerStreamingPredict.self)
     }
 }
@@ -458,11 +496,12 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.UndeployModel: H
         \.locationId
         "endpoints"
         HTTP.Segment.Value<String>(ending: ":undeployModel")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.UndeployModelQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.UndeployModel.self)
     }
 }
 
-extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.UpdateProjectIdLocationIdEndpointIdRequest: HTTP.Operation {
+extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.UpdateEndpointId: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
@@ -472,12 +511,24 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.UpdateProjectIdL
         \.locationId
         "endpoints"
         HTTP.Segment.Value<String>(ending: ":update")
-        HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.UpdateProjectIdLocationIdEndpointIdRequest.self)
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.UpdateEndpointIdQuery.self)
+        HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request.UpdateEndpointId.self)
     }
 }
 
 extension GoogleVertexAIContracts2.Projects.Locations.Endpoints {
     public enum Request {}
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ComputeTokensQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
@@ -491,6 +542,17 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
             self.contents = contents
             self.instances = instances
             self.model = model
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CountTokensQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -540,6 +602,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
         public var pageToken: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
         public init(
             filter: String? = nil,
@@ -547,7 +610,8 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
             orderBy: String? = nil,
             pageSize: Int32? = nil,
             pageToken: String? = nil,
-            readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil
+            readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+            fields: String? = nil
         ) {
             self.filter = filter
             self.gdcZone = gdcZone
@@ -555,6 +619,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.readMask = readMask
+            self.fields = fields
         }
     }
 }
@@ -564,9 +629,11 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("endpointId")
         public var endpointId: String?
+        public var fields: String?
 
-        public init(endpointId: String? = nil) {
+        public init(endpointId: String? = nil, fields: String? = nil) {
             self.endpointId = endpointId
+            self.fields = fields
         }
     }
 }
@@ -666,19 +733,32 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
 
 extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct UpdateProjectIdLocationIdEndpointIdQuery2: Hashable, Sendable, Form.Coded {
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
 
 extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UpdateProjectIdLocationIdEndpointIdQuery: Hashable, Sendable, JSON.Coded {
+    public struct Update: Hashable, Sendable, JSON.Coded {
         @Named("clientConnectionConfig")
         public var clientConnectionConfig: Google.VertexAI.GoogleCloudAiplatformV1ClientConnectionConfig?
         @Named("createTime")
@@ -770,6 +850,28 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
 }
 
 extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeployModelQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct DeployModel: Hashable, Sendable, JSON.Coded {
         @Named("deployedModel")
@@ -781,6 +883,17 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
         public init(deployedModel: Google.VertexAI.GoogleCloudAiplatformV1DeployedModel, trafficSplit: [String: Int32]? = nil) {
             self.deployedModel = deployedModel
             self.trafficSplit = trafficSplit
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DirectPredictQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -799,6 +912,17 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
 }
 
 extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DirectRawPredictQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct DirectRawPredict: Hashable, Sendable, JSON.Coded {
         public var input: IETF.RFC.`4648`.Base64.Bytes?
@@ -808,6 +932,17 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
         public init(input: IETF.RFC.`4648`.Base64.Bytes? = nil, methodName: String? = nil) {
             self.input = input
             self.methodName = methodName
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ExplainQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -832,6 +967,17 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
 }
 
 extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct FetchPredictOperationQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct FetchPredictOperation: Hashable, Sendable, JSON.Coded {
         @Named("operationName")
@@ -839,6 +985,17 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
 
         public init(operationName: String) {
             self.operationName = operationName
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GenerateContentQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -896,6 +1053,17 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
 }
 
 extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct MutateDeployedModelQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct MutateDeployedModel: Hashable, Sendable, JSON.Coded {
         @Named("deployedModel")
@@ -907,6 +1075,17 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
         public init(deployedModel: Google.VertexAI.GoogleCloudAiplatformV1DeployedModel, updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>) {
             self.deployedModel = deployedModel
             self.updateMask = updateMask
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct PredictQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -927,6 +1106,17 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
 }
 
 extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct PredictLongRunningQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct PredictLongRunning: Hashable, Sendable, JSON.Coded {
         public var instances: [JSON]
@@ -937,6 +1127,17 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
             self.instances = instances
             self.labels = labels
             self.parameters = parameters
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ServerStreamingPredictQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -1007,6 +1208,17 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
 }
 
 extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct UndeployModelQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct UndeployModel: Hashable, Sendable, JSON.Coded {
         @Named("deployedModelId")
@@ -1022,8 +1234,19 @@ extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
 }
 
 extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct UpdateEndpointIdQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.Endpoints.Request {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UpdateProjectIdLocationIdEndpointIdRequest: Hashable, Sendable, JSON.Coded {
+    public struct UpdateEndpointId: Hashable, Sendable, JSON.Coded {
         public var endpoint: Google.VertexAI.GoogleCloudAiplatformV1Endpoint
 
         public init(endpoint: Google.VertexAI.GoogleCloudAiplatformV1Endpoint) {

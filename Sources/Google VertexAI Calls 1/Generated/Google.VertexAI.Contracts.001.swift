@@ -1,17 +1,14 @@
 import Coder_Macros
-public import Google_VertexAI_Contracts_1
-public import Google_VertexAI_Contracts_2
-public import Google_VertexAI_Contracts_3
-public import Google_VertexAI_Contracts_4
-public import Google_VertexAI_Contracts_5
+public import Form
+public import Form_Macros
 public import Google_VertexAI_Contracts_6
 public import Google_VertexAI_Contracts_7
 public import Google_VertexAI_Contracts_8
 public import Google_VertexAI_Contracts_9
-public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -51,7 +48,7 @@ extension GoogleVertexAIContracts {
             var pipelineJobs: GoogleVertexAIContracts7.PipelineJobs { get }
             var publishers: GoogleVertexAIContracts7.Publishers { get }
             var ragCorpora: GoogleVertexAIContracts7.RagCorpora { get }
-            var ragEngineConfig: GoogleVertexAIContracts8.RagEngineConfig { get }
+            var ragEngineConfig: GoogleVertexAIContracts7.RagEngineConfig { get }
             var reasoningEngines: GoogleVertexAIContracts8.ReasoningEngines { get }
             var schedules: GoogleVertexAIContracts8.Schedules { get }
             var semanticGovernancePolicies: GoogleVertexAIContracts8.SemanticGovernancePolicies { get }
@@ -63,11 +60,16 @@ extension GoogleVertexAIContracts {
             var tensorboards: GoogleVertexAIContracts8.Tensorboards { get }
             var trainingPipelines: GoogleVertexAIContracts8.TrainingPipelines { get }
             var tuningJobs: GoogleVertexAIContracts8.TuningJobs { get }
-            func evaluateDataset(_ request: GoogleVertexAIContracts.API.Request.EvaluateDataset) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func evaluateDataset(
+                _ query: GoogleVertexAIContracts.API.Request.EvaluateDatasetQuery,
+                _ request: GoogleVertexAIContracts.API.Request.EvaluateDataset
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func evaluateInstances(
+                _ query: GoogleVertexAIContracts.API.Request.EvaluateInstancesQuery,
                 _ request: GoogleVertexAIContracts.API.Request.EvaluateInstances
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluateInstancesResponse
             func generateInstanceRubrics(
+                _ query: GoogleVertexAIContracts.API.Request.GenerateInstanceRubricsQuery,
                 _ request: GoogleVertexAIContracts.API.Request.GenerateInstanceRubrics
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1GenerateInstanceRubricsResponse
         }
@@ -81,6 +83,7 @@ extension GoogleVertexAIContracts.API.EvaluateDataset: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .post
         "v1:evaluateDataset"
+        HTTP.Query.form(GoogleVertexAIContracts.API.Request.EvaluateDatasetQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts.API.Request.EvaluateDataset.self)
     }
 }
@@ -90,6 +93,7 @@ extension GoogleVertexAIContracts.API.EvaluateInstances: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .post
         "v1:evaluateInstances"
+        HTTP.Query.form(GoogleVertexAIContracts.API.Request.EvaluateInstancesQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts.API.Request.EvaluateInstances.self)
     }
 }
@@ -99,12 +103,24 @@ extension GoogleVertexAIContracts.API.GenerateInstanceRubrics: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .post
         "v1:generateInstanceRubrics"
+        HTTP.Query.form(GoogleVertexAIContracts.API.Request.GenerateInstanceRubricsQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts.API.Request.GenerateInstanceRubrics.self)
     }
 }
 
 extension GoogleVertexAIContracts.API {
     public enum Request {}
+}
+
+extension GoogleVertexAIContracts.API.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct EvaluateDatasetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleVertexAIContracts.API.Request {
@@ -131,6 +147,17 @@ extension GoogleVertexAIContracts.API.Request {
             self.metrics = metrics
             self.outputConfig = outputConfig
             self.autoraterConfig = autoraterConfig
+        }
+    }
+}
+
+extension GoogleVertexAIContracts.API.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct EvaluateInstancesQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -296,6 +323,17 @@ extension GoogleVertexAIContracts.API.Request {
 }
 
 extension GoogleVertexAIContracts.API.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GenerateInstanceRubricsQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts.API.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct GenerateInstanceRubrics: Hashable, Sendable, JSON.Coded {
         public var contents: [Google.VertexAI.GoogleCloudAiplatformV1Content]
@@ -445,7 +483,7 @@ extension GoogleVertexAIContracts.API {
 }
 
 extension GoogleVertexAIContracts.API {
-    public typealias RagEngineConfig = GoogleVertexAIContracts8.RagEngineConfig
+    public typealias RagEngineConfig = GoogleVertexAIContracts7.RagEngineConfig
 }
 
 extension GoogleVertexAIContracts.API {

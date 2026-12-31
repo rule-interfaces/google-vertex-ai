@@ -1,12 +1,12 @@
 public import Google_VertexAI_Calls_1
 
-extension Google.VertexAI.Path.ReasoningEngine {
-    public struct Memories: Sendable {
+extension Google.VertexAI.Path.Publisher {
+    public struct Models: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let reasoningEngineId: String
+        package let publisherId: String
     }
 }
 
-extension Google.VertexAI.Path.ReasoningEngine {
-    public var memories: Google.VertexAI.Path.ReasoningEngine.Memories { .init(contract: contract, reasoningEngineId: reasoningEngineId) }
+extension Google.VertexAI.Path.Publisher {
+    public var models: Google.VertexAI.Path.Publisher.Models { .init(contract: contract, publisherId: publisherId) }
 }

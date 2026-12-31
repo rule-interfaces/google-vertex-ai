@@ -1,4 +1,4 @@
-import Google_VertexAI_Contracts_8
+import Google_VertexAI_Contracts_7
 public import Google_VertexAI_Types
 
 extension Google.VertexAI.Path.RagEngineConfig {
@@ -16,10 +16,11 @@ extension Google.VertexAI.Path.RagEngineConfig.Operations {
         filter: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
+        returnPartialSuccess: Bool? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
         try await self.contract.ragEngineConfig.operations.list(
-            GoogleVertexAIContracts8.RagEngineConfig.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
+            GoogleVertexAIContracts7.RagEngineConfig.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess, fields: fields)
         )
     }
 }

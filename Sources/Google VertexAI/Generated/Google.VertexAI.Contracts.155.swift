@@ -1,12 +1,14 @@
 public import Google_VertexAI_Calls_1
 
 extension Google.VertexAI.Path {
-    public struct PersistentResource: Sendable {
+    public struct NotebookRuntimeTemplate: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let persistentResourceId: String
+        package let notebookRuntimeTemplateId: String
     }
 }
 
 extension Google.VertexAI.Path {
-    public func persistentResource(_ persistentResourceId: String) -> Google.VertexAI.Path.PersistentResource { .init(contract: contract, persistentResourceId: persistentResourceId) }
+    public func notebookRuntimeTemplate(_ notebookRuntimeTemplateId: String) -> Google.VertexAI.Path.NotebookRuntimeTemplate {
+        .init(contract: contract, notebookRuntimeTemplateId: notebookRuntimeTemplateId)
+    }
 }

@@ -1,30 +1,45 @@
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_6
 import Google_VertexAI_Contracts_9
-public import Google_VertexAI_Types
-public import JSON
 
-extension Google.VertexAI.Path.Project.Location {
-    public struct TuningJob: Sendable {
+extension Google.VertexAI.Path.Project.Location.Tensorboard.Experiment.Run {
+    public struct Operations: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let tuningJobId: String
+        package let tensorboardId: String
+        package let experimentId: String
+        package let runId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location {
-    public func tuningJob(_ tuningJobId: String) -> Google.VertexAI.Path.Project.Location.TuningJob {
-        .init(contract: contract, projectId: projectId, locationId: locationId, tuningJobId: tuningJobId)
+extension Google.VertexAI.Path.Project.Location.Tensorboard.Experiment.Run {
+    public var operations: Google.VertexAI.Path.Project.Location.Tensorboard.Experiment.Run.Operations {
+        .init(contract: contract, projectId: projectId, locationId: locationId, tensorboardId: tensorboardId, experimentId: experimentId, runId: runId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.TuningJob {
-    public func cancel(_ request: JSON) async throws(Google.VertexAI.Failure) {
-        try await self.contract.projects.locations.tuningJobs.cancel(projectId: self.projectId, locationId: self.locationId, tuningJobId: self.tuningJobId, request)
-    }
-
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1TuningJob {
-        try await self.contract.projects.locations.tuningJobs.get(projectId: self.projectId, locationId: self.locationId, tuningJobId: self.tuningJobId)
+extension Google.VertexAI.Path.Project.Location.Tensorboard.Experiment.Run.Operations {
+    public func list(
+        filter: String? = nil,
+        pageSize: Int32? = nil,
+        pageToken: String? = nil,
+        returnPartialSuccess: Bool? = nil,
+        fields: String? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
+        try await self.contract.projects.locations.tensorboards.experiments.runs.operations.list(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            tensorboardId: self.tensorboardId,
+            experimentId: self.experimentId,
+            runId: self.runId,
+            GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Runs.Operations.Request.ListQuery(
+                filter: filter,
+                pageSize: pageSize,
+                pageToken: pageToken,
+                returnPartialSuccess: returnPartialSuccess,
+                fields: fields
+            )
+        )
     }
 }

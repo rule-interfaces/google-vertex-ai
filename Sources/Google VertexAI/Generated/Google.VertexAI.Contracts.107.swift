@@ -1,12 +1,14 @@
 public import Google_VertexAI_Calls_1
 
 extension Google.VertexAI.Path {
-    public struct MemoryBank: Sendable {
+    public struct HyperparameterTuningJob: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let memoryBankId: String
+        package let hyperparameterTuningJobId: String
     }
 }
 
 extension Google.VertexAI.Path {
-    public func memoryBank(_ memoryBankId: String) -> Google.VertexAI.Path.MemoryBank { .init(contract: contract, memoryBankId: memoryBankId) }
+    public func hyperparameterTuningJob(_ hyperparameterTuningJobId: String) -> Google.VertexAI.Path.HyperparameterTuningJob {
+        .init(contract: contract, hyperparameterTuningJobId: hyperparameterTuningJobId)
+    }
 }

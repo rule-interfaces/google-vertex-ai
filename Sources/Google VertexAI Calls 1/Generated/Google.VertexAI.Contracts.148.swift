@@ -33,13 +33,14 @@ extension Google.VertexAI.Path.Project.Location.Dataset.SavedQuery.Operation {
         )
     }
 
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.datasets.savedQueries.operations.get(
             projectId: self.projectId,
             locationId: self.locationId,
             datasetId: self.datasetId,
             savedQueryId: self.savedQueryId,
-            operationId: self.operationId
+            operationId: self.operationId,
+            GoogleVertexAIContracts1.Projects.Locations.Datasets.SavedQueries.Operations.Request.GetQuery(fields: fields)
         )
     }
 
@@ -53,14 +54,14 @@ extension Google.VertexAI.Path.Project.Location.Dataset.SavedQuery.Operation {
         )
     }
 
-    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.datasets.savedQueries.operations.wait(
             projectId: self.projectId,
             locationId: self.locationId,
             datasetId: self.datasetId,
             savedQueryId: self.savedQueryId,
             operationId: self.operationId,
-            GoogleVertexAIContracts1.Projects.Locations.Datasets.SavedQueries.Operations.Request.WaitQuery(timeout: timeout)
+            GoogleVertexAIContracts1.Projects.Locations.Datasets.SavedQueries.Operations.Request.WaitQuery(timeout: timeout, fields: fields)
         )
     }
 }

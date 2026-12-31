@@ -22,7 +22,7 @@ extension GoogleVertexAIContracts7 {
         public protocol Interface {
             func cancel(operationId: String) async throws(Google.VertexAI.Failure)
             func wait(operationId: String, _ query: GoogleVertexAIContracts7.Operations.Request.WaitQuery) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func get(operationId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func get(operationId: String, _ query: GoogleVertexAIContracts7.Operations.Request.GetQuery) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func delete(operationId: String) async throws(Google.VertexAI.Failure)
             func list(_ query: GoogleVertexAIContracts7.Operations.Request.ListQuery) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse
         }
@@ -46,6 +46,7 @@ extension GoogleVertexAIContracts7.Operations.Get: HTTP.Operation {
         .get
         "v1/operations"
         \.operationId
+        HTTP.Query.form(GoogleVertexAIContracts7.Operations.Request.GetQuery.self)
     }
 }
 
@@ -83,6 +84,17 @@ extension GoogleVertexAIContracts7.Operations {
 
 extension GoogleVertexAIContracts7.Operations.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts7.Operations.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         public var filter: String?
         public var name: String?
@@ -92,13 +104,15 @@ extension GoogleVertexAIContracts7.Operations.Request {
         public var pageToken: String?
         @Named("returnPartialSuccess")
         public var returnPartialSuccess: Bool?
+        public var fields: String?
 
-        public init(filter: String? = nil, name: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, returnPartialSuccess: Bool? = nil) {
+        public init(filter: String? = nil, name: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, returnPartialSuccess: Bool? = nil, fields: String? = nil) {
             self.filter = filter
             self.name = name
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.returnPartialSuccess = returnPartialSuccess
+            self.fields = fields
         }
     }
 }
@@ -107,9 +121,11 @@ extension GoogleVertexAIContracts7.Operations.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct WaitQuery: Hashable, Sendable, Form.Coded {
         public var timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
+        public var fields: String?
 
-        public init(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) {
+        public init(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, fields: String? = nil) {
             self.timeout = timeout
+            self.fields = fields
         }
     }
 }

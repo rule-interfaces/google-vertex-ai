@@ -1,36 +1,34 @@
-public import Coder
-public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_8
-public import Google_VertexAI_Types
-public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.SpecialistPool {
-    public struct Operation: Sendable {
+extension Google.VertexAI.Path.SemanticGovernancePolicy {
+    public struct Operations: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let specialistPoolId: String
-        package let operationId: String
+        package let semanticGovernancePolicyId: String
     }
 }
 
-extension Google.VertexAI.Path.SpecialistPool {
-    public func operation(_ operationId: String) -> Google.VertexAI.Path.SpecialistPool.Operation { .init(contract: contract, specialistPoolId: specialistPoolId, operationId: operationId) }
+extension Google.VertexAI.Path.SemanticGovernancePolicy {
+    public var operations: Google.VertexAI.Path.SemanticGovernancePolicy.Operations { .init(contract: contract, semanticGovernancePolicyId: semanticGovernancePolicyId) }
 }
 
-extension Google.VertexAI.Path.SpecialistPool.Operation {
-    public func cancel() async throws(Google.VertexAI.Failure) { try await self.contract.specialistPools.operations.cancel(specialistPoolId: self.specialistPoolId, operationId: self.operationId) }
-
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.specialistPools.operations.get(specialistPoolId: self.specialistPoolId, operationId: self.operationId)
-    }
-
-    public func delete() async throws(Google.VertexAI.Failure) { try await self.contract.specialistPools.operations.delete(specialistPoolId: self.specialistPoolId, operationId: self.operationId) }
-
-    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.specialistPools.operations.wait(
-            specialistPoolId: self.specialistPoolId,
-            operationId: self.operationId,
-            GoogleVertexAIContracts8.SpecialistPools.Operations.Request.WaitQuery(timeout: timeout)
+extension Google.VertexAI.Path.SemanticGovernancePolicy.Operations {
+    public func list(
+        filter: String? = nil,
+        pageSize: Int32? = nil,
+        pageToken: String? = nil,
+        returnPartialSuccess: Bool? = nil,
+        fields: String? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
+        try await self.contract.semanticGovernancePolicies.operations.list(
+            semanticGovernancePolicyId: self.semanticGovernancePolicyId,
+            GoogleVertexAIContracts8.SemanticGovernancePolicies.Operations.Request.ListQuery(
+                filter: filter,
+                pageSize: pageSize,
+                pageToken: pageToken,
+                returnPartialSuccess: returnPartialSuccess,
+                fields: fields
+            )
         )
     }
 }

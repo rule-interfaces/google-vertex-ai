@@ -36,7 +36,8 @@ extension GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.
                 featurestoreId: String,
                 entityTypeId: String,
                 featureId: String,
-                operationId: String
+                operationId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Features.Operations.Request.GetQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func delete(projectId: String, locationId: String, featurestoreId: String, entityTypeId: String, featureId: String, operationId: String) async throws(Google.VertexAI.Failure)
             func list(
@@ -78,6 +79,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.
         HTTP.Segment.Value<String>(after: "entityTypes")
         HTTP.Segment.Value<String>(after: "features")
         HTTP.Segment.Value<String>(after: "operations")
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Features.Operations.Request.GetQuery.self)
     }
 }
 
@@ -131,6 +133,17 @@ extension GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.
 
 extension GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Features.Operations.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.Features.Operations.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         public var filter: String?
         @Named("pageSize")
@@ -139,12 +152,14 @@ extension GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.
         public var pageToken: String?
         @Named("returnPartialSuccess")
         public var returnPartialSuccess: Bool?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, returnPartialSuccess: Bool? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, returnPartialSuccess: Bool? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.returnPartialSuccess = returnPartialSuccess
+            self.fields = fields
         }
     }
 }
@@ -153,9 +168,11 @@ extension GoogleVertexAIContracts3.Projects.Locations.Featurestores.EntityTypes.
     @Form(keys: .snake, arrays: .repeated)
     public struct WaitQuery: Hashable, Sendable, Form.Coded {
         public var timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
+        public var fields: String?
 
-        public init(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) {
+        public init(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, fields: String? = nil) {
             self.timeout = timeout
+            self.fields = fields
         }
     }
 }

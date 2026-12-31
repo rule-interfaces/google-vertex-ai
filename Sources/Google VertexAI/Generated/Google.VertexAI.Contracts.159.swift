@@ -1,28 +1,28 @@
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_7
-public import Google_VertexAI_Types
 
-extension Google.VertexAI.Path.PipelineJob {
+extension Google.VertexAI.Path.NotebookRuntime {
     public struct Operations: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let pipelineJobId: String
+        package let notebookRuntimeId: String
     }
 }
 
-extension Google.VertexAI.Path.PipelineJob {
-    public var operations: Google.VertexAI.Path.PipelineJob.Operations { .init(contract: contract, pipelineJobId: pipelineJobId) }
+extension Google.VertexAI.Path.NotebookRuntime {
+    public var operations: Google.VertexAI.Path.NotebookRuntime.Operations { .init(contract: contract, notebookRuntimeId: notebookRuntimeId) }
 }
 
-extension Google.VertexAI.Path.PipelineJob.Operations {
+extension Google.VertexAI.Path.NotebookRuntime.Operations {
     public func list(
         filter: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
+        returnPartialSuccess: Bool? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.pipelineJobs.operations.list(
-            pipelineJobId: self.pipelineJobId,
-            GoogleVertexAIContracts7.PipelineJobs.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
+        try await self.contract.notebookRuntimes.operations.list(
+            notebookRuntimeId: self.notebookRuntimeId,
+            GoogleVertexAIContracts7.NotebookRuntimes.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess, fields: fields)
         )
     }
 }

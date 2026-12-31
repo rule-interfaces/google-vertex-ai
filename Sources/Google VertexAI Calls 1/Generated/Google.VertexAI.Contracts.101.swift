@@ -26,21 +26,27 @@ extension Google.VertexAI.Path.Project.Location.RagCorpus.Operation {
         try await self.contract.projects.locations.ragCorpora.operations.cancel(projectId: self.projectId, locationId: self.locationId, ragCorporaId: self.ragCorporaId, operationId: self.operationId)
     }
 
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.ragCorpora.operations.get(projectId: self.projectId, locationId: self.locationId, ragCorporaId: self.ragCorporaId, operationId: self.operationId)
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.ragCorpora.operations.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            ragCorporaId: self.ragCorporaId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Operations.Request.GetQuery(fields: fields)
+        )
     }
 
     public func delete() async throws(Google.VertexAI.Failure) {
         try await self.contract.projects.locations.ragCorpora.operations.delete(projectId: self.projectId, locationId: self.locationId, ragCorporaId: self.ragCorporaId, operationId: self.operationId)
     }
 
-    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.ragCorpora.operations.wait(
             projectId: self.projectId,
             locationId: self.locationId,
             ragCorporaId: self.ragCorporaId,
             operationId: self.operationId,
-            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Operations.Request.WaitQuery(timeout: timeout)
+            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Operations.Request.WaitQuery(timeout: timeout, fields: fields)
         )
     }
 }

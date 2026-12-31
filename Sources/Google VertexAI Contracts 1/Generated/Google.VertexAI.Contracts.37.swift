@@ -20,7 +20,13 @@ extension GoogleVertexAIContracts1.Projects.Locations.Datasets {
     public struct SavedQueries: SavedQueries.Interface, Sendable {
         public protocol Interface {
             var operations: GoogleVertexAIContracts1.Projects.Locations.Datasets.SavedQueries.Operations { get }
-            func delete(projectId: String, locationId: String, datasetId: String, savedQueryId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func delete(
+                projectId: String,
+                locationId: String,
+                datasetId: String,
+                savedQueryId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.Datasets.SavedQueries.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func list(
                 projectId: String,
                 locationId: String,
@@ -45,6 +51,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Datasets.SavedQueries.Dele
         \.datasetId
         "savedQueries"
         \.savedQueryId
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Datasets.SavedQueries.Request.DeleteQuery.self)
     }
 }
 
@@ -69,6 +76,17 @@ extension GoogleVertexAIContracts1.Projects.Locations.Datasets.SavedQueries {
 
 extension GoogleVertexAIContracts1.Projects.Locations.Datasets.SavedQueries.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.Datasets.SavedQueries.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         public var filter: String?
         @Named("orderBy")
@@ -79,13 +97,22 @@ extension GoogleVertexAIContracts1.Projects.Locations.Datasets.SavedQueries.Requ
         public var pageToken: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(
+            filter: String? = nil,
+            orderBy: String? = nil,
+            pageSize: Int32? = nil,
+            pageToken: String? = nil,
+            readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+            fields: String? = nil
+        ) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.readMask = readMask
+            self.fields = fields
         }
     }
 }

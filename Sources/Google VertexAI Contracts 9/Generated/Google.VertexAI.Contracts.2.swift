@@ -21,7 +21,10 @@ extension GoogleVertexAIContracts9.Projects {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct CacheConfig: CacheConfig.Interface, Sendable {
         public protocol Interface {
-            func get(projectId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1CacheConfig
+            func get(
+                projectId: String,
+                _ query: GoogleVertexAIContracts9.Projects.CacheConfig.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1CacheConfig
             func update(
                 projectId: String,
                 _ query: GoogleVertexAIContracts9.Projects.CacheConfig.Request.UpdateQuery,
@@ -40,6 +43,7 @@ extension GoogleVertexAIContracts9.Projects.CacheConfig.Get: HTTP.Operation {
         "v1/projects"
         \.projectId
         "cacheConfig"
+        HTTP.Query.form(GoogleVertexAIContracts9.Projects.CacheConfig.Request.GetQuery.self)
     }
 }
 
@@ -61,12 +65,25 @@ extension GoogleVertexAIContracts9.Projects.CacheConfig {
 
 extension GoogleVertexAIContracts9.Projects.CacheConfig.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts9.Projects.CacheConfig.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }

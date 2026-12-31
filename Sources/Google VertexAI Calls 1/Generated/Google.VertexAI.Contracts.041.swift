@@ -19,15 +19,20 @@ extension Google.VertexAI.Path.Project.Location {
 }
 
 extension Google.VertexAI.Path.Project.Location.CachedContents {
-    public func list(pageSize: Int32? = nil, pageToken: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListCachedContentsResponse {
+    public func list(
+        pageSize: Int32? = nil,
+        pageToken: String? = nil,
+        fields: String? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListCachedContentsResponse {
         try await self.contract.projects.locations.cachedContents.list(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts1.Projects.Locations.CachedContents.Request.ListQuery(pageSize: pageSize, pageToken: pageToken)
+            GoogleVertexAIContracts1.Projects.Locations.CachedContents.Request.ListQuery(pageSize: pageSize, pageToken: pageToken, fields: fields)
         )
     }
 
     public func create(
+        fields: String? = nil,
         contents: [Google.VertexAI.GoogleCloudAiplatformV1Content]? = nil,
         createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         displayName: String? = nil,
@@ -45,6 +50,7 @@ extension Google.VertexAI.Path.Project.Location.CachedContents {
         try await self.contract.projects.locations.cachedContents.create(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts1.Projects.Locations.CachedContents.Request.CreateQuery(fields: fields),
             GoogleVertexAIContracts1.Projects.Locations.CachedContents.Request.Create(
                 contents: contents,
                 createTime: createTime,

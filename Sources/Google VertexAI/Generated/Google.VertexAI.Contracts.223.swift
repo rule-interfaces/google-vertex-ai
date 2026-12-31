@@ -1,28 +1,12 @@
 public import Google_VertexAI_Calls_1
-import Google_VertexAI_Contracts_8
-public import Google_VertexAI_Types
 
-extension Google.VertexAI.Path.Tensorboard {
-    public struct Operations: Sendable {
+extension Google.VertexAI.Path.Study {
+    public struct Trials: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let tensorboardId: String
+        package let studyId: String
     }
 }
 
-extension Google.VertexAI.Path.Tensorboard {
-    public var operations: Google.VertexAI.Path.Tensorboard.Operations { .init(contract: contract, tensorboardId: tensorboardId) }
-}
-
-extension Google.VertexAI.Path.Tensorboard.Operations {
-    public func list(
-        filter: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.tensorboards.operations.list(
-            tensorboardId: self.tensorboardId,
-            GoogleVertexAIContracts8.Tensorboards.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
-        )
-    }
+extension Google.VertexAI.Path.Study {
+    public var trials: Google.VertexAI.Path.Study.Trials { .init(contract: contract, studyId: studyId) }
 }

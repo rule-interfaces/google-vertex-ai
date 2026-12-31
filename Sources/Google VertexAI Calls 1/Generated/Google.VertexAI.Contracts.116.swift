@@ -19,19 +19,21 @@ extension Google.VertexAI.Path.Project.Location {
 }
 
 extension Google.VertexAI.Path.Project.Location.AgentAnomalyDetectionScope {
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1AgentAnomalyDetectionScope {
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1AgentAnomalyDetectionScope {
         try await self.contract.projects.locations.agentAnomalyDetectionScopes.get(
             projectId: self.projectId,
             locationId: self.locationId,
-            agentAnomalyDetectionScopeId: self.agentAnomalyDetectionScopeId
+            agentAnomalyDetectionScopeId: self.agentAnomalyDetectionScopeId,
+            GoogleVertexAIContracts1.Projects.Locations.AgentAnomalyDetectionScopes.Request.GetQuery(fields: fields)
         )
     }
 
-    public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+    public func delete(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.agentAnomalyDetectionScopes.delete(
             projectId: self.projectId,
             locationId: self.locationId,
-            agentAnomalyDetectionScopeId: self.agentAnomalyDetectionScopeId
+            agentAnomalyDetectionScopeId: self.agentAnomalyDetectionScopeId,
+            GoogleVertexAIContracts1.Projects.Locations.AgentAnomalyDetectionScopes.Request.DeleteQuery(fields: fields)
         )
     }
 }

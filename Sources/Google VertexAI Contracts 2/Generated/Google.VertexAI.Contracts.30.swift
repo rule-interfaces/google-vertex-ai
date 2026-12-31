@@ -32,6 +32,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores {
                 locationId: String,
                 featureOnlineStoreId: String,
                 featureViewId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.DirectWriteQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.DirectWrite
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1FeatureViewDirectWriteResponse
             func fetchFeatureValues(
@@ -39,6 +40,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores {
                 locationId: String,
                 featureOnlineStoreId: String,
                 featureViewId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.FetchFeatureValuesQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.FetchFeatureValues
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1FetchFeatureValuesResponse
             func generateFetchAccessToken(
@@ -46,6 +48,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores {
                 locationId: String,
                 featureOnlineStoreId: String,
                 featureViewId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.GenerateFetchAccessTokenQuery,
                 _ request: JSON
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1GenerateFetchAccessTokenResponse
             func getIamPolicy(
@@ -60,6 +63,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores {
                 locationId: String,
                 featureOnlineStoreId: String,
                 featureViewId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.SearchNearestEntitiesQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.SearchNearestEntities
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1SearchNearestEntitiesResponse
             func setIamPolicy(
@@ -67,6 +71,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores {
                 locationId: String,
                 featureOnlineStoreId: String,
                 featureViewId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.SetIamPolicyQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.SetIamPolicy
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleIamV1Policy
             func sync(
@@ -74,6 +79,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores {
                 locationId: String,
                 featureOnlineStoreId: String,
                 featureViewId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.SyncQuery,
                 _ request: JSON
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1SyncFeatureViewResponse
             func testIamPermissions(
@@ -100,7 +106,8 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores {
                 projectId: String,
                 locationId: String,
                 featureOnlineStoreId: String,
-                featureViewId: String
+                featureViewId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.GetQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1FeatureView
             func update(
                 projectId: String,
@@ -110,7 +117,13 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores {
                 _ query: GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.UpdateQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.Update
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func delete(projectId: String, locationId: String, featureOnlineStoreId: String, featureViewId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func delete(
+                projectId: String,
+                locationId: String,
+                featureOnlineStoreId: String,
+                featureViewId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
 }
@@ -160,6 +173,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Featur
         \.featureOnlineStoreId
         "featureViews"
         \.featureViewId
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.GetQuery.self)
     }
 }
 
@@ -192,6 +206,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Featur
         \.featureOnlineStoreId
         "featureViews"
         \.featureViewId
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.DeleteQuery.self)
     }
 }
 
@@ -207,6 +222,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Featur
         \.featureOnlineStoreId
         "featureViews"
         HTTP.Segment.Value<String>(ending: ":directWrite")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.DirectWriteQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.DirectWrite.self)
     }
 }
@@ -223,6 +239,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Featur
         \.featureOnlineStoreId
         "featureViews"
         HTTP.Segment.Value<String>(ending: ":fetchFeatureValues")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.FetchFeatureValuesQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.FetchFeatureValues.self)
     }
 }
@@ -239,6 +256,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Featur
         \.featureOnlineStoreId
         "featureViews"
         HTTP.Segment.Value<String>(ending: ":generateFetchAccessToken")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.GenerateFetchAccessTokenQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
@@ -271,6 +289,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Featur
         \.featureOnlineStoreId
         "featureViews"
         HTTP.Segment.Value<String>(ending: ":searchNearestEntities")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.SearchNearestEntitiesQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.SearchNearestEntities.self)
     }
 }
@@ -287,6 +306,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Featur
         \.featureOnlineStoreId
         "featureViews"
         HTTP.Segment.Value<String>(ending: ":setIamPolicy")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.SetIamPolicyQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.SetIamPolicy.self)
     }
 }
@@ -303,6 +323,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Featur
         \.featureOnlineStoreId
         "featureViews"
         HTTP.Segment.Value<String>(ending: ":sync")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request.SyncQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
@@ -337,12 +358,14 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Featur
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }
@@ -354,10 +377,12 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Featur
         public var featureViewId: String?
         @Named("runSyncImmediately")
         public var runSyncImmediately: Bool?
+        public var fields: String?
 
-        public init(featureViewId: String? = nil, runSyncImmediately: Bool? = nil) {
+        public init(featureViewId: String? = nil, runSyncImmediately: Bool? = nil, fields: String? = nil) {
             self.featureViewId = featureViewId
             self.runSyncImmediately = runSyncImmediately
+            self.fields = fields
         }
     }
 }
@@ -435,12 +460,25 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Featur
 
 extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -517,6 +555,28 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Featur
 }
 
 extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DirectWriteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct DirectWrite: Hashable, Sendable, JSON.Coded {
         @Named("dataKeyAndFeatureValues")
@@ -524,6 +584,17 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Featur
 
         public init(dataKeyAndFeatureValues: [Google.VertexAI.GoogleCloudAiplatformV1FeatureViewDirectWriteRequestDataKeyAndFeatureValues]) {
             self.dataKeyAndFeatureValues = dataKeyAndFeatureValues
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct FetchFeatureValuesQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -548,12 +619,36 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Featur
 
 extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GenerateFetchAccessTokenQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct GetIamPolicyQuery: Hashable, Sendable, Form.Coded {
         @Named("options.requestedPolicyVersion")
         public var optionsRequestedPolicyVersion: Int32?
+        public var fields: String?
 
-        public init(optionsRequestedPolicyVersion: Int32? = nil) {
+        public init(optionsRequestedPolicyVersion: Int32? = nil, fields: String? = nil) {
             self.optionsRequestedPolicyVersion = optionsRequestedPolicyVersion
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct SearchNearestEntitiesQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -573,6 +668,17 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Featur
 }
 
 extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct SetIamPolicyQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct SetIamPolicy: Hashable, Sendable, JSON.Coded {
         public var policy: Google.VertexAI.GoogleIamV1Policy
@@ -585,11 +691,24 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.Featur
 
 extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct SyncQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.FeatureOnlineStores.FeatureViews.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct TestIamPermissionsQuery: Hashable, Sendable, Form.Coded {
         public var permissions: [String]?
+        public var fields: String?
 
-        public init(permissions: [String]? = nil) {
+        public init(permissions: [String]? = nil, fields: String? = nil) {
             self.permissions = permissions
+            self.fields = fields
         }
     }
 }

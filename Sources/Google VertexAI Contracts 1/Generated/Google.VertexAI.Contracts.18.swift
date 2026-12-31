@@ -24,7 +24,11 @@ extension GoogleVertexAIContracts1.Projects.Locations {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct SemanticGovernancePolicyEngine: SemanticGovernancePolicyEngine.Interface, Sendable {
         public protocol Interface {
-            func get(projectId: String, locationId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1SemanticGovernancePolicyEngine
+            func get(
+                projectId: String,
+                locationId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.SemanticGovernancePolicyEngine.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1SemanticGovernancePolicyEngine
             func update(
                 projectId: String,
                 locationId: String,
@@ -34,6 +38,7 @@ extension GoogleVertexAIContracts1.Projects.Locations {
             func deprovision(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.SemanticGovernancePolicyEngine.Request.DeprovisionQuery,
                 _ request: GoogleVertexAIContracts1.Projects.Locations.SemanticGovernancePolicyEngine.Request.Deprovision
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
@@ -51,6 +56,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.SemanticGovernancePolicyEn
         "locations"
         \.locationId
         "semanticGovernancePolicyEngine"
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.SemanticGovernancePolicyEngine.Request.GetQuery.self)
     }
 }
 
@@ -77,6 +83,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.SemanticGovernancePolicyEn
         "locations"
         \.locationId
         "semanticGovernancePolicyEngine:deprovision"
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.SemanticGovernancePolicyEngine.Request.DeprovisionQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts1.Projects.Locations.SemanticGovernancePolicyEngine.Request.Deprovision.self)
     }
 }
@@ -87,12 +94,25 @@ extension GoogleVertexAIContracts1.Projects.Locations.SemanticGovernancePolicyEn
 
 extension GoogleVertexAIContracts1.Projects.Locations.SemanticGovernancePolicyEngine.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.SemanticGovernancePolicyEngine.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -133,6 +153,17 @@ extension GoogleVertexAIContracts1.Projects.Locations.SemanticGovernancePolicyEn
             self.pscServiceAttachment = pscServiceAttachment
             self.state = state
             self.updateTime = updateTime
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.SemanticGovernancePolicyEngine.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeprovisionQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

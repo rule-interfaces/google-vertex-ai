@@ -2,41 +2,34 @@ public import Coder
 public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_8
-public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.Study.Trial {
+extension Google.VertexAI.Path.Skill {
     public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let studyId: String
-        package let trialId: String
+        package let skillId: String
         package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.Study.Trial {
-    public func operation(_ operationId: String) -> Google.VertexAI.Path.Study.Trial.Operation { .init(contract: contract, studyId: studyId, trialId: trialId, operationId: operationId) }
+extension Google.VertexAI.Path.Skill {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Skill.Operation { .init(contract: contract, skillId: skillId, operationId: operationId) }
 }
 
-extension Google.VertexAI.Path.Study.Trial.Operation {
-    public func cancel() async throws(Google.VertexAI.Failure) {
-        try await self.contract.studies.trials.operations.cancel(studyId: self.studyId, trialId: self.trialId, operationId: self.operationId)
+extension Google.VertexAI.Path.Skill.Operation {
+    public func cancel() async throws(Google.VertexAI.Failure) { try await self.contract.skills.operations.cancel(skillId: self.skillId, operationId: self.operationId) }
+
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.skills.operations.get(skillId: self.skillId, operationId: self.operationId, GoogleVertexAIContracts8.Skills.Operations.Request.GetQuery(fields: fields))
     }
 
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.studies.trials.operations.get(studyId: self.studyId, trialId: self.trialId, operationId: self.operationId)
-    }
+    public func delete() async throws(Google.VertexAI.Failure) { try await self.contract.skills.operations.delete(skillId: self.skillId, operationId: self.operationId) }
 
-    public func delete() async throws(Google.VertexAI.Failure) {
-        try await self.contract.studies.trials.operations.delete(studyId: self.studyId, trialId: self.trialId, operationId: self.operationId)
-    }
-
-    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.studies.trials.operations.wait(
-            studyId: self.studyId,
-            trialId: self.trialId,
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.skills.operations.wait(
+            skillId: self.skillId,
             operationId: self.operationId,
-            GoogleVertexAIContracts8.Studies.Trials.Operations.Request.WaitQuery(timeout: timeout)
+            GoogleVertexAIContracts8.Skills.Operations.Request.WaitQuery(timeout: timeout, fields: fields)
         )
     }
 }

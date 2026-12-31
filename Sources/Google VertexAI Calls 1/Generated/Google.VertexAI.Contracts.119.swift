@@ -21,7 +21,13 @@ extension Google.VertexAI.Path.Project.Location.Agent {
 
 extension Google.VertexAI.Path.Project.Location.Agent.Interaction {
     @available(*, deprecated, message: "The description marks this call as deprecated.")
-    public func delete() async throws(Google.VertexAI.Failure) -> JSON {
-        try await self.contract.projects.locations.agents.interactions.delete(projectId: self.projectId, locationId: self.locationId, agentId: self.agentId, interactionId: self.interactionId)
+    public func delete(fields: String? = nil) async throws(Google.VertexAI.Failure) -> JSON {
+        try await self.contract.projects.locations.agents.interactions.delete(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            agentId: self.agentId,
+            interactionId: self.interactionId,
+            GoogleVertexAIContracts1.Projects.Locations.Agents.Interactions.Request.DeleteQuery(fields: fields)
+        )
     }
 }

@@ -7,7 +7,6 @@ public import Google_VertexAI_Contracts_3
 public import Google_VertexAI_Contracts_4
 public import Google_VertexAI_Contracts_5
 public import Google_VertexAI_Contracts_6
-public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
 public import HTTP
@@ -80,64 +79,80 @@ extension GoogleVertexAIContracts9.Projects {
             func askContexts(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts9.Projects.Locations.Request.AskContextsQuery,
                 _ request: GoogleVertexAIContracts9.Projects.Locations.Request.AskContexts
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1AskContextsResponse
             func asyncRetrieveContexts(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts9.Projects.Locations.Request.AsyncRetrieveContextsQuery,
                 _ request: GoogleVertexAIContracts9.Projects.Locations.Request.AsyncRetrieveContexts
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func augmentPrompt(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts9.Projects.Locations.Request.AugmentPromptQuery,
                 _ request: GoogleVertexAIContracts9.Projects.Locations.Request.AugmentPrompt
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1AugmentPromptResponse
             func corroborateContent(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts9.Projects.Locations.Request.CorroborateContentQuery,
                 _ request: GoogleVertexAIContracts9.Projects.Locations.Request.CorroborateContent
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1CorroborateContentResponse
             func deploy(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts9.Projects.Locations.Request.DeployQuery,
                 _ request: GoogleVertexAIContracts9.Projects.Locations.Request.Deploy
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func evaluateDataset(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts9.Projects.Locations.Request.EvaluateDatasetQuery,
                 _ request: GoogleVertexAIContracts9.Projects.Locations.Request.EvaluateDataset
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func evaluateInstances(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts9.Projects.Locations.Request.EvaluateInstancesQuery,
                 _ request: GoogleVertexAIContracts9.Projects.Locations.Request.EvaluateInstances
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluateInstancesResponse
             func generateInstanceRubrics(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts9.Projects.Locations.Request.GenerateInstanceRubricsQuery,
                 _ request: GoogleVertexAIContracts9.Projects.Locations.Request.GenerateInstanceRubrics
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1GenerateInstanceRubricsResponse
             func generateLossClusters(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts9.Projects.Locations.Request.GenerateLossClustersQuery,
                 _ request: GoogleVertexAIContracts9.Projects.Locations.Request.GenerateLossClusters
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func generateSyntheticData(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts9.Projects.Locations.Request.GenerateSyntheticDataQuery,
                 _ request: GoogleVertexAIContracts9.Projects.Locations.Request.GenerateSyntheticData
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1GenerateSyntheticDataResponse
             func generateUserScenarios(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts9.Projects.Locations.Request.GenerateUserScenariosQuery,
                 _ request: GoogleVertexAIContracts9.Projects.Locations.Request.GenerateUserScenarios
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1GenerateUserScenariosResponse
             func retrieveContexts(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts9.Projects.Locations.Request.RetrieveContextsQuery,
                 _ request: GoogleVertexAIContracts9.Projects.Locations.Request.RetrieveContexts
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1RetrieveContextsResponse
-            func get(projectId: String, locationId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudLocationLocation
+            func get(
+                projectId: String,
+                locationId: String,
+                _ query: GoogleVertexAIContracts9.Projects.Locations.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudLocationLocation
             func list(
                 projectId: String,
                 _ query: GoogleVertexAIContracts9.Projects.Locations.Request.ListQuery
@@ -156,6 +171,7 @@ extension GoogleVertexAIContracts9.Projects.Locations.AskContexts: HTTP.Operatio
         \.projectId
         "locations"
         HTTP.Segment.Value<String>(ending: ":askContexts")
+        HTTP.Query.form(GoogleVertexAIContracts9.Projects.Locations.Request.AskContextsQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts9.Projects.Locations.Request.AskContexts.self)
     }
 }
@@ -168,6 +184,7 @@ extension GoogleVertexAIContracts9.Projects.Locations.AsyncRetrieveContexts: HTT
         \.projectId
         "locations"
         HTTP.Segment.Value<String>(ending: ":asyncRetrieveContexts")
+        HTTP.Query.form(GoogleVertexAIContracts9.Projects.Locations.Request.AsyncRetrieveContextsQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts9.Projects.Locations.Request.AsyncRetrieveContexts.self)
     }
 }
@@ -180,6 +197,7 @@ extension GoogleVertexAIContracts9.Projects.Locations.AugmentPrompt: HTTP.Operat
         \.projectId
         "locations"
         HTTP.Segment.Value<String>(ending: ":augmentPrompt")
+        HTTP.Query.form(GoogleVertexAIContracts9.Projects.Locations.Request.AugmentPromptQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts9.Projects.Locations.Request.AugmentPrompt.self)
     }
 }
@@ -192,6 +210,7 @@ extension GoogleVertexAIContracts9.Projects.Locations.CorroborateContent: HTTP.O
         \.projectId
         "locations"
         HTTP.Segment.Value<String>(ending: ":corroborateContent")
+        HTTP.Query.form(GoogleVertexAIContracts9.Projects.Locations.Request.CorroborateContentQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts9.Projects.Locations.Request.CorroborateContent.self)
     }
 }
@@ -204,6 +223,7 @@ extension GoogleVertexAIContracts9.Projects.Locations.Deploy: HTTP.Operation {
         \.projectId
         "locations"
         HTTP.Segment.Value<String>(ending: ":deploy")
+        HTTP.Query.form(GoogleVertexAIContracts9.Projects.Locations.Request.DeployQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts9.Projects.Locations.Request.Deploy.self)
     }
 }
@@ -216,6 +236,7 @@ extension GoogleVertexAIContracts9.Projects.Locations.EvaluateDataset: HTTP.Oper
         \.projectId
         "locations"
         HTTP.Segment.Value<String>(ending: ":evaluateDataset")
+        HTTP.Query.form(GoogleVertexAIContracts9.Projects.Locations.Request.EvaluateDatasetQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts9.Projects.Locations.Request.EvaluateDataset.self)
     }
 }
@@ -228,6 +249,7 @@ extension GoogleVertexAIContracts9.Projects.Locations.EvaluateInstances: HTTP.Op
         \.projectId
         "locations"
         HTTP.Segment.Value<String>(ending: ":evaluateInstances")
+        HTTP.Query.form(GoogleVertexAIContracts9.Projects.Locations.Request.EvaluateInstancesQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts9.Projects.Locations.Request.EvaluateInstances.self)
     }
 }
@@ -240,6 +262,7 @@ extension GoogleVertexAIContracts9.Projects.Locations.GenerateInstanceRubrics: H
         \.projectId
         "locations"
         HTTP.Segment.Value<String>(ending: ":generateInstanceRubrics")
+        HTTP.Query.form(GoogleVertexAIContracts9.Projects.Locations.Request.GenerateInstanceRubricsQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts9.Projects.Locations.Request.GenerateInstanceRubrics.self)
     }
 }
@@ -252,6 +275,7 @@ extension GoogleVertexAIContracts9.Projects.Locations.GenerateLossClusters: HTTP
         \.projectId
         "locations"
         HTTP.Segment.Value<String>(ending: ":generateLossClusters")
+        HTTP.Query.form(GoogleVertexAIContracts9.Projects.Locations.Request.GenerateLossClustersQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts9.Projects.Locations.Request.GenerateLossClusters.self)
     }
 }
@@ -264,6 +288,7 @@ extension GoogleVertexAIContracts9.Projects.Locations.GenerateSyntheticData: HTT
         \.projectId
         "locations"
         HTTP.Segment.Value<String>(ending: ":generateSyntheticData")
+        HTTP.Query.form(GoogleVertexAIContracts9.Projects.Locations.Request.GenerateSyntheticDataQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts9.Projects.Locations.Request.GenerateSyntheticData.self)
     }
 }
@@ -276,6 +301,7 @@ extension GoogleVertexAIContracts9.Projects.Locations.GenerateUserScenarios: HTT
         \.projectId
         "locations"
         HTTP.Segment.Value<String>(ending: ":generateUserScenarios")
+        HTTP.Query.form(GoogleVertexAIContracts9.Projects.Locations.Request.GenerateUserScenariosQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts9.Projects.Locations.Request.GenerateUserScenarios.self)
     }
 }
@@ -288,6 +314,7 @@ extension GoogleVertexAIContracts9.Projects.Locations.Get: HTTP.Operation {
         \.projectId
         "locations"
         \.locationId
+        HTTP.Query.form(GoogleVertexAIContracts9.Projects.Locations.Request.GetQuery.self)
     }
 }
 
@@ -310,12 +337,24 @@ extension GoogleVertexAIContracts9.Projects.Locations.RetrieveContexts: HTTP.Ope
         \.projectId
         "locations"
         HTTP.Segment.Value<String>(ending: ":retrieveContexts")
+        HTTP.Query.form(GoogleVertexAIContracts9.Projects.Locations.Request.RetrieveContextsQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts9.Projects.Locations.Request.RetrieveContexts.self)
     }
 }
 
 extension GoogleVertexAIContracts9.Projects.Locations {
     public enum Request {}
+}
+
+extension GoogleVertexAIContracts9.Projects.Locations.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct AskContextsQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleVertexAIContracts9.Projects.Locations.Request {
@@ -332,6 +371,17 @@ extension GoogleVertexAIContracts9.Projects.Locations.Request {
 }
 
 extension GoogleVertexAIContracts9.Projects.Locations.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct AsyncRetrieveContextsQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts9.Projects.Locations.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct AsyncRetrieveContexts: Hashable, Sendable, JSON.Coded {
         public var query: Google.VertexAI.GoogleCloudAiplatformV1RagQuery
@@ -340,6 +390,17 @@ extension GoogleVertexAIContracts9.Projects.Locations.Request {
         public init(query: Google.VertexAI.GoogleCloudAiplatformV1RagQuery, tools: [Google.VertexAI.GoogleCloudAiplatformV1Tool]? = nil) {
             self.query = query
             self.tools = tools
+        }
+    }
+}
+
+extension GoogleVertexAIContracts9.Projects.Locations.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct AugmentPromptQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -365,6 +426,17 @@ extension GoogleVertexAIContracts9.Projects.Locations.Request {
 }
 
 extension GoogleVertexAIContracts9.Projects.Locations.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CorroborateContentQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts9.Projects.Locations.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct CorroborateContent: Hashable, Sendable, JSON.Coded {
         public var content: Google.VertexAI.GoogleCloudAiplatformV1Content?
@@ -379,6 +451,17 @@ extension GoogleVertexAIContracts9.Projects.Locations.Request {
             self.content = content
             self.facts = facts
             self.parameters = parameters
+        }
+    }
+}
+
+extension GoogleVertexAIContracts9.Projects.Locations.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeployQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -415,6 +498,17 @@ extension GoogleVertexAIContracts9.Projects.Locations.Request {
 }
 
 extension GoogleVertexAIContracts9.Projects.Locations.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct EvaluateDatasetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts9.Projects.Locations.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct EvaluateDataset: Hashable, Sendable, JSON.Coded {
         public var dataset: Google.VertexAI.GoogleCloudAiplatformV1EvaluationDataset
@@ -438,6 +532,17 @@ extension GoogleVertexAIContracts9.Projects.Locations.Request {
             self.metrics = metrics
             self.outputConfig = outputConfig
             self.autoraterConfig = autoraterConfig
+        }
+    }
+}
+
+extension GoogleVertexAIContracts9.Projects.Locations.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct EvaluateInstancesQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -603,6 +708,17 @@ extension GoogleVertexAIContracts9.Projects.Locations.Request {
 }
 
 extension GoogleVertexAIContracts9.Projects.Locations.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GenerateInstanceRubricsQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts9.Projects.Locations.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct GenerateInstanceRubrics: Hashable, Sendable, JSON.Coded {
         public var contents: [Google.VertexAI.GoogleCloudAiplatformV1Content]
@@ -640,6 +756,17 @@ extension GoogleVertexAIContracts9.Projects.Locations.Request {
 }
 
 extension GoogleVertexAIContracts9.Projects.Locations.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GenerateLossClustersQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts9.Projects.Locations.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct GenerateLossClusters: Hashable, Sendable, JSON.Coded {
         public var configs: [Google.VertexAI.GoogleCloudAiplatformV1LossAnalysisConfig]
@@ -656,6 +783,17 @@ extension GoogleVertexAIContracts9.Projects.Locations.Request {
             self.configs = configs
             self.evaluationSet = evaluationSet
             self.inlineResults = inlineResults
+        }
+    }
+}
+
+extension GoogleVertexAIContracts9.Projects.Locations.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GenerateSyntheticDataQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -680,6 +818,17 @@ extension GoogleVertexAIContracts9.Projects.Locations.Request {
             self.outputFieldSpecs = outputFieldSpecs
             self.examples = examples
             self.taskDescription = taskDescription
+        }
+    }
+}
+
+extension GoogleVertexAIContracts9.Projects.Locations.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GenerateUserScenariosQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -715,6 +864,17 @@ extension GoogleVertexAIContracts9.Projects.Locations.Request {
 
 extension GoogleVertexAIContracts9.Projects.Locations.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts9.Projects.Locations.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         @Named("extraLocationTypes")
         public var extraLocationTypes: [String]?
@@ -723,12 +883,25 @@ extension GoogleVertexAIContracts9.Projects.Locations.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(extraLocationTypes: [String]? = nil, filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(extraLocationTypes: [String]? = nil, filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.extraLocationTypes = extraLocationTypes
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts9.Projects.Locations.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct RetrieveContextsQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

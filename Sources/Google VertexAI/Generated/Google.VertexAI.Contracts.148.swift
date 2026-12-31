@@ -1,12 +1,13 @@
 public import Google_VertexAI_Calls_1
 
-extension Google.VertexAI.Path {
-    public struct NotebookRuntime: Sendable {
+extension Google.VertexAI.Path.Model {
+    public struct Evaluation: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let notebookRuntimeId: String
+        package let modelId: String
+        package let evaluationId: String
     }
 }
 
-extension Google.VertexAI.Path {
-    public func notebookRuntime(_ notebookRuntimeId: String) -> Google.VertexAI.Path.NotebookRuntime { .init(contract: contract, notebookRuntimeId: notebookRuntimeId) }
+extension Google.VertexAI.Path.Model {
+    public func evaluation(_ evaluationId: String) -> Google.VertexAI.Path.Model.Evaluation { .init(contract: contract, modelId: modelId, evaluationId: evaluationId) }
 }

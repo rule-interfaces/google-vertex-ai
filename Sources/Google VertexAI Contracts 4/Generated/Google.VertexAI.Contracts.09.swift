@@ -27,11 +27,17 @@ extension GoogleVertexAIContracts4.Projects.Locations {
         public protocol Interface {
             var evaluations: GoogleVertexAIContracts4.Projects.Locations.Models.Evaluations { get }
             var operations: GoogleVertexAIContracts4.Projects.Locations.Models.Operations { get }
-            func deleteVersion(projectId: String, locationId: String, modelId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func deleteVersion(
+                projectId: String,
+                locationId: String,
+                modelId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.Models.Request.DeleteVersionQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func export(
                 projectId: String,
                 locationId: String,
                 modelId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.Models.Request.ExportQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.Models.Request.Export
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func getIamPolicy(
@@ -56,12 +62,14 @@ extension GoogleVertexAIContracts4.Projects.Locations {
                 projectId: String,
                 locationId: String,
                 modelId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.Models.Request.MergeVersionAliasesQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.Models.Request.MergeVersionAliases
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Model
             func setIamPolicy(
                 projectId: String,
                 locationId: String,
                 modelId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.Models.Request.SetIamPolicyQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.Models.Request.SetIamPolicy
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleIamV1Policy
             func testIamPermissions(
@@ -74,14 +82,21 @@ extension GoogleVertexAIContracts4.Projects.Locations {
                 projectId: String,
                 locationId: String,
                 modelId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.Models.Request.UpdateExplanationDatasetQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.Models.Request.UpdateExplanationDataset
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func copy(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.Models.Request.CopyQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.Models.Request.Copy
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func get(projectId: String, locationId: String, modelId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Model
+            func get(
+                projectId: String,
+                locationId: String,
+                modelId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.Models.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Model
             func update(
                 projectId: String,
                 locationId: String,
@@ -89,7 +104,12 @@ extension GoogleVertexAIContracts4.Projects.Locations {
                 _ query: GoogleVertexAIContracts4.Projects.Locations.Models.Request.UpdateQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.Models.Request.Update
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Model
-            func delete(projectId: String, locationId: String, modelId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func delete(
+                projectId: String,
+                locationId: String,
+                modelId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.Models.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func list(
                 projectId: String,
                 locationId: String,
@@ -98,6 +118,7 @@ extension GoogleVertexAIContracts4.Projects.Locations {
             func upload(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.Models.Request.UploadQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.Models.Request.Upload
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
@@ -115,6 +136,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Copy: HTTP.Operatio
         "locations"
         \.locationId
         "models:copy"
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.Models.Request.CopyQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts4.Projects.Locations.Models.Request.Copy.self)
     }
 }
@@ -129,6 +151,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Get: HTTP.Operation
         \.locationId
         "models"
         \.modelId
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.Models.Request.GetQuery.self)
     }
 }
 
@@ -157,6 +180,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Delete: HTTP.Operat
         \.locationId
         "models"
         \.modelId
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.Models.Request.DeleteQuery.self)
     }
 }
 
@@ -170,6 +194,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.DeleteVersion: HTTP
         \.locationId
         "models"
         HTTP.Segment.Value<String>(ending: ":deleteVersion")
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.Models.Request.DeleteVersionQuery.self)
     }
 }
 
@@ -183,6 +208,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Export: HTTP.Operat
         \.locationId
         "models"
         HTTP.Segment.Value<String>(ending: ":export")
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.Models.Request.ExportQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts4.Projects.Locations.Models.Request.Export.self)
     }
 }
@@ -252,6 +278,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.MergeVersionAliases
         \.locationId
         "models"
         HTTP.Segment.Value<String>(ending: ":mergeVersionAliases")
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.Models.Request.MergeVersionAliasesQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts4.Projects.Locations.Models.Request.MergeVersionAliases.self)
     }
 }
@@ -266,6 +293,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.SetIamPolicy: HTTP.
         \.locationId
         "models"
         HTTP.Segment.Value<String>(ending: ":setIamPolicy")
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.Models.Request.SetIamPolicyQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts4.Projects.Locations.Models.Request.SetIamPolicy.self)
     }
 }
@@ -294,6 +322,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.UpdateExplanationDa
         \.locationId
         "models"
         HTTP.Segment.Value<String>(ending: ":updateExplanationDataset")
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.Models.Request.UpdateExplanationDatasetQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts4.Projects.Locations.Models.Request.UpdateExplanationDataset.self)
     }
 }
@@ -307,12 +336,24 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Upload: HTTP.Operat
         "locations"
         \.locationId
         "models:upload"
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.Models.Request.UploadQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts4.Projects.Locations.Models.Request.Upload.self)
     }
 }
 
 extension GoogleVertexAIContracts4.Projects.Locations.Models {
     public enum Request {}
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CopyQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleVertexAIContracts4.Projects.Locations.Models.Request {
@@ -347,12 +388,25 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Request {
 
 extension GoogleVertexAIContracts4.Projects.Locations.Models.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -503,6 +557,39 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Request {
 }
 
 extension GoogleVertexAIContracts4.Projects.Locations.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteVersionQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ExportQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.Models.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Export: Hashable, Sendable, JSON.Coded {
         @Named("outputConfig")
@@ -519,9 +606,11 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Request {
     public struct GetIamPolicyQuery: Hashable, Sendable, Form.Coded {
         @Named("options.requestedPolicyVersion")
         public var optionsRequestedPolicyVersion: Int32?
+        public var fields: String?
 
-        public init(optionsRequestedPolicyVersion: Int32? = nil) {
+        public init(optionsRequestedPolicyVersion: Int32? = nil, fields: String? = nil) {
             self.optionsRequestedPolicyVersion = optionsRequestedPolicyVersion
+            self.fields = fields
         }
     }
 }
@@ -538,13 +627,22 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Request {
         public var pageToken: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(
+            filter: String? = nil,
+            orderBy: String? = nil,
+            pageSize: Int32? = nil,
+            pageToken: String? = nil,
+            readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+            fields: String? = nil
+        ) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.readMask = readMask
+            self.fields = fields
         }
     }
 }
@@ -556,10 +654,12 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }
@@ -576,13 +676,33 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Request {
         public var pageToken: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(
+            filter: String? = nil,
+            orderBy: String? = nil,
+            pageSize: Int32? = nil,
+            pageToken: String? = nil,
+            readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+            fields: String? = nil
+        ) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.readMask = readMask
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct MergeVersionAliasesQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -595,6 +715,17 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Request {
 
         public init(versionAliases: [String]) {
             self.versionAliases = versionAliases
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct SetIamPolicyQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -614,9 +745,22 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct TestIamPermissionsQuery: Hashable, Sendable, Form.Coded {
         public var permissions: [String]?
+        public var fields: String?
 
-        public init(permissions: [String]? = nil) {
+        public init(permissions: [String]? = nil, fields: String? = nil) {
             self.permissions = permissions
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct UpdateExplanationDatasetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -628,6 +772,17 @@ extension GoogleVertexAIContracts4.Projects.Locations.Models.Request {
 
         public init(examples: Google.VertexAI.GoogleCloudAiplatformV1Examples? = nil) {
             self.examples = examples
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct UploadQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

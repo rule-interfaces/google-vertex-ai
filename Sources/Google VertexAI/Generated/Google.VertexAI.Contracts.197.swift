@@ -1,28 +1,35 @@
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_8
-public import Google_VertexAI_Types
+public import Google_VertexAI_Types_2
 
-extension Google.VertexAI.Path.Schedule {
-    public struct Operations: Sendable {
+extension Google.VertexAI.Path.ReasoningEngine {
+    public struct SandboxEnvironmentTemplate: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let scheduleId: String
+        package let reasoningEngineId: String
+        package let sandboxEnvironmentTemplateId: String
     }
 }
 
-extension Google.VertexAI.Path.Schedule {
-    public var operations: Google.VertexAI.Path.Schedule.Operations { .init(contract: contract, scheduleId: scheduleId) }
+extension Google.VertexAI.Path.ReasoningEngine {
+    public func sandboxEnvironmentTemplate(_ sandboxEnvironmentTemplateId: String) -> Google.VertexAI.Path.ReasoningEngine.SandboxEnvironmentTemplate {
+        .init(contract: contract, reasoningEngineId: reasoningEngineId, sandboxEnvironmentTemplateId: sandboxEnvironmentTemplateId)
+    }
 }
 
-extension Google.VertexAI.Path.Schedule.Operations {
-    public func list(
-        filter: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.schedules.operations.list(
-            scheduleId: self.scheduleId,
-            GoogleVertexAIContracts8.Schedules.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
+extension Google.VertexAI.Path.ReasoningEngine.SandboxEnvironmentTemplate {
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentTemplate {
+        try await self.contract.reasoningEngines.sandboxEnvironmentTemplates.get(
+            reasoningEngineId: self.reasoningEngineId,
+            sandboxEnvironmentTemplateId: self.sandboxEnvironmentTemplateId,
+            GoogleVertexAIContracts8.ReasoningEngines.SandboxEnvironmentTemplates.Request.GetQuery(fields: fields)
+        )
+    }
+
+    public func delete(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.reasoningEngines.sandboxEnvironmentTemplates.delete(
+            reasoningEngineId: self.reasoningEngineId,
+            sandboxEnvironmentTemplateId: self.sandboxEnvironmentTemplateId,
+            GoogleVertexAIContracts8.ReasoningEngines.SandboxEnvironmentTemplates.Request.DeleteQuery(fields: fields)
         )
     }
 }

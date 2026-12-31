@@ -36,7 +36,12 @@ extension GoogleVertexAIContracts5.Projects.Locations {
                 _ query: GoogleVertexAIContracts5.Projects.Locations.SemanticGovernancePolicies.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.SemanticGovernancePolicies.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func get(projectId: String, locationId: String, semanticGovernancePolicyId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1SemanticGovernancePolicy
+            func get(
+                projectId: String,
+                locationId: String,
+                semanticGovernancePolicyId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.SemanticGovernancePolicies.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1SemanticGovernancePolicy
             func update(
                 projectId: String,
                 locationId: String,
@@ -93,6 +98,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.SemanticGovernancePolicies
         \.locationId
         "semanticGovernancePolicies"
         \.semanticGovernancePolicyId
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.SemanticGovernancePolicies.Request.GetQuery.self)
     }
 }
 
@@ -136,10 +142,12 @@ extension GoogleVertexAIContracts5.Projects.Locations.SemanticGovernancePolicies
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }
@@ -153,11 +161,13 @@ extension GoogleVertexAIContracts5.Projects.Locations.SemanticGovernancePolicies
         public var semanticGovernancePolicyId: String?
         @Named("validateOnly")
         public var validateOnly: Bool?
+        public var fields: String?
 
-        public init(ignoreConflicts: Bool? = nil, semanticGovernancePolicyId: String? = nil, validateOnly: Bool? = nil) {
+        public init(ignoreConflicts: Bool? = nil, semanticGovernancePolicyId: String? = nil, validateOnly: Bool? = nil, fields: String? = nil) {
             self.ignoreConflicts = ignoreConflicts
             self.semanticGovernancePolicyId = semanticGovernancePolicyId
             self.validateOnly = validateOnly
+            self.fields = fields
         }
     }
 }
@@ -222,6 +232,17 @@ extension GoogleVertexAIContracts5.Projects.Locations.SemanticGovernancePolicies
 
 extension GoogleVertexAIContracts5.Projects.Locations.SemanticGovernancePolicies.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.SemanticGovernancePolicies.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("ignoreConflicts")
         public var ignoreConflicts: Bool?
@@ -229,11 +250,13 @@ extension GoogleVertexAIContracts5.Projects.Locations.SemanticGovernancePolicies
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
         @Named("validateOnly")
         public var validateOnly: Bool?
+        public var fields: String?
 
-        public init(ignoreConflicts: Bool? = nil, updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, validateOnly: Bool? = nil) {
+        public init(ignoreConflicts: Bool? = nil, updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, validateOnly: Bool? = nil, fields: String? = nil) {
             self.ignoreConflicts = ignoreConflicts
             self.updateMask = updateMask
             self.validateOnly = validateOnly
+            self.fields = fields
         }
     }
 }
@@ -300,9 +323,11 @@ extension GoogleVertexAIContracts5.Projects.Locations.SemanticGovernancePolicies
     @Form(keys: .snake, arrays: .repeated)
     public struct DeleteQuery: Hashable, Sendable, Form.Coded {
         public var etag: String?
+        public var fields: String?
 
-        public init(etag: String? = nil) {
+        public init(etag: String? = nil, fields: String? = nil) {
             self.etag = etag
+            self.fields = fields
         }
     }
 }

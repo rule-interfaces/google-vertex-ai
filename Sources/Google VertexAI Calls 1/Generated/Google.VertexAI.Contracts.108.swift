@@ -1,7 +1,6 @@
 public import Byte
 public import Google_VertexAI_Contracts_1
 import Google_VertexAI_Contracts_9
-public import Google_VertexAI_Types
 public import HTTP
 public import HTTP_Router
 

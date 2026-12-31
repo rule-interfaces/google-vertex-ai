@@ -1,1 +1,7 @@
+@_exported public import Google_VertexAI_Contracts_1
+@_exported public import Google_VertexAI_Contracts_2
+@_exported public import Google_VertexAI_Contracts_3
+@_exported public import Google_VertexAI_Contracts_4
+@_exported public import Google_VertexAI_Contracts_5
+@_exported public import Google_VertexAI_Contracts_6
 @_exported public import Google_VertexAI_Types

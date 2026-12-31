@@ -1,16 +1,15 @@
 public import Google_VertexAI_Calls_1
 
-extension Google.VertexAI.Path.Featurestore.EntityType {
-    public struct Feature: Sendable {
+extension Google.VertexAI.Path.FeatureOnlineStore {
+    public struct FeatureView: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let featurestoreId: String
-        package let entityTypeId: String
-        package let featureId: String
+        package let featureOnlineStoreId: String
+        package let featureViewId: String
     }
 }
 
-extension Google.VertexAI.Path.Featurestore.EntityType {
-    public func feature(_ featureId: String) -> Google.VertexAI.Path.Featurestore.EntityType.Feature {
-        .init(contract: contract, featurestoreId: featurestoreId, entityTypeId: entityTypeId, featureId: featureId)
+extension Google.VertexAI.Path.FeatureOnlineStore {
+    public func featureView(_ featureViewId: String) -> Google.VertexAI.Path.FeatureOnlineStore.FeatureView {
+        .init(contract: contract, featureOnlineStoreId: featureOnlineStoreId, featureViewId: featureViewId)
     }
 }

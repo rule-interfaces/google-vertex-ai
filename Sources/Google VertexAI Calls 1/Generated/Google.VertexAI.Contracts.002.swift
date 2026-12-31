@@ -16,15 +16,18 @@ extension Google.VertexAI.Path {
         location: String,
         metrics: [Google.VertexAI.GoogleCloudAiplatformV1Metric],
         outputConfig: Google.VertexAI.GoogleCloudAiplatformV1OutputConfig,
+        fields: String? = nil,
         autoraterConfig: Google.VertexAI.GoogleCloudAiplatformV1AutoraterConfig? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.evaluateDataset(
+            GoogleVertexAIContracts.API.Request.EvaluateDatasetQuery(fields: fields),
             GoogleVertexAIContracts.API.Request.EvaluateDataset(dataset: dataset, location: location, metrics: metrics, outputConfig: outputConfig, autoraterConfig: autoraterConfig)
         )
     }
 
     public func evaluateInstances(
         location: String,
+        fields: String? = nil,
         allowCrossRegionModel: Bool? = nil,
         autoraterConfig: Google.VertexAI.GoogleCloudAiplatformV1AutoraterConfig? = nil,
         bleuInput: Google.VertexAI.GoogleCloudAiplatformV1BleuInput? = nil,
@@ -64,6 +67,7 @@ extension Google.VertexAI.Path {
         trajectorySingleToolUseInput: Google.VertexAI.GoogleCloudAiplatformV1TrajectorySingleToolUseInput? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluateInstancesResponse {
         try await self.contract.evaluateInstances(
+            GoogleVertexAIContracts.API.Request.EvaluateInstancesQuery(fields: fields),
             GoogleVertexAIContracts.API.Request.EvaluateInstances(
                 location: location,
                 allowCrossRegionModel: allowCrossRegionModel,
@@ -110,6 +114,7 @@ extension Google.VertexAI.Path {
     public func generateInstanceRubrics(
         contents: [Google.VertexAI.GoogleCloudAiplatformV1Content],
         location: String,
+        fields: String? = nil,
         agentConfig: Google.VertexAI.GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentConfig? = nil,
         allowCrossRegionModel: Bool? = nil,
         metricResourceName: String? = nil,
@@ -117,6 +122,7 @@ extension Google.VertexAI.Path {
         rubricGenerationSpec: Google.VertexAI.GoogleCloudAiplatformV1RubricGenerationSpec? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1GenerateInstanceRubricsResponse {
         try await self.contract.generateInstanceRubrics(
+            GoogleVertexAIContracts.API.Request.GenerateInstanceRubricsQuery(fields: fields),
             GoogleVertexAIContracts.API.Request.GenerateInstanceRubrics(
                 contents: contents,
                 location: location,

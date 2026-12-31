@@ -24,11 +24,21 @@ extension Google.VertexAI.Path.Project.Location.BatchPredictionJob {
         try await self.contract.projects.locations.batchPredictionJobs.cancel(projectId: self.projectId, locationId: self.locationId, batchPredictionJobId: self.batchPredictionJobId, request)
     }
 
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1BatchPredictionJob {
-        try await self.contract.projects.locations.batchPredictionJobs.get(projectId: self.projectId, locationId: self.locationId, batchPredictionJobId: self.batchPredictionJobId)
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1BatchPredictionJob {
+        try await self.contract.projects.locations.batchPredictionJobs.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            batchPredictionJobId: self.batchPredictionJobId,
+            GoogleVertexAIContracts1.Projects.Locations.BatchPredictionJobs.Request.GetQuery(fields: fields)
+        )
     }
 
-    public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.batchPredictionJobs.delete(projectId: self.projectId, locationId: self.locationId, batchPredictionJobId: self.batchPredictionJobId)
+    public func delete(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.batchPredictionJobs.delete(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            batchPredictionJobId: self.batchPredictionJobId,
+            GoogleVertexAIContracts1.Projects.Locations.BatchPredictionJobs.Request.DeleteQuery(fields: fields)
+        )
     }
 }

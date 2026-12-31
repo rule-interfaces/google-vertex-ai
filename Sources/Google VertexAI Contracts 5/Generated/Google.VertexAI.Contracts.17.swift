@@ -41,9 +41,15 @@ extension GoogleVertexAIContracts5.Projects.Locations {
             func create(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.Schedules.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.Schedules.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Schedule
-            func get(projectId: String, locationId: String, scheduleId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Schedule
+            func get(
+                projectId: String,
+                locationId: String,
+                scheduleId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.Schedules.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Schedule
             func update(
                 projectId: String,
                 locationId: String,
@@ -51,7 +57,12 @@ extension GoogleVertexAIContracts5.Projects.Locations {
                 _ query: GoogleVertexAIContracts5.Projects.Locations.Schedules.Request.UpdateQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.Schedules.Request.Update
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Schedule
-            func delete(projectId: String, locationId: String, scheduleId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func delete(
+                projectId: String,
+                locationId: String,
+                scheduleId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.Schedules.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
 }
@@ -80,6 +91,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.Schedules.Create: HTTP.Ope
         "locations"
         \.locationId
         "schedules"
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.Schedules.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.Schedules.Request.Create.self)
     }
 }
@@ -94,6 +106,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.Schedules.Get: HTTP.Operat
         \.locationId
         "schedules"
         \.scheduleId
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.Schedules.Request.GetQuery.self)
     }
 }
 
@@ -122,6 +135,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.Schedules.Delete: HTTP.Ope
         \.locationId
         "schedules"
         \.scheduleId
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.Schedules.Request.DeleteQuery.self)
     }
 }
 
@@ -167,12 +181,25 @@ extension GoogleVertexAIContracts5.Projects.Locations.Schedules.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.Schedules.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -267,12 +294,25 @@ extension GoogleVertexAIContracts5.Projects.Locations.Schedules.Request {
 
 extension GoogleVertexAIContracts5.Projects.Locations.Schedules.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.Schedules.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -361,6 +401,17 @@ extension GoogleVertexAIContracts5.Projects.Locations.Schedules.Request {
             self.startedRunCount = startedRunCount
             self.state = state
             self.updateTime = updateTime
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.Schedules.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

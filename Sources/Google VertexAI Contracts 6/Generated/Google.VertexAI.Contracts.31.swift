@@ -40,7 +40,7 @@ extension GoogleVertexAIContracts6 {
                 _ query: GoogleVertexAIContracts6.Datasets.Request.UpdateQuery,
                 _ request: GoogleVertexAIContracts6.Datasets.Request.Update
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Dataset
-            func delete(datasetId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func delete(datasetId: String, _ query: GoogleVertexAIContracts6.Datasets.Request.DeleteQuery) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
 }
@@ -93,6 +93,7 @@ extension GoogleVertexAIContracts6.Datasets.Delete: HTTP.Operation {
         .delete
         "v1/datasets"
         \.datasetId
+        HTTP.Query.form(GoogleVertexAIContracts6.Datasets.Request.DeleteQuery.self)
     }
 }
 
@@ -113,6 +114,7 @@ extension GoogleVertexAIContracts6.Datasets.Request {
         public var parent: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
         public init(
             filter: String? = nil,
@@ -120,7 +122,8 @@ extension GoogleVertexAIContracts6.Datasets.Request {
             pageSize: Int32? = nil,
             pageToken: String? = nil,
             parent: String? = nil,
-            readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil
+            readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+            fields: String? = nil
         ) {
             self.filter = filter
             self.orderBy = orderBy
@@ -128,6 +131,7 @@ extension GoogleVertexAIContracts6.Datasets.Request {
             self.pageToken = pageToken
             self.parent = parent
             self.readMask = readMask
+            self.fields = fields
         }
     }
 }
@@ -136,9 +140,11 @@ extension GoogleVertexAIContracts6.Datasets.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         public var parent: String?
+        public var fields: String?
 
-        public init(parent: String? = nil) {
+        public init(parent: String? = nil, fields: String? = nil) {
             self.parent = parent
+            self.fields = fields
         }
     }
 }
@@ -217,9 +223,11 @@ extension GoogleVertexAIContracts6.Datasets.Request {
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.readMask = readMask
+            self.fields = fields
         }
     }
 }
@@ -229,9 +237,11 @@ extension GoogleVertexAIContracts6.Datasets.Request {
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -301,6 +311,17 @@ extension GoogleVertexAIContracts6.Datasets.Request {
             self.satisfiesPzs = satisfiesPzs
             self.savedQueries = savedQueries
             self.updateTime = updateTime
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.Datasets.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

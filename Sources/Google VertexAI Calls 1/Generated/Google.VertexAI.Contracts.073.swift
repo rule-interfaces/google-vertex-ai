@@ -19,12 +19,13 @@ extension Google.VertexAI.Path.Project.Location.MonitoredAgents {
     public func list(
         filter: String? = nil,
         pageSize: Int32? = nil,
-        pageToken: String? = nil
+        pageToken: String? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListMonitoredAgentsResponse {
         try await self.contract.projects.locations.monitoredAgents.list(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken)
+            GoogleVertexAIContracts4.Projects.Locations.MonitoredAgents.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, fields: fields)
         )
     }
 }

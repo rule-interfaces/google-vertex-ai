@@ -32,9 +32,15 @@ extension GoogleVertexAIContracts2.Projects.Locations {
             func create(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluationSet
-            func get(projectId: String, locationId: String, evaluationSetId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluationSet
+            func get(
+                projectId: String,
+                locationId: String,
+                evaluationSetId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluationSet
             func update(
                 projectId: String,
                 locationId: String,
@@ -42,10 +48,16 @@ extension GoogleVertexAIContracts2.Projects.Locations {
                 _ query: GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request.UpdateQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request.Update
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1EvaluationSet
-            func delete(projectId: String, locationId: String, evaluationSetId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func delete(
+                projectId: String,
+                locationId: String,
+                evaluationSetId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func `import`(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request.ImportQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request.Import
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
@@ -76,6 +88,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Create: HTT
         "locations"
         \.locationId
         "evaluationSets"
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request.Create.self)
     }
 }
@@ -90,6 +103,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Get: HTTP.O
         \.locationId
         "evaluationSets"
         \.evaluationSetId
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request.GetQuery.self)
     }
 }
 
@@ -118,6 +132,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Delete: HTT
         \.locationId
         "evaluationSets"
         \.evaluationSetId
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request.DeleteQuery.self)
     }
 }
 
@@ -130,6 +145,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Import: HTT
         "locations"
         \.locationId
         "evaluationSets:import"
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request.ImportQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request.Import.self)
     }
 }
@@ -148,12 +164,25 @@ extension GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -203,12 +232,25 @@ extension GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request {
 
 extension GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -252,6 +294,28 @@ extension GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request {
             self.metadata = metadata
             self.name = name
             self.updateTime = updateTime
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.EvaluationSets.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ImportQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

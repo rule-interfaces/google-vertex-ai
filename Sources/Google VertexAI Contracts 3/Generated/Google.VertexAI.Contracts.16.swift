@@ -21,7 +21,8 @@ extension GoogleVertexAIContracts3.Projects.Locations.MemoryBanks.Memories {
                 locationId: String,
                 memoryBankId: String,
                 memoryId: String,
-                revisionId: String
+                revisionId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.MemoryBanks.Memories.Revisions.Request.GetQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1MemoryRevision
             func list(
                 projectId: String,
@@ -46,6 +47,7 @@ extension GoogleVertexAIContracts3.Projects.Locations.MemoryBanks.Memories.Revis
         HTTP.Segment.Value<String>(after: "memoryBanks")
         HTTP.Segment.Value<String>(after: "memories")
         HTTP.Segment.Value<String>(after: "revisions")
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.MemoryBanks.Memories.Revisions.Request.GetQuery.self)
     }
 }
 
@@ -72,17 +74,30 @@ extension GoogleVertexAIContracts3.Projects.Locations.MemoryBanks.Memories.Revis
 
 extension GoogleVertexAIContracts3.Projects.Locations.MemoryBanks.Memories.Revisions.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.MemoryBanks.Memories.Revisions.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         public var filter: String?
         @Named("pageSize")
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }

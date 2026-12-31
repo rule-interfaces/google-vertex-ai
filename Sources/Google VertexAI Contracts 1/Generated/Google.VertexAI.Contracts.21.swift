@@ -36,6 +36,7 @@ extension GoogleVertexAIContracts1.Projects.Locations {
                 projectId: String,
                 locationId: String,
                 agentId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.Agents.Request.SetIamPolicyQuery,
                 _ request: GoogleVertexAIContracts1.Projects.Locations.Agents.Request.SetIamPolicy
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleIamV1Policy
             func testIamPermissions(
@@ -52,9 +53,15 @@ extension GoogleVertexAIContracts1.Projects.Locations {
             func create(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.Agents.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts1.Projects.Locations.Agents.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func get(projectId: String, locationId: String, agentId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Agent
+            func get(
+                projectId: String,
+                locationId: String,
+                agentId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.Agents.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Agent
             func update(
                 projectId: String,
                 locationId: String,
@@ -101,6 +108,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Agents.Create: HTTP.Operat
         "locations"
         \.locationId
         "agents"
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Agents.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts1.Projects.Locations.Agents.Request.Create.self)
     }
 }
@@ -115,6 +123,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Agents.Get: HTTP.Operation
         \.locationId
         "agents"
         \.agentId
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Agents.Request.GetQuery.self)
     }
 }
 
@@ -184,6 +193,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Agents.SetIamPolicy: HTTP.
         \.locationId
         "agents"
         HTTP.Segment.Value<String>(ending: ":setIamPolicy")
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Agents.Request.SetIamPolicyQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts1.Projects.Locations.Agents.Request.SetIamPolicy.self)
     }
 }
@@ -216,12 +226,25 @@ extension GoogleVertexAIContracts1.Projects.Locations.Agents.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.Agents.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -312,12 +335,25 @@ extension GoogleVertexAIContracts1.Projects.Locations.Agents.Request {
 
 extension GoogleVertexAIContracts1.Projects.Locations.Agents.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.Agents.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -410,9 +446,11 @@ extension GoogleVertexAIContracts1.Projects.Locations.Agents.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct DeleteQuery: Hashable, Sendable, Form.Coded {
         public var force: Bool?
+        public var fields: String?
 
-        public init(force: Bool? = nil) {
+        public init(force: Bool? = nil, fields: String? = nil) {
             self.force = force
+            self.fields = fields
         }
     }
 }
@@ -422,9 +460,11 @@ extension GoogleVertexAIContracts1.Projects.Locations.Agents.Request {
     public struct GetIamPolicyQuery: Hashable, Sendable, Form.Coded {
         @Named("options.requestedPolicyVersion")
         public var optionsRequestedPolicyVersion: Int32?
+        public var fields: String?
 
-        public init(optionsRequestedPolicyVersion: Int32? = nil) {
+        public init(optionsRequestedPolicyVersion: Int32? = nil, fields: String? = nil) {
             self.optionsRequestedPolicyVersion = optionsRequestedPolicyVersion
+            self.fields = fields
         }
     }
 }
@@ -439,12 +479,25 @@ extension GoogleVertexAIContracts1.Projects.Locations.Agents.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.Agents.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct SetIamPolicyQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -464,9 +517,11 @@ extension GoogleVertexAIContracts1.Projects.Locations.Agents.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct TestIamPermissionsQuery: Hashable, Sendable, Form.Coded {
         public var permissions: [String]?
+        public var fields: String?
 
-        public init(permissions: [String]? = nil) {
+        public init(permissions: [String]? = nil, fields: String? = nil) {
             self.permissions = permissions
+            self.fields = fields
         }
     }
 }

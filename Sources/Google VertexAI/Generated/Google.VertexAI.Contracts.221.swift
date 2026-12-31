@@ -1,12 +1,12 @@
 public import Google_VertexAI_Calls_1
 
 extension Google.VertexAI.Path {
-    public struct Tensorboard: Sendable {
+    public struct Study: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let tensorboardId: String
+        package let studyId: String
     }
 }
 
 extension Google.VertexAI.Path {
-    public func tensorboard(_ tensorboardId: String) -> Google.VertexAI.Path.Tensorboard { .init(contract: contract, tensorboardId: tensorboardId) }
+    public func study(_ studyId: String) -> Google.VertexAI.Path.Study { .init(contract: contract, studyId: studyId) }
 }

@@ -1,6 +1,6 @@
 public import Coder
 public import Google_Protocol_Buffers
-import Google_VertexAI_Contracts_8
+import Google_VertexAI_Contracts_7
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
 
@@ -18,11 +18,13 @@ extension Google.VertexAI.Path.RagEngineConfig {
 extension Google.VertexAI.Path.RagEngineConfig.Operation {
     public func cancel() async throws(Google.VertexAI.Failure) { try await self.contract.ragEngineConfig.operations.cancel(operationId: self.operationId) }
 
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation { try await self.contract.ragEngineConfig.operations.get(operationId: self.operationId) }
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.ragEngineConfig.operations.get(operationId: self.operationId, GoogleVertexAIContracts7.RagEngineConfig.Operations.Request.GetQuery(fields: fields))
+    }
 
     public func delete() async throws(Google.VertexAI.Failure) { try await self.contract.ragEngineConfig.operations.delete(operationId: self.operationId) }
 
-    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.ragEngineConfig.operations.wait(operationId: self.operationId, GoogleVertexAIContracts8.RagEngineConfig.Operations.Request.WaitQuery(timeout: timeout))
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.ragEngineConfig.operations.wait(operationId: self.operationId, GoogleVertexAIContracts7.RagEngineConfig.Operations.Request.WaitQuery(timeout: timeout, fields: fields))
     }
 }

@@ -34,10 +34,21 @@ extension GoogleVertexAIContracts1.Projects.Locations {
             func create(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.BatchPredictionJobs.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts1.Projects.Locations.BatchPredictionJobs.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1BatchPredictionJob
-            func get(projectId: String, locationId: String, batchPredictionJobId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1BatchPredictionJob
-            func delete(projectId: String, locationId: String, batchPredictionJobId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func get(
+                projectId: String,
+                locationId: String,
+                batchPredictionJobId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.BatchPredictionJobs.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1BatchPredictionJob
+            func delete(
+                projectId: String,
+                locationId: String,
+                batchPredictionJobId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.BatchPredictionJobs.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
 }
@@ -80,6 +91,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.BatchPredictionJobs.Create
         "locations"
         \.locationId
         "batchPredictionJobs"
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.BatchPredictionJobs.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts1.Projects.Locations.BatchPredictionJobs.Request.Create.self)
     }
 }
@@ -94,6 +106,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.BatchPredictionJobs.Get: H
         \.locationId
         "batchPredictionJobs"
         \.batchPredictionJobId
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.BatchPredictionJobs.Request.GetQuery.self)
     }
 }
 
@@ -107,6 +120,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.BatchPredictionJobs.Delete
         \.locationId
         "batchPredictionJobs"
         \.batchPredictionJobId
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.BatchPredictionJobs.Request.DeleteQuery.self)
     }
 }
 
@@ -124,12 +138,25 @@ extension GoogleVertexAIContracts1.Projects.Locations.BatchPredictionJobs.Reques
         public var pageToken: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.readMask = readMask
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.BatchPredictionJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -252,6 +279,28 @@ extension GoogleVertexAIContracts1.Projects.Locations.BatchPredictionJobs.Reques
             self.state = state
             self.unmanagedContainerModel = unmanagedContainerModel
             self.updateTime = updateTime
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.BatchPredictionJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.BatchPredictionJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

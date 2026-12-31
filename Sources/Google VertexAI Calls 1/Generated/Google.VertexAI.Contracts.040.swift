@@ -2,7 +2,6 @@ public import Coder
 public import Google_Protocol_Buffers
 public import Google_VertexAI_Contracts_1
 import Google_VertexAI_Contracts_9
-public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
 public import IETF_RFC_3339
@@ -25,16 +24,18 @@ extension Google.VertexAI.Path.Project.Location.BatchPredictionJobs {
         filter: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
-        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil
+        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListBatchPredictionJobsResponse {
         try await self.contract.projects.locations.batchPredictionJobs.list(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts1.Projects.Locations.BatchPredictionJobs.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, readMask: readMask)
+            GoogleVertexAIContracts1.Projects.Locations.BatchPredictionJobs.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, readMask: readMask, fields: fields)
         )
     }
 
     public func create(
+        fields: String? = nil,
         completionStats: Google.VertexAI.GoogleCloudAiplatformV1CompletionStats? = nil,
         createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         dedicatedResources: Google.VertexAI.GoogleCloudAiplatformV1BatchDedicatedResources? = nil,
@@ -68,6 +69,7 @@ extension Google.VertexAI.Path.Project.Location.BatchPredictionJobs {
         try await self.contract.projects.locations.batchPredictionJobs.create(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts1.Projects.Locations.BatchPredictionJobs.Request.CreateQuery(fields: fields),
             GoogleVertexAIContracts1.Projects.Locations.BatchPredictionJobs.Request.Create(
                 completionStats: completionStats,
                 createTime: createTime,

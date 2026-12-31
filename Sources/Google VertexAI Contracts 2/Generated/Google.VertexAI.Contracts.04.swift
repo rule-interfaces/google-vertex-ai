@@ -23,11 +23,18 @@ extension GoogleVertexAIContracts2.Projects.Locations {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Detectors: Detectors.Interface, Sendable {
         public protocol Interface {
-            func disable(projectId: String, locationId: String, detectorId: String, _ request: JSON) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Detector
+            func disable(
+                projectId: String,
+                locationId: String,
+                detectorId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.Detectors.Request.DisableQuery,
+                _ request: JSON
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Detector
             func enable(
                 projectId: String,
                 locationId: String,
                 detectorId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.Detectors.Request.EnableQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.Detectors.Request.Enable
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Detector
             func listRevisions(
@@ -146,6 +153,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.Detectors.Disable: HTTP.Op
         \.locationId
         "detectors"
         HTTP.Segment.Value<String>(ending: ":disable")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.Detectors.Request.DisableQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
@@ -160,6 +168,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.Detectors.Enable: HTTP.Ope
         \.locationId
         "detectors"
         HTTP.Segment.Value<String>(ending: ":enable")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.Detectors.Request.EnableQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.Detectors.Request.Enable.self)
     }
 }
@@ -189,10 +198,12 @@ extension GoogleVertexAIContracts2.Projects.Locations.Detectors.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }
@@ -202,9 +213,11 @@ extension GoogleVertexAIContracts2.Projects.Locations.Detectors.Request {
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("detectorId")
         public var detectorId: String?
+        public var fields: String?
 
-        public init(detectorId: String? = nil) {
+        public init(detectorId: String? = nil, fields: String? = nil) {
             self.detectorId = detectorId
+            self.fields = fields
         }
     }
 }
@@ -253,9 +266,11 @@ extension GoogleVertexAIContracts2.Projects.Locations.Detectors.Request {
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         @Named("revisionId")
         public var revisionId: String?
+        public var fields: String?
 
-        public init(revisionId: String? = nil) {
+        public init(revisionId: String? = nil, fields: String? = nil) {
             self.revisionId = revisionId
+            self.fields = fields
         }
     }
 }
@@ -265,9 +280,11 @@ extension GoogleVertexAIContracts2.Projects.Locations.Detectors.Request {
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -312,6 +329,28 @@ extension GoogleVertexAIContracts2.Projects.Locations.Detectors.Request {
 }
 
 extension GoogleVertexAIContracts2.Projects.Locations.Detectors.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DisableQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.Detectors.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct EnableQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.Detectors.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Enable: Hashable, Sendable, JSON.Coded {
         @Named("revisionId")
@@ -330,10 +369,12 @@ extension GoogleVertexAIContracts2.Projects.Locations.Detectors.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }

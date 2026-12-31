@@ -30,9 +30,15 @@ extension GoogleVertexAIContracts5.Projects.Locations {
             func create(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.SpecialistPools.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.SpecialistPools.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func get(projectId: String, locationId: String, specialistPoolId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1SpecialistPool
+            func get(
+                projectId: String,
+                locationId: String,
+                specialistPoolId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.SpecialistPools.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1SpecialistPool
             func update(
                 projectId: String,
                 locationId: String,
@@ -74,6 +80,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.SpecialistPools.Create: HT
         "locations"
         \.locationId
         "specialistPools"
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.SpecialistPools.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.SpecialistPools.Request.Create.self)
     }
 }
@@ -88,6 +95,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.SpecialistPools.Get: HTTP.
         \.locationId
         "specialistPools"
         \.specialistPoolId
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.SpecialistPools.Request.GetQuery.self)
     }
 }
 
@@ -133,11 +141,24 @@ extension GoogleVertexAIContracts5.Projects.Locations.SpecialistPools.Request {
         public var pageToken: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.readMask = readMask
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.SpecialistPools.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -177,12 +198,25 @@ extension GoogleVertexAIContracts5.Projects.Locations.SpecialistPools.Request {
 
 extension GoogleVertexAIContracts5.Projects.Locations.SpecialistPools.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.SpecialistPools.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -224,9 +258,11 @@ extension GoogleVertexAIContracts5.Projects.Locations.SpecialistPools.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct DeleteQuery: Hashable, Sendable, Form.Coded {
         public var force: Bool?
+        public var fields: String?
 
-        public init(force: Bool? = nil) {
+        public init(force: Bool? = nil, fields: String? = nil) {
             self.force = force
+            self.fields = fields
         }
     }
 }

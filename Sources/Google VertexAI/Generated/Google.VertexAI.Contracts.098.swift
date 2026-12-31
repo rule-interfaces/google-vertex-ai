@@ -1,28 +1,28 @@
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_7
-public import Google_VertexAI_Types
 
-extension Google.VertexAI.Path.HyperparameterTuningJob {
+extension Google.VertexAI.Path.Featurestore {
     public struct Operations: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let hyperparameterTuningJobId: String
+        package let featurestoreId: String
     }
 }
 
-extension Google.VertexAI.Path.HyperparameterTuningJob {
-    public var operations: Google.VertexAI.Path.HyperparameterTuningJob.Operations { .init(contract: contract, hyperparameterTuningJobId: hyperparameterTuningJobId) }
+extension Google.VertexAI.Path.Featurestore {
+    public var operations: Google.VertexAI.Path.Featurestore.Operations { .init(contract: contract, featurestoreId: featurestoreId) }
 }
 
-extension Google.VertexAI.Path.HyperparameterTuningJob.Operations {
+extension Google.VertexAI.Path.Featurestore.Operations {
     public func list(
         filter: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
+        returnPartialSuccess: Bool? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.hyperparameterTuningJobs.operations.list(
-            hyperparameterTuningJobId: self.hyperparameterTuningJobId,
-            GoogleVertexAIContracts7.HyperparameterTuningJobs.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
+        try await self.contract.featurestores.operations.list(
+            featurestoreId: self.featurestoreId,
+            GoogleVertexAIContracts7.Featurestores.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess, fields: fields)
         )
     }
 }

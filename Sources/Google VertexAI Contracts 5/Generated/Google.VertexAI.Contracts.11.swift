@@ -26,12 +26,20 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines {
     public struct SandboxEnvironments: SandboxEnvironments.Interface, Sendable {
         public protocol Interface {
             var operations: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Operations { get }
-            func authorizeAccess(projectId: String, locationId: String, reasoningEngineId: String, sandboxEnvironmentId: String, _ request: JSON) async throws(Google.VertexAI.Failure) -> JSON
+            func authorizeAccess(
+                projectId: String,
+                locationId: String,
+                reasoningEngineId: String,
+                sandboxEnvironmentId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request.AuthorizeAccessQuery,
+                _ request: JSON
+            ) async throws(Google.VertexAI.Failure) -> JSON
             func execute(
                 projectId: String,
                 locationId: String,
                 reasoningEngineId: String,
                 sandboxEnvironmentId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request.ExecuteQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request.Execute
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ExecuteSandboxEnvironmentResponse
             func pause(
@@ -39,6 +47,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines {
                 locationId: String,
                 reasoningEngineId: String,
                 sandboxEnvironmentId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request.PauseQuery,
                 _ request: JSON
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func resume(
@@ -46,6 +55,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines {
                 locationId: String,
                 reasoningEngineId: String,
                 sandboxEnvironmentId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request.ResumeQuery,
                 _ request: JSON
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func snapshot(
@@ -53,6 +63,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines {
                 locationId: String,
                 reasoningEngineId: String,
                 sandboxEnvironmentId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request.SnapshotQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request.Snapshot
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func list(
@@ -65,19 +76,22 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines {
                 projectId: String,
                 locationId: String,
                 reasoningEngineId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func get(
                 projectId: String,
                 locationId: String,
                 reasoningEngineId: String,
-                sandboxEnvironmentId: String
+                sandboxEnvironmentId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request.GetQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironment
             func delete(
                 projectId: String,
                 locationId: String,
                 reasoningEngineId: String,
-                sandboxEnvironmentId: String
+                sandboxEnvironmentId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request.DeleteQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
@@ -97,6 +111,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEn
         \.reasoningEngineId
         "sandboxEnvironments"
         HTTP.Segment.Value<String>(ending: ":authorizeAccess")
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request.AuthorizeAccessQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
@@ -127,6 +142,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEn
         "reasoningEngines"
         \.reasoningEngineId
         "sandboxEnvironments"
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request.Create.self)
     }
 }
@@ -143,6 +159,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEn
         \.reasoningEngineId
         "sandboxEnvironments"
         \.sandboxEnvironmentId
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request.GetQuery.self)
     }
 }
 
@@ -158,6 +175,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEn
         \.reasoningEngineId
         "sandboxEnvironments"
         \.sandboxEnvironmentId
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request.DeleteQuery.self)
     }
 }
 
@@ -173,6 +191,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEn
         \.reasoningEngineId
         "sandboxEnvironments"
         HTTP.Segment.Value<String>(ending: ":execute")
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request.ExecuteQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request.Execute.self)
     }
 }
@@ -189,6 +208,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEn
         \.reasoningEngineId
         "sandboxEnvironments"
         HTTP.Segment.Value<String>(ending: ":pause")
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request.PauseQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
@@ -205,6 +225,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEn
         \.reasoningEngineId
         "sandboxEnvironments"
         HTTP.Segment.Value<String>(ending: ":resume")
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request.ResumeQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
@@ -221,6 +242,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEn
         \.reasoningEngineId
         "sandboxEnvironments"
         HTTP.Segment.Value<String>(ending: ":snapshot")
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request.SnapshotQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request.Snapshot.self)
     }
 }
@@ -231,17 +253,41 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEn
 
 extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct AuthorizeAccessQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         public var filter: String?
         @Named("pageSize")
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -304,12 +350,78 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEn
 }
 
 extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ExecuteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Execute: Hashable, Sendable, JSON.Coded {
         public var inputs: [Google.VertexAI.GoogleCloudAiplatformV1Chunk]
 
         public init(inputs: [Google.VertexAI.GoogleCloudAiplatformV1Chunk]) {
             self.inputs = inputs
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct PauseQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ResumeQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironments.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct SnapshotQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

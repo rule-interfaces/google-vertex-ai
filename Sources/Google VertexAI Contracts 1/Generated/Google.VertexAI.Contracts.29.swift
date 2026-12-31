@@ -58,9 +58,11 @@ extension GoogleVertexAIContracts1.Projects.Locations.Datasets.AnnotationSpecs.R
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.readMask = readMask
+            self.fields = fields
         }
     }
 }

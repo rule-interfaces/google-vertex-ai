@@ -25,7 +25,13 @@ extension GoogleVertexAIContracts1.Projects.Locations.Datasets {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct DatasetVersions: DatasetVersions.Interface, Sendable {
         public protocol Interface {
-            func restore(projectId: String, locationId: String, datasetId: String, datasetVersionId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func restore(
+                projectId: String,
+                locationId: String,
+                datasetId: String,
+                datasetVersionId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.Request.RestoreQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func list(
                 projectId: String,
                 locationId: String,
@@ -36,6 +42,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Datasets {
                 projectId: String,
                 locationId: String,
                 datasetId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func get(
@@ -53,7 +60,13 @@ extension GoogleVertexAIContracts1.Projects.Locations.Datasets {
                 _ query: GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.Request.UpdateQuery,
                 _ request: GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.Request.Update
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1DatasetVersion
-            func delete(projectId: String, locationId: String, datasetId: String, datasetVersionId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func delete(
+                projectId: String,
+                locationId: String,
+                datasetId: String,
+                datasetVersionId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
 }
@@ -86,6 +99,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.C
         "datasets"
         \.datasetId
         "datasetVersions"
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.Request.Create.self)
     }
 }
@@ -135,6 +149,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.D
         \.datasetId
         "datasetVersions"
         \.datasetVersionId
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.Request.DeleteQuery.self)
     }
 }
 
@@ -150,6 +165,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.R
         \.datasetId
         "datasetVersions"
         HTTP.Segment.Value<String>(ending: ":restore")
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.Request.RestoreQuery.self)
     }
 }
 
@@ -169,13 +185,33 @@ extension GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.R
         public var pageToken: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(
+            filter: String? = nil,
+            orderBy: String? = nil,
+            pageSize: Int32? = nil,
+            pageToken: String? = nil,
+            readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+            fields: String? = nil
+        ) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.readMask = readMask
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -232,9 +268,11 @@ extension GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.R
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.readMask = readMask
+            self.fields = fields
         }
     }
 }
@@ -244,9 +282,11 @@ extension GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.R
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -294,6 +334,28 @@ extension GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.R
             self.satisfiesPzi = satisfiesPzi
             self.satisfiesPzs = satisfiesPzs
             self.updateTime = updateTime
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.Datasets.DatasetVersions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct RestoreQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

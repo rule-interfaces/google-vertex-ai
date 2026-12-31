@@ -42,7 +42,12 @@ extension GoogleVertexAIContracts4.Projects.Locations {
                 notebookExecutionJobId: String,
                 _ query: GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Request.GetQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1NotebookExecutionJob
-            func delete(projectId: String, locationId: String, notebookExecutionJobId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func delete(
+                projectId: String,
+                locationId: String,
+                notebookExecutionJobId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
 }
@@ -100,6 +105,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Dele
         \.locationId
         "notebookExecutionJobs"
         \.notebookExecutionJobId
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Request.DeleteQuery.self)
     }
 }
 
@@ -118,19 +124,22 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Requ
         @Named("pageToken")
         public var pageToken: String?
         public var view: GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Request.ListQuery.View?
+        public var fields: String?
 
         public init(
             filter: String? = nil,
             orderBy: String? = nil,
             pageSize: Int32? = nil,
             pageToken: String? = nil,
-            view: GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Request.ListQuery.View? = nil
+            view: GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Request.ListQuery.View? = nil,
+            fields: String? = nil
         ) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.view = view
+            self.fields = fields
         }
     }
 }
@@ -140,9 +149,11 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Requ
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("notebookExecutionJobId")
         public var notebookExecutionJobId: String?
+        public var fields: String?
 
-        public init(notebookExecutionJobId: String? = nil) {
+        public init(notebookExecutionJobId: String? = nil, fields: String? = nil) {
             self.notebookExecutionJobId = notebookExecutionJobId
+            self.fields = fields
         }
     }
 }
@@ -239,9 +250,22 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Requ
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         public var view: GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Request.GetQuery.View?
+        public var fields: String?
 
-        public init(view: GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Request.GetQuery.View? = nil) {
+        public init(view: GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Request.GetQuery.View? = nil, fields: String? = nil) {
             self.view = view
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.NotebookExecutionJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

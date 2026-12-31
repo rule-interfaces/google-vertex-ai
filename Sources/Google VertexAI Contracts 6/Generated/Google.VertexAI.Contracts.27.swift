@@ -25,13 +25,18 @@ extension GoogleVertexAIContracts6.Datasets {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct DatasetVersions: DatasetVersions.Interface, Sendable {
         public protocol Interface {
-            func restore(datasetId: String, datasetVersionId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func restore(
+                datasetId: String,
+                datasetVersionId: String,
+                _ query: GoogleVertexAIContracts6.Datasets.DatasetVersions.Request.RestoreQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func list(
                 datasetId: String,
                 _ query: GoogleVertexAIContracts6.Datasets.DatasetVersions.Request.ListQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListDatasetVersionsResponse
             func create(
                 datasetId: String,
+                _ query: GoogleVertexAIContracts6.Datasets.DatasetVersions.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts6.Datasets.DatasetVersions.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func get(
@@ -45,7 +50,11 @@ extension GoogleVertexAIContracts6.Datasets {
                 _ query: GoogleVertexAIContracts6.Datasets.DatasetVersions.Request.UpdateQuery,
                 _ request: GoogleVertexAIContracts6.Datasets.DatasetVersions.Request.Update
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1DatasetVersion
-            func delete(datasetId: String, datasetVersionId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func delete(
+                datasetId: String,
+                datasetVersionId: String,
+                _ query: GoogleVertexAIContracts6.Datasets.DatasetVersions.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
 }
@@ -70,6 +79,7 @@ extension GoogleVertexAIContracts6.Datasets.DatasetVersions.Create: HTTP.Operati
         "v1/datasets"
         \.datasetId
         "datasetVersions"
+        HTTP.Query.form(GoogleVertexAIContracts6.Datasets.DatasetVersions.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts6.Datasets.DatasetVersions.Request.Create.self)
     }
 }
@@ -107,6 +117,7 @@ extension GoogleVertexAIContracts6.Datasets.DatasetVersions.Delete: HTTP.Operati
         \.datasetId
         "datasetVersions"
         \.datasetVersionId
+        HTTP.Query.form(GoogleVertexAIContracts6.Datasets.DatasetVersions.Request.DeleteQuery.self)
     }
 }
 
@@ -118,6 +129,7 @@ extension GoogleVertexAIContracts6.Datasets.DatasetVersions.Restore: HTTP.Operat
         \.datasetId
         "datasetVersions"
         HTTP.Segment.Value<String>(ending: ":restore")
+        HTTP.Query.form(GoogleVertexAIContracts6.Datasets.DatasetVersions.Request.RestoreQuery.self)
     }
 }
 
@@ -137,13 +149,33 @@ extension GoogleVertexAIContracts6.Datasets.DatasetVersions.Request {
         public var pageToken: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(
+            filter: String? = nil,
+            orderBy: String? = nil,
+            pageSize: Int32? = nil,
+            pageToken: String? = nil,
+            readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+            fields: String? = nil
+        ) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.readMask = readMask
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.Datasets.DatasetVersions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -200,9 +232,11 @@ extension GoogleVertexAIContracts6.Datasets.DatasetVersions.Request {
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.readMask = readMask
+            self.fields = fields
         }
     }
 }
@@ -212,9 +246,11 @@ extension GoogleVertexAIContracts6.Datasets.DatasetVersions.Request {
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -262,6 +298,28 @@ extension GoogleVertexAIContracts6.Datasets.DatasetVersions.Request {
             self.satisfiesPzi = satisfiesPzi
             self.satisfiesPzs = satisfiesPzs
             self.updateTime = updateTime
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.Datasets.DatasetVersions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.Datasets.DatasetVersions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct RestoreQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

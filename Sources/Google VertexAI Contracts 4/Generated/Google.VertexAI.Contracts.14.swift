@@ -35,10 +35,21 @@ extension GoogleVertexAIContracts4.Projects.Locations {
             func create(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.NasJobs.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.NasJobs.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1NasJob
-            func get(projectId: String, locationId: String, nasJobId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1NasJob
-            func delete(projectId: String, locationId: String, nasJobId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func get(
+                projectId: String,
+                locationId: String,
+                nasJobId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.NasJobs.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1NasJob
+            func delete(
+                projectId: String,
+                locationId: String,
+                nasJobId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.NasJobs.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
 }
@@ -81,6 +92,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.NasJobs.Create: HTTP.Opera
         "locations"
         \.locationId
         "nasJobs"
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.NasJobs.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts4.Projects.Locations.NasJobs.Request.Create.self)
     }
 }
@@ -95,6 +107,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.NasJobs.Get: HTTP.Operatio
         \.locationId
         "nasJobs"
         \.nasJobId
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.NasJobs.Request.GetQuery.self)
     }
 }
 
@@ -108,6 +121,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.NasJobs.Delete: HTTP.Opera
         \.locationId
         "nasJobs"
         \.nasJobId
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.NasJobs.Request.DeleteQuery.self)
     }
 }
 
@@ -125,12 +139,25 @@ extension GoogleVertexAIContracts4.Projects.Locations.NasJobs.Request {
         public var pageToken: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.readMask = readMask
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.NasJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -198,6 +225,28 @@ extension GoogleVertexAIContracts4.Projects.Locations.NasJobs.Request {
             self.startTime = startTime
             self.state = state
             self.updateTime = updateTime
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.NasJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.NasJobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

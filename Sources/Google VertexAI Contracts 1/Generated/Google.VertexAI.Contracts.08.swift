@@ -22,9 +22,27 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers {
                 publisherId: String,
                 _ query: GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Request.ListQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListFilesResponse
-            func create(projectId: String, locationId: String, publisherId: String, _ request: JSON) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ClaudeFile
-            func get(projectId: String, locationId: String, publisherId: String, fileId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ClaudeFile
-            func delete(projectId: String, locationId: String, publisherId: String, fileId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1DeleteFileResponse
+            func create(
+                projectId: String,
+                locationId: String,
+                publisherId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Request.CreateQuery,
+                _ request: JSON
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ClaudeFile
+            func get(
+                projectId: String,
+                locationId: String,
+                publisherId: String,
+                fileId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ClaudeFile
+            func delete(
+                projectId: String,
+                locationId: String,
+                publisherId: String,
+                fileId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1DeleteFileResponse
         }
     }
 }
@@ -57,6 +75,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Create: H
         "publishers"
         \.publisherId
         "files"
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Request.CreateQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
@@ -73,6 +92,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Get: HTTP
         \.publisherId
         "files"
         \.fileId
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Request.GetQuery.self)
     }
 }
 
@@ -88,6 +108,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Delete: H
         \.publisherId
         "files"
         \.fileId
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Request.DeleteQuery.self)
     }
 }
 
@@ -100,10 +121,45 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Request {
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         public var limit: Int32?
         public var page: String?
+        public var fields: String?
 
-        public init(limit: Int32? = nil, page: String? = nil) {
+        public init(limit: Int32? = nil, page: String? = nil, fields: String? = nil) {
             self.limit = limit
             self.page = page
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Files.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

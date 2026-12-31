@@ -1,78 +1,82 @@
 public import Coder
 public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
-import Google_VertexAI_Contracts_2
+public import Google_VertexAI_Contracts_2
 import Google_VertexAI_Contracts_9
-public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
+public import IETF_RFC_3339
 
-extension Google.VertexAI.Path.Project.Location.FeatureGroup.Feature {
-    public struct Operation: Sendable {
+extension Google.VertexAI.Path.Project.Location.FeatureGroup {
+    public struct Feature: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
         package let featureGroupId: String
         package let featureId: String
-        package let operationId: String
+    }
+}
+
+extension Google.VertexAI.Path.Project.Location.FeatureGroup {
+    public func feature(_ featureId: String) -> Google.VertexAI.Path.Project.Location.FeatureGroup.Feature {
+        .init(contract: contract, projectId: projectId, locationId: locationId, featureGroupId: featureGroupId, featureId: featureId)
     }
 }
 
 extension Google.VertexAI.Path.Project.Location.FeatureGroup.Feature {
-    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.FeatureGroup.Feature.Operation {
-        .init(contract: contract, projectId: projectId, locationId: locationId, featureGroupId: featureGroupId, featureId: featureId, operationId: operationId)
-    }
-}
-
-extension Google.VertexAI.Path.Project.Location.FeatureGroup.Feature.Operation {
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.featureGroups.features.operations.get(
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Feature {
+        try await self.contract.projects.locations.featureGroups.features.get(
             projectId: self.projectId,
             locationId: self.locationId,
             featureGroupId: self.featureGroupId,
             featureId: self.featureId,
-            operationId: self.operationId
+            GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Features.Request.GetQuery(fields: fields)
         )
     }
 
-    public func delete() async throws(Google.VertexAI.Failure) {
-        try await self.contract.projects.locations.featureGroups.features.operations.delete(
+    public func update(
+        updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+        fields: String? = nil,
+        createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        description: String? = nil,
+        disableMonitoring: Bool? = nil,
+        etag: String? = nil,
+        labels: [String: String]? = nil,
+        monitoringStatsAnomalies: [Google.VertexAI.GoogleCloudAiplatformV1FeatureMonitoringStatsAnomaly]? = nil,
+        name: String? = nil,
+        pointOfContact: String? = nil,
+        updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        valueType: GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Features.Request.Update.ValueType? = nil,
+        versionColumnName: String? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.featureGroups.features.update(
             projectId: self.projectId,
             locationId: self.locationId,
             featureGroupId: self.featureGroupId,
             featureId: self.featureId,
-            operationId: self.operationId
-        )
-    }
-
-    public func wait(
-        filter: String? = nil,
-        pageSize: Int32? = nil,
-        pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.projects.locations.featureGroups.features.operations.wait(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            featureGroupId: self.featureGroupId,
-            featureId: self.featureId,
-            operationId: self.operationId,
-            GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Features.Operations.Request.WaitQuery(
-                filter: filter,
-                pageSize: pageSize,
-                pageToken: pageToken,
-                returnPartialSuccess: returnPartialSuccess
+            GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Features.Request.UpdateQuery(updateMask: updateMask, fields: fields),
+            GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Features.Request.Update(
+                createTime: createTime,
+                description: description,
+                disableMonitoring: disableMonitoring,
+                etag: etag,
+                labels: labels,
+                monitoringStatsAnomalies: monitoringStatsAnomalies,
+                name: name,
+                pointOfContact: pointOfContact,
+                updateTime: updateTime,
+                valueType: valueType,
+                versionColumnName: versionColumnName
             )
         )
     }
 
-    public func waitOperationId(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.featureGroups.features.operations.waitOperationId(
+    public func delete(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.featureGroups.features.delete(
             projectId: self.projectId,
             locationId: self.locationId,
             featureGroupId: self.featureGroupId,
             featureId: self.featureId,
-            operationId: self.operationId,
-            GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Features.Operations.Request.WaitOperationIdQuery(timeout: timeout)
+            GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Features.Request.DeleteQuery(fields: fields)
         )
     }
 }

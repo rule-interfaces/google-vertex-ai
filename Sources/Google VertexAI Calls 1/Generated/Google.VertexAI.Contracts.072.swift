@@ -21,6 +21,7 @@ extension Google.VertexAI.Path.Project.Location {
 extension Google.VertexAI.Path.Project.Location.Models {
     public func copy(
         sourceModel: String,
+        fields: String? = nil,
         customServiceAccount: String? = nil,
         encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec? = nil,
         modelId: String? = nil,
@@ -29,6 +30,7 @@ extension Google.VertexAI.Path.Project.Location.Models {
         try await self.contract.projects.locations.models.copy(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts4.Projects.Locations.Models.Request.CopyQuery(fields: fields),
             GoogleVertexAIContracts4.Projects.Locations.Models.Request.Copy(
                 sourceModel: sourceModel,
                 customServiceAccount: customServiceAccount,
@@ -44,17 +46,19 @@ extension Google.VertexAI.Path.Project.Location.Models {
         orderBy: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
-        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil
+        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListModelsResponse {
         try await self.contract.projects.locations.models.list(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts4.Projects.Locations.Models.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken, readMask: readMask)
+            GoogleVertexAIContracts4.Projects.Locations.Models.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken, readMask: readMask, fields: fields)
         )
     }
 
     public func upload(
         model: Google.VertexAI.GoogleCloudAiplatformV1Model,
+        fields: String? = nil,
         modelId: String? = nil,
         parentModel: String? = nil,
         serviceAccount: String? = nil
@@ -62,6 +66,7 @@ extension Google.VertexAI.Path.Project.Location.Models {
         try await self.contract.projects.locations.models.upload(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts4.Projects.Locations.Models.Request.UploadQuery(fields: fields),
             GoogleVertexAIContracts4.Projects.Locations.Models.Request.Upload(model: model, modelId: modelId, parentModel: parentModel, serviceAccount: serviceAccount)
         )
     }

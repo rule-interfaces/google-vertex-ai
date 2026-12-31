@@ -20,17 +20,23 @@ extension Google.VertexAI.Path.Project.Location.RagCorpus {
 }
 
 extension Google.VertexAI.Path.Project.Location.RagCorpus.RagFile {
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1RagFile {
-        try await self.contract.projects.locations.ragCorpora.ragFiles.get(projectId: self.projectId, locationId: self.locationId, ragCorporaId: self.ragCorporaId, ragFileId: self.ragFileId)
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1RagFile {
+        try await self.contract.projects.locations.ragCorpora.ragFiles.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            ragCorporaId: self.ragCorporaId,
+            ragFileId: self.ragFileId,
+            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request.GetQuery(fields: fields)
+        )
     }
 
-    public func delete(forceDelete: Bool? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+    public func delete(forceDelete: Bool? = nil, fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
         try await self.contract.projects.locations.ragCorpora.ragFiles.delete(
             projectId: self.projectId,
             locationId: self.locationId,
             ragCorporaId: self.ragCorporaId,
             ragFileId: self.ragFileId,
-            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request.DeleteQuery(forceDelete: forceDelete)
+            GoogleVertexAIContracts1.Projects.Locations.RagCorpora.RagFiles.Request.DeleteQuery(forceDelete: forceDelete, fields: fields)
         )
     }
 }

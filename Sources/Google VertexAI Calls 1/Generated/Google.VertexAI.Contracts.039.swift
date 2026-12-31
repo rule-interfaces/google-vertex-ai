@@ -24,16 +24,18 @@ extension Google.VertexAI.Path.Project.Location.Agents {
         filter: String? = nil,
         orderBy: String? = nil,
         pageSize: Int32? = nil,
-        pageToken: String? = nil
+        pageToken: String? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListAgentsResponse {
         try await self.contract.projects.locations.agents.list(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts1.Projects.Locations.Agents.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken)
+            GoogleVertexAIContracts1.Projects.Locations.Agents.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken, fields: fields)
         )
     }
 
     public func create(
+        fields: String? = nil,
         agentIdentity: Google.VertexAI.GoogleCloudAiplatformV1AgentIdentity? = nil,
         aiApplication: String? = nil,
         allowedTeammates: Google.VertexAI.GoogleCloudAiplatformV1AllowedTeammates? = nil,
@@ -60,6 +62,7 @@ extension Google.VertexAI.Path.Project.Location.Agents {
         try await self.contract.projects.locations.agents.create(
             projectId: self.projectId,
             locationId: self.locationId,
+            GoogleVertexAIContracts1.Projects.Locations.Agents.Request.CreateQuery(fields: fields),
             GoogleVertexAIContracts1.Projects.Locations.Agents.Request.Create(
                 agentIdentity: agentIdentity,
                 aiApplication: aiApplication,
@@ -91,12 +94,13 @@ extension Google.VertexAI.Path.Project.Location.Agents {
         filter: String? = nil,
         orderBy: String? = nil,
         pageSize: Int32? = nil,
-        pageToken: String? = nil
+        pageToken: String? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1SearchAgentsResponse {
         try await self.contract.projects.locations.agents.search(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleVertexAIContracts1.Projects.Locations.Agents.Request.SearchQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken)
+            GoogleVertexAIContracts1.Projects.Locations.Agents.Request.SearchQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken, fields: fields)
         )
     }
 }

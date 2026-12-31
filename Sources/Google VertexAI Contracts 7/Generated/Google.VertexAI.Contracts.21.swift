@@ -15,7 +15,7 @@ extension GoogleVertexAIContracts7 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Interactions: Interactions.Interface, Sendable {
         public protocol Interface {
-            func cancel(interactionId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GenaiVertexV1Interaction
+            func cancel(interactionId: String, _ query: GoogleVertexAIContracts7.Interactions.Request.CancelQuery) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GenaiVertexV1Interaction
             func poll(interactionId: String, _ query: GoogleVertexAIContracts7.Interactions.Request.PollQuery) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GenaiVertexV1Interaction
             func stream(
                 interactionId: String,
@@ -33,6 +33,7 @@ extension GoogleVertexAIContracts7.Interactions.Cancel: HTTP.Operation {
         .post
         "v1/interactions"
         HTTP.Segment.Value<String>(ending: ":cancel")
+        HTTP.Query.form(GoogleVertexAIContracts7.Interactions.Request.CancelQuery.self)
     }
 }
 
@@ -62,14 +63,27 @@ extension GoogleVertexAIContracts7.Interactions {
 
 extension GoogleVertexAIContracts7.Interactions.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct CancelQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts7.Interactions.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct PollQuery: Hashable, Sendable, Form.Coded {
         @Named("lastEventId")
         public var lastEventId: String?
         public var stream: Bool?
+        public var fields: String?
 
-        public init(lastEventId: String? = nil, stream: Bool? = nil) {
+        public init(lastEventId: String? = nil, stream: Bool? = nil, fields: String? = nil) {
             self.lastEventId = lastEventId
             self.stream = stream
+            self.fields = fields
         }
     }
 }
@@ -80,10 +94,12 @@ extension GoogleVertexAIContracts7.Interactions.Request {
         @Named("lastEventId")
         public var lastEventId: String?
         public var stream: Bool?
+        public var fields: String?
 
-        public init(lastEventId: String? = nil, stream: Bool? = nil) {
+        public init(lastEventId: String? = nil, stream: Bool? = nil, fields: String? = nil) {
             self.lastEventId = lastEventId
             self.stream = stream
+            self.fields = fields
         }
     }
 }

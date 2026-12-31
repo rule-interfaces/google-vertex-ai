@@ -1,5 +1,8 @@
-public import Google_VertexAI_Contracts_9
+public import Coder
+public import Google_Protocol_Buffers
+import Google_VertexAI_Contracts_9
 public import Google_VertexAI_Types
+public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
 
 extension Google.VertexAI.Path.Project {
@@ -14,12 +17,21 @@ extension Google.VertexAI.Path.Project {
 }
 
 extension Google.VertexAI.Path.Project.CacheConfig {
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1CacheConfig { try await self.contract.projects.cacheConfig.get(projectId: self.projectId) }
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1CacheConfig {
+        try await self.contract.projects.cacheConfig.get(projectId: self.projectId, GoogleVertexAIContracts9.Projects.CacheConfig.Request.GetQuery(fields: fields))
+    }
 
     public func update(
-        _ query: GoogleVertexAIContracts9.Projects.CacheConfig.Request.UpdateQuery,
-        _ request: GoogleVertexAIContracts9.Projects.CacheConfig.Request.Update
+        updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+        fields: String? = nil,
+        disableCache: Bool? = nil,
+        name: String? = nil,
+        retentionConfig: Google.VertexAI.GoogleCloudAiplatformV1CacheConfigRetentionConfig? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.cacheConfig.update(projectId: self.projectId, query, request)
+        try await self.contract.projects.cacheConfig.update(
+            projectId: self.projectId,
+            GoogleVertexAIContracts9.Projects.CacheConfig.Request.UpdateQuery(updateMask: updateMask, fields: fields),
+            GoogleVertexAIContracts9.Projects.CacheConfig.Request.Update(disableCache: disableCache, name: name, retentionConfig: retentionConfig)
+        )
     }
 }

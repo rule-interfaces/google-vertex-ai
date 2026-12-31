@@ -16,89 +16,105 @@ import IETF_RFC_9110
 public import Interface
 import JSON
 
-extension GoogleVertexAIContracts8.SemanticGovernancePolicies {
+extension GoogleVertexAIContracts8.ServingProfiles {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Operations: Operations.Interface, Sendable {
         public protocol Interface {
-            func cancel(semanticGovernancePolicyId: String, operationId: String) async throws(Google.VertexAI.Failure)
+            func cancel(servingProfileId: String, operationId: String) async throws(Google.VertexAI.Failure)
             func wait(
-                semanticGovernancePolicyId: String,
+                servingProfileId: String,
                 operationId: String,
-                _ query: GoogleVertexAIContracts8.SemanticGovernancePolicies.Operations.Request.WaitQuery
+                _ query: GoogleVertexAIContracts8.ServingProfiles.Operations.Request.WaitQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func get(semanticGovernancePolicyId: String, operationId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func delete(semanticGovernancePolicyId: String, operationId: String) async throws(Google.VertexAI.Failure)
+            func get(
+                servingProfileId: String,
+                operationId: String,
+                _ query: GoogleVertexAIContracts8.ServingProfiles.Operations.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func delete(servingProfileId: String, operationId: String) async throws(Google.VertexAI.Failure)
             func list(
-                semanticGovernancePolicyId: String,
-                _ query: GoogleVertexAIContracts8.SemanticGovernancePolicies.Operations.Request.ListQuery
+                servingProfileId: String,
+                _ query: GoogleVertexAIContracts8.ServingProfiles.Operations.Request.ListQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse
         }
     }
 }
 
-extension GoogleVertexAIContracts8.SemanticGovernancePolicies.Operations: HTTP.Interface {}
+extension GoogleVertexAIContracts8.ServingProfiles.Operations: HTTP.Interface {}
 
-extension GoogleVertexAIContracts8.SemanticGovernancePolicies.Operations.Cancel: HTTP.Acknowledged {
+extension GoogleVertexAIContracts8.ServingProfiles.Operations.Cancel: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "v1/semanticGovernancePolicies"
-        \.semanticGovernancePolicyId
+        "v1/servingProfiles"
+        \.servingProfileId
         "operations"
         HTTP.Segment.Value<String>(ending: ":cancel")
     }
 }
 
-extension GoogleVertexAIContracts8.SemanticGovernancePolicies.Operations.Get: HTTP.Operation {
+extension GoogleVertexAIContracts8.ServingProfiles.Operations.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "v1/semanticGovernancePolicies"
-        \.semanticGovernancePolicyId
+        "v1/servingProfiles"
+        \.servingProfileId
         "operations"
         \.operationId
+        HTTP.Query.form(GoogleVertexAIContracts8.ServingProfiles.Operations.Request.GetQuery.self)
     }
 }
 
-extension GoogleVertexAIContracts8.SemanticGovernancePolicies.Operations.Delete: HTTP.Acknowledged {
+extension GoogleVertexAIContracts8.ServingProfiles.Operations.Delete: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
-        "v1/semanticGovernancePolicies"
-        \.semanticGovernancePolicyId
+        "v1/servingProfiles"
+        \.servingProfileId
         "operations"
         \.operationId
     }
 }
 
-extension GoogleVertexAIContracts8.SemanticGovernancePolicies.Operations.List: HTTP.Operation {
+extension GoogleVertexAIContracts8.ServingProfiles.Operations.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "v1/semanticGovernancePolicies"
-        \.semanticGovernancePolicyId
+        "v1/servingProfiles"
+        \.servingProfileId
         "operations"
-        HTTP.Query.form(GoogleVertexAIContracts8.SemanticGovernancePolicies.Operations.Request.ListQuery.self)
+        HTTP.Query.form(GoogleVertexAIContracts8.ServingProfiles.Operations.Request.ListQuery.self)
     }
 }
 
-extension GoogleVertexAIContracts8.SemanticGovernancePolicies.Operations.Wait: HTTP.Operation {
+extension GoogleVertexAIContracts8.ServingProfiles.Operations.Wait: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "v1/semanticGovernancePolicies"
-        \.semanticGovernancePolicyId
+        "v1/servingProfiles"
+        \.servingProfileId
         "operations"
         HTTP.Segment.Value<String>(ending: ":wait")
-        HTTP.Query.form(GoogleVertexAIContracts8.SemanticGovernancePolicies.Operations.Request.WaitQuery.self)
+        HTTP.Query.form(GoogleVertexAIContracts8.ServingProfiles.Operations.Request.WaitQuery.self)
     }
 }
 
-extension GoogleVertexAIContracts8.SemanticGovernancePolicies.Operations {
+extension GoogleVertexAIContracts8.ServingProfiles.Operations {
     public enum Request {}
 }
 
-extension GoogleVertexAIContracts8.SemanticGovernancePolicies.Operations.Request {
+extension GoogleVertexAIContracts8.ServingProfiles.Operations.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts8.ServingProfiles.Operations.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         public var filter: String?
@@ -108,23 +124,27 @@ extension GoogleVertexAIContracts8.SemanticGovernancePolicies.Operations.Request
         public var pageToken: String?
         @Named("returnPartialSuccess")
         public var returnPartialSuccess: Bool?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, returnPartialSuccess: Bool? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, returnPartialSuccess: Bool? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.returnPartialSuccess = returnPartialSuccess
+            self.fields = fields
         }
     }
 }
 
-extension GoogleVertexAIContracts8.SemanticGovernancePolicies.Operations.Request {
+extension GoogleVertexAIContracts8.ServingProfiles.Operations.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct WaitQuery: Hashable, Sendable, Form.Coded {
         public var timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
+        public var fields: String?
 
-        public init(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) {
+        public init(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, fields: String? = nil) {
             self.timeout = timeout
+            self.fields = fields
         }
     }
 }

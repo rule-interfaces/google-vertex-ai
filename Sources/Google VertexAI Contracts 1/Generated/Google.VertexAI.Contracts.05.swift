@@ -31,13 +31,20 @@ extension GoogleVertexAIContracts1.Projects.Locations {
             func create(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func get(projectId: String, locationId: String, ragCorporaId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1RagCorpus
+            func get(
+                projectId: String,
+                locationId: String,
+                ragCorporaId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1RagCorpus
             func update(
                 projectId: String,
                 locationId: String,
                 ragCorporaId: String,
+                _ query: GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request.UpdateQuery,
                 _ request: GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request.Update
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func delete(
@@ -74,6 +81,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Create: HTTP.Op
         "locations"
         \.locationId
         "ragCorpora"
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request.Create.self)
     }
 }
@@ -88,6 +96,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Get: HTTP.Opera
         \.locationId
         "ragCorpora"
         \.ragCorporaId
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request.GetQuery.self)
     }
 }
 
@@ -101,6 +110,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Update: HTTP.Op
         \.locationId
         "ragCorpora"
         \.ragCorporaId
+        HTTP.Query.form(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request.UpdateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request.Update.self)
     }
 }
@@ -130,10 +140,23 @@ extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -186,6 +209,28 @@ extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request {
             self.updateTime = updateTime
             self.vectorDbConfig = vectorDbConfig
             self.vertexAiSearchConfig = vertexAiSearchConfig
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct UpdateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -246,9 +291,11 @@ extension GoogleVertexAIContracts1.Projects.Locations.RagCorpora.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct DeleteQuery: Hashable, Sendable, Form.Coded {
         public var force: Bool?
+        public var fields: String?
 
-        public init(force: Bool? = nil) {
+        public init(force: Bool? = nil, fields: String? = nil) {
             self.force = force
+            self.fields = fields
         }
     }
 }

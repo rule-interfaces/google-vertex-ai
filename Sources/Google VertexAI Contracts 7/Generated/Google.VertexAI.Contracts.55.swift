@@ -26,31 +26,37 @@ extension GoogleVertexAIContracts7.Publishers {
             func computeTokens(
                 publisherId: String,
                 modelId: String,
+                _ query: GoogleVertexAIContracts7.Publishers.Models.Request.ComputeTokensQuery,
                 _ request: GoogleVertexAIContracts7.Publishers.Models.Request.ComputeTokens
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ComputeTokensResponse
             func countTokens(
                 publisherId: String,
                 modelId: String,
+                _ query: GoogleVertexAIContracts7.Publishers.Models.Request.CountTokensQuery,
                 _ request: GoogleVertexAIContracts7.Publishers.Models.Request.CountTokens
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1CountTokensResponse
             func fetchPredictOperation(
                 publisherId: String,
                 modelId: String,
+                _ query: GoogleVertexAIContracts7.Publishers.Models.Request.FetchPredictOperationQuery,
                 _ request: GoogleVertexAIContracts7.Publishers.Models.Request.FetchPredictOperation
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func generateContent(
                 publisherId: String,
                 modelId: String,
+                _ query: GoogleVertexAIContracts7.Publishers.Models.Request.GenerateContentQuery,
                 _ request: GoogleVertexAIContracts7.Publishers.Models.Request.GenerateContent
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1GenerateContentResponse
             func predict(
                 publisherId: String,
                 modelId: String,
+                _ query: GoogleVertexAIContracts7.Publishers.Models.Request.PredictQuery,
                 _ request: GoogleVertexAIContracts7.Publishers.Models.Request.Predict
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1PredictResponse
             func predictLongRunning(
                 publisherId: String,
                 modelId: String,
+                _ query: GoogleVertexAIContracts7.Publishers.Models.Request.PredictLongRunningQuery,
                 _ request: GoogleVertexAIContracts7.Publishers.Models.Request.PredictLongRunning
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func streamGenerateContent(
@@ -77,6 +83,7 @@ extension GoogleVertexAIContracts7.Publishers.Models.ComputeTokens: HTTP.Operati
         \.publisherId
         "models"
         HTTP.Segment.Value<String>(ending: ":computeTokens")
+        HTTP.Query.form(GoogleVertexAIContracts7.Publishers.Models.Request.ComputeTokensQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts7.Publishers.Models.Request.ComputeTokens.self)
     }
 }
@@ -89,6 +96,7 @@ extension GoogleVertexAIContracts7.Publishers.Models.CountTokens: HTTP.Operation
         \.publisherId
         "models"
         HTTP.Segment.Value<String>(ending: ":countTokens")
+        HTTP.Query.form(GoogleVertexAIContracts7.Publishers.Models.Request.CountTokensQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts7.Publishers.Models.Request.CountTokens.self)
     }
 }
@@ -101,6 +109,7 @@ extension GoogleVertexAIContracts7.Publishers.Models.FetchPredictOperation: HTTP
         \.publisherId
         "models"
         HTTP.Segment.Value<String>(ending: ":fetchPredictOperation")
+        HTTP.Query.form(GoogleVertexAIContracts7.Publishers.Models.Request.FetchPredictOperationQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts7.Publishers.Models.Request.FetchPredictOperation.self)
     }
 }
@@ -113,6 +122,7 @@ extension GoogleVertexAIContracts7.Publishers.Models.GenerateContent: HTTP.Opera
         \.publisherId
         "models"
         HTTP.Segment.Value<String>(ending: ":generateContent")
+        HTTP.Query.form(GoogleVertexAIContracts7.Publishers.Models.Request.GenerateContentQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts7.Publishers.Models.Request.GenerateContent.self)
     }
 }
@@ -137,6 +147,7 @@ extension GoogleVertexAIContracts7.Publishers.Models.Predict: HTTP.Operation {
         \.publisherId
         "models"
         HTTP.Segment.Value<String>(ending: ":predict")
+        HTTP.Query.form(GoogleVertexAIContracts7.Publishers.Models.Request.PredictQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts7.Publishers.Models.Request.Predict.self)
     }
 }
@@ -149,6 +160,7 @@ extension GoogleVertexAIContracts7.Publishers.Models.PredictLongRunning: HTTP.Op
         \.publisherId
         "models"
         HTTP.Segment.Value<String>(ending: ":predictLongRunning")
+        HTTP.Query.form(GoogleVertexAIContracts7.Publishers.Models.Request.PredictLongRunningQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts7.Publishers.Models.Request.PredictLongRunning.self)
     }
 }
@@ -176,6 +188,17 @@ extension GoogleVertexAIContracts7.Publishers.Models {
 }
 
 extension GoogleVertexAIContracts7.Publishers.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ComputeTokensQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts7.Publishers.Models.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct ComputeTokens: Hashable, Sendable, JSON.Coded {
         public var contents: [Google.VertexAI.GoogleCloudAiplatformV1Content]?
@@ -186,6 +209,17 @@ extension GoogleVertexAIContracts7.Publishers.Models.Request {
             self.contents = contents
             self.instances = instances
             self.model = model
+        }
+    }
+}
+
+extension GoogleVertexAIContracts7.Publishers.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CountTokensQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -222,6 +256,17 @@ extension GoogleVertexAIContracts7.Publishers.Models.Request {
 }
 
 extension GoogleVertexAIContracts7.Publishers.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct FetchPredictOperationQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts7.Publishers.Models.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct FetchPredictOperation: Hashable, Sendable, JSON.Coded {
         @Named("operationName")
@@ -229,6 +274,17 @@ extension GoogleVertexAIContracts7.Publishers.Models.Request {
 
         public init(operationName: String) {
             self.operationName = operationName
+        }
+    }
+}
+
+extension GoogleVertexAIContracts7.Publishers.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GenerateContentQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -295,12 +351,31 @@ extension GoogleVertexAIContracts7.Publishers.Models.Request {
         @Named("languageCode")
         public var languageCode: String?
         public var view: GoogleVertexAIContracts7.Publishers.Models.Request.GetQuery.View?
+        public var fields: String?
 
-        public init(huggingFaceToken: String? = nil, isHuggingFaceModel: Bool? = nil, languageCode: String? = nil, view: GoogleVertexAIContracts7.Publishers.Models.Request.GetQuery.View? = nil) {
+        public init(
+            huggingFaceToken: String? = nil,
+            isHuggingFaceModel: Bool? = nil,
+            languageCode: String? = nil,
+            view: GoogleVertexAIContracts7.Publishers.Models.Request.GetQuery.View? = nil,
+            fields: String? = nil
+        ) {
             self.huggingFaceToken = huggingFaceToken
             self.isHuggingFaceModel = isHuggingFaceModel
             self.languageCode = languageCode
             self.view = view
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts7.Publishers.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct PredictQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -316,6 +391,17 @@ extension GoogleVertexAIContracts7.Publishers.Models.Request {
             self.instances = instances
             self.labels = labels
             self.parameters = parameters
+        }
+    }
+}
+
+extension GoogleVertexAIContracts7.Publishers.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct PredictLongRunningQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

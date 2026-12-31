@@ -36,6 +36,7 @@ extension GoogleVertexAIContracts4.Projects.Locations {
                 projectId: String,
                 locationId: String,
                 notebookRuntimeTemplateId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.Request.SetIamPolicyQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.Request.SetIamPolicy
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleIamV1Policy
             func testIamPermissions(
@@ -55,7 +56,12 @@ extension GoogleVertexAIContracts4.Projects.Locations {
                 _ query: GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func get(projectId: String, locationId: String, notebookRuntimeTemplateId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1NotebookRuntimeTemplate
+            func get(
+                projectId: String,
+                locationId: String,
+                notebookRuntimeTemplateId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1NotebookRuntimeTemplate
             func update(
                 projectId: String,
                 locationId: String,
@@ -63,10 +69,16 @@ extension GoogleVertexAIContracts4.Projects.Locations {
                 _ query: GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.Request.UpdateQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.Request.Update
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1NotebookRuntimeTemplate
-            func delete(projectId: String, locationId: String, notebookRuntimeTemplateId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func delete(
+                projectId: String,
+                locationId: String,
+                notebookRuntimeTemplateId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func setDefault(
                 projectId: String,
                 locationId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.Request.SetDefaultQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.Request.SetDefault
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1SetDefaultNotebookRuntimeTemplateResponse
         }
@@ -112,6 +124,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.G
         \.locationId
         "notebookRuntimeTemplates"
         \.notebookRuntimeTemplateId
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.Request.GetQuery.self)
     }
 }
 
@@ -140,6 +153,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.D
         \.locationId
         "notebookRuntimeTemplates"
         \.notebookRuntimeTemplateId
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.Request.DeleteQuery.self)
     }
 }
 
@@ -166,6 +180,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.S
         "locations"
         \.locationId
         "notebookRuntimeTemplates:setDefault"
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.Request.SetDefaultQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.Request.SetDefault.self)
     }
 }
@@ -180,6 +195,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.S
         \.locationId
         "notebookRuntimeTemplates"
         HTTP.Segment.Value<String>(ending: ":setIamPolicy")
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.Request.SetIamPolicyQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.Request.SetIamPolicy.self)
     }
 }
@@ -214,13 +230,22 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.R
         public var pageToken: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(
+            filter: String? = nil,
+            orderBy: String? = nil,
+            pageSize: Int32? = nil,
+            pageToken: String? = nil,
+            readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+            fields: String? = nil
+        ) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.readMask = readMask
+            self.fields = fields
         }
     }
 }
@@ -230,9 +255,11 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.R
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("notebookRuntimeTemplateId")
         public var notebookRuntimeTemplateId: String?
+        public var fields: String?
 
-        public init(notebookRuntimeTemplateId: String? = nil) {
+        public init(notebookRuntimeTemplateId: String? = nil, fields: String? = nil) {
             self.notebookRuntimeTemplateId = notebookRuntimeTemplateId
+            self.fields = fields
         }
     }
 }
@@ -326,12 +353,25 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.R
 
 extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -425,12 +465,36 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.R
 
 extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct GetIamPolicyQuery: Hashable, Sendable, Form.Coded {
         @Named("options.requestedPolicyVersion")
         public var optionsRequestedPolicyVersion: Int32?
+        public var fields: String?
 
-        public init(optionsRequestedPolicyVersion: Int32? = nil) {
+        public init(optionsRequestedPolicyVersion: Int32? = nil, fields: String? = nil) {
             self.optionsRequestedPolicyVersion = optionsRequestedPolicyVersion
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct SetDefaultQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -442,6 +506,17 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.R
 
         public init(name: String) {
             self.name = name
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct SetIamPolicyQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -461,9 +536,11 @@ extension GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimeTemplates.R
     @Form(keys: .snake, arrays: .repeated)
     public struct TestIamPermissionsQuery: Hashable, Sendable, Form.Coded {
         public var permissions: [String]?
+        public var fields: String?
 
-        public init(permissions: [String]? = nil) {
+        public init(permissions: [String]? = nil, fields: String? = nil) {
             self.permissions = permissions
+            self.fields = fields
         }
     }
 }

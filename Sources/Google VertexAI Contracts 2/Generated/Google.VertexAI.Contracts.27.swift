@@ -36,6 +36,7 @@ extension GoogleVertexAIContracts2.Projects.Locations {
                 projectId: String,
                 locationId: String,
                 featureGroupId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Request.SetIamPolicyQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Request.SetIamPolicy
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleIamV1Policy
             func testIamPermissions(
@@ -55,7 +56,12 @@ extension GoogleVertexAIContracts2.Projects.Locations {
                 _ query: GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func get(projectId: String, locationId: String, featureGroupId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1FeatureGroup
+            func get(
+                projectId: String,
+                locationId: String,
+                featureGroupId: String,
+                _ query: GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1FeatureGroup
             func update(
                 projectId: String,
                 locationId: String,
@@ -112,6 +118,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Get: HTTP.Op
         \.locationId
         "featureGroups"
         \.featureGroupId
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Request.GetQuery.self)
     }
 }
 
@@ -168,6 +175,7 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.SetIamPolicy
         \.locationId
         "featureGroups"
         HTTP.Segment.Value<String>(ending: ":setIamPolicy")
+        HTTP.Query.form(GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Request.SetIamPolicyQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Request.SetIamPolicy.self)
     }
 }
@@ -200,12 +208,14 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }
@@ -215,9 +225,11 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Request {
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("featureGroupId")
         public var featureGroupId: String?
+        public var fields: String?
 
-        public init(featureGroupId: String? = nil) {
+        public init(featureGroupId: String? = nil, fields: String? = nil) {
             self.featureGroupId = featureGroupId
+            self.fields = fields
         }
     }
 }
@@ -266,12 +278,25 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Request {
 
 extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -322,9 +347,11 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct DeleteQuery: Hashable, Sendable, Form.Coded {
         public var force: Bool?
+        public var fields: String?
 
-        public init(force: Bool? = nil) {
+        public init(force: Bool? = nil, fields: String? = nil) {
             self.force = force
+            self.fields = fields
         }
     }
 }
@@ -334,9 +361,22 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Request {
     public struct GetIamPolicyQuery: Hashable, Sendable, Form.Coded {
         @Named("options.requestedPolicyVersion")
         public var optionsRequestedPolicyVersion: Int32?
+        public var fields: String?
 
-        public init(optionsRequestedPolicyVersion: Int32? = nil) {
+        public init(optionsRequestedPolicyVersion: Int32? = nil, fields: String? = nil) {
             self.optionsRequestedPolicyVersion = optionsRequestedPolicyVersion
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct SetIamPolicyQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -356,9 +396,11 @@ extension GoogleVertexAIContracts2.Projects.Locations.FeatureGroups.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct TestIamPermissionsQuery: Hashable, Sendable, Form.Coded {
         public var permissions: [String]?
+        public var fields: String?
 
-        public init(permissions: [String]? = nil) {
+        public init(permissions: [String]? = nil, fields: String? = nil) {
             self.permissions = permissions
+            self.fields = fields
         }
     }
 }

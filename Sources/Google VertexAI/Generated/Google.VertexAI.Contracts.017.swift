@@ -1,79 +1,52 @@
+public import Coder
+public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
-public import Google_VertexAI_Contracts_6
+import Google_VertexAI_Contracts_5
 import Google_VertexAI_Contracts_9
-public import Google_VertexAI_Types
-public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import JSON
 
-extension Google.VertexAI.Path.Project.Location.Tensorboard {
-    public struct Experiment: Sendable {
+extension Google.VertexAI.Path.Project.Location.Study {
+    public struct Operation: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
-        package let tensorboardId: String
-        package let experimentId: String
+        package let studyId: String
+        package let operationId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.Tensorboard {
-    public func experiment(_ experimentId: String) -> Google.VertexAI.Path.Project.Location.Tensorboard.Experiment {
-        .init(contract: contract, projectId: projectId, locationId: locationId, tensorboardId: tensorboardId, experimentId: experimentId)
+extension Google.VertexAI.Path.Project.Location.Study {
+    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.Study.Operation {
+        .init(contract: contract, projectId: projectId, locationId: locationId, studyId: studyId, operationId: operationId)
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.Tensorboard.Experiment {
-    public func batchCreate(
-        requests: [Google.VertexAI.GoogleCloudAiplatformV1CreateTensorboardTimeSeriesRequest]
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1BatchCreateTensorboardTimeSeriesResponse {
-        try await self.contract.projects.locations.tensorboards.experiments.batchCreate(
+extension Google.VertexAI.Path.Project.Location.Study.Operation {
+    public func cancel() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.studies.operations.cancel(projectId: self.projectId, locationId: self.locationId, studyId: self.studyId, operationId: self.operationId)
+    }
+
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.studies.operations.get(
             projectId: self.projectId,
             locationId: self.locationId,
-            tensorboardId: self.tensorboardId,
-            experimentId: self.experimentId,
-            GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Request.BatchCreate(requests: requests)
+            studyId: self.studyId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts5.Projects.Locations.Studies.Operations.Request.GetQuery(fields: fields)
         )
     }
 
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1TensorboardExperiment {
-        try await self.contract.projects.locations.tensorboards.experiments.get(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            tensorboardId: self.tensorboardId,
-            experimentId: self.experimentId
-        )
+    public func delete() async throws(Google.VertexAI.Failure) {
+        try await self.contract.projects.locations.studies.operations.delete(projectId: self.projectId, locationId: self.locationId, studyId: self.studyId, operationId: self.operationId)
     }
 
-    public func update(
-        _ query: GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Request.UpdateQuery,
-        _ request: GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Request.Update
-    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1TensorboardExperiment {
-        try await self.contract.projects.locations.tensorboards.experiments.update(
+    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.studies.operations.wait(
             projectId: self.projectId,
             locationId: self.locationId,
-            tensorboardId: self.tensorboardId,
-            experimentId: self.experimentId,
-            query,
-            request
-        )
-    }
-
-    public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.tensorboards.experiments.delete(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            tensorboardId: self.tensorboardId,
-            experimentId: self.experimentId
-        )
-    }
-
-    public func write(writeRunDataRequests: [Google.VertexAI.GoogleCloudAiplatformV1WriteTensorboardRunDataRequest]) async throws(Google.VertexAI.Failure) -> JSON {
-        try await self.contract.projects.locations.tensorboards.experiments.write(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            tensorboardId: self.tensorboardId,
-            experimentId: self.experimentId,
-            GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Request.Write(writeRunDataRequests: writeRunDataRequests)
+            studyId: self.studyId,
+            operationId: self.operationId,
+            GoogleVertexAIContracts5.Projects.Locations.Studies.Operations.Request.WaitQuery(timeout: timeout, fields: fields)
         )
     }
 }

@@ -1,62 +1,61 @@
-public import Coder
-public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
-import Google_VertexAI_Contracts_4
+public import Google_VertexAI_Contracts_4
 import Google_VertexAI_Contracts_9
-public import Google_VertexAI_Types
 public import Google_VertexAI_Types_2
+public import JSON
 
-extension Google.VertexAI.Path.Project.Location.NotebookRuntime {
-    public struct Operation: Sendable {
+extension Google.VertexAI.Path.Project.Location {
+    public struct NotebookRuntime: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
         package let notebookRuntimeId: String
-        package let operationId: String
+    }
+}
+
+extension Google.VertexAI.Path.Project.Location {
+    public func notebookRuntime(_ notebookRuntimeId: String) -> Google.VertexAI.Path.Project.Location.NotebookRuntime {
+        .init(contract: contract, projectId: projectId, locationId: locationId, notebookRuntimeId: notebookRuntimeId)
     }
 }
 
 extension Google.VertexAI.Path.Project.Location.NotebookRuntime {
-    public func operation(_ operationId: String) -> Google.VertexAI.Path.Project.Location.NotebookRuntime.Operation {
-        .init(contract: contract, projectId: projectId, locationId: locationId, notebookRuntimeId: notebookRuntimeId, operationId: operationId)
-    }
-}
-
-extension Google.VertexAI.Path.Project.Location.NotebookRuntime.Operation {
-    public func cancel() async throws(Google.VertexAI.Failure) {
-        try await self.contract.projects.locations.notebookRuntimes.operations.cancel(
+    public func get(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1NotebookRuntime {
+        try await self.contract.projects.locations.notebookRuntimes.get(
             projectId: self.projectId,
             locationId: self.locationId,
             notebookRuntimeId: self.notebookRuntimeId,
-            operationId: self.operationId
+            GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.GetQuery(fields: fields)
         )
     }
 
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.notebookRuntimes.operations.get(
+    public func delete(fields: String? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.notebookRuntimes.delete(
             projectId: self.projectId,
             locationId: self.locationId,
             notebookRuntimeId: self.notebookRuntimeId,
-            operationId: self.operationId
+            GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.DeleteQuery(fields: fields)
         )
     }
 
-    public func delete() async throws(Google.VertexAI.Failure) {
-        try await self.contract.projects.locations.notebookRuntimes.operations.delete(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            notebookRuntimeId: self.notebookRuntimeId,
-            operationId: self.operationId
-        )
+    public func start(
+        _ query: GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.StartQuery,
+        _ request: JSON
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.notebookRuntimes.start(projectId: self.projectId, locationId: self.locationId, notebookRuntimeId: self.notebookRuntimeId, query, request)
     }
 
-    public func wait(timeout: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.projects.locations.notebookRuntimes.operations.wait(
-            projectId: self.projectId,
-            locationId: self.locationId,
-            notebookRuntimeId: self.notebookRuntimeId,
-            operationId: self.operationId,
-            GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Operations.Request.WaitQuery(timeout: timeout)
-        )
+    public func stop(
+        _ query: GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.StopQuery,
+        _ request: JSON
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.notebookRuntimes.stop(projectId: self.projectId, locationId: self.locationId, notebookRuntimeId: self.notebookRuntimeId, query, request)
+    }
+
+    public func upgrade(
+        _ query: GoogleVertexAIContracts4.Projects.Locations.NotebookRuntimes.Request.UpgradeQuery,
+        _ request: JSON
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.projects.locations.notebookRuntimes.upgrade(projectId: self.projectId, locationId: self.locationId, notebookRuntimeId: self.notebookRuntimeId, query, request)
     }
 }

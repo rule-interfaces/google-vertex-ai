@@ -32,6 +32,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines {
                 locationId: String,
                 reasoningEngineId: String,
                 memoryId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.RollbackQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.Rollback
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func list(
@@ -47,7 +48,13 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines {
                 _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func get(projectId: String, locationId: String, reasoningEngineId: String, memoryId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Memory
+            func get(
+                projectId: String,
+                locationId: String,
+                reasoningEngineId: String,
+                memoryId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Memory
             func update(
                 projectId: String,
                 locationId: String,
@@ -56,29 +63,39 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines {
                 _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.UpdateQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.Update
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func delete(projectId: String, locationId: String, reasoningEngineId: String, memoryId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func delete(
+                projectId: String,
+                locationId: String,
+                reasoningEngineId: String,
+                memoryId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func generate(
                 projectId: String,
                 locationId: String,
                 reasoningEngineId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.GenerateQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.Generate
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func ingestEvents(
                 projectId: String,
                 locationId: String,
                 reasoningEngineId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.IngestEventsQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.IngestEvents
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func purge(
                 projectId: String,
                 locationId: String,
                 reasoningEngineId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.PurgeQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.Purge
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func retrieve(
                 projectId: String,
                 locationId: String,
                 reasoningEngineId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.RetrieveQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.Retrieve
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1RetrieveMemoriesResponse
         }
@@ -130,6 +147,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.
         \.reasoningEngineId
         "memories"
         \.memoryId
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.GetQuery.self)
     }
 }
 
@@ -162,6 +180,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.
         \.reasoningEngineId
         "memories"
         \.memoryId
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.DeleteQuery.self)
     }
 }
 
@@ -176,6 +195,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.
         "reasoningEngines"
         \.reasoningEngineId
         "memories:generate"
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.GenerateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.Generate.self)
     }
 }
@@ -191,6 +211,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.
         "reasoningEngines"
         \.reasoningEngineId
         "memories:ingestEvents"
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.IngestEventsQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.IngestEvents.self)
     }
 }
@@ -206,6 +227,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.
         "reasoningEngines"
         \.reasoningEngineId
         "memories:purge"
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.PurgeQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.Purge.self)
     }
 }
@@ -221,6 +243,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.
         "reasoningEngines"
         \.reasoningEngineId
         "memories:retrieve"
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.RetrieveQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.Retrieve.self)
     }
 }
@@ -237,6 +260,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.
         \.reasoningEngineId
         "memories"
         HTTP.Segment.Value<String>(ending: ":rollback")
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.RollbackQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request.Rollback.self)
     }
 }
@@ -255,12 +279,14 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }
@@ -270,9 +296,11 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("memoryId")
         public var memoryId: String?
+        public var fields: String?
 
-        public init(memoryId: String? = nil) {
+        public init(memoryId: String? = nil, fields: String? = nil) {
             self.memoryId = memoryId
+            self.fields = fields
         }
     }
 }
@@ -345,12 +373,25 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.
 
 extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -422,6 +463,28 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.
 }
 
 extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GenerateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Generate: Hashable, Sendable, JSON.Coded {
         @Named("allowedTopics")
@@ -482,6 +545,17 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.
 }
 
 extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct IngestEventsQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct IngestEvents: Hashable, Sendable, JSON.Coded {
         public var scope: [String: String]
@@ -534,6 +608,17 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.
 }
 
 extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct PurgeQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Purge: Hashable, Sendable, JSON.Coded {
         public var filter: String
@@ -545,6 +630,17 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.
             self.filter = filter
             self.filterGroups = filterGroups
             self.force = force
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct RetrieveQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -577,6 +673,17 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.
             self.memoryTypes = memoryTypes
             self.similaritySearchParams = similaritySearchParams
             self.simpleRetrievalParams = simpleRetrievalParams
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Memories.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct RollbackQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

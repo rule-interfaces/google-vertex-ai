@@ -1,28 +1,69 @@
+public import Coder
+public import Google_Protocol_Buffers
 public import Google_VertexAI_Calls_1
-import Google_VertexAI_Contracts_8
-public import Google_VertexAI_Types
+public import Google_VertexAI_Contracts_8
+public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
+public import IETF_RFC_3339
 
 extension Google.VertexAI.Path.ReasoningEngine {
-    public struct SandboxEnvironmentTemplate: Sendable {
+    public struct SandboxEnvironments: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let reasoningEngineId: String
-        package let sandboxEnvironmentTemplateId: String
     }
 }
 
 extension Google.VertexAI.Path.ReasoningEngine {
-    public func sandboxEnvironmentTemplate(_ sandboxEnvironmentTemplateId: String) -> Google.VertexAI.Path.ReasoningEngine.SandboxEnvironmentTemplate {
-        .init(contract: contract, reasoningEngineId: reasoningEngineId, sandboxEnvironmentTemplateId: sandboxEnvironmentTemplateId)
-    }
+    public var sandboxEnvironments: Google.VertexAI.Path.ReasoningEngine.SandboxEnvironments { .init(contract: contract, reasoningEngineId: reasoningEngineId) }
 }
 
-extension Google.VertexAI.Path.ReasoningEngine.SandboxEnvironmentTemplate {
-    public func get() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentTemplate {
-        try await self.contract.reasoningEngines.sandboxEnvironmentTemplates.get(reasoningEngineId: self.reasoningEngineId, sandboxEnvironmentTemplateId: self.sandboxEnvironmentTemplateId)
+extension Google.VertexAI.Path.ReasoningEngine.SandboxEnvironments {
+    public func list(
+        filter: String? = nil,
+        pageSize: Int32? = nil,
+        pageToken: String? = nil,
+        fields: String? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListSandboxEnvironmentsResponse {
+        try await self.contract.reasoningEngines.sandboxEnvironments.list(
+            reasoningEngineId: self.reasoningEngineId,
+            GoogleVertexAIContracts8.ReasoningEngines.SandboxEnvironments.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, fields: fields)
+        )
     }
 
-    public func delete() async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
-        try await self.contract.reasoningEngines.sandboxEnvironmentTemplates.delete(reasoningEngineId: self.reasoningEngineId, sandboxEnvironmentTemplateId: self.sandboxEnvironmentTemplateId)
+    public func create(
+        fields: String? = nil,
+        connectionInfo: Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentConnectionInfo? = nil,
+        createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        displayName: String? = nil,
+        expireTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        latestSandboxEnvironmentSnapshot: String? = nil,
+        name: String? = nil,
+        owner: String? = nil,
+        sandboxEnvironmentSnapshot: String? = nil,
+        sandboxEnvironmentTemplate: String? = nil,
+        spec: Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentSpec? = nil,
+        state: GoogleVertexAIContracts8.ReasoningEngines.SandboxEnvironments.Request.Create.State? = nil,
+        ttl: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
+        updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+    ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation {
+        try await self.contract.reasoningEngines.sandboxEnvironments.create(
+            reasoningEngineId: self.reasoningEngineId,
+            GoogleVertexAIContracts8.ReasoningEngines.SandboxEnvironments.Request.CreateQuery(fields: fields),
+            GoogleVertexAIContracts8.ReasoningEngines.SandboxEnvironments.Request.Create(
+                connectionInfo: connectionInfo,
+                createTime: createTime,
+                displayName: displayName,
+                expireTime: expireTime,
+                latestSandboxEnvironmentSnapshot: latestSandboxEnvironmentSnapshot,
+                name: name,
+                owner: owner,
+                sandboxEnvironmentSnapshot: sandboxEnvironmentSnapshot,
+                sandboxEnvironmentTemplate: sandboxEnvironmentTemplate,
+                spec: spec,
+                state: state,
+                ttl: ttl,
+                updateTime: updateTime
+            )
+        )
     }
 }

@@ -36,6 +36,7 @@ extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.R
                 experimentId: String,
                 runId: String,
                 timeSeriesId: String,
+                _ query: GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Runs.TimeSeries.Request.ExportTensorboardTimeSeriesQuery,
                 _ request: GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Runs.TimeSeries.Request.ExportTensorboardTimeSeries
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ExportTensorboardTimeSeriesDataResponse
             func read(
@@ -79,7 +80,8 @@ extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.R
                 tensorboardId: String,
                 experimentId: String,
                 runId: String,
-                timeSeriesId: String
+                timeSeriesId: String,
+                _ query: GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Runs.TimeSeries.Request.GetQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1TensorboardTimeSeries
             func update(
                 projectId: String,
@@ -97,7 +99,8 @@ extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.R
                 tensorboardId: String,
                 experimentId: String,
                 runId: String,
-                timeSeriesId: String
+                timeSeriesId: String,
+                _ query: GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Runs.TimeSeries.Request.DeleteQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
@@ -147,6 +150,7 @@ extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.R
         HTTP.Segment.Value<String>(after: "experiments")
         HTTP.Segment.Value<String>(after: "runs")
         HTTP.Segment.Value<String>(after: "timeSeries")
+        HTTP.Query.form(GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Runs.TimeSeries.Request.GetQuery.self)
     }
 }
 
@@ -177,6 +181,7 @@ extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.R
         HTTP.Segment.Value<String>(after: "experiments")
         HTTP.Segment.Value<String>(after: "runs")
         HTTP.Segment.Value<String>(after: "timeSeries")
+        HTTP.Query.form(GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Runs.TimeSeries.Request.DeleteQuery.self)
     }
 }
 
@@ -191,6 +196,7 @@ extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.R
         HTTP.Segment.Value<String>(after: "experiments")
         HTTP.Segment.Value<String>(after: "runs")
         HTTP.Segment.Value<String>(after: "timeSeries", ending: ":exportTensorboardTimeSeries")
+        HTTP.Query.form(GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Runs.TimeSeries.Request.ExportTensorboardTimeSeriesQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Runs.TimeSeries.Request.ExportTensorboardTimeSeries.self)
     }
 }
@@ -241,13 +247,22 @@ extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.R
         public var pageToken: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(
+            filter: String? = nil,
+            orderBy: String? = nil,
+            pageSize: Int32? = nil,
+            pageToken: String? = nil,
+            readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+            fields: String? = nil
+        ) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.readMask = readMask
+            self.fields = fields
         }
     }
 }
@@ -257,9 +272,11 @@ extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.R
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("tensorboardTimeSeriesId")
         public var tensorboardTimeSeriesId: String?
+        public var fields: String?
 
-        public init(tensorboardTimeSeriesId: String? = nil) {
+        public init(tensorboardTimeSeriesId: String? = nil, fields: String? = nil) {
             self.tensorboardTimeSeriesId = tensorboardTimeSeriesId
+            self.fields = fields
         }
     }
 }
@@ -312,12 +329,25 @@ extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.R
 
 extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Runs.TimeSeries.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Runs.TimeSeries.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -369,6 +399,28 @@ extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.R
 }
 
 extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Runs.TimeSeries.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Runs.TimeSeries.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ExportTensorboardTimeSeriesQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Runs.TimeSeries.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct ExportTensorboardTimeSeries: Hashable, Sendable, JSON.Coded {
         public var filter: String?
@@ -394,10 +446,12 @@ extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.R
         public var filter: String?
         @Named("maxDataPoints")
         public var maxDataPoints: Int32?
+        public var fields: String?
 
-        public init(filter: String? = nil, maxDataPoints: Int32? = nil) {
+        public init(filter: String? = nil, maxDataPoints: Int32? = nil, fields: String? = nil) {
             self.filter = filter
             self.maxDataPoints = maxDataPoints
+            self.fields = fields
         }
     }
 }
@@ -407,9 +461,11 @@ extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.R
     public struct ReadBlobDataQuery: Hashable, Sendable, Form.Coded {
         @Named("blobIds")
         public var blobIds: [String]?
+        public var fields: String?
 
-        public init(blobIds: [String]? = nil) {
+        public init(blobIds: [String]? = nil, fields: String? = nil) {
             self.blobIds = blobIds
+            self.fields = fields
         }
     }
 }

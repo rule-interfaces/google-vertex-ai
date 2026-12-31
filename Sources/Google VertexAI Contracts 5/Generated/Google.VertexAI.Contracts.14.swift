@@ -32,6 +32,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines {
                 locationId: String,
                 reasoningEngineId: String,
                 sessionId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request.AppendEventQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request.AppendEvent
             ) async throws(Google.VertexAI.Failure) -> JSON
             func compact(
@@ -39,6 +40,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines {
                 locationId: String,
                 reasoningEngineId: String,
                 sessionId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request.CompactQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request.Compact
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func list(
@@ -54,7 +56,13 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines {
                 _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func get(projectId: String, locationId: String, reasoningEngineId: String, sessionId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Session
+            func get(
+                projectId: String,
+                locationId: String,
+                reasoningEngineId: String,
+                sessionId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Session
             func update(
                 projectId: String,
                 locationId: String,
@@ -63,7 +71,13 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines {
                 _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request.UpdateQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request.Update
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1Session
-            func delete(projectId: String, locationId: String, reasoningEngineId: String, sessionId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func delete(
+                projectId: String,
+                locationId: String,
+                reasoningEngineId: String,
+                sessionId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
 }
@@ -82,6 +96,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.
         \.reasoningEngineId
         "sessions"
         HTTP.Segment.Value<String>(ending: ":appendEvent")
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request.AppendEventQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request.AppendEvent.self)
     }
 }
@@ -98,6 +113,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.
         \.reasoningEngineId
         "sessions"
         HTTP.Segment.Value<String>(ending: ":compact")
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request.CompactQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request.Compact.self)
     }
 }
@@ -145,6 +161,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.
         \.reasoningEngineId
         "sessions"
         \.sessionId
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request.GetQuery.self)
     }
 }
 
@@ -177,11 +194,23 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.
         \.reasoningEngineId
         "sessions"
         \.sessionId
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request.DeleteQuery.self)
     }
 }
 
 extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions {
     public enum Request {}
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct AppendEventQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request {
@@ -230,6 +259,17 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.
 }
 
 extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CompactQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Compact: Hashable, Sendable, JSON.Coded {
         public var compaction: Google.VertexAI.GoogleCloudAiplatformV1CompactionConfig
@@ -250,12 +290,14 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }
@@ -265,9 +307,11 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("sessionId")
         public var sessionId: String?
+        public var fields: String?
 
-        public init(sessionId: String? = nil) {
+        public init(sessionId: String? = nil, fields: String? = nil) {
             self.sessionId = sessionId
+            self.fields = fields
         }
     }
 }
@@ -317,12 +361,25 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.
 
 extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -366,6 +423,17 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.
             self.ttl = ttl
             self.updateTime = updateTime
             self.userId = userId
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Sessions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

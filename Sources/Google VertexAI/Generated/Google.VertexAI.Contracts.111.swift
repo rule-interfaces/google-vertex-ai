@@ -1,30 +1,28 @@
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_7
-public import Google_VertexAI_Types
 
-extension Google.VertexAI.Path.MemoryBank.Memory {
+extension Google.VertexAI.Path.IndexEndpoint {
     public struct Operations: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let memoryBankId: String
-        package let memoryId: String
+        package let indexEndpointId: String
     }
 }
 
-extension Google.VertexAI.Path.MemoryBank.Memory {
-    public var operations: Google.VertexAI.Path.MemoryBank.Memory.Operations { .init(contract: contract, memoryBankId: memoryBankId, memoryId: memoryId) }
+extension Google.VertexAI.Path.IndexEndpoint {
+    public var operations: Google.VertexAI.Path.IndexEndpoint.Operations { .init(contract: contract, indexEndpointId: indexEndpointId) }
 }
 
-extension Google.VertexAI.Path.MemoryBank.Memory.Operations {
+extension Google.VertexAI.Path.IndexEndpoint.Operations {
     public func list(
         filter: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
+        returnPartialSuccess: Bool? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.memoryBanks.memories.operations.list(
-            memoryBankId: self.memoryBankId,
-            memoryId: self.memoryId,
-            GoogleVertexAIContracts7.MemoryBanks.Memories.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
+        try await self.contract.indexEndpoints.operations.list(
+            indexEndpointId: self.indexEndpointId,
+            GoogleVertexAIContracts7.IndexEndpoints.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess, fields: fields)
         )
     }
 }

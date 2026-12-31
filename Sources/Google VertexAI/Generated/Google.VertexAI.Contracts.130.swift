@@ -1,28 +1,36 @@
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_7
-public import Google_VertexAI_Types
 
-extension Google.VertexAI.Path.MigratableResource {
+extension Google.VertexAI.Path.MetadataStore.Artifact {
     public struct Operations: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let migratableResourceId: String
+        package let metadataStoreId: String
+        package let artifactId: String
     }
 }
 
-extension Google.VertexAI.Path.MigratableResource {
-    public var operations: Google.VertexAI.Path.MigratableResource.Operations { .init(contract: contract, migratableResourceId: migratableResourceId) }
+extension Google.VertexAI.Path.MetadataStore.Artifact {
+    public var operations: Google.VertexAI.Path.MetadataStore.Artifact.Operations { .init(contract: contract, metadataStoreId: metadataStoreId, artifactId: artifactId) }
 }
 
-extension Google.VertexAI.Path.MigratableResource.Operations {
+extension Google.VertexAI.Path.MetadataStore.Artifact.Operations {
     public func list(
         filter: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
+        returnPartialSuccess: Bool? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.migratableResources.operations.list(
-            migratableResourceId: self.migratableResourceId,
-            GoogleVertexAIContracts7.MigratableResources.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
+        try await self.contract.metadataStores.artifacts.operations.list(
+            metadataStoreId: self.metadataStoreId,
+            artifactId: self.artifactId,
+            GoogleVertexAIContracts7.MetadataStores.Artifacts.Operations.Request.ListQuery(
+                filter: filter,
+                pageSize: pageSize,
+                pageToken: pageToken,
+                returnPartialSuccess: returnPartialSuccess,
+                fields: fields
+            )
         )
     }
 }

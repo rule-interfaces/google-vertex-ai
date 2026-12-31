@@ -32,6 +32,7 @@ extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards {
                 locationId: String,
                 tensorboardId: String,
                 experimentId: String,
+                _ query: GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Request.BatchCreateQuery,
                 _ request: GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Request.BatchCreate
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1BatchCreateTensorboardTimeSeriesResponse
             func write(
@@ -39,6 +40,7 @@ extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards {
                 locationId: String,
                 tensorboardId: String,
                 experimentId: String,
+                _ query: GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Request.WriteQuery,
                 _ request: GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Request.Write
             ) async throws(Google.VertexAI.Failure) -> JSON
             func list(
@@ -58,7 +60,8 @@ extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards {
                 projectId: String,
                 locationId: String,
                 tensorboardId: String,
-                experimentId: String
+                experimentId: String,
+                _ query: GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Request.GetQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1TensorboardExperiment
             func update(
                 projectId: String,
@@ -68,7 +71,13 @@ extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards {
                 _ query: GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Request.UpdateQuery,
                 _ request: GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Request.Update
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1TensorboardExperiment
-            func delete(projectId: String, locationId: String, tensorboardId: String, experimentId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func delete(
+                projectId: String,
+                locationId: String,
+                tensorboardId: String,
+                experimentId: String,
+                _ query: GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
 }
@@ -87,6 +96,7 @@ extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.B
         \.tensorboardId
         "experiments"
         HTTP.Segment.Value<String>(ending: ":batchCreate")
+        HTTP.Query.form(GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Request.BatchCreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Request.BatchCreate.self)
     }
 }
@@ -134,6 +144,7 @@ extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.G
         \.tensorboardId
         "experiments"
         \.experimentId
+        HTTP.Query.form(GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Request.GetQuery.self)
     }
 }
 
@@ -166,6 +177,7 @@ extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.D
         \.tensorboardId
         "experiments"
         \.experimentId
+        HTTP.Query.form(GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Request.DeleteQuery.self)
     }
 }
 
@@ -181,12 +193,24 @@ extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.W
         \.tensorboardId
         "experiments"
         HTTP.Segment.Value<String>(ending: ":write")
+        HTTP.Query.form(GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Request.WriteQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Request.Write.self)
     }
 }
 
 extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments {
     public enum Request {}
+}
+
+extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct BatchCreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Request {
@@ -212,13 +236,22 @@ extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.R
         public var pageToken: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(
+            filter: String? = nil,
+            orderBy: String? = nil,
+            pageSize: Int32? = nil,
+            pageToken: String? = nil,
+            readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+            fields: String? = nil
+        ) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.readMask = readMask
+            self.fields = fields
         }
     }
 }
@@ -228,9 +261,11 @@ extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.R
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("tensorboardExperimentId")
         public var tensorboardExperimentId: String?
+        public var fields: String?
 
-        public init(tensorboardExperimentId: String? = nil) {
+        public init(tensorboardExperimentId: String? = nil, fields: String? = nil) {
             self.tensorboardExperimentId = tensorboardExperimentId
+            self.fields = fields
         }
     }
 }
@@ -274,12 +309,25 @@ extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.R
 
 extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -317,6 +365,28 @@ extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.R
             self.name = name
             self.source = source
             self.updateTime = updateTime
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts6.Projects.Locations.Tensorboards.Experiments.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct WriteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

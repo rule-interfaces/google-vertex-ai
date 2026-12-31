@@ -1,12 +1,12 @@
 public import Google_VertexAI_Calls_1
 
 extension Google.VertexAI.Path {
-    public struct TaskStore: Sendable {
+    public struct SpecialistPool: Sendable {
         package let contract: GoogleVertexAIContracts.API
-        package let taskStoreId: String
+        package let specialistPoolId: String
     }
 }
 
 extension Google.VertexAI.Path {
-    public func taskStore(_ taskStoreId: String) -> Google.VertexAI.Path.TaskStore { .init(contract: contract, taskStoreId: taskStoreId) }
+    public func specialistPool(_ specialistPoolId: String) -> Google.VertexAI.Path.SpecialistPool { .init(contract: contract, specialistPoolId: specialistPoolId) }
 }

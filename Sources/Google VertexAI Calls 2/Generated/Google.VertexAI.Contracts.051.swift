@@ -1,41 +1,38 @@
 public import Google_VertexAI_Calls_1
 import Google_VertexAI_Contracts_3
 import Google_VertexAI_Contracts_9
-public import Google_VertexAI_Types
 
-extension Google.VertexAI.Path.Project.Location.MetadataStore.Artifact {
+extension Google.VertexAI.Path.Project.Location.MetadataStore {
     public struct Operations: Sendable {
         package let contract: GoogleVertexAIContracts.API
         package let projectId: String
         package let locationId: String
         package let metadataStoreId: String
-        package let artifactId: String
     }
 }
 
-extension Google.VertexAI.Path.Project.Location.MetadataStore.Artifact {
-    public var operations: Google.VertexAI.Path.Project.Location.MetadataStore.Artifact.Operations {
-        .init(contract: contract, projectId: projectId, locationId: locationId, metadataStoreId: metadataStoreId, artifactId: artifactId)
-    }
+extension Google.VertexAI.Path.Project.Location.MetadataStore {
+    public var operations: Google.VertexAI.Path.Project.Location.MetadataStore.Operations { .init(contract: contract, projectId: projectId, locationId: locationId, metadataStoreId: metadataStoreId) }
 }
 
-extension Google.VertexAI.Path.Project.Location.MetadataStore.Artifact.Operations {
+extension Google.VertexAI.Path.Project.Location.MetadataStore.Operations {
     public func list(
         filter: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
+        returnPartialSuccess: Bool? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningListOperationsResponse {
-        try await self.contract.projects.locations.metadataStores.artifacts.operations.list(
+        try await self.contract.projects.locations.metadataStores.operations.list(
             projectId: self.projectId,
             locationId: self.locationId,
             metadataStoreId: self.metadataStoreId,
-            artifactId: self.artifactId,
-            GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Artifacts.Operations.Request.ListQuery(
+            GoogleVertexAIContracts3.Projects.Locations.MetadataStores.Operations.Request.ListQuery(
                 filter: filter,
                 pageSize: pageSize,
                 pageToken: pageToken,
-                returnPartialSuccess: returnPartialSuccess
+                returnPartialSuccess: returnPartialSuccess,
+                fields: fields
             )
         )
     }

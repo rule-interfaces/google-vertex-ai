@@ -31,19 +31,22 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines {
                 projectId: String,
                 locationId: String,
                 reasoningEngineId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentTemplates.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentTemplates.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func get(
                 projectId: String,
                 locationId: String,
                 reasoningEngineId: String,
-                sandboxEnvironmentTemplateId: String
+                sandboxEnvironmentTemplateId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentTemplates.Request.GetQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentTemplate
             func delete(
                 projectId: String,
                 locationId: String,
                 reasoningEngineId: String,
-                sandboxEnvironmentTemplateId: String
+                sandboxEnvironmentTemplateId: String,
+                _ query: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentTemplates.Request.DeleteQuery
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
@@ -77,6 +80,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEn
         "reasoningEngines"
         \.reasoningEngineId
         "sandboxEnvironmentTemplates"
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentTemplates.Request.CreateQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentTemplates.Request.Create.self)
     }
 }
@@ -93,6 +97,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEn
         \.reasoningEngineId
         "sandboxEnvironmentTemplates"
         \.sandboxEnvironmentTemplateId
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentTemplates.Request.GetQuery.self)
     }
 }
 
@@ -108,6 +113,7 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEn
         \.reasoningEngineId
         "sandboxEnvironmentTemplates"
         \.sandboxEnvironmentTemplateId
+        HTTP.Query.form(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentTemplates.Request.DeleteQuery.self)
     }
 }
 
@@ -123,11 +129,24 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEn
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentTemplates.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -172,6 +191,28 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEn
             self.name = name
             self.state = state
             self.updateTime = updateTime
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentTemplates.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SandboxEnvironmentTemplates.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

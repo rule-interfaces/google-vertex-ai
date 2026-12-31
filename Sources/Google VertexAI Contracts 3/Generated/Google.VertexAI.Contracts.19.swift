@@ -1,12 +1,17 @@
 public import Coder
 import Coder_Macros
+public import Form
+import Form_IETF_RFC_3339
+public import Form_Macros
 public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_Form
 import Google_Protocol_Buffers_JSON
 public import Google_VertexAI_Types
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
 public import HTTP
 import HTTP_Router
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 public import IETF_RFC_3339
@@ -26,6 +31,7 @@ extension GoogleVertexAIContracts3.Projects.Locations {
                 projectId: String,
                 locationId: String,
                 memoryBankId: String,
+                _ query: GoogleVertexAIContracts3.Projects.Locations.MemoryBanks.Request.IngestEventsQuery,
                 _ request: GoogleVertexAIContracts3.Projects.Locations.MemoryBanks.Request.IngestEvents
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
@@ -44,12 +50,24 @@ extension GoogleVertexAIContracts3.Projects.Locations.MemoryBanks.IngestEvents: 
         \.locationId
         "memoryBanks"
         HTTP.Segment.Value<String>(ending: ":ingestEvents")
+        HTTP.Query.form(GoogleVertexAIContracts3.Projects.Locations.MemoryBanks.Request.IngestEventsQuery.self)
         HTTP.Body.json(GoogleVertexAIContracts3.Projects.Locations.MemoryBanks.Request.IngestEvents.self)
     }
 }
 
 extension GoogleVertexAIContracts3.Projects.Locations.MemoryBanks {
     public enum Request {}
+}
+
+extension GoogleVertexAIContracts3.Projects.Locations.MemoryBanks.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct IngestEventsQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleVertexAIContracts3.Projects.Locations.MemoryBanks.Request {

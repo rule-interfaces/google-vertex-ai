@@ -26,7 +26,13 @@ extension GoogleVertexAIContracts4.Projects.Locations {
     public struct PersistentResources: PersistentResources.Interface, Sendable {
         public protocol Interface {
             var operations: GoogleVertexAIContracts4.Projects.Locations.PersistentResources.Operations { get }
-            func reboot(projectId: String, locationId: String, persistentResourceId: String, _ request: JSON) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func reboot(
+                projectId: String,
+                locationId: String,
+                persistentResourceId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.PersistentResources.Request.RebootQuery,
+                _ request: JSON
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
             func list(
                 projectId: String,
                 locationId: String,
@@ -38,7 +44,12 @@ extension GoogleVertexAIContracts4.Projects.Locations {
                 _ query: GoogleVertexAIContracts4.Projects.Locations.PersistentResources.Request.CreateQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.PersistentResources.Request.Create
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func get(projectId: String, locationId: String, persistentResourceId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1PersistentResource
+            func get(
+                projectId: String,
+                locationId: String,
+                persistentResourceId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.PersistentResources.Request.GetQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1PersistentResource
             func update(
                 projectId: String,
                 locationId: String,
@@ -46,7 +57,12 @@ extension GoogleVertexAIContracts4.Projects.Locations {
                 _ query: GoogleVertexAIContracts4.Projects.Locations.PersistentResources.Request.UpdateQuery,
                 _ request: GoogleVertexAIContracts4.Projects.Locations.PersistentResources.Request.Update
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
-            func delete(projectId: String, locationId: String, persistentResourceId: String) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
+            func delete(
+                projectId: String,
+                locationId: String,
+                persistentResourceId: String,
+                _ query: GoogleVertexAIContracts4.Projects.Locations.PersistentResources.Request.DeleteQuery
+            ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleLongrunningOperation
         }
     }
 }
@@ -90,6 +106,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.PersistentResources.Get: H
         \.locationId
         "persistentResources"
         \.persistentResourceId
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.PersistentResources.Request.GetQuery.self)
     }
 }
 
@@ -118,6 +135,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.PersistentResources.Delete
         \.locationId
         "persistentResources"
         \.persistentResourceId
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.PersistentResources.Request.DeleteQuery.self)
     }
 }
 
@@ -131,6 +149,7 @@ extension GoogleVertexAIContracts4.Projects.Locations.PersistentResources.Reboot
         \.locationId
         "persistentResources"
         HTTP.Segment.Value<String>(ending: ":reboot")
+        HTTP.Query.form(GoogleVertexAIContracts4.Projects.Locations.PersistentResources.Request.RebootQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
@@ -146,10 +165,12 @@ extension GoogleVertexAIContracts4.Projects.Locations.PersistentResources.Reques
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }
@@ -159,9 +180,11 @@ extension GoogleVertexAIContracts4.Projects.Locations.PersistentResources.Reques
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("persistentResourceId")
         public var persistentResourceId: String?
+        public var fields: String?
 
-        public init(persistentResourceId: String? = nil) {
+        public init(persistentResourceId: String? = nil, fields: String? = nil) {
             self.persistentResourceId = persistentResourceId
+            self.fields = fields
         }
     }
 }
@@ -241,12 +264,25 @@ extension GoogleVertexAIContracts4.Projects.Locations.PersistentResources.Reques
 
 extension GoogleVertexAIContracts4.Projects.Locations.PersistentResources.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.PersistentResources.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -320,6 +356,28 @@ extension GoogleVertexAIContracts4.Projects.Locations.PersistentResources.Reques
             self.startTime = startTime
             self.state = state
             self.updateTime = updateTime
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.PersistentResources.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleVertexAIContracts4.Projects.Locations.PersistentResources.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct RebootQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

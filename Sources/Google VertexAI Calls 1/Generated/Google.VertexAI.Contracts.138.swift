@@ -27,14 +27,22 @@ extension Google.VertexAI.Path.Project.Location.Dataset.DataItem.Annotations {
         orderBy: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
-        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil
+        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+        fields: String? = nil
     ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListAnnotationsResponse {
         try await self.contract.projects.locations.datasets.dataItems.annotations.list(
             projectId: self.projectId,
             locationId: self.locationId,
             datasetId: self.datasetId,
             dataItemId: self.dataItemId,
-            GoogleVertexAIContracts1.Projects.Locations.Datasets.DataItems.Annotations.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken, readMask: readMask)
+            GoogleVertexAIContracts1.Projects.Locations.Datasets.DataItems.Annotations.Request.ListQuery(
+                filter: filter,
+                orderBy: orderBy,
+                pageSize: pageSize,
+                pageToken: pageToken,
+                readMask: readMask,
+                fields: fields
+            )
         )
     }
 }
