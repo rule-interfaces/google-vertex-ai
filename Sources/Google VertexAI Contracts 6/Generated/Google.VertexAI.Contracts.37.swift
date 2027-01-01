@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 import Form_IETF_RFC_4648
@@ -58,7 +59,7 @@ extension GoogleVertexAIContracts6 {
             func streamGenerateContent(
                 endpointId: String,
                 _ request: GoogleVertexAIContracts6.Endpoints.Request.StreamGenerateContent
-            ) async throws(Google.VertexAI.Failure) -> HTTP.Stream<Google.VertexAI.GoogleCloudAiplatformV1GenerateContentResponse, Google.VertexAI.Failure>
+            ) async throws(Google.VertexAI.Failure) -> Async.Sequence.Witness<Google.VertexAI.GoogleCloudAiplatformV1GenerateContentResponse, Google.VertexAI.Failure>
         }
     }
 }

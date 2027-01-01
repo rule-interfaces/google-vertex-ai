@@ -1,9 +1,8 @@
+public import Async_Sequence
 public import Google_VertexAI_Calls_1
 public import Google_VertexAI_Contracts_7
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import HTTP
-public import HTTP_Router_Interface
 public import IETF_RFC_4648
 public import JSON
 
@@ -161,7 +160,7 @@ extension Google.VertexAI.Path.Publisher.Model {
         systemInstruction: Google.VertexAI.GoogleCloudAiplatformV1Content? = nil,
         toolConfig: Google.VertexAI.GoogleCloudAiplatformV1ToolConfig? = nil,
         tools: [Google.VertexAI.GoogleCloudAiplatformV1Tool]? = nil
-    ) async throws(Google.VertexAI.Failure) -> HTTP.Stream<Google.VertexAI.GoogleCloudAiplatformV1GenerateContentResponse, Google.VertexAI.Failure> {
+    ) async throws(Google.VertexAI.Failure) -> Async.Sequence.Witness<Google.VertexAI.GoogleCloudAiplatformV1GenerateContentResponse, Google.VertexAI.Failure> {
         try await self.contract.publishers.models.streamGenerateContent(
             publisherId: self.publisherId,
             modelId: self.modelId,

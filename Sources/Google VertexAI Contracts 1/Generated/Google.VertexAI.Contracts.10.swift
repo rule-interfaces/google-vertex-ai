@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Byte
 import Coder_Macros
 public import Form
@@ -112,7 +113,7 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers {
                 publisherId: String,
                 modelId: String,
                 _ request: GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.StreamGenerateContent
-            ) async throws(Google.VertexAI.Failure) -> HTTP.Stream<Google.VertexAI.GoogleCloudAiplatformV1GenerateContentResponse, Google.VertexAI.Failure>
+            ) async throws(Google.VertexAI.Failure) -> Async.Sequence.Witness<Google.VertexAI.GoogleCloudAiplatformV1GenerateContentResponse, Google.VertexAI.Failure>
             func streamRawPredict(projectId: String, locationId: String, publisherId: String, modelId: String, _ request: HTTP.Body.Media) async throws(Google.VertexAI.Failure) -> [Byte]
         }
     }
