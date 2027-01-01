@@ -40,13 +40,13 @@ extension Google.VertexAI.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Content.coder.serialize(Content(error: explanation), into: &text)
+            text = try Content.coder.serialize(Content(error: explanation))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
