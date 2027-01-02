@@ -34,7 +34,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: .ok, headers: [], content: #"{"responseId":"7"}"#.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"responseId":"7"}"#))
             }
             let access = try IETF.RFC.`6750`.Bearer(token: "invented")
             let client =
@@ -59,7 +59,7 @@
             #expect(request.headers[.authorization].map(\.text) == ["Bearer invented"])
             #expect(request.headers[.contentType].map(\.text) == ["application/json"])
             #expect(
-                String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+                String(decoding: request.content ?? [], as: UTF8.self)
                     == #"{"contents":[{"parts":[{"text":"Hello"}],"role":"user"}]}"#
             )
         }
@@ -70,7 +70,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: .ok, headers: [], content: "{}".utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: "{}"))
             }
             let client = Google.VertexAI.client(key: try Google.VertexAI.Key("invented"), over: network)
 
@@ -102,7 +102,7 @@
                     asked.withLock { $0.append(request) }
                     return IETF.RFC.`9110`.Message.Response(
                         status: .ok,
-                        content: HTTP.Client.Body(chunks: events.map { $0.utf8.map(Byte.init(bitPattern:)) })
+                        content: HTTP.Client.Body(chunks: events.map { [Byte](bitPatterns: $0.utf8) })
                     )
                 }
             )
