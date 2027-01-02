@@ -5,66 +5,16 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1EvaluationRunMetricRubricGenerationSpec: Hashable, Sendable, JSON.Coded {
-        @Named("metricResourceName")
-        public var metricResourceName: String?
-        @Named("modelConfig")
-        public var modelConfig: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunEvaluationConfigAutoraterConfig?
-        @Named("promptTemplate")
-        public var promptTemplate: String?
-        @Named("rubricContentType")
-        public var rubricContentType: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunMetricRubricGenerationSpec.RubricContentType?
-        @Named("rubricTypeOntology")
-        public var rubricTypeOntology: [String]?
+    public struct GoogleCloudAiplatformV1RubricVerdict: Hashable, Sendable, JSON.Coded {
+        @Named("evaluatedRubric")
+        public var evaluatedRubric: Google.VertexAI.GoogleCloudAiplatformV1Rubric?
+        public var reasoning: String?
+        public var verdict: Bool?
 
-        @inline(never)
-        public init(
-            metricResourceName: String? = nil,
-            modelConfig: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunEvaluationConfigAutoraterConfig? = nil,
-            promptTemplate: String? = nil,
-            rubricContentType: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunMetricRubricGenerationSpec.RubricContentType? = nil,
-            rubricTypeOntology: [String]? = nil
-        ) {
-            self.metricResourceName = metricResourceName
-            self.modelConfig = modelConfig
-            self.promptTemplate = promptTemplate
-            self.rubricContentType = rubricContentType
-            self.rubricTypeOntology = rubricTypeOntology
+        public init(evaluatedRubric: Google.VertexAI.GoogleCloudAiplatformV1Rubric? = nil, reasoning: String? = nil, verdict: Bool? = nil) {
+            self.evaluatedRubric = evaluatedRubric
+            self.reasoning = reasoning
+            self.verdict = verdict
         }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunMetricRubricGenerationSpec.RubricContentType {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "RUBRIC_CONTENT_TYPE_UNSPECIFIED": .rubricContentTypeUnspecified
-            case "PROPERTY": .property
-            case "NL_QUESTION_ANSWER": .nlQuestionAnswer
-            case "PYTHON_CODE_ASSERTION": .pythonCodeAssertion
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .rubricContentTypeUnspecified: "RUBRIC_CONTENT_TYPE_UNSPECIFIED"
-        case .property: "PROPERTY"
-        case .nlQuestionAnswer: "NL_QUESTION_ANSWER"
-        case .pythonCodeAssertion: "PYTHON_CODE_ASSERTION"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunMetricRubricGenerationSpec {
-    public enum RubricContentType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case rubricContentTypeUnspecified
-        case property
-        case nlQuestionAnswer
-        case pythonCodeAssertion
-        case other(String)
     }
 }

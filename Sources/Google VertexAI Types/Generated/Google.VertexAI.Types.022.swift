@@ -1,27 +1,17 @@
-import Coder_Macros
 public import Google_VertexAI_Types_1
+public import Google_VertexAI_Types_2
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1UnmanagedContainerModel: Hashable, Sendable, JSON.Coded {
-        @Named("artifactUri")
-        public var artifactUri: String?
-        @Named("containerSpec")
-        public var containerSpec: Google.VertexAI.GoogleCloudAiplatformV1ModelContainerSpec?
-        @Named("predictSchemata")
-        public var predictSchemata: Google.VertexAI.GoogleCloudAiplatformV1PredictSchemata?
+    public struct GoogleCloudAiplatformV1ExplanationSpec: Hashable, Sendable, JSON.Coded {
+        public var metadata: Google.VertexAI.GoogleCloudAiplatformV1ExplanationMetadata?
+        public var parameters: Google.VertexAI.GoogleCloudAiplatformV1ExplanationParameters?
 
-        @inline(never)
-        public init(
-            artifactUri: String? = nil,
-            containerSpec: Google.VertexAI.GoogleCloudAiplatformV1ModelContainerSpec? = nil,
-            predictSchemata: Google.VertexAI.GoogleCloudAiplatformV1PredictSchemata? = nil
-        ) {
-            self.artifactUri = artifactUri
-            self.containerSpec = containerSpec
-            self.predictSchemata = predictSchemata
+        public init(metadata: Google.VertexAI.GoogleCloudAiplatformV1ExplanationMetadata? = nil, parameters: Google.VertexAI.GoogleCloudAiplatformV1ExplanationParameters? = nil) {
+            self.metadata = metadata
+            self.parameters = parameters
         }
     }
 }

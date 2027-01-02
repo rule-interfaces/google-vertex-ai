@@ -1,4 +1,12 @@
 {
+  "streams": {
+    "POST /v1/projects/{project_id}/locations/{location_id}/endpoints/{endpoint_id}:streamRawPredict": {"kind": "bytes"},
+    "POST /v1/projects/{project_id}/locations/{location_id}/publishers/{publisher_id}/models/{model_id}:streamRawPredict": {"kind": "bytes"},
+    "POST /v1/projects/{project_id}/locations/{location_id}/reasoningEngines/{reasoningEngine_id}:streamQuery": {"kind": "bytes"},
+    "POST /v1/projects/{project_id}/locations/{location_id}/reasoningEngines/{reasoningEngine_id}/runtimeRevisions/{runtimeRevision_id}:streamQuery": {"kind": "bytes"},
+    "POST /v1/reasoningEngines/{reasoningEngine_id}:streamQuery": {"kind": "bytes"},
+    "POST /v1/reasoningEngines/{reasoningEngine_id}/runtimeRevisions/{runtimeRevision_id}:streamQuery": {"kind": "bytes"}
+  },
   "namespace": "Google.VertexAI",
   "module": "Google VertexAI",
   "root": "/v1",

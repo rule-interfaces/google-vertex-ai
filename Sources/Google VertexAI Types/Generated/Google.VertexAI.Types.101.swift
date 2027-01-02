@@ -5,7 +5,7 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ListModelVersionsResponse: Hashable, Sendable, JSON.Coded {
+    public struct GoogleCloudAiplatformV1ListModelsResponse: Hashable, Sendable, JSON.Coded {
         public var models: [Google.VertexAI.GoogleCloudAiplatformV1Model]?
         @Named("nextPageToken")
         public var nextPageToken: String?

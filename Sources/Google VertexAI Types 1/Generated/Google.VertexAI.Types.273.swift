@@ -1,19 +1,15 @@
-import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1NfsMount: Hashable, Sendable, JSON.Coded {
-        @Named("mountPoint")
-        public var mountPoint: String?
-        public var path: String?
-        public var server: String?
+    public struct GenaiVertexV1CreateDecisionResponseNoulAnswer: Hashable, Sendable, JSON.Coded {
+        public var noul: Google.ProtocolBuffers.Floating?
 
-        public init(mountPoint: String? = nil, path: String? = nil, server: String? = nil) {
-            self.mountPoint = mountPoint
-            self.path = path
-            self.server = server
+        public init(noul: Google.ProtocolBuffers.Floating? = nil) {
+            self.noul = noul
         }
     }
 }

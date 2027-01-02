@@ -5,22 +5,35 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1AutoraterConfig: Hashable, Sendable, JSON.Coded {
-        @Named("autoraterModel")
-        public var autoraterModel: String?
-        @Named("flipEnabled")
-        public var flipEnabled: Bool?
-        @Named("generationConfig")
-        public var generationConfig: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfig?
-        @Named("samplingCount")
-        public var samplingCount: Int32?
+    public struct GoogleCloudAiplatformV1DeployRequestModelConfig: Hashable, Sendable, JSON.Coded {
+        @Named("acceptEula")
+        public var acceptEula: Bool?
+        @Named("containerSpec")
+        public var containerSpec: Google.VertexAI.GoogleCloudAiplatformV1ModelContainerSpec?
+        @Named("huggingFaceAccessToken")
+        public var huggingFaceAccessToken: String?
+        @Named("huggingFaceCacheEnabled")
+        public var huggingFaceCacheEnabled: Bool?
+        @Named("modelDisplayName")
+        public var modelDisplayName: String?
+        @Named("modelUserId")
+        public var modelUserId: String?
 
         @inline(never)
-        public init(autoraterModel: String? = nil, flipEnabled: Bool? = nil, generationConfig: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfig? = nil, samplingCount: Int32? = nil) {
-            self.autoraterModel = autoraterModel
-            self.flipEnabled = flipEnabled
-            self.generationConfig = generationConfig
-            self.samplingCount = samplingCount
+        public init(
+            acceptEula: Bool? = nil,
+            containerSpec: Google.VertexAI.GoogleCloudAiplatformV1ModelContainerSpec? = nil,
+            huggingFaceAccessToken: String? = nil,
+            huggingFaceCacheEnabled: Bool? = nil,
+            modelDisplayName: String? = nil,
+            modelUserId: String? = nil
+        ) {
+            self.acceptEula = acceptEula
+            self.containerSpec = containerSpec
+            self.huggingFaceAccessToken = huggingFaceAccessToken
+            self.huggingFaceCacheEnabled = huggingFaceCacheEnabled
+            self.modelDisplayName = modelDisplayName
+            self.modelUserId = modelUserId
         }
     }
 }

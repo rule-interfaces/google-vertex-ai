@@ -1,4 +1,6 @@
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import Google_VertexAI_Types_1
 public import JSON
 public import JSON_Macros
@@ -9,16 +11,16 @@ extension Google.VertexAI {
         @Named("attributedItems")
         public var attributedItems: [Google.VertexAI.GoogleCloudAiplatformV1ErrorAnalysisAnnotationAttributedItem]?
         @Named("outlierScore")
-        public var outlierScore: Double?
+        public var outlierScore: Google.ProtocolBuffers.Floating?
         @Named("outlierThreshold")
-        public var outlierThreshold: Double?
+        public var outlierThreshold: Google.ProtocolBuffers.Floating?
         @Named("queryType")
         public var queryType: Google.VertexAI.GoogleCloudAiplatformV1ErrorAnalysisAnnotation.QueryType?
 
         public init(
             attributedItems: [Google.VertexAI.GoogleCloudAiplatformV1ErrorAnalysisAnnotationAttributedItem]? = nil,
-            outlierScore: Double? = nil,
-            outlierThreshold: Double? = nil,
+            outlierScore: Google.ProtocolBuffers.Floating? = nil,
+            outlierThreshold: Google.ProtocolBuffers.Floating? = nil,
             queryType: Google.VertexAI.GoogleCloudAiplatformV1ErrorAnalysisAnnotation.QueryType? = nil
         ) {
             self.attributedItems = attributedItems

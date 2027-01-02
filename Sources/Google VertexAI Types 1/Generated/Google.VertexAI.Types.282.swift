@@ -4,12 +4,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1SpeculativeDecodingSpecDraftModelSpeculation: Hashable, Sendable, JSON.Coded {
-        @Named("draftModel")
-        public var draftModel: String?
+    public struct GoogleCloudAiplatformV1ExplanationMetadataOverrideInputMetadataOverride: Hashable, Sendable, JSON.Coded {
+        @Named("inputBaselines")
+        public var inputBaselines: [JSON]?
 
-        public init(draftModel: String? = nil) {
-            self.draftModel = draftModel
+        public init(inputBaselines: [JSON]? = nil) {
+            self.inputBaselines = inputBaselines
         }
     }
 }

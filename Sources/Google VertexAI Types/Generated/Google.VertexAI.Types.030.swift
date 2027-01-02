@@ -6,14 +6,14 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1SearchDataItemsResponse: Hashable, Sendable, JSON.Coded {
-        @Named("dataItemViews")
-        public var dataItemViews: [Google.VertexAI.GoogleCloudAiplatformV1DataItemView]?
+    public struct GoogleCloudAiplatformV1ListDataLabelingJobsResponse: Hashable, Sendable, JSON.Coded {
+        @Named("dataLabelingJobs")
+        public var dataLabelingJobs: [Google.VertexAI.GoogleCloudAiplatformV1DataLabelingJob]?
         @Named("nextPageToken")
         public var nextPageToken: String?
 
-        public init(dataItemViews: [Google.VertexAI.GoogleCloudAiplatformV1DataItemView]? = nil, nextPageToken: String? = nil) {
-            self.dataItemViews = dataItemViews
+        public init(dataLabelingJobs: [Google.VertexAI.GoogleCloudAiplatformV1DataLabelingJob]? = nil, nextPageToken: String? = nil) {
+            self.dataLabelingJobs = dataLabelingJobs
             self.nextPageToken = nextPageToken
         }
     }

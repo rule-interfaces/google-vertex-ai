@@ -4,12 +4,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1GenieSource: Hashable, Sendable, JSON.Coded {
-        @Named("baseModelUri")
-        public var baseModelUri: String?
+    public struct GoogleCloudAiplatformV1ContainerRegistryDestination: Hashable, Sendable, JSON.Coded {
+        @Named("outputUri")
+        public var outputUri: String?
 
-        public init(baseModelUri: String? = nil) {
-            self.baseModelUri = baseModelUri
+        public init(outputUri: String? = nil) {
+            self.outputUri = outputUri
         }
     }
 }

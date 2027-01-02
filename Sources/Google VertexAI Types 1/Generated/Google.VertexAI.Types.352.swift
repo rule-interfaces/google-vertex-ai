@@ -4,27 +4,17 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1PartialArg: Hashable, Sendable, JSON.Coded {
-        @Named("boolValue")
-        public var boolValue: Bool?
-        @Named("jsonPath")
-        public var jsonPath: String?
-        @Named("nullValue")
-        public var nullValue: String?
-        @Named("numberValue")
-        public var numberValue: Double?
-        @Named("stringValue")
-        public var stringValue: String?
-        @Named("willContinue")
-        public var willContinue: Bool?
+    public struct GoogleCloudAiplatformV1ExternalApiElasticSearchParams: Hashable, Sendable, JSON.Coded {
+        public var index: String?
+        @Named("numHits")
+        public var numHits: Int32?
+        @Named("searchTemplate")
+        public var searchTemplate: String?
 
-        public init(boolValue: Bool? = nil, jsonPath: String? = nil, nullValue: String? = nil, numberValue: Double? = nil, stringValue: String? = nil, willContinue: Bool? = nil) {
-            self.boolValue = boolValue
-            self.jsonPath = jsonPath
-            self.nullValue = nullValue
-            self.numberValue = numberValue
-            self.stringValue = stringValue
-            self.willContinue = willContinue
+        public init(index: String? = nil, numHits: Int32? = nil, searchTemplate: String? = nil) {
+            self.index = index
+            self.numHits = numHits
+            self.searchTemplate = searchTemplate
         }
     }
 }

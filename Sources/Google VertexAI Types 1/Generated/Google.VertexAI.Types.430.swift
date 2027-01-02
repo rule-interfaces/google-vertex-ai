@@ -1,13 +1,18 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1UrlContextCallStepUrlContextCallStepArguments: Hashable, Sendable, JSON.Coded {
-        public var urls: [String]?
+    public struct GenaiVertexV1RagStoreConfigRagResource: Hashable, Sendable, JSON.Coded {
+        @Named("ragCorpus")
+        public var ragCorpus: String?
+        @Named("ragFileIds")
+        public var ragFileIds: [String]?
 
-        public init(urls: [String]? = nil) {
-            self.urls = urls
+        public init(ragCorpus: String? = nil, ragFileIds: [String]? = nil) {
+            self.ragCorpus = ragCorpus
+            self.ragFileIds = ragFileIds
         }
     }
 }

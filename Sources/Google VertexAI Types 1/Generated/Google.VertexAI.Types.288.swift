@@ -4,15 +4,18 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1EvaluationPromptUserScenario: Hashable, Sendable, JSON.Coded {
-        @Named("conversationPlan")
-        public var conversationPlan: String?
-        @Named("startingPrompt")
-        public var startingPrompt: String?
+    public struct GoogleCloudAiplatformV1CloudLoggingConfigTracingContext: Hashable, Sendable, JSON.Coded {
+        @Named("conversationId")
+        public var conversationId: String?
+        @Named("spanId")
+        public var spanId: String?
+        @Named("traceId")
+        public var traceId: String?
 
-        public init(conversationPlan: String? = nil, startingPrompt: String? = nil) {
-            self.conversationPlan = conversationPlan
-            self.startingPrompt = startingPrompt
+        public init(conversationId: String? = nil, spanId: String? = nil, traceId: String? = nil) {
+            self.conversationId = conversationId
+            self.spanId = spanId
+            self.traceId = traceId
         }
     }
 }

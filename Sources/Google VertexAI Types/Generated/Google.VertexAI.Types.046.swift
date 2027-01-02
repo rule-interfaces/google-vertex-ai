@@ -5,31 +5,24 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1EvaluationResult: Hashable, Sendable, JSON.Coded {
-        @Named("candidateResults")
-        public var candidateResults: [Google.VertexAI.GoogleCloudAiplatformV1CandidateResult]?
-        @Named("evaluationRequest")
-        public var evaluationRequest: String?
-        @Named("evaluationRun")
-        public var evaluationRun: String?
-        public var metadata: JSON?
-        public var metric: String?
-        public var request: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRequest?
+    public struct GoogleCloudAiplatformV1EvaluationRequest: Hashable, Sendable, JSON.Coded {
+        @Named("candidateResponses")
+        public var candidateResponses: [Google.VertexAI.GoogleCloudAiplatformV1CandidateResponse]?
+        @Named("goldenResponse")
+        public var goldenResponse: Google.VertexAI.GoogleCloudAiplatformV1CandidateResponse?
+        public var prompt: Google.VertexAI.GoogleCloudAiplatformV1EvaluationPrompt?
+        public var rubrics: [String: Google.VertexAI.GoogleCloudAiplatformV1RubricGroup]?
 
         public init(
-            candidateResults: [Google.VertexAI.GoogleCloudAiplatformV1CandidateResult]? = nil,
-            evaluationRequest: String? = nil,
-            evaluationRun: String? = nil,
-            metadata: JSON? = nil,
-            metric: String? = nil,
-            request: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRequest? = nil
+            candidateResponses: [Google.VertexAI.GoogleCloudAiplatformV1CandidateResponse]? = nil,
+            goldenResponse: Google.VertexAI.GoogleCloudAiplatformV1CandidateResponse? = nil,
+            prompt: Google.VertexAI.GoogleCloudAiplatformV1EvaluationPrompt? = nil,
+            rubrics: [String: Google.VertexAI.GoogleCloudAiplatformV1RubricGroup]? = nil
         ) {
-            self.candidateResults = candidateResults
-            self.evaluationRequest = evaluationRequest
-            self.evaluationRun = evaluationRun
-            self.metadata = metadata
-            self.metric = metric
-            self.request = request
+            self.candidateResponses = candidateResponses
+            self.goldenResponse = goldenResponse
+            self.prompt = prompt
+            self.rubrics = rubrics
         }
     }
 }

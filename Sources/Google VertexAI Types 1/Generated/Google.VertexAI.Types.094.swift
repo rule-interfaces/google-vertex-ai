@@ -4,30 +4,30 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1EnterpriseWebSearch: Hashable, Sendable, JSON.Coded {
-        @Named("blockingConfidence")
-        public var blockingConfidence: Google.VertexAI.GoogleCloudAiplatformV1EnterpriseWebSearch.BlockingConfidence?
-        @Named("excludeDomains")
-        public var excludeDomains: [String]?
+    public struct GoogleCloudAiplatformV1FunctionCallingConfig: Hashable, Sendable, JSON.Coded {
+        @Named("allowedFunctionNames")
+        public var allowedFunctionNames: [String]?
+        public var mode: Google.VertexAI.GoogleCloudAiplatformV1FunctionCallingConfig.Mode?
+        @Named("streamFunctionCallArguments")
+        public var streamFunctionCallArguments: Bool?
 
-        public init(blockingConfidence: Google.VertexAI.GoogleCloudAiplatformV1EnterpriseWebSearch.BlockingConfidence? = nil, excludeDomains: [String]? = nil) {
-            self.blockingConfidence = blockingConfidence
-            self.excludeDomains = excludeDomains
+        public init(allowedFunctionNames: [String]? = nil, mode: Google.VertexAI.GoogleCloudAiplatformV1FunctionCallingConfig.Mode? = nil, streamFunctionCallArguments: Bool? = nil) {
+            self.allowedFunctionNames = allowedFunctionNames
+            self.mode = mode
+            self.streamFunctionCallArguments = streamFunctionCallArguments
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1EnterpriseWebSearch.BlockingConfidence {
+extension Google.VertexAI.GoogleCloudAiplatformV1FunctionCallingConfig.Mode {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "PHISH_BLOCK_THRESHOLD_UNSPECIFIED": .phishBlockThresholdUnspecified
-            case "BLOCK_LOW_AND_ABOVE": .blockLowAndAbove
-            case "BLOCK_MEDIUM_AND_ABOVE": .blockMediumAndAbove
-            case "BLOCK_HIGH_AND_ABOVE": .blockHighAndAbove
-            case "BLOCK_HIGHER_AND_ABOVE": .blockHigherAndAbove
-            case "BLOCK_VERY_HIGH_AND_ABOVE": .blockVeryHighAndAbove
-            case "BLOCK_ONLY_EXTREMELY_HIGH": .blockOnlyExtremelyHigh
+            case "MODE_UNSPECIFIED": .modeUnspecified
+            case "AUTO": .auto
+            case "ANY": .any
+            case "NONE": .none
+            case "VALIDATED": .validated
             default: .other(rawValue)
             }
     }
@@ -36,27 +36,23 @@ extension Google.VertexAI.GoogleCloudAiplatformV1EnterpriseWebSearch.BlockingCon
 
     public var description: String {
         switch self {
-        case .phishBlockThresholdUnspecified: "PHISH_BLOCK_THRESHOLD_UNSPECIFIED"
-        case .blockLowAndAbove: "BLOCK_LOW_AND_ABOVE"
-        case .blockMediumAndAbove: "BLOCK_MEDIUM_AND_ABOVE"
-        case .blockHighAndAbove: "BLOCK_HIGH_AND_ABOVE"
-        case .blockHigherAndAbove: "BLOCK_HIGHER_AND_ABOVE"
-        case .blockVeryHighAndAbove: "BLOCK_VERY_HIGH_AND_ABOVE"
-        case .blockOnlyExtremelyHigh: "BLOCK_ONLY_EXTREMELY_HIGH"
+        case .modeUnspecified: "MODE_UNSPECIFIED"
+        case .auto: "AUTO"
+        case .any: "ANY"
+        case .none: "NONE"
+        case .validated: "VALIDATED"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1EnterpriseWebSearch {
-    public enum BlockingConfidence: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case phishBlockThresholdUnspecified
-        case blockLowAndAbove
-        case blockMediumAndAbove
-        case blockHighAndAbove
-        case blockHigherAndAbove
-        case blockVeryHighAndAbove
-        case blockOnlyExtremelyHigh
+extension Google.VertexAI.GoogleCloudAiplatformV1FunctionCallingConfig {
+    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case modeUnspecified
+        case auto
+        case any
+        case none
+        case validated
         case other(String)
     }
 }

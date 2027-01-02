@@ -1,18 +1,17 @@
-import Coder_Macros
 public import Google_VertexAI_Types_1
+public import Google_VertexAI_Types_2
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1ModelInteraction: Hashable, Sendable, JSON.Coded {
-        @Named("generationConfig")
-        public var generationConfig: Google.VertexAI.GenaiVertexV1GenerationConfig?
-        public var model: String?
+    public struct GoogleCloudAiplatformV1FindNeighborsResponseNearestNeighbors: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var neighbors: [Google.VertexAI.GoogleCloudAiplatformV1FindNeighborsResponseNeighbor]?
 
-        public init(generationConfig: Google.VertexAI.GenaiVertexV1GenerationConfig? = nil, model: String? = nil) {
-            self.generationConfig = generationConfig
-            self.model = model
+        public init(id: String? = nil, neighbors: [Google.VertexAI.GoogleCloudAiplatformV1FindNeighborsResponseNeighbor]? = nil) {
+            self.id = id
+            self.neighbors = neighbors
         }
     }
 }

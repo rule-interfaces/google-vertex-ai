@@ -1,27 +1,29 @@
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1GenerationConfigRoutingConfigAutoRoutingMode: Hashable, Sendable, JSON.Coded {
-        @Named("modelRoutingPreference")
-        public var modelRoutingPreference: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfigRoutingConfigAutoRoutingMode.ModelRoutingPreference?
+    public struct GoogleCloudAiplatformV1DynamicRetrievalConfig: Hashable, Sendable, JSON.Coded {
+        @Named("dynamicThreshold")
+        public var dynamicThreshold: Google.ProtocolBuffers.Floating?
+        public var mode: Google.VertexAI.GoogleCloudAiplatformV1DynamicRetrievalConfig.Mode?
 
-        public init(modelRoutingPreference: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfigRoutingConfigAutoRoutingMode.ModelRoutingPreference? = nil) {
-            self.modelRoutingPreference = modelRoutingPreference
+        public init(dynamicThreshold: Google.ProtocolBuffers.Floating? = nil, mode: Google.VertexAI.GoogleCloudAiplatformV1DynamicRetrievalConfig.Mode? = nil) {
+            self.dynamicThreshold = dynamicThreshold
+            self.mode = mode
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1GenerationConfigRoutingConfigAutoRoutingMode.ModelRoutingPreference {
+extension Google.VertexAI.GoogleCloudAiplatformV1DynamicRetrievalConfig.Mode {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "UNKNOWN": .unknown
-            case "PRIORITIZE_QUALITY": .prioritizeQuality
-            case "BALANCED": .balanced
-            case "PRIORITIZE_COST": .prioritizeCost
+            case "MODE_UNSPECIFIED": .modeUnspecified
+            case "MODE_DYNAMIC": .modeDynamic
             default: .other(rawValue)
             }
     }
@@ -30,21 +32,17 @@ extension Google.VertexAI.GoogleCloudAiplatformV1GenerationConfigRoutingConfigAu
 
     public var description: String {
         switch self {
-        case .unknown: "UNKNOWN"
-        case .prioritizeQuality: "PRIORITIZE_QUALITY"
-        case .balanced: "BALANCED"
-        case .prioritizeCost: "PRIORITIZE_COST"
+        case .modeUnspecified: "MODE_UNSPECIFIED"
+        case .modeDynamic: "MODE_DYNAMIC"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1GenerationConfigRoutingConfigAutoRoutingMode {
-    public enum ModelRoutingPreference: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case unknown
-        case prioritizeQuality
-        case balanced
-        case prioritizeCost
+extension Google.VertexAI.GoogleCloudAiplatformV1DynamicRetrievalConfig {
+    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case modeUnspecified
+        case modeDynamic
         case other(String)
     }
 }

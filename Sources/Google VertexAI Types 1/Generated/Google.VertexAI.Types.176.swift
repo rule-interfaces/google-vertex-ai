@@ -1,15 +1,15 @@
+public import IETF_RFC_4648
 public import JSON
+import JSON_IETF_RFC_4648
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1SandboxEnvironmentTemplateResourceRequirements: Hashable, Sendable, JSON.Coded {
-        public var limits: [String: String]?
-        public var requests: [String: String]?
+    public struct GoogleCloudAiplatformV1Metadata: Hashable, Sendable, JSON.Coded {
+        public var attributes: [String: IETF.RFC.`4648`.Base64.Bytes]?
 
-        public init(limits: [String: String]? = nil, requests: [String: String]? = nil) {
-            self.limits = limits
-            self.requests = requests
+        public init(attributes: [String: IETF.RFC.`4648`.Base64.Bytes]? = nil) {
+            self.attributes = attributes
         }
     }
 }

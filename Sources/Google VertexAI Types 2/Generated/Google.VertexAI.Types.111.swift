@@ -5,20 +5,22 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1SandboxEnvironmentTemplateCustomContainerEnvironment: Hashable, Sendable, JSON.Coded {
-        @Named("customContainerSpec")
-        public var customContainerSpec: Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentTemplateCustomContainerSpec?
-        public var ports: [Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentTemplateNetworkPort]?
-        public var resources: Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentTemplateResourceRequirements?
+    public struct GoogleCloudAiplatformV1SandboxEnvironmentTemplateEgressControlConfig: Hashable, Sendable, JSON.Coded {
+        @Named("dnsPeeringConfigs")
+        public var dnsPeeringConfigs: [Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentTemplateEgressControlConfigDnsPeeringConfig]?
+        @Named("internetAccess")
+        public var internetAccess: Bool?
+        @Named("networkAttachment")
+        public var networkAttachment: String?
 
         public init(
-            customContainerSpec: Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentTemplateCustomContainerSpec? = nil,
-            ports: [Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentTemplateNetworkPort]? = nil,
-            resources: Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentTemplateResourceRequirements? = nil
+            dnsPeeringConfigs: [Google.VertexAI.GoogleCloudAiplatformV1SandboxEnvironmentTemplateEgressControlConfigDnsPeeringConfig]? = nil,
+            internetAccess: Bool? = nil,
+            networkAttachment: String? = nil
         ) {
-            self.customContainerSpec = customContainerSpec
-            self.ports = ports
-            self.resources = resources
+            self.dnsPeeringConfigs = dnsPeeringConfigs
+            self.internetAccess = internetAccess
+            self.networkAttachment = networkAttachment
         }
     }
 }

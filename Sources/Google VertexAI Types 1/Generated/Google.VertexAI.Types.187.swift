@@ -1,21 +1,30 @@
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1FilterSplit: Hashable, Sendable, JSON.Coded {
-        @Named("testFilter")
-        public var testFilter: String?
-        @Named("trainingFilter")
-        public var trainingFilter: String?
-        @Named("validationFilter")
-        public var validationFilter: String?
+    public struct GoogleCloudAiplatformV1StratifiedSplit: Hashable, Sendable, JSON.Coded {
+        public var key: String?
+        @Named("testFraction")
+        public var testFraction: Google.ProtocolBuffers.Floating?
+        @Named("trainingFraction")
+        public var trainingFraction: Google.ProtocolBuffers.Floating?
+        @Named("validationFraction")
+        public var validationFraction: Google.ProtocolBuffers.Floating?
 
-        public init(testFilter: String? = nil, trainingFilter: String? = nil, validationFilter: String? = nil) {
-            self.testFilter = testFilter
-            self.trainingFilter = trainingFilter
-            self.validationFilter = validationFilter
+        public init(
+            key: String? = nil,
+            testFraction: Google.ProtocolBuffers.Floating? = nil,
+            trainingFraction: Google.ProtocolBuffers.Floating? = nil,
+            validationFraction: Google.ProtocolBuffers.Floating? = nil
+        ) {
+            self.key = key
+            self.testFraction = testFraction
+            self.trainingFraction = trainingFraction
+            self.validationFraction = validationFraction
         }
     }
 }

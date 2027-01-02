@@ -1,17 +1,19 @@
-import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1SummarizationVerbositySpec: Hashable, Sendable, JSON.Coded {
-        @Named("useReference")
-        public var useReference: Bool?
-        public var version: Int32?
+    public struct GoogleCloudAiplatformV1FluencyResult: Hashable, Sendable, JSON.Coded {
+        public var confidence: Google.ProtocolBuffers.Floating?
+        public var explanation: String?
+        public var score: Google.ProtocolBuffers.Floating?
 
-        public init(useReference: Bool? = nil, version: Int32? = nil) {
-            self.useReference = useReference
-            self.version = version
+        public init(confidence: Google.ProtocolBuffers.Floating? = nil, explanation: String? = nil, score: Google.ProtocolBuffers.Floating? = nil) {
+            self.confidence = confidence
+            self.explanation = explanation
+            self.score = score
         }
     }
 }

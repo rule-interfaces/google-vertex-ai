@@ -5,24 +5,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1EvaluationRequest: Hashable, Sendable, JSON.Coded {
-        @Named("candidateResponses")
-        public var candidateResponses: [Google.VertexAI.GoogleCloudAiplatformV1CandidateResponse]?
-        @Named("goldenResponse")
-        public var goldenResponse: Google.VertexAI.GoogleCloudAiplatformV1CandidateResponse?
-        public var prompt: Google.VertexAI.GoogleCloudAiplatformV1EvaluationPrompt?
-        public var rubrics: [String: Google.VertexAI.GoogleCloudAiplatformV1RubricGroup]?
+    public struct GoogleCloudAiplatformV1ListEvaluationItemsResponse: Hashable, Sendable, JSON.Coded {
+        @Named("evaluationItems")
+        public var evaluationItems: [Google.VertexAI.GoogleCloudAiplatformV1EvaluationItem]?
+        @Named("nextPageToken")
+        public var nextPageToken: String?
 
-        public init(
-            candidateResponses: [Google.VertexAI.GoogleCloudAiplatformV1CandidateResponse]? = nil,
-            goldenResponse: Google.VertexAI.GoogleCloudAiplatformV1CandidateResponse? = nil,
-            prompt: Google.VertexAI.GoogleCloudAiplatformV1EvaluationPrompt? = nil,
-            rubrics: [String: Google.VertexAI.GoogleCloudAiplatformV1RubricGroup]? = nil
-        ) {
-            self.candidateResponses = candidateResponses
-            self.goldenResponse = goldenResponse
-            self.prompt = prompt
-            self.rubrics = rubrics
+        public init(evaluationItems: [Google.VertexAI.GoogleCloudAiplatformV1EvaluationItem]? = nil, nextPageToken: String? = nil) {
+            self.evaluationItems = evaluationItems
+            self.nextPageToken = nextPageToken
         }
     }
 }

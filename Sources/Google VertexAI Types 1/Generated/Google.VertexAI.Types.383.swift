@@ -1,15 +1,15 @@
-public import IETF_RFC_4648
 public import JSON
-import JSON_IETF_RFC_4648
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1ThoughtSignatureDelta: Hashable, Sendable, JSON.Coded {
-        public var signature: IETF.RFC.`4648`.Base64.Bytes?
+    public struct GoogleCloudAiplatformV1ProbeHttpHeader: Hashable, Sendable, JSON.Coded {
+        public var name: String?
+        public var value: String?
 
-        public init(signature: IETF.RFC.`4648`.Base64.Bytes? = nil) {
-            self.signature = signature
+        public init(name: String? = nil, value: String? = nil) {
+            self.name = name
+            self.value = value
         }
     }
 }

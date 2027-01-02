@@ -1,18 +1,15 @@
-import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1CustomDetectorConfigFilterFieldQualifiers: Hashable, Sendable, JSON.Coded {
-        @Named("toolName")
-        public var toolName: String?
-        @Named("toolParameterName")
-        public var toolParameterName: String?
+    public struct GoogleCloudAiplatformV1StudySpecParameterSpecConditionalParameterSpecDiscreteValueCondition: Hashable, Sendable, JSON.Coded {
+        public var values: [Google.ProtocolBuffers.Floating]?
 
-        public init(toolName: String? = nil, toolParameterName: String? = nil) {
-            self.toolName = toolName
-            self.toolParameterName = toolParameterName
+        public init(values: [Google.ProtocolBuffers.Floating]? = nil) {
+            self.values = values
         }
     }
 }

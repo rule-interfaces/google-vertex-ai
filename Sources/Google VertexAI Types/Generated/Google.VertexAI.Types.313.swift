@@ -1,35 +1,48 @@
-public import Coder
 import Coder_Macros
 public import Google_VertexAI_Types_1
-public import IETF_RFC_3339
+public import Google_VertexAI_Types_2
+public import IETF_RFC_4648
 public import JSON
-import JSON_IETF_RFC_3339
+import JSON_IETF_RFC_4648
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentDataAgentEvent: Hashable, Sendable, JSON.Coded {
-        @Named("activeTools")
-        public var activeTools: [Google.VertexAI.GoogleCloudAiplatformV1Tool]?
-        public var author: String?
-        public var content: Google.VertexAI.GoogleCloudAiplatformV1Content?
-        @Named("eventTime")
-        public var eventTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("stateDelta")
-        public var stateDelta: [String: JSON]?
+    public struct GenaiVertexV1ServerToolResultDelta: Hashable, Sendable, JSON.Coded {
+        @Named("codeExecutionResult")
+        public var codeExecutionResult: Google.VertexAI.GenaiVertexV1CodeExecutionResultDelta?
+        @Named("fileSearchResult")
+        public var fileSearchResult: Google.VertexAI.GenaiVertexV1FileSearchResultDelta?
+        @Named("googleMapsResult")
+        public var googleMapsResult: Google.VertexAI.GenaiVertexV1GoogleMapsResultDelta?
+        @Named("googleSearchResult")
+        public var googleSearchResult: Google.VertexAI.GenaiVertexV1GoogleSearchResultDelta?
+        @Named("processingResult")
+        public var processingResult: JSON?
+        @Named("retrievalResult")
+        public var retrievalResult: Google.VertexAI.GenaiVertexV1RetrievalResultDelta?
+        public var signature: IETF.RFC.`4648`.Base64.Bytes?
+        @Named("urlContextResult")
+        public var urlContextResult: Google.VertexAI.GenaiVertexV1UrlContextResultDelta?
 
         public init(
-            activeTools: [Google.VertexAI.GoogleCloudAiplatformV1Tool]? = nil,
-            author: String? = nil,
-            content: Google.VertexAI.GoogleCloudAiplatformV1Content? = nil,
-            eventTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            stateDelta: [String: JSON]? = nil
+            codeExecutionResult: Google.VertexAI.GenaiVertexV1CodeExecutionResultDelta? = nil,
+            fileSearchResult: Google.VertexAI.GenaiVertexV1FileSearchResultDelta? = nil,
+            googleMapsResult: Google.VertexAI.GenaiVertexV1GoogleMapsResultDelta? = nil,
+            googleSearchResult: Google.VertexAI.GenaiVertexV1GoogleSearchResultDelta? = nil,
+            processingResult: JSON? = nil,
+            retrievalResult: Google.VertexAI.GenaiVertexV1RetrievalResultDelta? = nil,
+            signature: IETF.RFC.`4648`.Base64.Bytes? = nil,
+            urlContextResult: Google.VertexAI.GenaiVertexV1UrlContextResultDelta? = nil
         ) {
-            self.activeTools = activeTools
-            self.author = author
-            self.content = content
-            self.eventTime = eventTime
-            self.stateDelta = stateDelta
+            self.codeExecutionResult = codeExecutionResult
+            self.fileSearchResult = fileSearchResult
+            self.googleMapsResult = googleMapsResult
+            self.googleSearchResult = googleSearchResult
+            self.processingResult = processingResult
+            self.retrievalResult = retrievalResult
+            self.signature = signature
+            self.urlContextResult = urlContextResult
         }
     }
 }

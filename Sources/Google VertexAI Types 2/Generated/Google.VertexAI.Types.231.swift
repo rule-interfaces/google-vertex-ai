@@ -1,5 +1,7 @@
 public import Coder
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import Google_VertexAI_Types_1
 public import IETF_RFC_4648
 public import JSON
@@ -18,7 +20,7 @@ extension Google.VertexAI {
         @Named("doubleArrayValue")
         public var doubleArrayValue: Google.VertexAI.GoogleCloudAiplatformV1DoubleArray?
         @Named("doubleValue")
-        public var doubleValue: Double?
+        public var doubleValue: Google.ProtocolBuffers.Floating?
         @Named("int64ArrayValue")
         public var int64ArrayValue: Google.VertexAI.GoogleCloudAiplatformV1Int64Array?
         @Named("int64Value")
@@ -36,7 +38,7 @@ extension Google.VertexAI {
             boolValue: Bool? = nil,
             bytesValue: IETF.RFC.`4648`.Base64.Bytes? = nil,
             doubleArrayValue: Google.VertexAI.GoogleCloudAiplatformV1DoubleArray? = nil,
-            doubleValue: Double? = nil,
+            doubleValue: Google.ProtocolBuffers.Floating? = nil,
             int64ArrayValue: Google.VertexAI.GoogleCloudAiplatformV1Int64Array? = nil,
             int64Value: Coder::Coder.Text<Int64>? = nil,
             metadata: Google.VertexAI.GoogleCloudAiplatformV1FeatureValueMetadata? = nil,

@@ -1,16 +1,25 @@
+public import Coder
+import Coder_Macros
 public import Google_VertexAI_Types_1
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1TrialContext: Hashable, Sendable, JSON.Coded {
-        public var description: String?
-        public var parameters: [Google.VertexAI.GoogleCloudAiplatformV1TrialParameter]?
+    public struct GoogleCloudAiplatformV1TensorboardTimeSeriesMetadata: Hashable, Sendable, JSON.Coded {
+        @Named("maxBlobSequenceLength")
+        public var maxBlobSequenceLength: Coder::Coder.Text<Int64>?
+        @Named("maxStep")
+        public var maxStep: Coder::Coder.Text<Int64>?
+        @Named("maxWallTime")
+        public var maxWallTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
-        public init(description: String? = nil, parameters: [Google.VertexAI.GoogleCloudAiplatformV1TrialParameter]? = nil) {
-            self.description = description
-            self.parameters = parameters
+        public init(maxBlobSequenceLength: Coder::Coder.Text<Int64>? = nil, maxStep: Coder::Coder.Text<Int64>? = nil, maxWallTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
+            self.maxBlobSequenceLength = maxBlobSequenceLength
+            self.maxStep = maxStep
+            self.maxWallTime = maxWallTime
         }
     }
 }

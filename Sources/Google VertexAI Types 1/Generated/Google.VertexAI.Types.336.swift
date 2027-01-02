@@ -1,17 +1,15 @@
-import Coder_Macros
-public import IETF_RFC_4648
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
-import JSON_IETF_RFC_4648
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecInlineSource: Hashable, Sendable, JSON.Coded {
-        @Named("sourceArchive")
-        public var sourceArchive: IETF.RFC.`4648`.Base64.Bytes?
+    public struct GoogleCloudAiplatformV1Scalar: Hashable, Sendable, JSON.Coded {
+        public var value: Google.ProtocolBuffers.Floating?
 
-        public init(sourceArchive: IETF.RFC.`4648`.Base64.Bytes? = nil) {
-            self.sourceArchive = sourceArchive
+        public init(value: Google.ProtocolBuffers.Floating? = nil) {
+            self.value = value
         }
     }
 }

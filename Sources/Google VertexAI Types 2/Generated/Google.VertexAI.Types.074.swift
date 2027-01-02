@@ -5,37 +5,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1IndexDatapoint: Hashable, Sendable, JSON.Coded {
-        @Named("crowdingTag")
-        public var crowdingTag: Google.VertexAI.GoogleCloudAiplatformV1IndexDatapointCrowdingTag?
-        @Named("datapointId")
-        public var datapointId: String?
-        @Named("embeddingMetadata")
-        public var embeddingMetadata: [String: JSON]?
-        @Named("featureVector")
-        public var featureVector: [Double]?
-        @Named("numericRestricts")
-        public var numericRestricts: [Google.VertexAI.GoogleCloudAiplatformV1IndexDatapointNumericRestriction]?
-        public var restricts: [Google.VertexAI.GoogleCloudAiplatformV1IndexDatapointRestriction]?
-        @Named("sparseEmbedding")
-        public var sparseEmbedding: Google.VertexAI.GoogleCloudAiplatformV1IndexDatapointSparseEmbedding?
+    public struct GoogleCloudAiplatformV1ListMemoryRevisionsResponse: Hashable, Sendable, JSON.Coded {
+        @Named("memoryRevisions")
+        public var memoryRevisions: [Google.VertexAI.GoogleCloudAiplatformV1MemoryRevision]?
+        @Named("nextPageToken")
+        public var nextPageToken: String?
 
-        public init(
-            crowdingTag: Google.VertexAI.GoogleCloudAiplatformV1IndexDatapointCrowdingTag? = nil,
-            datapointId: String? = nil,
-            embeddingMetadata: [String: JSON]? = nil,
-            featureVector: [Double]? = nil,
-            numericRestricts: [Google.VertexAI.GoogleCloudAiplatformV1IndexDatapointNumericRestriction]? = nil,
-            restricts: [Google.VertexAI.GoogleCloudAiplatformV1IndexDatapointRestriction]? = nil,
-            sparseEmbedding: Google.VertexAI.GoogleCloudAiplatformV1IndexDatapointSparseEmbedding? = nil
-        ) {
-            self.crowdingTag = crowdingTag
-            self.datapointId = datapointId
-            self.embeddingMetadata = embeddingMetadata
-            self.featureVector = featureVector
-            self.numericRestricts = numericRestricts
-            self.restricts = restricts
-            self.sparseEmbedding = sparseEmbedding
+        public init(memoryRevisions: [Google.VertexAI.GoogleCloudAiplatformV1MemoryRevision]? = nil, nextPageToken: String? = nil) {
+            self.memoryRevisions = memoryRevisions
+            self.nextPageToken = nextPageToken
         }
     }
 }

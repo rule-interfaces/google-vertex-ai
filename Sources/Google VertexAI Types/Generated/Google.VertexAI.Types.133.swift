@@ -5,12 +5,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ReasoningEngineContextSpec: Hashable, Sendable, JSON.Coded {
-        @Named("memoryBankConfig")
-        public var memoryBankConfig: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineContextSpecMemoryBankConfig?
+    public struct GoogleCloudAiplatformV1ListReasoningEnginesResponse: Hashable, Sendable, JSON.Coded {
+        @Named("nextPageToken")
+        public var nextPageToken: String?
+        @Named("reasoningEngines")
+        public var reasoningEngines: [Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngine]?
 
-        public init(memoryBankConfig: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineContextSpecMemoryBankConfig? = nil) {
-            self.memoryBankConfig = memoryBankConfig
+        public init(nextPageToken: String? = nil, reasoningEngines: [Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngine]? = nil) {
+            self.nextPageToken = nextPageToken
+            self.reasoningEngines = reasoningEngines
         }
     }
 }

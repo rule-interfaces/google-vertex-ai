@@ -4,17 +4,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1DnsPeeringConfig: Hashable, Sendable, JSON.Coded {
-        public var domain: String?
-        @Named("targetNetwork")
-        public var targetNetwork: String?
-        @Named("targetProject")
-        public var targetProject: String?
+    public struct GoogleCloudAiplatformV1ServiceAccountSpec: Hashable, Sendable, JSON.Coded {
+        @Named("enableCustomServiceAccount")
+        public var enableCustomServiceAccount: Bool?
+        @Named("serviceAccount")
+        public var serviceAccount: String?
 
-        public init(domain: String? = nil, targetNetwork: String? = nil, targetProject: String? = nil) {
-            self.domain = domain
-            self.targetNetwork = targetNetwork
-            self.targetProject = targetProject
+        public init(enableCustomServiceAccount: Bool? = nil, serviceAccount: String? = nil) {
+            self.enableCustomServiceAccount = enableCustomServiceAccount
+            self.serviceAccount = serviceAccount
         }
     }
 }

@@ -4,12 +4,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1GoogleSearchResultContentGoogleSearchResult: Hashable, Sendable, JSON.Coded {
-        @Named("searchSuggestions")
-        public var searchSuggestions: String?
+    public struct GenaiVertexV1RagStoreConfigRagRetrievalConfigRankingRankService: Hashable, Sendable, JSON.Coded {
+        @Named("modelName")
+        public var modelName: String?
 
-        public init(searchSuggestions: String? = nil) {
-            self.searchSuggestions = searchSuggestions
+        public init(modelName: String? = nil) {
+            self.modelName = modelName
         }
     }
 }

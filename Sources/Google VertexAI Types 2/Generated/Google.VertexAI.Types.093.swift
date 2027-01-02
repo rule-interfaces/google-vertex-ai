@@ -5,22 +5,25 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ExportModelRequestOutputConfig: Hashable, Sendable, JSON.Coded {
-        @Named("artifactDestination")
-        public var artifactDestination: Google.VertexAI.GoogleCloudAiplatformV1GcsDestination?
-        @Named("exportFormatId")
-        public var exportFormatId: String?
-        @Named("imageDestination")
-        public var imageDestination: Google.VertexAI.GoogleCloudAiplatformV1ContainerRegistryDestination?
+    public struct GoogleCloudAiplatformV1Examples: Hashable, Sendable, JSON.Coded {
+        @Named("exampleGcsSource")
+        public var exampleGcsSource: Google.VertexAI.GoogleCloudAiplatformV1ExamplesExampleGcsSource?
+        @Named("nearestNeighborSearchConfig")
+        public var nearestNeighborSearchConfig: JSON?
+        @Named("neighborCount")
+        public var neighborCount: Int32?
+        public var presets: Google.VertexAI.GoogleCloudAiplatformV1Presets?
 
         public init(
-            artifactDestination: Google.VertexAI.GoogleCloudAiplatformV1GcsDestination? = nil,
-            exportFormatId: String? = nil,
-            imageDestination: Google.VertexAI.GoogleCloudAiplatformV1ContainerRegistryDestination? = nil
+            exampleGcsSource: Google.VertexAI.GoogleCloudAiplatformV1ExamplesExampleGcsSource? = nil,
+            nearestNeighborSearchConfig: JSON? = nil,
+            neighborCount: Int32? = nil,
+            presets: Google.VertexAI.GoogleCloudAiplatformV1Presets? = nil
         ) {
-            self.artifactDestination = artifactDestination
-            self.exportFormatId = exportFormatId
-            self.imageDestination = imageDestination
+            self.exampleGcsSource = exampleGcsSource
+            self.nearestNeighborSearchConfig = nearestNeighborSearchConfig
+            self.neighborCount = neighborCount
+            self.presets = presets
         }
     }
 }

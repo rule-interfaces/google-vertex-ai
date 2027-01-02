@@ -4,23 +4,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1OnlineEvaluatorCloudObservabilityOpenTelemetry: Hashable, Sendable, JSON.Coded {
-        @Named("semconvVersion")
-        public var semconvVersion: String?
+    public struct GoogleCloudAiplatformV1DiskSpec: Hashable, Sendable, JSON.Coded {
+        @Named("bootDiskSizeGb")
+        public var bootDiskSizeGb: Int32?
+        @Named("bootDiskType")
+        public var bootDiskType: String?
 
-        public init(semconvVersion: String? = nil) {
-            self.semconvVersion = semconvVersion
-        }
-    }
-}
-
-extension Google.VertexAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1OnlineEvaluatorConfigRandomSampling: Hashable, Sendable, JSON.Coded {
-        public var percentage: Int32?
-
-        public init(percentage: Int32? = nil) {
-            self.percentage = percentage
+        public init(bootDiskSizeGb: Int32? = nil, bootDiskType: String? = nil) {
+            self.bootDiskSizeGb = bootDiskSizeGb
+            self.bootDiskType = bootDiskType
         }
     }
 }

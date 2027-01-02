@@ -4,14 +4,18 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1PublisherModelCallToActionDeployDeployMetadata: Hashable, Sendable, JSON.Coded {
-        public var labels: [String: String]?
-        @Named("sampleRequest")
-        public var sampleRequest: String?
+    public struct GoogleCloudAiplatformV1FunctionResponseFileData: Hashable, Sendable, JSON.Coded {
+        @Named("displayName")
+        public var displayName: String?
+        @Named("fileUri")
+        public var fileUri: String?
+        @Named("mimeType")
+        public var mimeType: String?
 
-        public init(labels: [String: String]? = nil, sampleRequest: String? = nil) {
-            self.labels = labels
-            self.sampleRequest = sampleRequest
+        public init(displayName: String? = nil, fileUri: String? = nil, mimeType: String? = nil) {
+            self.displayName = displayName
+            self.fileUri = fileUri
+            self.mimeType = mimeType
         }
     }
 }

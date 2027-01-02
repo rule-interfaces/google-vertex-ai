@@ -258,7 +258,7 @@ extension Google.VertexAI.Path.Project.Location.Publisher.Model {
         )
     }
 
-    public func streamRawPredict(_ request: HTTP.Body.Media) async throws(Google.VertexAI.Failure) -> [Byte] {
+    public func streamRawPredict(_ request: HTTP.Body.Media) async throws(Google.VertexAI.Failure) -> Async.Sequence.Witness<[Byte], Google.VertexAI.Failure> {
         try await self.contract.projects.locations.publishers.models.streamRawPredict(
             projectId: self.projectId,
             locationId: self.locationId,

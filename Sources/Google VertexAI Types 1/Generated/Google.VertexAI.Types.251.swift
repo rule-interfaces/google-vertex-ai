@@ -1,20 +1,21 @@
 import Coder_Macros
+public import IETF_RFC_4648
 public import JSON
+import JSON_IETF_RFC_4648
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1FileData: Hashable, Sendable, JSON.Coded {
+    public struct GoogleCloudAiplatformV1Blob: Hashable, Sendable, JSON.Coded {
+        public var data: IETF.RFC.`4648`.Base64.Bytes?
         @Named("displayName")
         public var displayName: String?
-        @Named("fileUri")
-        public var fileUri: String?
         @Named("mimeType")
         public var mimeType: String?
 
-        public init(displayName: String? = nil, fileUri: String? = nil, mimeType: String? = nil) {
+        public init(data: IETF.RFC.`4648`.Base64.Bytes? = nil, displayName: String? = nil, mimeType: String? = nil) {
+            self.data = data
             self.displayName = displayName
-            self.fileUri = fileUri
             self.mimeType = mimeType
         }
     }

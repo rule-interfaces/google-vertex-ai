@@ -5,12 +5,14 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1FeatureViewOptimizedConfig: Hashable, Sendable, JSON.Coded {
-        @Named("automaticResources")
-        public var automaticResources: Google.VertexAI.GoogleCloudAiplatformV1AutomaticResources?
+    public struct GoogleCloudAiplatformV1FeatureViewDataKey: Hashable, Sendable, JSON.Coded {
+        @Named("compositeKey")
+        public var compositeKey: Google.VertexAI.GoogleCloudAiplatformV1FeatureViewDataKeyCompositeKey?
+        public var key: String?
 
-        public init(automaticResources: Google.VertexAI.GoogleCloudAiplatformV1AutomaticResources? = nil) {
-            self.automaticResources = automaticResources
+        public init(compositeKey: Google.VertexAI.GoogleCloudAiplatformV1FeatureViewDataKeyCompositeKey? = nil, key: String? = nil) {
+            self.compositeKey = compositeKey
+            self.key = key
         }
     }
 }

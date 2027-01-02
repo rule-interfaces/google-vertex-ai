@@ -4,24 +4,17 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1PipelineJobRuntimeConfigInputArtifact: Hashable, Sendable, JSON.Coded {
-        @Named("artifactId")
-        public var artifactId: String?
+    public struct GoogleCloudAiplatformV1SandboxEnvironmentTemplateEgressControlConfigDnsPeeringConfig: Hashable, Sendable, JSON.Coded {
+        public var domain: String?
+        @Named("targetNetwork")
+        public var targetNetwork: String?
+        @Named("targetProject")
+        public var targetProject: String?
 
-        public init(artifactId: String? = nil) {
-            self.artifactId = artifactId
-        }
-    }
-}
-
-extension Google.VertexAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1SandboxEnvironmentTemplateCustomContainerSpec: Hashable, Sendable, JSON.Coded {
-        @Named("imageUri")
-        public var imageUri: String?
-
-        public init(imageUri: String? = nil) {
-            self.imageUri = imageUri
+        public init(domain: String? = nil, targetNetwork: String? = nil, targetProject: String? = nil) {
+            self.domain = domain
+            self.targetNetwork = targetNetwork
+            self.targetProject = targetProject
         }
     }
 }

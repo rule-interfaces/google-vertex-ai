@@ -4,30 +4,30 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1SpreadsheetMetadata: Hashable, Sendable, JSON.Coded {
-        @Named("contentLayers")
-        public var contentLayers: [Google.VertexAI.GoogleCloudAiplatformV1SpreadsheetMetadata.ContentLayers]?
-        @Named("sheetIndex")
-        public var sheetIndex: Int32?
-        @Named("visibleCells")
-        public var visibleCells: String?
+    public struct GoogleCloudAiplatformV1PartToolResponse: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var response: [String: JSON]?
+        @Named("toolType")
+        public var toolType: Google.VertexAI.GoogleCloudAiplatformV1PartToolResponse.ToolType?
 
-        public init(contentLayers: [Google.VertexAI.GoogleCloudAiplatformV1SpreadsheetMetadata.ContentLayers]? = nil, sheetIndex: Int32? = nil, visibleCells: String? = nil) {
-            self.contentLayers = contentLayers
-            self.sheetIndex = sheetIndex
-            self.visibleCells = visibleCells
+        public init(id: String? = nil, response: [String: JSON]? = nil, toolType: Google.VertexAI.GoogleCloudAiplatformV1PartToolResponse.ToolType? = nil) {
+            self.id = id
+            self.response = response
+            self.toolType = toolType
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1SpreadsheetMetadata.ContentLayers {
+extension Google.VertexAI.GoogleCloudAiplatformV1PartToolResponse.ToolType {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "CONTENT_LAYER_UNSPECIFIED": .contentLayerUnspecified
-            case "DATA": .data
-            case "FORMULAS": .formulas
-            case "VISUAL": .visual
+            case "TOOL_TYPE_UNSPECIFIED": .toolTypeUnspecified
+            case "GOOGLE_SEARCH_WEB": .googleSearchWeb
+            case "GOOGLE_SEARCH_IMAGE": .googleSearchImage
+            case "URL_CONTEXT": .urlContext
+            case "GOOGLE_MAPS": .googleMaps
+            case "MEDIA_PROCESSING": .mediaProcessing
             default: .other(rawValue)
             }
     }
@@ -36,21 +36,25 @@ extension Google.VertexAI.GoogleCloudAiplatformV1SpreadsheetMetadata.ContentLaye
 
     public var description: String {
         switch self {
-        case .contentLayerUnspecified: "CONTENT_LAYER_UNSPECIFIED"
-        case .data: "DATA"
-        case .formulas: "FORMULAS"
-        case .visual: "VISUAL"
+        case .toolTypeUnspecified: "TOOL_TYPE_UNSPECIFIED"
+        case .googleSearchWeb: "GOOGLE_SEARCH_WEB"
+        case .googleSearchImage: "GOOGLE_SEARCH_IMAGE"
+        case .urlContext: "URL_CONTEXT"
+        case .googleMaps: "GOOGLE_MAPS"
+        case .mediaProcessing: "MEDIA_PROCESSING"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1SpreadsheetMetadata {
-    public enum ContentLayers: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case contentLayerUnspecified
-        case data
-        case formulas
-        case visual
+extension Google.VertexAI.GoogleCloudAiplatformV1PartToolResponse {
+    public enum ToolType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case toolTypeUnspecified
+        case googleSearchWeb
+        case googleSearchImage
+        case urlContext
+        case googleMaps
+        case mediaProcessing
         case other(String)
     }
 }

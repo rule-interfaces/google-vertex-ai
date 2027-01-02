@@ -1,26 +1,33 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1PartMediaResolution: Hashable, Sendable, JSON.Coded {
-        public var level: Google.VertexAI.GoogleCloudAiplatformV1PartMediaResolution.Level?
+    public struct GoogleCloudAiplatformV1SpreadsheetMetadata: Hashable, Sendable, JSON.Coded {
+        @Named("contentLayers")
+        public var contentLayers: [Google.VertexAI.GoogleCloudAiplatformV1SpreadsheetMetadata.ContentLayers]?
+        @Named("sheetIndex")
+        public var sheetIndex: Int32?
+        @Named("visibleCells")
+        public var visibleCells: String?
 
-        public init(level: Google.VertexAI.GoogleCloudAiplatformV1PartMediaResolution.Level? = nil) {
-            self.level = level
+        public init(contentLayers: [Google.VertexAI.GoogleCloudAiplatformV1SpreadsheetMetadata.ContentLayers]? = nil, sheetIndex: Int32? = nil, visibleCells: String? = nil) {
+            self.contentLayers = contentLayers
+            self.sheetIndex = sheetIndex
+            self.visibleCells = visibleCells
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1PartMediaResolution.Level {
+extension Google.VertexAI.GoogleCloudAiplatformV1SpreadsheetMetadata.ContentLayers {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "MEDIA_RESOLUTION_UNSPECIFIED": .mediaResolutionUnspecified
-            case "MEDIA_RESOLUTION_LOW": .mediaResolutionLow
-            case "MEDIA_RESOLUTION_MEDIUM": .mediaResolutionMedium
-            case "MEDIA_RESOLUTION_HIGH": .mediaResolutionHigh
-            case "MEDIA_RESOLUTION_ULTRA_HIGH": .mediaResolutionUltraHigh
+            case "CONTENT_LAYER_UNSPECIFIED": .contentLayerUnspecified
+            case "DATA": .data
+            case "FORMULAS": .formulas
+            case "VISUAL": .visual
             default: .other(rawValue)
             }
     }
@@ -29,23 +36,21 @@ extension Google.VertexAI.GoogleCloudAiplatformV1PartMediaResolution.Level {
 
     public var description: String {
         switch self {
-        case .mediaResolutionUnspecified: "MEDIA_RESOLUTION_UNSPECIFIED"
-        case .mediaResolutionLow: "MEDIA_RESOLUTION_LOW"
-        case .mediaResolutionMedium: "MEDIA_RESOLUTION_MEDIUM"
-        case .mediaResolutionHigh: "MEDIA_RESOLUTION_HIGH"
-        case .mediaResolutionUltraHigh: "MEDIA_RESOLUTION_ULTRA_HIGH"
+        case .contentLayerUnspecified: "CONTENT_LAYER_UNSPECIFIED"
+        case .data: "DATA"
+        case .formulas: "FORMULAS"
+        case .visual: "VISUAL"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1PartMediaResolution {
-    public enum Level: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case mediaResolutionUnspecified
-        case mediaResolutionLow
-        case mediaResolutionMedium
-        case mediaResolutionHigh
-        case mediaResolutionUltraHigh
+extension Google.VertexAI.GoogleCloudAiplatformV1SpreadsheetMetadata {
+    public enum ContentLayers: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case contentLayerUnspecified
+        case data
+        case formulas
+        case visual
         case other(String)
     }
 }

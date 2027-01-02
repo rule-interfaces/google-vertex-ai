@@ -6,45 +6,46 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ReasoningEngineSpecDeploymentSpec: Hashable, Sendable, JSON.Coded {
-        @Named("agentGatewayConfig")
-        public var agentGatewayConfig: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecDeploymentSpecAgentGatewayConfig?
-        @Named("containerConcurrency")
-        public var containerConcurrency: Int32?
-        public var env: [Google.VertexAI.GoogleCloudAiplatformV1EnvVar]?
-        @Named("keepAliveProbe")
-        public var keepAliveProbe: Google.VertexAI.GoogleCloudAiplatformV1KeepAliveProbe?
-        @Named("maxInstances")
-        public var maxInstances: Int32?
-        @Named("minInstances")
-        public var minInstances: Int32?
-        @Named("pscInterfaceConfig")
-        public var pscInterfaceConfig: Google.VertexAI.GoogleCloudAiplatformV1PscInterfaceConfig?
-        @Named("resourceLimits")
-        public var resourceLimits: [String: String]?
-        @Named("secretEnv")
-        public var secretEnv: [Google.VertexAI.GoogleCloudAiplatformV1SecretEnvVar]?
+    public struct GoogleCloudAiplatformV1GroundingMetadata: Hashable, Sendable, JSON.Coded {
+        @Named("googleMapsWidgetContextToken")
+        public var googleMapsWidgetContextToken: String?
+        @Named("groundingChunks")
+        public var groundingChunks: [Google.VertexAI.GoogleCloudAiplatformV1GroundingChunk]?
+        @Named("groundingSupports")
+        public var groundingSupports: [Google.VertexAI.GoogleCloudAiplatformV1GroundingSupport]?
+        @Named("imageSearchQueries")
+        public var imageSearchQueries: [String]?
+        @Named("retrievalMetadata")
+        public var retrievalMetadata: Google.VertexAI.GoogleCloudAiplatformV1RetrievalMetadata?
+        @Named("retrievalQueries")
+        public var retrievalQueries: [String]?
+        @Named("searchEntryPoint")
+        public var searchEntryPoint: Google.VertexAI.GoogleCloudAiplatformV1SearchEntryPoint?
+        @Named("sourceFlaggingUris")
+        public var sourceFlaggingUris: [Google.VertexAI.GoogleCloudAiplatformV1GroundingMetadataSourceFlaggingUri]?
+        @Named("webSearchQueries")
+        public var webSearchQueries: [String]?
 
         public init(
-            agentGatewayConfig: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecDeploymentSpecAgentGatewayConfig? = nil,
-            containerConcurrency: Int32? = nil,
-            env: [Google.VertexAI.GoogleCloudAiplatformV1EnvVar]? = nil,
-            keepAliveProbe: Google.VertexAI.GoogleCloudAiplatformV1KeepAliveProbe? = nil,
-            maxInstances: Int32? = nil,
-            minInstances: Int32? = nil,
-            pscInterfaceConfig: Google.VertexAI.GoogleCloudAiplatformV1PscInterfaceConfig? = nil,
-            resourceLimits: [String: String]? = nil,
-            secretEnv: [Google.VertexAI.GoogleCloudAiplatformV1SecretEnvVar]? = nil
+            googleMapsWidgetContextToken: String? = nil,
+            groundingChunks: [Google.VertexAI.GoogleCloudAiplatformV1GroundingChunk]? = nil,
+            groundingSupports: [Google.VertexAI.GoogleCloudAiplatformV1GroundingSupport]? = nil,
+            imageSearchQueries: [String]? = nil,
+            retrievalMetadata: Google.VertexAI.GoogleCloudAiplatformV1RetrievalMetadata? = nil,
+            retrievalQueries: [String]? = nil,
+            searchEntryPoint: Google.VertexAI.GoogleCloudAiplatformV1SearchEntryPoint? = nil,
+            sourceFlaggingUris: [Google.VertexAI.GoogleCloudAiplatformV1GroundingMetadataSourceFlaggingUri]? = nil,
+            webSearchQueries: [String]? = nil
         ) {
-            self.agentGatewayConfig = agentGatewayConfig
-            self.containerConcurrency = containerConcurrency
-            self.env = env
-            self.keepAliveProbe = keepAliveProbe
-            self.maxInstances = maxInstances
-            self.minInstances = minInstances
-            self.pscInterfaceConfig = pscInterfaceConfig
-            self.resourceLimits = resourceLimits
-            self.secretEnv = secretEnv
+            self.googleMapsWidgetContextToken = googleMapsWidgetContextToken
+            self.groundingChunks = groundingChunks
+            self.groundingSupports = groundingSupports
+            self.imageSearchQueries = imageSearchQueries
+            self.retrievalMetadata = retrievalMetadata
+            self.retrievalQueries = retrievalQueries
+            self.searchEntryPoint = searchEntryPoint
+            self.sourceFlaggingUris = sourceFlaggingUris
+            self.webSearchQueries = webSearchQueries
         }
     }
 }

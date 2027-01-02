@@ -5,39 +5,22 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1EvaluationRunMetricLLMBasedMetricSpec: Hashable, Sendable, JSON.Coded {
-        @Named("additionalConfig")
-        public var additionalConfig: [String: JSON]?
-        @Named("judgeAutoraterConfig")
-        public var judgeAutoraterConfig: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunEvaluationConfigAutoraterConfig?
-        @Named("metricPromptTemplate")
-        public var metricPromptTemplate: String?
-        @Named("predefinedRubricGenerationSpec")
-        public var predefinedRubricGenerationSpec: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunMetricPredefinedMetricSpec?
-        @Named("rubricGenerationSpec")
-        public var rubricGenerationSpec: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunMetricRubricGenerationSpec?
-        @Named("rubricGroupKey")
-        public var rubricGroupKey: String?
-        @Named("systemInstruction")
-        public var systemInstruction: String?
+    public struct GoogleCloudAiplatformV1XraiAttribution: Hashable, Sendable, JSON.Coded {
+        @Named("blurBaselineConfig")
+        public var blurBaselineConfig: Google.VertexAI.GoogleCloudAiplatformV1BlurBaselineConfig?
+        @Named("smoothGradConfig")
+        public var smoothGradConfig: Google.VertexAI.GoogleCloudAiplatformV1SmoothGradConfig?
+        @Named("stepCount")
+        public var stepCount: Int32?
 
-        @inline(never)
         public init(
-            additionalConfig: [String: JSON]? = nil,
-            judgeAutoraterConfig: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunEvaluationConfigAutoraterConfig? = nil,
-            metricPromptTemplate: String? = nil,
-            predefinedRubricGenerationSpec: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunMetricPredefinedMetricSpec? = nil,
-            rubricGenerationSpec: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunMetricRubricGenerationSpec? = nil,
-            rubricGroupKey: String? = nil,
-            systemInstruction: String? = nil
+            blurBaselineConfig: Google.VertexAI.GoogleCloudAiplatformV1BlurBaselineConfig? = nil,
+            smoothGradConfig: Google.VertexAI.GoogleCloudAiplatformV1SmoothGradConfig? = nil,
+            stepCount: Int32? = nil
         ) {
-            self.additionalConfig = additionalConfig
-            self.judgeAutoraterConfig = judgeAutoraterConfig
-            self.metricPromptTemplate = metricPromptTemplate
-            self.predefinedRubricGenerationSpec = predefinedRubricGenerationSpec
-            self.rubricGenerationSpec = rubricGenerationSpec
-            self.rubricGroupKey = rubricGroupKey
-            self.systemInstruction = systemInstruction
+            self.blurBaselineConfig = blurBaselineConfig
+            self.smoothGradConfig = smoothGradConfig
+            self.stepCount = stepCount
         }
     }
 }

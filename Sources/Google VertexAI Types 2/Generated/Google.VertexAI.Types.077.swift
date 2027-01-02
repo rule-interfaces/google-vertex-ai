@@ -5,14 +5,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ListMemoriesResponse: Hashable, Sendable, JSON.Coded {
-        public var memories: [Google.VertexAI.GoogleCloudAiplatformV1Memory]?
-        @Named("nextPageToken")
-        public var nextPageToken: String?
+    public struct GoogleCloudAiplatformV1GenerateMemoriesRequestDirectMemoriesSource: Hashable, Sendable, JSON.Coded {
+        @Named("directMemories")
+        public var directMemories: [Google.VertexAI.GoogleCloudAiplatformV1GenerateMemoriesRequestDirectMemoriesSourceDirectMemory]?
 
-        public init(memories: [Google.VertexAI.GoogleCloudAiplatformV1Memory]? = nil, nextPageToken: String? = nil) {
-            self.memories = memories
-            self.nextPageToken = nextPageToken
+        public init(directMemories: [Google.VertexAI.GoogleCloudAiplatformV1GenerateMemoriesRequestDirectMemoriesSourceDirectMemory]? = nil) {
+            self.directMemories = directMemories
         }
     }
 }

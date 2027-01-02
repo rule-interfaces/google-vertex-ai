@@ -6,14 +6,14 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ListFeatureViewsResponse: Hashable, Sendable, JSON.Coded {
-        @Named("featureViews")
-        public var featureViews: [Google.VertexAI.GoogleCloudAiplatformV1FeatureView]?
+    public struct GoogleCloudAiplatformV1ListFeatureGroupsResponse: Hashable, Sendable, JSON.Coded {
+        @Named("featureGroups")
+        public var featureGroups: [Google.VertexAI.GoogleCloudAiplatformV1FeatureGroup]?
         @Named("nextPageToken")
         public var nextPageToken: String?
 
-        public init(featureViews: [Google.VertexAI.GoogleCloudAiplatformV1FeatureView]? = nil, nextPageToken: String? = nil) {
-            self.featureViews = featureViews
+        public init(featureGroups: [Google.VertexAI.GoogleCloudAiplatformV1FeatureGroup]? = nil, nextPageToken: String? = nil) {
+            self.featureGroups = featureGroups
             self.nextPageToken = nextPageToken
         }
     }

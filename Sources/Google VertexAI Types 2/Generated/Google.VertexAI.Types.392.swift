@@ -5,30 +5,18 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1GroundingChunkMaps: Hashable, Sendable, JSON.Coded {
-        @Named("placeAnswerSources")
-        public var placeAnswerSources: Google.VertexAI.GoogleCloudAiplatformV1GroundingChunkMapsPlaceAnswerSources?
-        @Named("placeId")
-        public var placeId: String?
-        public var route: Google.VertexAI.GoogleCloudAiplatformV1GroundingChunkMapsRoute?
-        public var text: String?
-        public var title: String?
-        public var uri: String?
+    public struct GoogleCloudAiplatformV1MemoryBankCustomizationConfigMemoryTopic: Hashable, Sendable, JSON.Coded {
+        @Named("customMemoryTopic")
+        public var customMemoryTopic: Google.VertexAI.GoogleCloudAiplatformV1MemoryBankCustomizationConfigMemoryTopicCustomMemoryTopic?
+        @Named("managedMemoryTopic")
+        public var managedMemoryTopic: Google.VertexAI.GoogleCloudAiplatformV1MemoryBankCustomizationConfigMemoryTopicManagedMemoryTopic?
 
         public init(
-            placeAnswerSources: Google.VertexAI.GoogleCloudAiplatformV1GroundingChunkMapsPlaceAnswerSources? = nil,
-            placeId: String? = nil,
-            route: Google.VertexAI.GoogleCloudAiplatformV1GroundingChunkMapsRoute? = nil,
-            text: String? = nil,
-            title: String? = nil,
-            uri: String? = nil
+            customMemoryTopic: Google.VertexAI.GoogleCloudAiplatformV1MemoryBankCustomizationConfigMemoryTopicCustomMemoryTopic? = nil,
+            managedMemoryTopic: Google.VertexAI.GoogleCloudAiplatformV1MemoryBankCustomizationConfigMemoryTopicManagedMemoryTopic? = nil
         ) {
-            self.placeAnswerSources = placeAnswerSources
-            self.placeId = placeId
-            self.route = route
-            self.text = text
-            self.title = title
-            self.uri = uri
+            self.customMemoryTopic = customMemoryTopic
+            self.managedMemoryTopic = managedMemoryTopic
         }
     }
 }

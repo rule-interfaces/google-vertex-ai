@@ -5,12 +5,14 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1DeployedIndexAuthConfig: Hashable, Sendable, JSON.Coded {
-        @Named("authProvider")
-        public var authProvider: Google.VertexAI.GoogleCloudAiplatformV1DeployedIndexAuthConfigAuthProvider?
+    public struct GoogleCloudAiplatformV1ListIndexesResponse: Hashable, Sendable, JSON.Coded {
+        public var indexes: [Google.VertexAI.GoogleCloudAiplatformV1Index]?
+        @Named("nextPageToken")
+        public var nextPageToken: String?
 
-        public init(authProvider: Google.VertexAI.GoogleCloudAiplatformV1DeployedIndexAuthConfigAuthProvider? = nil) {
-            self.authProvider = authProvider
+        public init(indexes: [Google.VertexAI.GoogleCloudAiplatformV1Index]? = nil, nextPageToken: String? = nil) {
+            self.indexes = indexes
+            self.nextPageToken = nextPageToken
         }
     }
 }

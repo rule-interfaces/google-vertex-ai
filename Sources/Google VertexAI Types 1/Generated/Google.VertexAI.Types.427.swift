@@ -3,11 +3,11 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1GoogleMapsCallStepGoogleMapsCallStepArguments: Hashable, Sendable, JSON.Coded {
-        public var queries: [String]?
+    public struct GenaiVertexV1UrlContextCallStepUrlContextCallStepArguments: Hashable, Sendable, JSON.Coded {
+        public var urls: [String]?
 
-        public init(queries: [String]? = nil) {
-            self.queries = queries
+        public init(urls: [String]? = nil) {
+            self.urls = urls
         }
     }
 }

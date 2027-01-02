@@ -1,40 +1,44 @@
+public import Coder
+import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import Google_VertexAI_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1FunctionResponse: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-        public var name: String?
-        public var parts: [Google.VertexAI.GoogleCloudAiplatformV1FunctionResponsePart]?
-        public var response: [String: JSON]?
-        public var scheduling: Google.VertexAI.GoogleCloudAiplatformV1FunctionResponse.Scheduling?
+    public struct GoogleCloudAiplatformV1VideoMetadata: Hashable, Sendable, JSON.Coded {
+        @Named("contentLayers")
+        public var contentLayers: [Google.VertexAI.GoogleCloudAiplatformV1VideoMetadata.ContentLayers]?
+        @Named("endOffset")
+        public var endOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
+        public var fps: Google.ProtocolBuffers.Floating?
+        @Named("startOffset")
+        public var startOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
 
         public init(
-            id: String? = nil,
-            name: String? = nil,
-            parts: [Google.VertexAI.GoogleCloudAiplatformV1FunctionResponsePart]? = nil,
-            response: [String: JSON]? = nil,
-            scheduling: Google.VertexAI.GoogleCloudAiplatformV1FunctionResponse.Scheduling? = nil
+            contentLayers: [Google.VertexAI.GoogleCloudAiplatformV1VideoMetadata.ContentLayers]? = nil,
+            endOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
+            fps: Google.ProtocolBuffers.Floating? = nil,
+            startOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil
         ) {
-            self.id = id
-            self.name = name
-            self.parts = parts
-            self.response = response
-            self.scheduling = scheduling
+            self.contentLayers = contentLayers
+            self.endOffset = endOffset
+            self.fps = fps
+            self.startOffset = startOffset
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1FunctionResponse.Scheduling {
+extension Google.VertexAI.GoogleCloudAiplatformV1VideoMetadata.ContentLayers {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "SCHEDULING_UNSPECIFIED": .schedulingUnspecified
-            case "SILENT": .silent
-            case "WHEN_IDLE": .whenIdle
-            case "INTERRUPT": .interrupt
+            case "CONTENT_LAYER_UNSPECIFIED": .contentLayerUnspecified
+            case "FRAMES": .frames
+            case "AUDIO": .audio
+            case "TRANSCRIPT": .transcript
             default: .other(rawValue)
             }
     }
@@ -43,21 +47,21 @@ extension Google.VertexAI.GoogleCloudAiplatformV1FunctionResponse.Scheduling {
 
     public var description: String {
         switch self {
-        case .schedulingUnspecified: "SCHEDULING_UNSPECIFIED"
-        case .silent: "SILENT"
-        case .whenIdle: "WHEN_IDLE"
-        case .interrupt: "INTERRUPT"
+        case .contentLayerUnspecified: "CONTENT_LAYER_UNSPECIFIED"
+        case .frames: "FRAMES"
+        case .audio: "AUDIO"
+        case .transcript: "TRANSCRIPT"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1FunctionResponse {
-    public enum Scheduling: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case schedulingUnspecified
-        case silent
-        case whenIdle
-        case interrupt
+extension Google.VertexAI.GoogleCloudAiplatformV1VideoMetadata {
+    public enum ContentLayers: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case contentLayerUnspecified
+        case frames
+        case audio
+        case transcript
         case other(String)
     }
 }

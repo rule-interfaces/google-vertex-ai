@@ -4,18 +4,17 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1FeatureOnlineStoreBigtableBigtableMetadata: Hashable, Sendable, JSON.Coded {
-        @Named("instanceId")
-        public var instanceId: String?
-        @Named("tableId")
-        public var tableId: String?
-        @Named("tenantProjectId")
-        public var tenantProjectId: String?
+    public struct GoogleCloudAiplatformV1FeaturestoreMonitoringConfigSnapshotAnalysis: Hashable, Sendable, JSON.Coded {
+        public var disabled: Bool?
+        @Named("monitoringIntervalDays")
+        public var monitoringIntervalDays: Int32?
+        @Named("stalenessDays")
+        public var stalenessDays: Int32?
 
-        public init(instanceId: String? = nil, tableId: String? = nil, tenantProjectId: String? = nil) {
-            self.instanceId = instanceId
-            self.tableId = tableId
-            self.tenantProjectId = tenantProjectId
+        public init(disabled: Bool? = nil, monitoringIntervalDays: Int32? = nil, stalenessDays: Int32? = nil) {
+            self.disabled = disabled
+            self.monitoringIntervalDays = monitoringIntervalDays
+            self.stalenessDays = stalenessDays
         }
     }
 }

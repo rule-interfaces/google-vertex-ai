@@ -1,4 +1,6 @@
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
 public import JSON
@@ -16,7 +18,7 @@ extension Google.VertexAI {
         @Named("enableAffectiveDialog")
         public var enableAffectiveDialog: Bool?
         @Named("frequencyPenalty")
-        public var frequencyPenalty: Double?
+        public var frequencyPenalty: Google.ProtocolBuffers.Floating?
         @Named("imageConfig")
         public var imageConfig: Google.VertexAI.GoogleCloudAiplatformV1ImageConfig?
         public var logprobs: Int32?
@@ -25,7 +27,7 @@ extension Google.VertexAI {
         @Named("mediaResolution")
         public var mediaResolution: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfig.MediaResolution?
         @Named("presencePenalty")
-        public var presencePenalty: Double?
+        public var presencePenalty: Google.ProtocolBuffers.Floating?
         @Named("responseFormat")
         public var responseFormat: [Google.VertexAI.GoogleCloudAiplatformV1ResponseFormat]?
         @Named("responseJsonSchema")
@@ -45,13 +47,13 @@ extension Google.VertexAI {
         public var speechConfig: Google.VertexAI.GoogleCloudAiplatformV1SpeechConfig?
         @Named("stopSequences")
         public var stopSequences: [String]?
-        public var temperature: Double?
+        public var temperature: Google.ProtocolBuffers.Floating?
         @Named("thinkingConfig")
         public var thinkingConfig: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfigThinkingConfig?
         @Named("topK")
-        public var topK: Double?
+        public var topK: Google.ProtocolBuffers.Floating?
         @Named("topP")
-        public var topP: Double?
+        public var topP: Google.ProtocolBuffers.Floating?
         @Named("translationConfig")
         public var translationConfig: Google.VertexAI.GoogleCloudAiplatformV1TranslationConfig?
 
@@ -61,12 +63,12 @@ extension Google.VertexAI {
             audioTranscriptionConfig: Google.VertexAI.GoogleCloudAiplatformV1AudioTranscriptionConfig? = nil,
             candidateCount: Int32? = nil,
             enableAffectiveDialog: Bool? = nil,
-            frequencyPenalty: Double? = nil,
+            frequencyPenalty: Google.ProtocolBuffers.Floating? = nil,
             imageConfig: Google.VertexAI.GoogleCloudAiplatformV1ImageConfig? = nil,
             logprobs: Int32? = nil,
             maxOutputTokens: Int32? = nil,
             mediaResolution: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfig.MediaResolution? = nil,
-            presencePenalty: Double? = nil,
+            presencePenalty: Google.ProtocolBuffers.Floating? = nil,
             responseFormat: [Google.VertexAI.GoogleCloudAiplatformV1ResponseFormat]? = nil,
             responseJsonSchema: JSON? = nil,
             responseLogprobs: Bool? = nil,
@@ -77,10 +79,10 @@ extension Google.VertexAI {
             seed: Int32? = nil,
             speechConfig: Google.VertexAI.GoogleCloudAiplatformV1SpeechConfig? = nil,
             stopSequences: [String]? = nil,
-            temperature: Double? = nil,
+            temperature: Google.ProtocolBuffers.Floating? = nil,
             thinkingConfig: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfigThinkingConfig? = nil,
-            topK: Double? = nil,
-            topP: Double? = nil,
+            topK: Google.ProtocolBuffers.Floating? = nil,
+            topP: Google.ProtocolBuffers.Floating? = nil,
             translationConfig: Google.VertexAI.GoogleCloudAiplatformV1TranslationConfig? = nil
         ) {
             self.audioTimestamp = audioTimestamp

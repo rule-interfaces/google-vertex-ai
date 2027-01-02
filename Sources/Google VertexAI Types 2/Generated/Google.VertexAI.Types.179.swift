@@ -5,12 +5,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1RagFileTransformationConfig: Hashable, Sendable, JSON.Coded {
-        @Named("ragFileChunkingConfig")
-        public var ragFileChunkingConfig: Google.VertexAI.GoogleCloudAiplatformV1RagFileChunkingConfig?
+    public struct GoogleCloudAiplatformV1JiraSource: Hashable, Sendable, JSON.Coded {
+        @Named("jiraQueries")
+        public var jiraQueries: [Google.VertexAI.GoogleCloudAiplatformV1JiraSourceJiraQueries]?
 
-        public init(ragFileChunkingConfig: Google.VertexAI.GoogleCloudAiplatformV1RagFileChunkingConfig? = nil) {
-            self.ragFileChunkingConfig = ragFileChunkingConfig
+        public init(jiraQueries: [Google.VertexAI.GoogleCloudAiplatformV1JiraSourceJiraQueries]? = nil) {
+            self.jiraQueries = jiraQueries
         }
     }
 }

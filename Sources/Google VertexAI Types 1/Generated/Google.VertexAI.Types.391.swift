@@ -4,19 +4,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1GroundingChunkImage: Hashable, Sendable, JSON.Coded {
-        public var domain: String?
-        @Named("imageUri")
-        public var imageUri: String?
-        @Named("sourceUri")
-        public var sourceUri: String?
-        public var title: String?
+    public struct GoogleCloudAiplatformV1MemoryBankCustomizationConfigConsolidationConfig: Hashable, Sendable, JSON.Coded {
+        @Named("revisionsPerCandidateCount")
+        public var revisionsPerCandidateCount: Int32?
 
-        public init(domain: String? = nil, imageUri: String? = nil, sourceUri: String? = nil, title: String? = nil) {
-            self.domain = domain
-            self.imageUri = imageUri
-            self.sourceUri = sourceUri
-            self.title = title
+        public init(revisionsPerCandidateCount: Int32? = nil) {
+            self.revisionsPerCandidateCount = revisionsPerCandidateCount
         }
     }
 }

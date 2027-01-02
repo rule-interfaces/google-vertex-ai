@@ -5,49 +5,29 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1FeatureMonitoringStatsAnomaly: Hashable, Sendable, JSON.Coded {
-        @Named("featureStatsAnomaly")
-        public var featureStatsAnomaly: Google.VertexAI.GoogleCloudAiplatformV1FeatureStatsAnomaly?
-        public var objective: Google.VertexAI.GoogleCloudAiplatformV1FeatureMonitoringStatsAnomaly.Objective?
+    public struct GoogleCloudAiplatformV1FeatureGroupBigQuery: Hashable, Sendable, JSON.Coded {
+        @Named("bigQuerySource")
+        public var bigQuerySource: Google.VertexAI.GoogleCloudAiplatformV1BigQuerySource?
+        public var dense: Bool?
+        @Named("entityIdColumns")
+        public var entityIdColumns: [String]?
+        @Named("staticDataSource")
+        public var staticDataSource: Bool?
+        @Named("timeSeries")
+        public var timeSeries: Google.VertexAI.GoogleCloudAiplatformV1FeatureGroupBigQueryTimeSeries?
 
         public init(
-            featureStatsAnomaly: Google.VertexAI.GoogleCloudAiplatformV1FeatureStatsAnomaly? = nil,
-            objective: Google.VertexAI.GoogleCloudAiplatformV1FeatureMonitoringStatsAnomaly.Objective? = nil
+            bigQuerySource: Google.VertexAI.GoogleCloudAiplatformV1BigQuerySource? = nil,
+            dense: Bool? = nil,
+            entityIdColumns: [String]? = nil,
+            staticDataSource: Bool? = nil,
+            timeSeries: Google.VertexAI.GoogleCloudAiplatformV1FeatureGroupBigQueryTimeSeries? = nil
         ) {
-            self.featureStatsAnomaly = featureStatsAnomaly
-            self.objective = objective
+            self.bigQuerySource = bigQuerySource
+            self.dense = dense
+            self.entityIdColumns = entityIdColumns
+            self.staticDataSource = staticDataSource
+            self.timeSeries = timeSeries
         }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1FeatureMonitoringStatsAnomaly.Objective {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "OBJECTIVE_UNSPECIFIED": .objectiveUnspecified
-            case "IMPORT_FEATURE_ANALYSIS": .importFeatureAnalysis
-            case "SNAPSHOT_ANALYSIS": .snapshotAnalysis
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .objectiveUnspecified: "OBJECTIVE_UNSPECIFIED"
-        case .importFeatureAnalysis: "IMPORT_FEATURE_ANALYSIS"
-        case .snapshotAnalysis: "SNAPSHOT_ANALYSIS"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1FeatureMonitoringStatsAnomaly {
-    public enum Objective: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case objectiveUnspecified
-        case importFeatureAnalysis
-        case snapshotAnalysis
-        case other(String)
     }
 }

@@ -5,15 +5,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1PointwiseMetricInstance: Hashable, Sendable, JSON.Coded {
-        @Named("contentMapInstance")
-        public var contentMapInstance: Google.VertexAI.GoogleCloudAiplatformV1ContentMap?
-        @Named("jsonInstance")
-        public var jsonInstance: String?
+    public struct GoogleCloudAiplatformV1EvaluationInstanceMapInstance: Hashable, Sendable, JSON.Coded {
+        @Named("mapInstance")
+        public var mapInstance: [String: Google.VertexAI.GoogleCloudAiplatformV1EvaluationInstanceInstanceData]?
 
-        public init(contentMapInstance: Google.VertexAI.GoogleCloudAiplatformV1ContentMap? = nil, jsonInstance: String? = nil) {
-            self.contentMapInstance = contentMapInstance
-            self.jsonInstance = jsonInstance
+        public init(mapInstance: [String: Google.VertexAI.GoogleCloudAiplatformV1EvaluationInstanceInstanceData]? = nil) {
+            self.mapInstance = mapInstance
         }
     }
 }

@@ -5,18 +5,28 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1UserScenario: Hashable, Sendable, JSON.Coded {
-        @Named("conversationPlan")
-        public var conversationPlan: String?
-        @Named("startingPrompt")
-        public var startingPrompt: String?
-        @Named("testCaseTitle")
-        public var testCaseTitle: String?
+    public struct GoogleCloudAiplatformV1JiraSourceJiraQueries: Hashable, Sendable, JSON.Coded {
+        @Named("apiKeyConfig")
+        public var apiKeyConfig: Google.VertexAI.GoogleCloudAiplatformV1ApiAuthApiKeyConfig?
+        @Named("customQueries")
+        public var customQueries: [String]?
+        public var email: String?
+        public var projects: [String]?
+        @Named("serverUri")
+        public var serverUri: String?
 
-        public init(conversationPlan: String? = nil, startingPrompt: String? = nil, testCaseTitle: String? = nil) {
-            self.conversationPlan = conversationPlan
-            self.startingPrompt = startingPrompt
-            self.testCaseTitle = testCaseTitle
+        public init(
+            apiKeyConfig: Google.VertexAI.GoogleCloudAiplatformV1ApiAuthApiKeyConfig? = nil,
+            customQueries: [String]? = nil,
+            email: String? = nil,
+            projects: [String]? = nil,
+            serverUri: String? = nil
+        ) {
+            self.apiKeyConfig = apiKeyConfig
+            self.customQueries = customQueries
+            self.email = email
+            self.projects = projects
+            self.serverUri = serverUri
         }
     }
 }

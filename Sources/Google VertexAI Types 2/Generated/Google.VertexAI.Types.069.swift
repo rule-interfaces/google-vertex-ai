@@ -5,32 +5,18 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1FindNeighborsRequestQuery: Hashable, Sendable, JSON.Coded {
-        @Named("approximateNeighborCount")
-        public var approximateNeighborCount: Int32?
-        public var datapoint: Google.VertexAI.GoogleCloudAiplatformV1IndexDatapoint?
-        @Named("fractionLeafNodesToSearchOverride")
-        public var fractionLeafNodesToSearchOverride: Double?
-        @Named("neighborCount")
-        public var neighborCount: Int32?
-        @Named("perCrowdingAttributeNeighborCount")
-        public var perCrowdingAttributeNeighborCount: Int32?
-        public var rrf: Google.VertexAI.GoogleCloudAiplatformV1FindNeighborsRequestQueryRRF?
+    public struct GoogleCloudAiplatformV1IndexPrivateEndpoints: Hashable, Sendable, JSON.Coded {
+        @Named("matchGrpcAddress")
+        public var matchGrpcAddress: String?
+        @Named("pscAutomatedEndpoints")
+        public var pscAutomatedEndpoints: [Google.VertexAI.GoogleCloudAiplatformV1PscAutomatedEndpoints]?
+        @Named("serviceAttachment")
+        public var serviceAttachment: String?
 
-        public init(
-            approximateNeighborCount: Int32? = nil,
-            datapoint: Google.VertexAI.GoogleCloudAiplatformV1IndexDatapoint? = nil,
-            fractionLeafNodesToSearchOverride: Double? = nil,
-            neighborCount: Int32? = nil,
-            perCrowdingAttributeNeighborCount: Int32? = nil,
-            rrf: Google.VertexAI.GoogleCloudAiplatformV1FindNeighborsRequestQueryRRF? = nil
-        ) {
-            self.approximateNeighborCount = approximateNeighborCount
-            self.datapoint = datapoint
-            self.fractionLeafNodesToSearchOverride = fractionLeafNodesToSearchOverride
-            self.neighborCount = neighborCount
-            self.perCrowdingAttributeNeighborCount = perCrowdingAttributeNeighborCount
-            self.rrf = rrf
+        public init(matchGrpcAddress: String? = nil, pscAutomatedEndpoints: [Google.VertexAI.GoogleCloudAiplatformV1PscAutomatedEndpoints]? = nil, serviceAttachment: String? = nil) {
+            self.matchGrpcAddress = matchGrpcAddress
+            self.pscAutomatedEndpoints = pscAutomatedEndpoints
+            self.serviceAttachment = serviceAttachment
         }
     }
 }

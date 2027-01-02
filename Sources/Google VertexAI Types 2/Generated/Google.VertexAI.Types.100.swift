@@ -5,18 +5,18 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ListMonitoredAgentsResponse: Hashable, Sendable, JSON.Coded {
-        @Named("monitoredAgents")
-        public var monitoredAgents: [Google.VertexAI.GoogleCloudAiplatformV1MonitoredAgent]?
-        @Named("nextPageToken")
-        public var nextPageToken: String?
-        @Named("totalSize")
-        public var totalSize: Int32?
+    public struct GoogleCloudAiplatformV1NotebookExecutionJobWorkbenchRuntime: Hashable, Sendable, JSON.Coded {
+        @Named("customContainerImage")
+        public var customContainerImage: Google.VertexAI.GoogleCloudAiplatformV1NotebookExecutionJobWorkbenchRuntimeContainerImage?
+        @Named("vmImage")
+        public var vmImage: Google.VertexAI.GoogleCloudAiplatformV1NotebookExecutionJobWorkbenchRuntimeVmImage?
 
-        public init(monitoredAgents: [Google.VertexAI.GoogleCloudAiplatformV1MonitoredAgent]? = nil, nextPageToken: String? = nil, totalSize: Int32? = nil) {
-            self.monitoredAgents = monitoredAgents
-            self.nextPageToken = nextPageToken
-            self.totalSize = totalSize
+        public init(
+            customContainerImage: Google.VertexAI.GoogleCloudAiplatformV1NotebookExecutionJobWorkbenchRuntimeContainerImage? = nil,
+            vmImage: Google.VertexAI.GoogleCloudAiplatformV1NotebookExecutionJobWorkbenchRuntimeVmImage? = nil
+        ) {
+            self.customContainerImage = customContainerImage
+            self.vmImage = vmImage
         }
     }
 }

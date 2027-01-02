@@ -23,10 +23,13 @@ extension Google.VertexAI.Failure.Refusal: Coding {
         var explanation: Google.VertexAI.Failure.Explanation?
         if let content = input.content, !content.isEmpty {
             do throws(JSON.Error) {
-                let read = try Content.coder.parse(content.span)
-                explanation = read.error
+                explanation = try Content.coder.parse(content.span).error
             } catch {
-                explanation = nil
+                do throws(JSON.Error) {
+                    explanation = try [Content].coder.parse(content.span).first?.error
+                } catch {
+                    explanation = nil
+                }
             }
         }
         input.content = nil

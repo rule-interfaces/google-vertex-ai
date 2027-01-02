@@ -1,16 +1,14 @@
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1FulfillmentResult: Hashable, Sendable, JSON.Coded {
-        public var confidence: Double?
-        public var explanation: String?
-        public var score: Double?
+    public struct GoogleCloudAiplatformV1MetricxResult: Hashable, Sendable, JSON.Coded {
+        public var score: Google.ProtocolBuffers.Floating?
 
-        public init(confidence: Double? = nil, explanation: String? = nil, score: Double? = nil) {
-            self.confidence = confidence
-            self.explanation = explanation
+        public init(score: Google.ProtocolBuffers.Floating? = nil) {
             self.score = score
         }
     }

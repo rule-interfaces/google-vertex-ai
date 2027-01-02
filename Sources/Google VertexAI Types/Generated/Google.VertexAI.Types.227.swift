@@ -6,15 +6,16 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1NasJobOutputMultiTrialJobOutput: Hashable, Sendable, JSON.Coded {
-        @Named("searchTrials")
-        public var searchTrials: [Google.VertexAI.GoogleCloudAiplatformV1NasTrial]?
-        @Named("trainTrials")
-        public var trainTrials: [Google.VertexAI.GoogleCloudAiplatformV1NasTrial]?
+    public struct GoogleCloudAiplatformV1ModelEvaluationSliceSlice: Hashable, Sendable, JSON.Coded {
+        public var dimension: String?
+        @Named("sliceSpec")
+        public var sliceSpec: Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluationSliceSliceSliceSpec?
+        public var value: String?
 
-        public init(searchTrials: [Google.VertexAI.GoogleCloudAiplatformV1NasTrial]? = nil, trainTrials: [Google.VertexAI.GoogleCloudAiplatformV1NasTrial]? = nil) {
-            self.searchTrials = searchTrials
-            self.trainTrials = trainTrials
+        public init(dimension: String? = nil, sliceSpec: Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluationSliceSliceSliceSpec? = nil, value: String? = nil) {
+            self.dimension = dimension
+            self.sliceSpec = sliceSpec
+            self.value = value
         }
     }
 }

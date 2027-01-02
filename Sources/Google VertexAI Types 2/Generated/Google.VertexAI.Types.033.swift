@@ -5,20 +5,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1CreateDecisionResponse: Hashable, Sendable, JSON.Coded {
-        public var answers: [String: Google.VertexAI.GenaiVertexV1CreateDecisionResponseAnswer]?
-        @Named("promptFeedback")
-        public var promptFeedback: Google.VertexAI.GenaiVertexV1CreateDecisionResponsePromptFeedback?
-        public var usage: Google.VertexAI.GenaiVertexV1InteractionUsage?
+    public struct GoogleCloudAiplatformV1GenAiAdvancedFeaturesConfig: Hashable, Sendable, JSON.Coded {
+        @Named("ragConfig")
+        public var ragConfig: Google.VertexAI.GoogleCloudAiplatformV1GenAiAdvancedFeaturesConfigRagConfig?
 
-        public init(
-            answers: [String: Google.VertexAI.GenaiVertexV1CreateDecisionResponseAnswer]? = nil,
-            promptFeedback: Google.VertexAI.GenaiVertexV1CreateDecisionResponsePromptFeedback? = nil,
-            usage: Google.VertexAI.GenaiVertexV1InteractionUsage? = nil
-        ) {
-            self.answers = answers
-            self.promptFeedback = promptFeedback
-            self.usage = usage
+        public init(ragConfig: Google.VertexAI.GoogleCloudAiplatformV1GenAiAdvancedFeaturesConfigRagConfig? = nil) {
+            self.ragConfig = ragConfig
         }
     }
 }

@@ -1,49 +1,115 @@
-public import Coder
 import Coder_Macros
 public import Google_VertexAI_Types_1
-public import IETF_RFC_3339
+public import Google_VertexAI_Types_2
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1EvaluationMetric: Hashable, Sendable, JSON.Coded {
-        @Named("createTime")
-        public var createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var description: String?
-        @Named("displayName")
-        public var displayName: String?
-        @Named("encryptionSpec")
-        public var encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec?
-        @Named("gcsUri")
-        public var gcsUri: String?
-        public var labels: [String: String]?
-        public var metric: Google.VertexAI.Indirect<Google.VertexAI.GoogleCloudAiplatformV1Metric>?
-        public var name: String?
-        @Named("updateTime")
-        public var updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public struct GoogleCloudAiplatformV1Metric: Hashable, Sendable, JSON.Coded {
+        @Named("aggregationMetrics")
+        public var aggregationMetrics: [Google.VertexAI.GoogleCloudAiplatformV1Metric.AggregationMetrics]?
+        @Named("bleuSpec")
+        public var bleuSpec: Google.VertexAI.GoogleCloudAiplatformV1BleuSpec?
+        @Named("computationBasedMetricSpec")
+        public var computationBasedMetricSpec: Google.VertexAI.GoogleCloudAiplatformV1ComputationBasedMetricSpec?
+        @Named("customCodeExecutionSpec")
+        public var customCodeExecutionSpec: Google.VertexAI.GoogleCloudAiplatformV1CustomCodeExecutionSpec?
+        @Named("exactMatchSpec")
+        public var exactMatchSpec: JSON?
+        @Named("llmBasedMetricSpec")
+        public var llmBasedMetricSpec: Google.VertexAI.GoogleCloudAiplatformV1LLMBasedMetricSpec?
+        public var metadata: Google.VertexAI.GoogleCloudAiplatformV1MetricMetadata?
+        @Named("pairwiseMetricSpec")
+        public var pairwiseMetricSpec: Google.VertexAI.GoogleCloudAiplatformV1PairwiseMetricSpec?
+        @Named("pointwiseMetricSpec")
+        public var pointwiseMetricSpec: Google.VertexAI.GoogleCloudAiplatformV1PointwiseMetricSpec?
+        @Named("predefinedMetricSpec")
+        public var predefinedMetricSpec: Google.VertexAI.GoogleCloudAiplatformV1PredefinedMetricSpec?
+        @Named("rougeSpec")
+        public var rougeSpec: Google.VertexAI.GoogleCloudAiplatformV1RougeSpec?
 
+        @inline(never)
         public init(
-            createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            description: String? = nil,
-            displayName: String? = nil,
-            encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec? = nil,
-            gcsUri: String? = nil,
-            labels: [String: String]? = nil,
-            metric: Google.VertexAI.Indirect<Google.VertexAI.GoogleCloudAiplatformV1Metric>? = nil,
-            name: String? = nil,
-            updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+            aggregationMetrics: [Google.VertexAI.GoogleCloudAiplatformV1Metric.AggregationMetrics]? = nil,
+            bleuSpec: Google.VertexAI.GoogleCloudAiplatformV1BleuSpec? = nil,
+            computationBasedMetricSpec: Google.VertexAI.GoogleCloudAiplatformV1ComputationBasedMetricSpec? = nil,
+            customCodeExecutionSpec: Google.VertexAI.GoogleCloudAiplatformV1CustomCodeExecutionSpec? = nil,
+            exactMatchSpec: JSON? = nil,
+            llmBasedMetricSpec: Google.VertexAI.GoogleCloudAiplatformV1LLMBasedMetricSpec? = nil,
+            metadata: Google.VertexAI.GoogleCloudAiplatformV1MetricMetadata? = nil,
+            pairwiseMetricSpec: Google.VertexAI.GoogleCloudAiplatformV1PairwiseMetricSpec? = nil,
+            pointwiseMetricSpec: Google.VertexAI.GoogleCloudAiplatformV1PointwiseMetricSpec? = nil,
+            predefinedMetricSpec: Google.VertexAI.GoogleCloudAiplatformV1PredefinedMetricSpec? = nil,
+            rougeSpec: Google.VertexAI.GoogleCloudAiplatformV1RougeSpec? = nil
         ) {
-            self.createTime = createTime
-            self.description = description
-            self.displayName = displayName
-            self.encryptionSpec = encryptionSpec
-            self.gcsUri = gcsUri
-            self.labels = labels
-            self.metric = metric
-            self.name = name
-            self.updateTime = updateTime
+            self.aggregationMetrics = aggregationMetrics
+            self.bleuSpec = bleuSpec
+            self.computationBasedMetricSpec = computationBasedMetricSpec
+            self.customCodeExecutionSpec = customCodeExecutionSpec
+            self.exactMatchSpec = exactMatchSpec
+            self.llmBasedMetricSpec = llmBasedMetricSpec
+            self.metadata = metadata
+            self.pairwiseMetricSpec = pairwiseMetricSpec
+            self.pointwiseMetricSpec = pointwiseMetricSpec
+            self.predefinedMetricSpec = predefinedMetricSpec
+            self.rougeSpec = rougeSpec
         }
+    }
+}
+
+extension Google.VertexAI.GoogleCloudAiplatformV1Metric.AggregationMetrics {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "AGGREGATION_METRIC_UNSPECIFIED": .aggregationMetricUnspecified
+            case "AVERAGE": .average
+            case "MODE": .mode
+            case "STANDARD_DEVIATION": .standardDeviation
+            case "VARIANCE": .variance
+            case "MINIMUM": .minimum
+            case "MAXIMUM": .maximum
+            case "MEDIAN": .median
+            case "PERCENTILE_P90": .percentileP90
+            case "PERCENTILE_P95": .percentileP95
+            case "PERCENTILE_P99": .percentileP99
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .aggregationMetricUnspecified: "AGGREGATION_METRIC_UNSPECIFIED"
+        case .average: "AVERAGE"
+        case .mode: "MODE"
+        case .standardDeviation: "STANDARD_DEVIATION"
+        case .variance: "VARIANCE"
+        case .minimum: "MINIMUM"
+        case .maximum: "MAXIMUM"
+        case .median: "MEDIAN"
+        case .percentileP90: "PERCENTILE_P90"
+        case .percentileP95: "PERCENTILE_P95"
+        case .percentileP99: "PERCENTILE_P99"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Google.VertexAI.GoogleCloudAiplatformV1Metric {
+    public enum AggregationMetrics: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case aggregationMetricUnspecified
+        case average
+        case mode
+        case standardDeviation
+        case variance
+        case minimum
+        case maximum
+        case median
+        case percentileP90
+        case percentileP95
+        case percentileP99
+        case other(String)
     }
 }

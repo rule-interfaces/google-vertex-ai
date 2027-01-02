@@ -1,28 +1,23 @@
+public import Coder
 import Coder_Macros
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1AutoscalingMetricSpec: Hashable, Sendable, JSON.Coded {
-        @Named("metricName")
-        public var metricName: String?
-        public var target: Int32?
+    public struct GoogleCloudAiplatformV1DeployedModelStatus: Hashable, Sendable, JSON.Coded {
+        @Named("availableReplicaCount")
+        public var availableReplicaCount: Int32?
+        @Named("lastUpdateTime")
+        public var lastUpdateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var message: String?
 
-        public init(metricName: String? = nil, target: Int32? = nil) {
-            self.metricName = metricName
-            self.target = target
-        }
-    }
-}
-
-extension Google.VertexAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1CustomDetectorConfigAnomalyAnalysis: Hashable, Sendable, JSON.Coded {
-        public var prompt: String?
-
-        public init(prompt: String? = nil) {
-            self.prompt = prompt
+        public init(availableReplicaCount: Int32? = nil, lastUpdateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil, message: String? = nil) {
+            self.availableReplicaCount = availableReplicaCount
+            self.lastUpdateTime = lastUpdateTime
+            self.message = message
         }
     }
 }

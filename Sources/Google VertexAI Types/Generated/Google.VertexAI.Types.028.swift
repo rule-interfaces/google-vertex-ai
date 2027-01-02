@@ -1,129 +1,70 @@
-public import Coder
 import Coder_Macros
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1CustomJob: Hashable, Sendable, JSON.Coded {
-        @Named("createTime")
-        public var createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("displayName")
-        public var displayName: String?
-        @Named("encryptionSpec")
-        public var encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec?
-        @Named("endTime")
-        public var endTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var error: Google.VertexAI.GoogleRpcStatus?
-        @Named("jobSpec")
-        public var jobSpec: Google.VertexAI.GoogleCloudAiplatformV1CustomJobSpec?
-        public var labels: [String: String]?
-        public var name: String?
-        @Named("satisfiesPzi")
-        public var satisfiesPzi: Bool?
-        @Named("satisfiesPzs")
-        public var satisfiesPzs: Bool?
-        @Named("startTime")
-        public var startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var state: Google.VertexAI.GoogleCloudAiplatformV1CustomJob.State?
-        @Named("updateTime")
-        public var updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("webAccessUris")
-        public var webAccessUris: [String: String]?
+    public struct GoogleCloudAiplatformV1CustomJobSpec: Hashable, Sendable, JSON.Coded {
+        @Named("baseOutputDirectory")
+        public var baseOutputDirectory: Google.VertexAI.GoogleCloudAiplatformV1GcsDestination?
+        @Named("enableDashboardAccess")
+        public var enableDashboardAccess: Bool?
+        @Named("enableWebAccess")
+        public var enableWebAccess: Bool?
+        public var experiment: String?
+        @Named("experimentRun")
+        public var experimentRun: String?
+        public var models: [String]?
+        public var network: String?
+        @Named("persistentResourceId")
+        public var persistentResourceId: String?
+        @Named("protectedArtifactLocationId")
+        public var protectedArtifactLocationId: String?
+        @Named("pscInterfaceConfig")
+        public var pscInterfaceConfig: Google.VertexAI.GoogleCloudAiplatformV1PscInterfaceConfig?
+        @Named("reservedIpRanges")
+        public var reservedIpRanges: [String]?
+        public var scheduling: Google.VertexAI.GoogleCloudAiplatformV1Scheduling?
+        @Named("serviceAccount")
+        public var serviceAccount: String?
+        public var tensorboard: String?
+        @Named("workerPoolSpecs")
+        public var workerPoolSpecs: [Google.VertexAI.GoogleCloudAiplatformV1WorkerPoolSpec]?
 
         public init(
-            createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            displayName: String? = nil,
-            encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec? = nil,
-            endTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            error: Google.VertexAI.GoogleRpcStatus? = nil,
-            jobSpec: Google.VertexAI.GoogleCloudAiplatformV1CustomJobSpec? = nil,
-            labels: [String: String]? = nil,
-            name: String? = nil,
-            satisfiesPzi: Bool? = nil,
-            satisfiesPzs: Bool? = nil,
-            startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            state: Google.VertexAI.GoogleCloudAiplatformV1CustomJob.State? = nil,
-            updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            webAccessUris: [String: String]? = nil
+            baseOutputDirectory: Google.VertexAI.GoogleCloudAiplatformV1GcsDestination? = nil,
+            enableDashboardAccess: Bool? = nil,
+            enableWebAccess: Bool? = nil,
+            experiment: String? = nil,
+            experimentRun: String? = nil,
+            models: [String]? = nil,
+            network: String? = nil,
+            persistentResourceId: String? = nil,
+            protectedArtifactLocationId: String? = nil,
+            pscInterfaceConfig: Google.VertexAI.GoogleCloudAiplatformV1PscInterfaceConfig? = nil,
+            reservedIpRanges: [String]? = nil,
+            scheduling: Google.VertexAI.GoogleCloudAiplatformV1Scheduling? = nil,
+            serviceAccount: String? = nil,
+            tensorboard: String? = nil,
+            workerPoolSpecs: [Google.VertexAI.GoogleCloudAiplatformV1WorkerPoolSpec]? = nil
         ) {
-            self.createTime = createTime
-            self.displayName = displayName
-            self.encryptionSpec = encryptionSpec
-            self.endTime = endTime
-            self.error = error
-            self.jobSpec = jobSpec
-            self.labels = labels
-            self.name = name
-            self.satisfiesPzi = satisfiesPzi
-            self.satisfiesPzs = satisfiesPzs
-            self.startTime = startTime
-            self.state = state
-            self.updateTime = updateTime
-            self.webAccessUris = webAccessUris
+            self.baseOutputDirectory = baseOutputDirectory
+            self.enableDashboardAccess = enableDashboardAccess
+            self.enableWebAccess = enableWebAccess
+            self.experiment = experiment
+            self.experimentRun = experimentRun
+            self.models = models
+            self.network = network
+            self.persistentResourceId = persistentResourceId
+            self.protectedArtifactLocationId = protectedArtifactLocationId
+            self.pscInterfaceConfig = pscInterfaceConfig
+            self.reservedIpRanges = reservedIpRanges
+            self.scheduling = scheduling
+            self.serviceAccount = serviceAccount
+            self.tensorboard = tensorboard
+            self.workerPoolSpecs = workerPoolSpecs
         }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1CustomJob.State {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "JOB_STATE_UNSPECIFIED": .jobStateUnspecified
-            case "JOB_STATE_QUEUED": .jobStateQueued
-            case "JOB_STATE_PENDING": .jobStatePending
-            case "JOB_STATE_RUNNING": .jobStateRunning
-            case "JOB_STATE_SUCCEEDED": .jobStateSucceeded
-            case "JOB_STATE_FAILED": .jobStateFailed
-            case "JOB_STATE_CANCELLING": .jobStateCancelling
-            case "JOB_STATE_CANCELLED": .jobStateCancelled
-            case "JOB_STATE_PAUSED": .jobStatePaused
-            case "JOB_STATE_EXPIRED": .jobStateExpired
-            case "JOB_STATE_UPDATING": .jobStateUpdating
-            case "JOB_STATE_PARTIALLY_SUCCEEDED": .jobStatePartiallySucceeded
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .jobStateUnspecified: "JOB_STATE_UNSPECIFIED"
-        case .jobStateQueued: "JOB_STATE_QUEUED"
-        case .jobStatePending: "JOB_STATE_PENDING"
-        case .jobStateRunning: "JOB_STATE_RUNNING"
-        case .jobStateSucceeded: "JOB_STATE_SUCCEEDED"
-        case .jobStateFailed: "JOB_STATE_FAILED"
-        case .jobStateCancelling: "JOB_STATE_CANCELLING"
-        case .jobStateCancelled: "JOB_STATE_CANCELLED"
-        case .jobStatePaused: "JOB_STATE_PAUSED"
-        case .jobStateExpired: "JOB_STATE_EXPIRED"
-        case .jobStateUpdating: "JOB_STATE_UPDATING"
-        case .jobStatePartiallySucceeded: "JOB_STATE_PARTIALLY_SUCCEEDED"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1CustomJob {
-    public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case jobStateUnspecified
-        case jobStateQueued
-        case jobStatePending
-        case jobStateRunning
-        case jobStateSucceeded
-        case jobStateFailed
-        case jobStateCancelling
-        case jobStateCancelled
-        case jobStatePaused
-        case jobStateExpired
-        case jobStateUpdating
-        case jobStatePartiallySucceeded
-        case other(String)
     }
 }

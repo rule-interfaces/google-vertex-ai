@@ -1,19 +1,28 @@
-import Coder_Macros
-public import IETF_RFC_4648
 public import JSON
-import JSON_IETF_RFC_4648
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1AudioData: Hashable, Sendable, JSON.Coded {
-        public var data: IETF.RFC.`4648`.Base64.Bytes?
-        @Named("mimeType")
-        public var mimeType: String?
+    public struct GoogleCloudAiplatformV1CoherenceSpec: Hashable, Sendable, JSON.Coded {
+        public var version: Int32?
 
-        public init(data: IETF.RFC.`4648`.Base64.Bytes? = nil, mimeType: String? = nil) {
-            self.data = data
-            self.mimeType = mimeType
+        public init(version: Int32? = nil) {
+            self.version = version
+        }
+    }
+}
+
+extension Google.VertexAI {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct GoogleCloudAiplatformV1CometInstance: Hashable, Sendable, JSON.Coded {
+        public var prediction: String?
+        public var reference: String?
+        public var source: String?
+
+        public init(prediction: String? = nil, reference: String? = nil, source: String? = nil) {
+            self.prediction = prediction
+            self.reference = reference
+            self.source = source
         }
     }
 }

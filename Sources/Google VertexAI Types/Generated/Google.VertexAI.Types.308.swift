@@ -5,11 +5,11 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1TextAnnotationDelta: Hashable, Sendable, JSON.Coded {
-        public var annotations: [Google.VertexAI.GenaiVertexV1TextContentAnnotation]?
+    public struct GenaiVertexV1GoogleMapsResultStep: Hashable, Sendable, JSON.Coded {
+        public var result: [Google.VertexAI.GenaiVertexV1GoogleMapsResultStepGoogleMapsResultItem]?
 
-        public init(annotations: [Google.VertexAI.GenaiVertexV1TextContentAnnotation]? = nil) {
-            self.annotations = annotations
+        public init(result: [Google.VertexAI.GenaiVertexV1GoogleMapsResultStepGoogleMapsResultItem]? = nil) {
+            self.result = result
         }
     }
 }

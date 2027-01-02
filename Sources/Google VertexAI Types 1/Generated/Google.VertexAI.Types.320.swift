@@ -1,17 +1,15 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ErrorAnalysisAnnotationAttributedItem: Hashable, Sendable, JSON.Coded {
-        @Named("annotationResourceName")
-        public var annotationResourceName: String?
-        public var distance: Double?
+    public struct GoogleCloudAiplatformV1ProbeGrpcAction: Hashable, Sendable, JSON.Coded {
+        public var port: Int32?
+        public var service: String?
 
-        public init(annotationResourceName: String? = nil, distance: Double? = nil) {
-            self.annotationResourceName = annotationResourceName
-            self.distance = distance
+        public init(port: Int32? = nil, service: String? = nil) {
+            self.port = port
+            self.service = service
         }
     }
 }

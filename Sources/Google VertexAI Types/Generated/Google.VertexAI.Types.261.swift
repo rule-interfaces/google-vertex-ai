@@ -5,16 +5,22 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1RubricVerdict: Hashable, Sendable, JSON.Coded {
-        @Named("evaluatedRubric")
-        public var evaluatedRubric: Google.VertexAI.GoogleCloudAiplatformV1Rubric?
-        public var reasoning: String?
-        public var verdict: Bool?
+    public struct GoogleCloudAiplatformV1IntegratedGradientsAttribution: Hashable, Sendable, JSON.Coded {
+        @Named("blurBaselineConfig")
+        public var blurBaselineConfig: Google.VertexAI.GoogleCloudAiplatformV1BlurBaselineConfig?
+        @Named("smoothGradConfig")
+        public var smoothGradConfig: Google.VertexAI.GoogleCloudAiplatformV1SmoothGradConfig?
+        @Named("stepCount")
+        public var stepCount: Int32?
 
-        public init(evaluatedRubric: Google.VertexAI.GoogleCloudAiplatformV1Rubric? = nil, reasoning: String? = nil, verdict: Bool? = nil) {
-            self.evaluatedRubric = evaluatedRubric
-            self.reasoning = reasoning
-            self.verdict = verdict
+        public init(
+            blurBaselineConfig: Google.VertexAI.GoogleCloudAiplatformV1BlurBaselineConfig? = nil,
+            smoothGradConfig: Google.VertexAI.GoogleCloudAiplatformV1SmoothGradConfig? = nil,
+            stepCount: Int32? = nil
+        ) {
+            self.blurBaselineConfig = blurBaselineConfig
+            self.smoothGradConfig = smoothGradConfig
+            self.stepCount = stepCount
         }
     }
 }

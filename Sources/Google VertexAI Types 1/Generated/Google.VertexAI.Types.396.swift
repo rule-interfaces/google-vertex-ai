@@ -1,15 +1,15 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ReasoningEngineSpecDeploymentSpecAgentGatewayConfigAgentToAnywhereConfig: Hashable, Sendable, JSON.Coded {
-        @Named("agentGateway")
-        public var agentGateway: String?
+    public struct GoogleCloudAiplatformV1SecretRef: Hashable, Sendable, JSON.Coded {
+        public var secret: String?
+        public var version: String?
 
-        public init(agentGateway: String? = nil) {
-            self.agentGateway = agentGateway
+        public init(secret: String? = nil, version: String? = nil) {
+            self.secret = secret
+            self.version = version
         }
     }
 }

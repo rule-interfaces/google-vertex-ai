@@ -4,30 +4,25 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1OutputFieldSpec: Hashable, Sendable, JSON.Coded {
-        @Named("fieldName")
-        public var fieldName: String?
-        @Named("fieldType")
-        public var fieldType: Google.VertexAI.GoogleCloudAiplatformV1OutputFieldSpec.FieldType?
-        public var guidance: String?
+    public struct GoogleCloudAiplatformV1FileStatus: Hashable, Sendable, JSON.Coded {
+        @Named("errorStatus")
+        public var errorStatus: String?
+        public var state: Google.VertexAI.GoogleCloudAiplatformV1FileStatus.State?
 
-        public init(fieldName: String? = nil, fieldType: Google.VertexAI.GoogleCloudAiplatformV1OutputFieldSpec.FieldType? = nil, guidance: String? = nil) {
-            self.fieldName = fieldName
-            self.fieldType = fieldType
-            self.guidance = guidance
+        public init(errorStatus: String? = nil, state: Google.VertexAI.GoogleCloudAiplatformV1FileStatus.State? = nil) {
+            self.errorStatus = errorStatus
+            self.state = state
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1OutputFieldSpec.FieldType {
+extension Google.VertexAI.GoogleCloudAiplatformV1FileStatus.State {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "FIELD_TYPE_UNSPECIFIED": .fieldTypeUnspecified
-            case "CONTENT": .content
-            case "TEXT": .text
-            case "IMAGE": .image
-            case "AUDIO": .audio
+            case "STATE_UNSPECIFIED": .stateUnspecified
+            case "ACTIVE": .active
+            case "ERROR": .error
             default: .other(rawValue)
             }
     }
@@ -36,23 +31,19 @@ extension Google.VertexAI.GoogleCloudAiplatformV1OutputFieldSpec.FieldType {
 
     public var description: String {
         switch self {
-        case .fieldTypeUnspecified: "FIELD_TYPE_UNSPECIFIED"
-        case .content: "CONTENT"
-        case .text: "TEXT"
-        case .image: "IMAGE"
-        case .audio: "AUDIO"
+        case .stateUnspecified: "STATE_UNSPECIFIED"
+        case .active: "ACTIVE"
+        case .error: "ERROR"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1OutputFieldSpec {
-    public enum FieldType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case fieldTypeUnspecified
-        case content
-        case text
-        case image
-        case audio
+extension Google.VertexAI.GoogleCloudAiplatformV1FileStatus {
+    public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case stateUnspecified
+        case active
+        case error
         case other(String)
     }
 }

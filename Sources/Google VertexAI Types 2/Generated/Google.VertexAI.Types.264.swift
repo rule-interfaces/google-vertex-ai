@@ -5,15 +5,20 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1VertexRagStoreRagResource: Hashable, Sendable, JSON.Coded {
-        @Named("ragCorpus")
-        public var ragCorpus: String?
-        @Named("ragFileIds")
-        public var ragFileIds: [String]?
+    public struct GoogleCloudAiplatformV1RagChunk: Hashable, Sendable, JSON.Coded {
+        @Named("chunkId")
+        public var chunkId: String?
+        @Named("fileId")
+        public var fileId: String?
+        @Named("pageSpan")
+        public var pageSpan: Google.VertexAI.GoogleCloudAiplatformV1RagChunkPageSpan?
+        public var text: String?
 
-        public init(ragCorpus: String? = nil, ragFileIds: [String]? = nil) {
-            self.ragCorpus = ragCorpus
-            self.ragFileIds = ragFileIds
+        public init(chunkId: String? = nil, fileId: String? = nil, pageSpan: Google.VertexAI.GoogleCloudAiplatformV1RagChunkPageSpan? = nil, text: String? = nil) {
+            self.chunkId = chunkId
+            self.fileId = fileId
+            self.pageSpan = pageSpan
+            self.text = text
         }
     }
 }

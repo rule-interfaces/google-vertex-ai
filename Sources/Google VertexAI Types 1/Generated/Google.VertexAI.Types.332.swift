@@ -1,18 +1,17 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1GroundingMetadataSourceFlaggingUri: Hashable, Sendable, JSON.Coded {
-        @Named("flagContentUri")
-        public var flagContentUri: String?
-        @Named("sourceId")
-        public var sourceId: String?
+    public struct GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecGitSource: Hashable, Sendable, JSON.Coded {
+        public var dir: String?
+        public var revision: String?
+        public var url: String?
 
-        public init(flagContentUri: String? = nil, sourceId: String? = nil) {
-            self.flagContentUri = flagContentUri
-            self.sourceId = sourceId
+        public init(dir: String? = nil, revision: String? = nil, url: String? = nil) {
+            self.dir = dir
+            self.revision = revision
+            self.url = url
         }
     }
 }

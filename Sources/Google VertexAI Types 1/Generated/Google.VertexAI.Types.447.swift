@@ -3,11 +3,11 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1RagStoreConfigRagRetrievalConfigHybridSearch: Hashable, Sendable, JSON.Coded {
-        public var alpha: Double?
+    public struct GenaiVertexV1GoogleSearchCallContentGoogleSearchCallArguments: Hashable, Sendable, JSON.Coded {
+        public var queries: [String]?
 
-        public init(alpha: Double? = nil) {
-            self.alpha = alpha
+        public init(queries: [String]? = nil) {
+            self.queries = queries
         }
     }
 }

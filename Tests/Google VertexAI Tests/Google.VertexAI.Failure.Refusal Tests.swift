@@ -41,3 +41,17 @@ extension `Google.VertexAI.Failure.Refusal Tests` {
         }
     }
 }
+
+extension `Google.VertexAI.Failure.Refusal Tests` {
+
+    @Test
+    func `a refusal inside a list keeps Google's explanation`() throws {
+        var response = HTTP.Router.Response(
+            status: .badRequest,
+            headers: [],
+            content: [Byte](utf8: #"[{"error": {"code": 400, "message": "Bad query.", "status": "INVALID_ARGUMENT"}}]"#)
+        )
+        let failure = try Google.VertexAI.Failure.Refusal().parse(&response)
+        #expect(failure == .refused(.badRequest, .init(code: 400, message: "Bad query.", status: "INVALID_ARGUMENT")))
+    }
+}

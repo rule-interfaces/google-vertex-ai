@@ -5,24 +5,47 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1Citation: Hashable, Sendable, JSON.Coded {
-        @Named("endIndex")
-        public var endIndex: Int32?
-        public var license: String?
-        @Named("publicationDate")
-        public var publicationDate: Google.VertexAI.GoogleTypeDate?
-        @Named("startIndex")
-        public var startIndex: Int32?
-        public var title: String?
-        public var uri: String?
+    public struct GoogleCloudAiplatformV1UrlMetadata: Hashable, Sendable, JSON.Coded {
+        @Named("retrievedUrl")
+        public var retrievedUrl: String?
+        @Named("urlRetrievalStatus")
+        public var urlRetrievalStatus: Google.VertexAI.GoogleCloudAiplatformV1UrlMetadata.UrlRetrievalStatus?
 
-        public init(endIndex: Int32? = nil, license: String? = nil, publicationDate: Google.VertexAI.GoogleTypeDate? = nil, startIndex: Int32? = nil, title: String? = nil, uri: String? = nil) {
-            self.endIndex = endIndex
-            self.license = license
-            self.publicationDate = publicationDate
-            self.startIndex = startIndex
-            self.title = title
-            self.uri = uri
+        public init(retrievedUrl: String? = nil, urlRetrievalStatus: Google.VertexAI.GoogleCloudAiplatformV1UrlMetadata.UrlRetrievalStatus? = nil) {
+            self.retrievedUrl = retrievedUrl
+            self.urlRetrievalStatus = urlRetrievalStatus
         }
+    }
+}
+
+extension Google.VertexAI.GoogleCloudAiplatformV1UrlMetadata.UrlRetrievalStatus {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "URL_RETRIEVAL_STATUS_UNSPECIFIED": .urlRetrievalStatusUnspecified
+            case "URL_RETRIEVAL_STATUS_SUCCESS": .urlRetrievalStatusSuccess
+            case "URL_RETRIEVAL_STATUS_ERROR": .urlRetrievalStatusError
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .urlRetrievalStatusUnspecified: "URL_RETRIEVAL_STATUS_UNSPECIFIED"
+        case .urlRetrievalStatusSuccess: "URL_RETRIEVAL_STATUS_SUCCESS"
+        case .urlRetrievalStatusError: "URL_RETRIEVAL_STATUS_ERROR"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Google.VertexAI.GoogleCloudAiplatformV1UrlMetadata {
+    public enum UrlRetrievalStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case urlRetrievalStatusUnspecified
+        case urlRetrievalStatusSuccess
+        case urlRetrievalStatusError
+        case other(String)
     }
 }

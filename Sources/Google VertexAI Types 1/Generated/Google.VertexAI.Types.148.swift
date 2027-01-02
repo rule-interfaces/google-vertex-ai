@@ -4,16 +4,14 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1IntermediateExtractedMemory: Hashable, Sendable, JSON.Coded {
-        public var context: String?
-        public var fact: String?
-        @Named("structuredData")
-        public var structuredData: [String: JSON]?
+    public struct GoogleCloudAiplatformV1MigrateResourceRequestMigrateAutomlModelConfig: Hashable, Sendable, JSON.Coded {
+        public var model: String?
+        @Named("modelDisplayName")
+        public var modelDisplayName: String?
 
-        public init(context: String? = nil, fact: String? = nil, structuredData: [String: JSON]? = nil) {
-            self.context = context
-            self.fact = fact
-            self.structuredData = structuredData
+        public init(model: String? = nil, modelDisplayName: String? = nil) {
+            self.model = model
+            self.modelDisplayName = modelDisplayName
         }
     }
 }

@@ -6,17 +6,17 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1ImageDelta: Hashable, Sendable, JSON.Coded {
+    public struct GenaiVertexV1VideoDelta: Hashable, Sendable, JSON.Coded {
         public var data: IETF.RFC.`4648`.Base64.Bytes?
         @Named("mimeType")
-        public var mimeType: Google.VertexAI.GenaiVertexV1ImageDelta.MimeType?
-        public var resolution: Google.VertexAI.GenaiVertexV1ImageDelta.Resolution?
+        public var mimeType: Google.VertexAI.GenaiVertexV1VideoDelta.MimeType?
+        public var resolution: Google.VertexAI.GenaiVertexV1VideoDelta.Resolution?
         public var uri: String?
 
         public init(
             data: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            mimeType: Google.VertexAI.GenaiVertexV1ImageDelta.MimeType? = nil,
-            resolution: Google.VertexAI.GenaiVertexV1ImageDelta.Resolution? = nil,
+            mimeType: Google.VertexAI.GenaiVertexV1VideoDelta.MimeType? = nil,
+            resolution: Google.VertexAI.GenaiVertexV1VideoDelta.Resolution? = nil,
             uri: String? = nil
         ) {
             self.data = data
@@ -27,19 +27,21 @@ extension Google.VertexAI {
     }
 }
 
-extension Google.VertexAI.GenaiVertexV1ImageDelta.MimeType {
+extension Google.VertexAI.GenaiVertexV1VideoDelta.MimeType {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "TYPE_UNSPECIFIED": .typeUnspecified
-            case "TYPE_PNG": .typePng
-            case "TYPE_JPEG": .typeJpeg
-            case "TYPE_WEBP": .typeWebp
-            case "TYPE_HEIC": .typeHeic
-            case "TYPE_HEIF": .typeHeif
-            case "TYPE_GIF": .typeGif
-            case "TYPE_BMP": .typeBmp
-            case "TYPE_TIFF": .typeTiff
+            case "TYPE_MP4": .typeMp4
+            case "TYPE_MPEG": .typeMpeg
+            case "TYPE_MPG": .typeMpg
+            case "TYPE_MOV": .typeMov
+            case "TYPE_AVI": .typeAvi
+            case "TYPE_X_FLV": .typeXFlv
+            case "TYPE_WEBM": .typeWebm
+            case "TYPE_WMV": .typeWmv
+            case "TYPE_3GPP": .type3Gpp
+            case "TYPE_JPEG2000": .typeJpeg2000
             default: .other(rawValue)
             }
     }
@@ -49,20 +51,22 @@ extension Google.VertexAI.GenaiVertexV1ImageDelta.MimeType {
     public var description: String {
         switch self {
         case .typeUnspecified: "TYPE_UNSPECIFIED"
-        case .typePng: "TYPE_PNG"
-        case .typeJpeg: "TYPE_JPEG"
-        case .typeWebp: "TYPE_WEBP"
-        case .typeHeic: "TYPE_HEIC"
-        case .typeHeif: "TYPE_HEIF"
-        case .typeGif: "TYPE_GIF"
-        case .typeBmp: "TYPE_BMP"
-        case .typeTiff: "TYPE_TIFF"
+        case .typeMp4: "TYPE_MP4"
+        case .typeMpeg: "TYPE_MPEG"
+        case .typeMpg: "TYPE_MPG"
+        case .typeMov: "TYPE_MOV"
+        case .typeAvi: "TYPE_AVI"
+        case .typeXFlv: "TYPE_X_FLV"
+        case .typeWebm: "TYPE_WEBM"
+        case .typeWmv: "TYPE_WMV"
+        case .type3Gpp: "TYPE_3GPP"
+        case .typeJpeg2000: "TYPE_JPEG2000"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GenaiVertexV1ImageDelta.Resolution {
+extension Google.VertexAI.GenaiVertexV1VideoDelta.Resolution {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -89,22 +93,24 @@ extension Google.VertexAI.GenaiVertexV1ImageDelta.Resolution {
     }
 }
 
-extension Google.VertexAI.GenaiVertexV1ImageDelta {
+extension Google.VertexAI.GenaiVertexV1VideoDelta {
     public enum MimeType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case typeUnspecified
-        case typePng
-        case typeJpeg
-        case typeWebp
-        case typeHeic
-        case typeHeif
-        case typeGif
-        case typeBmp
-        case typeTiff
+        case typeMp4
+        case typeMpeg
+        case typeMpg
+        case typeMov
+        case typeAvi
+        case typeXFlv
+        case typeWebm
+        case typeWmv
+        case type3Gpp
+        case typeJpeg2000
         case other(String)
     }
 }
 
-extension Google.VertexAI.GenaiVertexV1ImageDelta {
+extension Google.VertexAI.GenaiVertexV1VideoDelta {
     public enum Resolution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case mediaResolutionUnspecified
         case low

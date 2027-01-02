@@ -5,19 +5,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1NasJobSpec: Hashable, Sendable, JSON.Coded {
-        @Named("multiTrialAlgorithmSpec")
-        public var multiTrialAlgorithmSpec: Google.VertexAI.GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpec?
-        @Named("resumeNasJobId")
-        public var resumeNasJobId: String?
-        @Named("searchSpaceSpec")
-        public var searchSpaceSpec: String?
+    public struct GoogleCloudAiplatformV1NasJobOutput: Hashable, Sendable, JSON.Coded {
+        @Named("multiTrialJobOutput")
+        public var multiTrialJobOutput: Google.VertexAI.GoogleCloudAiplatformV1NasJobOutputMultiTrialJobOutput?
 
-        @inline(never)
-        public init(multiTrialAlgorithmSpec: Google.VertexAI.GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpec? = nil, resumeNasJobId: String? = nil, searchSpaceSpec: String? = nil) {
-            self.multiTrialAlgorithmSpec = multiTrialAlgorithmSpec
-            self.resumeNasJobId = resumeNasJobId
-            self.searchSpaceSpec = searchSpaceSpec
+        public init(multiTrialJobOutput: Google.VertexAI.GoogleCloudAiplatformV1NasJobOutputMultiTrialJobOutput? = nil) {
+            self.multiTrialJobOutput = multiTrialJobOutput
         }
     }
 }

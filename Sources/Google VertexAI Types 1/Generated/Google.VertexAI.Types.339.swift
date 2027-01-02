@@ -1,19 +1,23 @@
 import Coder_Macros
-public import IETF_RFC_4648
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
-import JSON_IETF_RFC_4648
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1TensorboardTensor: Hashable, Sendable, JSON.Coded {
-        public var value: IETF.RFC.`4648`.Base64.Bytes?
-        @Named("versionNumber")
-        public var versionNumber: Int32?
+    public struct GoogleCloudAiplatformV1RagRetrievalConfigFilter: Hashable, Sendable, JSON.Coded {
+        @Named("metadataFilter")
+        public var metadataFilter: String?
+        @Named("vectorDistanceThreshold")
+        public var vectorDistanceThreshold: Google.ProtocolBuffers.Floating?
+        @Named("vectorSimilarityThreshold")
+        public var vectorSimilarityThreshold: Google.ProtocolBuffers.Floating?
 
-        public init(value: IETF.RFC.`4648`.Base64.Bytes? = nil, versionNumber: Int32? = nil) {
-            self.value = value
-            self.versionNumber = versionNumber
+        public init(metadataFilter: String? = nil, vectorDistanceThreshold: Google.ProtocolBuffers.Floating? = nil, vectorSimilarityThreshold: Google.ProtocolBuffers.Floating? = nil) {
+            self.metadataFilter = metadataFilter
+            self.vectorDistanceThreshold = vectorDistanceThreshold
+            self.vectorSimilarityThreshold = vectorSimilarityThreshold
         }
     }
 }

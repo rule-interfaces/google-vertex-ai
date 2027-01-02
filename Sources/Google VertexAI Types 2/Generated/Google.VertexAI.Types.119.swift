@@ -1,14 +1,16 @@
+import Coder_Macros
 public import Google_VertexAI_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ExecuteCodeResponse: Hashable, Sendable, JSON.Coded {
-        public var outputs: [Google.VertexAI.GoogleCloudAiplatformV1Chunk]?
+    public struct GoogleCloudAiplatformV1ServingProfileCmekConfig: Hashable, Sendable, JSON.Coded {
+        @Named("encryptionSpec")
+        public var encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec?
 
-        public init(outputs: [Google.VertexAI.GoogleCloudAiplatformV1Chunk]? = nil) {
-            self.outputs = outputs
+        public init(encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec? = nil) {
+            self.encryptionSpec = encryptionSpec
         }
     }
 }

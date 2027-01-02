@@ -4,15 +4,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ApiAuthApiKeyConfig: Hashable, Sendable, JSON.Coded {
-        @Named("apiKeySecretVersion")
-        public var apiKeySecretVersion: String?
-        @Named("apiKeyString")
-        public var apiKeyString: String?
+    public struct GoogleCloudAiplatformV1RagVectorDbConfigRagManagedDbANN: Hashable, Sendable, JSON.Coded {
+        @Named("leafCount")
+        public var leafCount: Int32?
+        @Named("treeDepth")
+        public var treeDepth: Int32?
 
-        public init(apiKeySecretVersion: String? = nil, apiKeyString: String? = nil) {
-            self.apiKeySecretVersion = apiKeySecretVersion
-            self.apiKeyString = apiKeyString
+        public init(leafCount: Int32? = nil, treeDepth: Int32? = nil) {
+            self.leafCount = leafCount
+            self.treeDepth = treeDepth
         }
     }
 }

@@ -3,45 +3,11 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1CodeExecutionCallContentCodeExecutionCallArguments: Hashable, Sendable, JSON.Coded {
-        public var code: String?
-        public var language: Google.VertexAI.GenaiVertexV1CodeExecutionCallContentCodeExecutionCallArguments.Language?
+    public struct GenaiVertexV1UrlContextCallContentUrlContextCallArguments: Hashable, Sendable, JSON.Coded {
+        public var urls: [String]?
 
-        public init(code: String? = nil, language: Google.VertexAI.GenaiVertexV1CodeExecutionCallContentCodeExecutionCallArguments.Language? = nil) {
-            self.code = code
-            self.language = language
+        public init(urls: [String]? = nil) {
+            self.urls = urls
         }
-    }
-}
-
-extension Google.VertexAI.GenaiVertexV1CodeExecutionCallContentCodeExecutionCallArguments.Language {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "LANGUAGE_UNSPECIFIED": .languageUnspecified
-            case "PYTHON": .python
-            case "BASH": .bash
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .languageUnspecified: "LANGUAGE_UNSPECIFIED"
-        case .python: "PYTHON"
-        case .bash: "BASH"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.VertexAI.GenaiVertexV1CodeExecutionCallContentCodeExecutionCallArguments {
-    public enum Language: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case languageUnspecified
-        case python
-        case bash
-        case other(String)
     }
 }

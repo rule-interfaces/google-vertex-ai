@@ -1,16 +1,14 @@
-import Coder_Macros
 public import Google_VertexAI_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1GenerateSyntheticDataResponse: Hashable, Sendable, JSON.Coded {
-        @Named("syntheticExamples")
-        public var syntheticExamples: [Google.VertexAI.GoogleCloudAiplatformV1SyntheticExample]?
+    public struct GoogleCloudAiplatformV1SyntheticExample: Hashable, Sendable, JSON.Coded {
+        public var fields: [Google.VertexAI.GoogleCloudAiplatformV1SyntheticField]?
 
-        public init(syntheticExamples: [Google.VertexAI.GoogleCloudAiplatformV1SyntheticExample]? = nil) {
-            self.syntheticExamples = syntheticExamples
+        public init(fields: [Google.VertexAI.GoogleCloudAiplatformV1SyntheticField]? = nil) {
+            self.fields = fields
         }
     }
 }

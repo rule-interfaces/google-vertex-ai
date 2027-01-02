@@ -5,15 +5,26 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ListMetadataStoresResponse: Hashable, Sendable, JSON.Coded {
-        @Named("metadataStores")
-        public var metadataStores: [Google.VertexAI.GoogleCloudAiplatformV1MetadataStore]?
-        @Named("nextPageToken")
-        public var nextPageToken: String?
+    public struct GoogleCloudAiplatformV1MigrateResourceRequest: Hashable, Sendable, JSON.Coded {
+        @Named("migrateAutomlDatasetConfig")
+        public var migrateAutomlDatasetConfig: Google.VertexAI.GoogleCloudAiplatformV1MigrateResourceRequestMigrateAutomlDatasetConfig?
+        @Named("migrateAutomlModelConfig")
+        public var migrateAutomlModelConfig: Google.VertexAI.GoogleCloudAiplatformV1MigrateResourceRequestMigrateAutomlModelConfig?
+        @Named("migrateDataLabelingDatasetConfig")
+        public var migrateDataLabelingDatasetConfig: Google.VertexAI.GoogleCloudAiplatformV1MigrateResourceRequestMigrateDataLabelingDatasetConfig?
+        @Named("migrateMlEngineModelVersionConfig")
+        public var migrateMlEngineModelVersionConfig: Google.VertexAI.GoogleCloudAiplatformV1MigrateResourceRequestMigrateMlEngineModelVersionConfig?
 
-        public init(metadataStores: [Google.VertexAI.GoogleCloudAiplatformV1MetadataStore]? = nil, nextPageToken: String? = nil) {
-            self.metadataStores = metadataStores
-            self.nextPageToken = nextPageToken
+        public init(
+            migrateAutomlDatasetConfig: Google.VertexAI.GoogleCloudAiplatformV1MigrateResourceRequestMigrateAutomlDatasetConfig? = nil,
+            migrateAutomlModelConfig: Google.VertexAI.GoogleCloudAiplatformV1MigrateResourceRequestMigrateAutomlModelConfig? = nil,
+            migrateDataLabelingDatasetConfig: Google.VertexAI.GoogleCloudAiplatformV1MigrateResourceRequestMigrateDataLabelingDatasetConfig? = nil,
+            migrateMlEngineModelVersionConfig: Google.VertexAI.GoogleCloudAiplatformV1MigrateResourceRequestMigrateMlEngineModelVersionConfig? = nil
+        ) {
+            self.migrateAutomlDatasetConfig = migrateAutomlDatasetConfig
+            self.migrateAutomlModelConfig = migrateAutomlModelConfig
+            self.migrateDataLabelingDatasetConfig = migrateDataLabelingDatasetConfig
+            self.migrateMlEngineModelVersionConfig = migrateMlEngineModelVersionConfig
         }
     }
 }

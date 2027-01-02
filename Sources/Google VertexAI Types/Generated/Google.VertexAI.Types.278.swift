@@ -1,72 +1,57 @@
 import Coder_Macros
 public import Google_VertexAI_Types_1
+public import Google_VertexAI_Types_2
+public import IETF_RFC_4648
 public import JSON
+import JSON_IETF_RFC_4648
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1Retrieval: Hashable, Sendable, JSON.Coded {
-        @Named("exaAiSearchConfig")
-        public var exaAiSearchConfig: Google.VertexAI.GenaiVertexV1ExaAISearchConfig?
-        @Named("parallelAiSearchConfig")
-        public var parallelAiSearchConfig: Google.VertexAI.GenaiVertexV1ParallelAISearchConfig?
-        @Named("ragStoreConfig")
-        public var ragStoreConfig: Google.VertexAI.GenaiVertexV1RagStoreConfig?
-        @Named("retrievalTypes")
-        public var retrievalTypes: [Google.VertexAI.GenaiVertexV1Retrieval.RetrievalTypes]?
-        @Named("vertexAiSearchConfig")
-        public var vertexAiSearchConfig: Google.VertexAI.GenaiVertexV1VertexAISearchConfig?
+    public struct GenaiVertexV1ToolResultStep: Hashable, Sendable, JSON.Coded {
+        @Named("callId")
+        public var callId: String?
+        @Named("codeExecutionResult")
+        public var codeExecutionResult: Google.VertexAI.GenaiVertexV1CodeExecutionResultStep?
+        @Named("fileSearchResult")
+        public var fileSearchResult: JSON?
+        @Named("functionResult")
+        public var functionResult: Google.VertexAI.GenaiVertexV1FunctionResultStep?
+        @Named("googleMapsResult")
+        public var googleMapsResult: Google.VertexAI.GenaiVertexV1GoogleMapsResultStep?
+        @Named("googleSearchResult")
+        public var googleSearchResult: Google.VertexAI.GenaiVertexV1GoogleSearchResultStep?
+        @Named("processingResult")
+        public var processingResult: JSON?
+        @Named("retrievalResult")
+        public var retrievalResult: Google.VertexAI.GenaiVertexV1RetrievalResultStep?
+        public var signature: IETF.RFC.`4648`.Base64.Bytes?
+        @Named("urlContextResult")
+        public var urlContextResult: Google.VertexAI.GenaiVertexV1UrlContextResultStep?
 
+        @inline(never)
         public init(
-            exaAiSearchConfig: Google.VertexAI.GenaiVertexV1ExaAISearchConfig? = nil,
-            parallelAiSearchConfig: Google.VertexAI.GenaiVertexV1ParallelAISearchConfig? = nil,
-            ragStoreConfig: Google.VertexAI.GenaiVertexV1RagStoreConfig? = nil,
-            retrievalTypes: [Google.VertexAI.GenaiVertexV1Retrieval.RetrievalTypes]? = nil,
-            vertexAiSearchConfig: Google.VertexAI.GenaiVertexV1VertexAISearchConfig? = nil
+            callId: String? = nil,
+            codeExecutionResult: Google.VertexAI.GenaiVertexV1CodeExecutionResultStep? = nil,
+            fileSearchResult: JSON? = nil,
+            functionResult: Google.VertexAI.GenaiVertexV1FunctionResultStep? = nil,
+            googleMapsResult: Google.VertexAI.GenaiVertexV1GoogleMapsResultStep? = nil,
+            googleSearchResult: Google.VertexAI.GenaiVertexV1GoogleSearchResultStep? = nil,
+            processingResult: JSON? = nil,
+            retrievalResult: Google.VertexAI.GenaiVertexV1RetrievalResultStep? = nil,
+            signature: IETF.RFC.`4648`.Base64.Bytes? = nil,
+            urlContextResult: Google.VertexAI.GenaiVertexV1UrlContextResultStep? = nil
         ) {
-            self.exaAiSearchConfig = exaAiSearchConfig
-            self.parallelAiSearchConfig = parallelAiSearchConfig
-            self.ragStoreConfig = ragStoreConfig
-            self.retrievalTypes = retrievalTypes
-            self.vertexAiSearchConfig = vertexAiSearchConfig
+            self.callId = callId
+            self.codeExecutionResult = codeExecutionResult
+            self.fileSearchResult = fileSearchResult
+            self.functionResult = functionResult
+            self.googleMapsResult = googleMapsResult
+            self.googleSearchResult = googleSearchResult
+            self.processingResult = processingResult
+            self.retrievalResult = retrievalResult
+            self.signature = signature
+            self.urlContextResult = urlContextResult
         }
-    }
-}
-
-extension Google.VertexAI.GenaiVertexV1Retrieval.RetrievalTypes {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "RETRIEVAL_TYPE_UNSPECIFIED": .retrievalTypeUnspecified
-            case "RETRIEVAL_TYPE_VERTEX_AI_SEARCH": .retrievalTypeVertexAiSearch
-            case "RETRIEVAL_TYPE_RAG_STORE": .retrievalTypeRagStore
-            case "RETRIEVAL_TYPE_EXA_AI_SEARCH": .retrievalTypeExaAiSearch
-            case "RETRIEVAL_TYPE_PARALLEL_AI_SEARCH": .retrievalTypeParallelAiSearch
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .retrievalTypeUnspecified: "RETRIEVAL_TYPE_UNSPECIFIED"
-        case .retrievalTypeVertexAiSearch: "RETRIEVAL_TYPE_VERTEX_AI_SEARCH"
-        case .retrievalTypeRagStore: "RETRIEVAL_TYPE_RAG_STORE"
-        case .retrievalTypeExaAiSearch: "RETRIEVAL_TYPE_EXA_AI_SEARCH"
-        case .retrievalTypeParallelAiSearch: "RETRIEVAL_TYPE_PARALLEL_AI_SEARCH"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.VertexAI.GenaiVertexV1Retrieval {
-    public enum RetrievalTypes: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case retrievalTypeUnspecified
-        case retrievalTypeVertexAiSearch
-        case retrievalTypeRagStore
-        case retrievalTypeExaAiSearch
-        case retrievalTypeParallelAiSearch
-        case other(String)
     }
 }

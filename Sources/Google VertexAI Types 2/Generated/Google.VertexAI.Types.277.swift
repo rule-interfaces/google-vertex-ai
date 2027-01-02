@@ -1,16 +1,20 @@
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import Google_VertexAI_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1RougeResults: Hashable, Sendable, JSON.Coded {
-        @Named("rougeMetricValues")
-        public var rougeMetricValues: [Google.VertexAI.GoogleCloudAiplatformV1RougeMetricValue]?
+    public struct GoogleCloudAiplatformV1RubricBasedInstructionFollowingResult: Hashable, Sendable, JSON.Coded {
+        @Named("rubricCritiqueResults")
+        public var rubricCritiqueResults: [Google.VertexAI.GoogleCloudAiplatformV1RubricCritiqueResult]?
+        public var score: Google.ProtocolBuffers.Floating?
 
-        public init(rougeMetricValues: [Google.VertexAI.GoogleCloudAiplatformV1RougeMetricValue]? = nil) {
-            self.rougeMetricValues = rougeMetricValues
+        public init(rubricCritiqueResults: [Google.VertexAI.GoogleCloudAiplatformV1RubricCritiqueResult]? = nil, score: Google.ProtocolBuffers.Floating? = nil) {
+            self.rubricCritiqueResults = rubricCritiqueResults
+            self.score = score
         }
     }
 }

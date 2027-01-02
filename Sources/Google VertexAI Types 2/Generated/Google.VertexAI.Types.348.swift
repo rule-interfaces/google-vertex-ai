@@ -5,21 +5,18 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1RagContextsContext: Hashable, Sendable, JSON.Coded {
-        public var chunk: Google.VertexAI.GoogleCloudAiplatformV1RagChunk?
-        public var score: Double?
-        @Named("sourceDisplayName")
-        public var sourceDisplayName: String?
-        @Named("sourceUri")
-        public var sourceUri: String?
-        public var text: String?
+    public struct GoogleCloudAiplatformV1RagRetrievalConfigRanking: Hashable, Sendable, JSON.Coded {
+        @Named("llmRanker")
+        public var llmRanker: Google.VertexAI.GoogleCloudAiplatformV1RagRetrievalConfigRankingLlmRanker?
+        @Named("rankService")
+        public var rankService: Google.VertexAI.GoogleCloudAiplatformV1RagRetrievalConfigRankingRankService?
 
-        public init(chunk: Google.VertexAI.GoogleCloudAiplatformV1RagChunk? = nil, score: Double? = nil, sourceDisplayName: String? = nil, sourceUri: String? = nil, text: String? = nil) {
-            self.chunk = chunk
-            self.score = score
-            self.sourceDisplayName = sourceDisplayName
-            self.sourceUri = sourceUri
-            self.text = text
+        public init(
+            llmRanker: Google.VertexAI.GoogleCloudAiplatformV1RagRetrievalConfigRankingLlmRanker? = nil,
+            rankService: Google.VertexAI.GoogleCloudAiplatformV1RagRetrievalConfigRankingRankService? = nil
+        ) {
+            self.llmRanker = llmRanker
+            self.rankService = rankService
         }
     }
 }

@@ -1,69 +1,33 @@
-public import Coder
 import Coder_Macros
 public import Google_VertexAI_Types_1
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1AgentStatus: Hashable, Sendable, JSON.Coded {
-        @Named("deleteTime")
-        public var deleteTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var state: Google.VertexAI.GoogleCloudAiplatformV1AgentStatus.State?
-        @Named("suspensionReason")
-        public var suspensionReason: Google.VertexAI.GoogleCloudAiplatformV1AgentStatusSuspensionReason?
+    public struct GoogleIamV1TestIamPermissionsResponse: Hashable, Sendable, JSON.Coded {
+        public var permissions: [String]?
 
-        public init(
-            deleteTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            state: Google.VertexAI.GoogleCloudAiplatformV1AgentStatus.State? = nil,
-            suspensionReason: Google.VertexAI.GoogleCloudAiplatformV1AgentStatusSuspensionReason? = nil
-        ) {
-            self.deleteTime = deleteTime
-            self.state = state
-            self.suspensionReason = suspensionReason
+        public init(permissions: [String]? = nil) {
+            self.permissions = permissions
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1AgentStatus.State {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "STATE_UNSPECIFIED": .stateUnspecified
-            case "ACTIVE": .active
-            case "SUSPENDED": .suspended
-            case "ARCHIVED": .archived
-            case "DELETED": .deleted
-            case "PROVISIONING": .provisioning
-            default: .other(rawValue)
-            }
-    }
+extension Google.VertexAI {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct GoogleCloudAiplatformV1BatchDedicatedResources: Hashable, Sendable, JSON.Coded {
+        @Named("machineSpec")
+        public var machineSpec: Google.VertexAI.GoogleCloudAiplatformV1MachineSpec?
+        @Named("maxReplicaCount")
+        public var maxReplicaCount: Int32?
+        @Named("startingReplicaCount")
+        public var startingReplicaCount: Int32?
 
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .stateUnspecified: "STATE_UNSPECIFIED"
-        case .active: "ACTIVE"
-        case .suspended: "SUSPENDED"
-        case .archived: "ARCHIVED"
-        case .deleted: "DELETED"
-        case .provisioning: "PROVISIONING"
-        case .other(let value): value
+        public init(machineSpec: Google.VertexAI.GoogleCloudAiplatformV1MachineSpec? = nil, maxReplicaCount: Int32? = nil, startingReplicaCount: Int32? = nil) {
+            self.machineSpec = machineSpec
+            self.maxReplicaCount = maxReplicaCount
+            self.startingReplicaCount = startingReplicaCount
         }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1AgentStatus {
-    public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case stateUnspecified
-        case active
-        case suspended
-        case archived
-        case deleted
-        case provisioning
-        case other(String)
     }
 }

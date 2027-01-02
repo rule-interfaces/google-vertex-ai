@@ -5,28 +5,46 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1JiraSourceJiraQueries: Hashable, Sendable, JSON.Coded {
-        @Named("apiKeyConfig")
-        public var apiKeyConfig: Google.VertexAI.GoogleCloudAiplatformV1ApiAuthApiKeyConfig?
-        @Named("customQueries")
-        public var customQueries: [String]?
-        public var email: String?
-        public var projects: [String]?
-        @Named("serverUri")
-        public var serverUri: String?
+    public struct GoogleCloudAiplatformV1SharePointSourcesSharePointSource: Hashable, Sendable, JSON.Coded {
+        @Named("clientId")
+        public var clientId: String?
+        @Named("clientSecret")
+        public var clientSecret: Google.VertexAI.GoogleCloudAiplatformV1ApiAuthApiKeyConfig?
+        @Named("driveId")
+        public var driveId: String?
+        @Named("driveName")
+        public var driveName: String?
+        @Named("fileId")
+        public var fileId: String?
+        @Named("sharepointFolderId")
+        public var sharepointFolderId: String?
+        @Named("sharepointFolderPath")
+        public var sharepointFolderPath: String?
+        @Named("sharepointSiteName")
+        public var sharepointSiteName: String?
+        @Named("tenantId")
+        public var tenantId: String?
 
         public init(
-            apiKeyConfig: Google.VertexAI.GoogleCloudAiplatformV1ApiAuthApiKeyConfig? = nil,
-            customQueries: [String]? = nil,
-            email: String? = nil,
-            projects: [String]? = nil,
-            serverUri: String? = nil
+            clientId: String? = nil,
+            clientSecret: Google.VertexAI.GoogleCloudAiplatformV1ApiAuthApiKeyConfig? = nil,
+            driveId: String? = nil,
+            driveName: String? = nil,
+            fileId: String? = nil,
+            sharepointFolderId: String? = nil,
+            sharepointFolderPath: String? = nil,
+            sharepointSiteName: String? = nil,
+            tenantId: String? = nil
         ) {
-            self.apiKeyConfig = apiKeyConfig
-            self.customQueries = customQueries
-            self.email = email
-            self.projects = projects
-            self.serverUri = serverUri
+            self.clientId = clientId
+            self.clientSecret = clientSecret
+            self.driveId = driveId
+            self.driveName = driveName
+            self.fileId = fileId
+            self.sharepointFolderId = sharepointFolderId
+            self.sharepointFolderPath = sharepointFolderPath
+            self.sharepointSiteName = sharepointSiteName
+            self.tenantId = tenantId
         }
     }
 }

@@ -5,11 +5,14 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1BatchReadTensorboardTimeSeriesDataResponse: Hashable, Sendable, JSON.Coded {
+    public struct GoogleCloudAiplatformV1WriteTensorboardRunDataRequest: Hashable, Sendable, JSON.Coded {
+        @Named("tensorboardRun")
+        public var tensorboardRun: String?
         @Named("timeSeriesData")
         public var timeSeriesData: [Google.VertexAI.GoogleCloudAiplatformV1TimeSeriesData]?
 
-        public init(timeSeriesData: [Google.VertexAI.GoogleCloudAiplatformV1TimeSeriesData]? = nil) {
+        public init(tensorboardRun: String? = nil, timeSeriesData: [Google.VertexAI.GoogleCloudAiplatformV1TimeSeriesData]? = nil) {
+            self.tensorboardRun = tensorboardRun
             self.timeSeriesData = timeSeriesData
         }
     }

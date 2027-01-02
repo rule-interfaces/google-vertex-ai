@@ -1,42 +1,17 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1CompactionConfigEventEditingConfig: Hashable, Sendable, JSON.Coded {
-        public var mode: Google.VertexAI.GoogleCloudAiplatformV1CompactionConfigEventEditingConfig.Mode?
+    public struct GoogleCloudAiplatformV1ReasoningEngineSpecContainerSpec: Hashable, Sendable, JSON.Coded {
+        @Named("imageUri")
+        public var imageUri: String?
+        public var port: Int32?
 
-        public init(mode: Google.VertexAI.GoogleCloudAiplatformV1CompactionConfigEventEditingConfig.Mode? = nil) {
-            self.mode = mode
+        public init(imageUri: String? = nil, port: Int32? = nil) {
+            self.imageUri = imageUri
+            self.port = port
         }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1CompactionConfigEventEditingConfig.Mode {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "MODE_UNSPECIFIED": .modeUnspecified
-            case "AUTO": .auto
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .modeUnspecified: "MODE_UNSPECIFIED"
-        case .auto: "AUTO"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1CompactionConfigEventEditingConfig {
-    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case modeUnspecified
-        case auto
-        case other(String)
     }
 }

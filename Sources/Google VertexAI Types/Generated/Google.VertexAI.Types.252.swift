@@ -6,18 +6,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1MetricResult: Hashable, Sendable, JSON.Coded {
-        public var error: Google.VertexAI.GoogleRpcStatus?
-        public var explanation: String?
-        @Named("rubricVerdicts")
-        public var rubricVerdicts: [Google.VertexAI.GoogleCloudAiplatformV1RubricVerdict]?
-        public var score: Double?
+    public struct GoogleCloudAiplatformV1TrajectoryPrecisionInstance: Hashable, Sendable, JSON.Coded {
+        @Named("predictedTrajectory")
+        public var predictedTrajectory: Google.VertexAI.GoogleCloudAiplatformV1Trajectory?
+        @Named("referenceTrajectory")
+        public var referenceTrajectory: Google.VertexAI.GoogleCloudAiplatformV1Trajectory?
 
-        public init(error: Google.VertexAI.GoogleRpcStatus? = nil, explanation: String? = nil, rubricVerdicts: [Google.VertexAI.GoogleCloudAiplatformV1RubricVerdict]? = nil, score: Double? = nil) {
-            self.error = error
-            self.explanation = explanation
-            self.rubricVerdicts = rubricVerdicts
-            self.score = score
+        public init(predictedTrajectory: Google.VertexAI.GoogleCloudAiplatformV1Trajectory? = nil, referenceTrajectory: Google.VertexAI.GoogleCloudAiplatformV1Trajectory? = nil) {
+            self.predictedTrajectory = predictedTrajectory
+            self.referenceTrajectory = referenceTrajectory
         }
     }
 }

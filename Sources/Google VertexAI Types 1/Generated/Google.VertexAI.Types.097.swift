@@ -4,30 +4,29 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1FunctionCallingConfig: Hashable, Sendable, JSON.Coded {
-        @Named("allowedFunctionNames")
-        public var allowedFunctionNames: [String]?
-        public var mode: Google.VertexAI.GoogleCloudAiplatformV1FunctionCallingConfig.Mode?
-        @Named("streamFunctionCallArguments")
-        public var streamFunctionCallArguments: Bool?
+    public struct GoogleCloudAiplatformV1Teammate: Hashable, Sendable, JSON.Coded {
+        public var email: String?
+        @Named("expansionMode")
+        public var expansionMode: Google.VertexAI.GoogleCloudAiplatformV1Teammate.ExpansionMode?
+        @Named("gaiaId")
+        public var gaiaId: String?
 
-        public init(allowedFunctionNames: [String]? = nil, mode: Google.VertexAI.GoogleCloudAiplatformV1FunctionCallingConfig.Mode? = nil, streamFunctionCallArguments: Bool? = nil) {
-            self.allowedFunctionNames = allowedFunctionNames
-            self.mode = mode
-            self.streamFunctionCallArguments = streamFunctionCallArguments
+        public init(email: String? = nil, expansionMode: Google.VertexAI.GoogleCloudAiplatformV1Teammate.ExpansionMode? = nil, gaiaId: String? = nil) {
+            self.email = email
+            self.expansionMode = expansionMode
+            self.gaiaId = gaiaId
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1FunctionCallingConfig.Mode {
+extension Google.VertexAI.GoogleCloudAiplatformV1Teammate.ExpansionMode {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "MODE_UNSPECIFIED": .modeUnspecified
-            case "AUTO": .auto
-            case "ANY": .any
-            case "NONE": .none
-            case "VALIDATED": .validated
+            case "EXPANSION_MODE_UNSPECIFIED": .expansionModeUnspecified
+            case "INFER": .infer
+            case "EXPANDED": .expanded
+            case "NON_EXPANDED": .nonExpanded
             default: .other(rawValue)
             }
     }
@@ -36,23 +35,21 @@ extension Google.VertexAI.GoogleCloudAiplatformV1FunctionCallingConfig.Mode {
 
     public var description: String {
         switch self {
-        case .modeUnspecified: "MODE_UNSPECIFIED"
-        case .auto: "AUTO"
-        case .any: "ANY"
-        case .none: "NONE"
-        case .validated: "VALIDATED"
+        case .expansionModeUnspecified: "EXPANSION_MODE_UNSPECIFIED"
+        case .infer: "INFER"
+        case .expanded: "EXPANDED"
+        case .nonExpanded: "NON_EXPANDED"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1FunctionCallingConfig {
-    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case modeUnspecified
-        case auto
-        case any
-        case none
-        case validated
+extension Google.VertexAI.GoogleCloudAiplatformV1Teammate {
+    public enum ExpansionMode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case expansionModeUnspecified
+        case infer
+        case expanded
+        case nonExpanded
         case other(String)
     }
 }

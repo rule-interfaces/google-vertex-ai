@@ -5,14 +5,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1SlackSourceSlackChannels: Hashable, Sendable, JSON.Coded {
-        @Named("apiKeyConfig")
-        public var apiKeyConfig: Google.VertexAI.GoogleCloudAiplatformV1ApiAuthApiKeyConfig?
-        public var channels: [Google.VertexAI.GoogleCloudAiplatformV1SlackSourceSlackChannelsSlackChannel]?
+    public struct GoogleCloudAiplatformV1RagFileChunkingConfig: Hashable, Sendable, JSON.Coded {
+        @Named("fixedLengthChunking")
+        public var fixedLengthChunking: Google.VertexAI.GoogleCloudAiplatformV1RagFileChunkingConfigFixedLengthChunking?
 
-        public init(apiKeyConfig: Google.VertexAI.GoogleCloudAiplatformV1ApiAuthApiKeyConfig? = nil, channels: [Google.VertexAI.GoogleCloudAiplatformV1SlackSourceSlackChannelsSlackChannel]? = nil) {
-            self.apiKeyConfig = apiKeyConfig
-            self.channels = channels
+        public init(fixedLengthChunking: Google.VertexAI.GoogleCloudAiplatformV1RagFileChunkingConfigFixedLengthChunking? = nil) {
+            self.fixedLengthChunking = fixedLengthChunking
         }
     }
 }

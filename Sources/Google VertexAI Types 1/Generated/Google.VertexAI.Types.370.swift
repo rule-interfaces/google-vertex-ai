@@ -1,14 +1,15 @@
-public import Coder
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1StudySpecParameterSpecConditionalParameterSpecIntValueCondition: Hashable, Sendable, JSON.Coded {
-        public var values: [Coder::Coder.Text<Int64>]?
+    public struct GenaiVertexV1RetrievalResultStep: Hashable, Sendable, JSON.Coded {
+        @Named("isError")
+        public var isError: Bool?
 
-        public init(values: [Coder::Coder.Text<Int64>]? = nil) {
-            self.values = values
+        public init(isError: Bool? = nil) {
+            self.isError = isError
         }
     }
 }

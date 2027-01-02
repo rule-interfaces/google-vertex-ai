@@ -5,22 +5,14 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1IntegratedGradientsAttribution: Hashable, Sendable, JSON.Coded {
-        @Named("blurBaselineConfig")
-        public var blurBaselineConfig: Google.VertexAI.GoogleCloudAiplatformV1BlurBaselineConfig?
-        @Named("smoothGradConfig")
-        public var smoothGradConfig: Google.VertexAI.GoogleCloudAiplatformV1SmoothGradConfig?
-        @Named("stepCount")
-        public var stepCount: Int32?
+    public struct GoogleCloudAiplatformV1SyntheticField: Hashable, Sendable, JSON.Coded {
+        public var content: Google.VertexAI.GoogleCloudAiplatformV1Content?
+        @Named("fieldName")
+        public var fieldName: String?
 
-        public init(
-            blurBaselineConfig: Google.VertexAI.GoogleCloudAiplatformV1BlurBaselineConfig? = nil,
-            smoothGradConfig: Google.VertexAI.GoogleCloudAiplatformV1SmoothGradConfig? = nil,
-            stepCount: Int32? = nil
-        ) {
-            self.blurBaselineConfig = blurBaselineConfig
-            self.smoothGradConfig = smoothGradConfig
-            self.stepCount = stepCount
+        public init(content: Google.VertexAI.GoogleCloudAiplatformV1Content? = nil, fieldName: String? = nil) {
+            self.content = content
+            self.fieldName = fieldName
         }
     }
 }

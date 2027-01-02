@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Byte
 public import Coder
 public import Google_Protocol_Buffers
@@ -99,7 +100,7 @@ extension Google.VertexAI.Path.ReasoningEngine {
         )
     }
 
-    public func streamQuery(classMethod: String? = nil, input: [String: JSON]? = nil) async throws(Google.VertexAI.Failure) -> [Byte] {
+    public func streamQuery(classMethod: String? = nil, input: [String: JSON]? = nil) async throws(Google.VertexAI.Failure) -> Async.Sequence.Witness<[Byte], Google.VertexAI.Failure> {
         try await self.contract.reasoningEngines.streamQuery(
             reasoningEngineId: self.reasoningEngineId,
             GoogleVertexAIContracts8.ReasoningEngines.Request.StreamQuery(classMethod: classMethod, input: input)

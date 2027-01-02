@@ -1,34 +1,49 @@
+public import Coder
 import Coder_Macros
 public import Google_VertexAI_Types_1
+public import Google_VertexAI_Types_2
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1QueryDeployedModelsResponse: Hashable, Sendable, JSON.Coded {
-        @Named("deployedModelRefs")
-        public var deployedModelRefs: [Google.VertexAI.GoogleCloudAiplatformV1DeployedModelRef]?
-        @Named("deployedModels")
-        public var deployedModels: [Google.VertexAI.GoogleCloudAiplatformV1DeployedModel]?
-        @Named("nextPageToken")
-        public var nextPageToken: String?
-        @Named("totalDeployedModelCount")
-        public var totalDeployedModelCount: Int32?
-        @Named("totalEndpointCount")
-        public var totalEndpointCount: Int32?
+    public struct GoogleCloudAiplatformV1DeploymentResourcePool: Hashable, Sendable, JSON.Coded {
+        @Named("createTime")
+        public var createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Named("dedicatedResources")
+        public var dedicatedResources: Google.VertexAI.GoogleCloudAiplatformV1DedicatedResources?
+        @Named("disableContainerLogging")
+        public var disableContainerLogging: Bool?
+        @Named("encryptionSpec")
+        public var encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec?
+        public var name: String?
+        @Named("satisfiesPzi")
+        public var satisfiesPzi: Bool?
+        @Named("satisfiesPzs")
+        public var satisfiesPzs: Bool?
+        @Named("serviceAccount")
+        public var serviceAccount: String?
 
         public init(
-            deployedModelRefs: [Google.VertexAI.GoogleCloudAiplatformV1DeployedModelRef]? = nil,
-            deployedModels: [Google.VertexAI.GoogleCloudAiplatformV1DeployedModel]? = nil,
-            nextPageToken: String? = nil,
-            totalDeployedModelCount: Int32? = nil,
-            totalEndpointCount: Int32? = nil
+            createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            dedicatedResources: Google.VertexAI.GoogleCloudAiplatformV1DedicatedResources? = nil,
+            disableContainerLogging: Bool? = nil,
+            encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec? = nil,
+            name: String? = nil,
+            satisfiesPzi: Bool? = nil,
+            satisfiesPzs: Bool? = nil,
+            serviceAccount: String? = nil
         ) {
-            self.deployedModelRefs = deployedModelRefs
-            self.deployedModels = deployedModels
-            self.nextPageToken = nextPageToken
-            self.totalDeployedModelCount = totalDeployedModelCount
-            self.totalEndpointCount = totalEndpointCount
+            self.createTime = createTime
+            self.dedicatedResources = dedicatedResources
+            self.disableContainerLogging = disableContainerLogging
+            self.encryptionSpec = encryptionSpec
+            self.name = name
+            self.satisfiesPzi = satisfiesPzi
+            self.satisfiesPzs = satisfiesPzs
+            self.serviceAccount = serviceAccount
         }
     }
 }

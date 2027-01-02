@@ -1,15 +1,18 @@
-public import IETF_RFC_4648
+import Coder_Macros
 public import JSON
-import JSON_IETF_RFC_4648
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1Metadata: Hashable, Sendable, JSON.Coded {
-        public var attributes: [String: IETF.RFC.`4648`.Base64.Bytes]?
+    public struct GoogleCloudAiplatformV1ReasoningEngineSpecBuildSpec: Hashable, Sendable, JSON.Coded {
+        @Named("serviceAccount")
+        public var serviceAccount: String?
+        @Named("workerPool")
+        public var workerPool: String?
 
-        public init(attributes: [String: IETF.RFC.`4648`.Base64.Bytes]? = nil) {
-            self.attributes = attributes
+        public init(serviceAccount: String? = nil, workerPool: String? = nil) {
+            self.serviceAccount = serviceAccount
+            self.workerPool = workerPool
         }
     }
 }

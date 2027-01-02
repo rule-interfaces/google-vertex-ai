@@ -5,20 +5,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1CodeMenderAgentConfigFixRequest: Hashable, Sendable, JSON.Coded {
-        public var description: String?
-        @Named("findingId")
-        public var findingId: String?
-        @Named("preFixTriage")
-        public var preFixTriage: Bool?
-        @Named("sourceFiles")
-        public var sourceFiles: [Google.VertexAI.GenaiVertexV1CodeMenderAgentConfigFileContent]?
+    public struct GenaiVertexV1ToolChoiceConfig: Hashable, Sendable, JSON.Coded {
+        @Named("allowedTools")
+        public var allowedTools: Google.VertexAI.GenaiVertexV1AllowedTools?
 
-        public init(description: String? = nil, findingId: String? = nil, preFixTriage: Bool? = nil, sourceFiles: [Google.VertexAI.GenaiVertexV1CodeMenderAgentConfigFileContent]? = nil) {
-            self.description = description
-            self.findingId = findingId
-            self.preFixTriage = preFixTriage
-            self.sourceFiles = sourceFiles
+        public init(allowedTools: Google.VertexAI.GenaiVertexV1AllowedTools? = nil) {
+            self.allowedTools = allowedTools
         }
     }
 }

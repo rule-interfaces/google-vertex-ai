@@ -1,13 +1,12 @@
-public import Coder
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1Int64Array: Hashable, Sendable, JSON.Coded {
-        public var values: [Coder::Coder.Text<Int64>]?
+    public struct GoogleCloudAiplatformV1StringArray: Hashable, Sendable, JSON.Coded {
+        public var values: [String]?
 
-        public init(values: [Coder::Coder.Text<Int64>]? = nil) {
+        public init(values: [String]? = nil) {
             self.values = values
         }
     }

@@ -1,50 +1,35 @@
-public import Coder
 import Coder_Macros
 public import Google_VertexAI_Types_1
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1EvaluationSet: Hashable, Sendable, JSON.Coded {
-        @Named("agentConfigs")
-        public var agentConfigs: [String: Google.VertexAI.GoogleCloudAiplatformV1AgentConfig]?
-        @Named("createTime")
-        public var createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("displayName")
-        public var displayName: String?
-        @Named("encryptionSpec")
-        public var encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec?
-        @Named("evaluationItems")
-        public var evaluationItems: [String]?
-        public var labels: [String: String]?
-        public var metadata: JSON?
-        public var name: String?
-        @Named("updateTime")
-        public var updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public struct GoogleCloudAiplatformV1AgentConfig: Hashable, Sendable, JSON.Coded {
+        @Named("agentId")
+        public var agentId: String?
+        @Named("agentType")
+        public var agentType: String?
+        public var description: String?
+        public var instruction: String?
+        @Named("subAgents")
+        public var subAgents: [String]?
+        public var tools: [Google.VertexAI.GoogleCloudAiplatformV1Tool]?
 
         public init(
-            agentConfigs: [String: Google.VertexAI.GoogleCloudAiplatformV1AgentConfig]? = nil,
-            createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            displayName: String? = nil,
-            encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec? = nil,
-            evaluationItems: [String]? = nil,
-            labels: [String: String]? = nil,
-            metadata: JSON? = nil,
-            name: String? = nil,
-            updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+            agentId: String? = nil,
+            agentType: String? = nil,
+            description: String? = nil,
+            instruction: String? = nil,
+            subAgents: [String]? = nil,
+            tools: [Google.VertexAI.GoogleCloudAiplatformV1Tool]? = nil
         ) {
-            self.agentConfigs = agentConfigs
-            self.createTime = createTime
-            self.displayName = displayName
-            self.encryptionSpec = encryptionSpec
-            self.evaluationItems = evaluationItems
-            self.labels = labels
-            self.metadata = metadata
-            self.name = name
-            self.updateTime = updateTime
+            self.agentId = agentId
+            self.agentType = agentType
+            self.description = description
+            self.instruction = instruction
+            self.subAgents = subAgents
+            self.tools = tools
         }
     }
 }

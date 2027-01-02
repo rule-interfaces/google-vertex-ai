@@ -1,4 +1,5 @@
-import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
 public import JSON
@@ -6,26 +7,13 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ModelMonitoringObjectiveConfig: Hashable, Sendable, JSON.Coded {
-        @Named("explanationConfig")
-        public var explanationConfig: Google.VertexAI.GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigExplanationConfig?
-        @Named("predictionDriftDetectionConfig")
-        public var predictionDriftDetectionConfig: Google.VertexAI.GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigPredictionDriftDetectionConfig?
-        @Named("trainingDataset")
-        public var trainingDataset: Google.VertexAI.GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigTrainingDataset?
-        @Named("trainingPredictionSkewDetectionConfig")
-        public var trainingPredictionSkewDetectionConfig: Google.VertexAI.GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigTrainingPredictionSkewDetectionConfig?
+    public struct GoogleCloudAiplatformV1RetrieveMemoriesResponseRetrievedMemory: Hashable, Sendable, JSON.Coded {
+        public var distance: Google.ProtocolBuffers.Floating?
+        public var memory: Google.VertexAI.GoogleCloudAiplatformV1Memory?
 
-        public init(
-            explanationConfig: Google.VertexAI.GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigExplanationConfig? = nil,
-            predictionDriftDetectionConfig: Google.VertexAI.GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigPredictionDriftDetectionConfig? = nil,
-            trainingDataset: Google.VertexAI.GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigTrainingDataset? = nil,
-            trainingPredictionSkewDetectionConfig: Google.VertexAI.GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigTrainingPredictionSkewDetectionConfig? = nil
-        ) {
-            self.explanationConfig = explanationConfig
-            self.predictionDriftDetectionConfig = predictionDriftDetectionConfig
-            self.trainingDataset = trainingDataset
-            self.trainingPredictionSkewDetectionConfig = trainingPredictionSkewDetectionConfig
+        public init(distance: Google.ProtocolBuffers.Floating? = nil, memory: Google.VertexAI.GoogleCloudAiplatformV1Memory? = nil) {
+            self.distance = distance
+            self.memory = memory
         }
     }
 }

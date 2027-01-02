@@ -1,20 +1,15 @@
-import Coder_Macros
 public import Google_VertexAI_Types_1
+public import Google_VertexAI_Types_2
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1CodeExecutionResultStep: Hashable, Sendable, JSON.Coded {
-        public var content: Google.VertexAI.GenaiVertexV1ContentList?
-        @Named("isError")
-        public var isError: Bool?
-        public var result: String?
+    public struct GoogleCloudAiplatformV1PublisherModelCallToActionOpenNotebooks: Hashable, Sendable, JSON.Coded {
+        public var notebooks: [Google.VertexAI.GoogleCloudAiplatformV1PublisherModelCallToActionRegionalResourceReferences]?
 
-        public init(content: Google.VertexAI.GenaiVertexV1ContentList? = nil, isError: Bool? = nil, result: String? = nil) {
-            self.content = content
-            self.isError = isError
-            self.result = result
+        public init(notebooks: [Google.VertexAI.GoogleCloudAiplatformV1PublisherModelCallToActionRegionalResourceReferences]? = nil) {
+            self.notebooks = notebooks
         }
     }
 }

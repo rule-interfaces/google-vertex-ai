@@ -1,18 +1,15 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ServiceAccountSpec: Hashable, Sendable, JSON.Coded {
-        @Named("enableCustomServiceAccount")
-        public var enableCustomServiceAccount: Bool?
-        @Named("serviceAccount")
-        public var serviceAccount: String?
+    public struct GoogleCloudAiplatformV1SandboxEnvironmentTemplateResourceRequirements: Hashable, Sendable, JSON.Coded {
+        public var limits: [String: String]?
+        public var requests: [String: String]?
 
-        public init(enableCustomServiceAccount: Bool? = nil, serviceAccount: String? = nil) {
-            self.enableCustomServiceAccount = enableCustomServiceAccount
-            self.serviceAccount = serviceAccount
+        public init(limits: [String: String]? = nil, requests: [String: String]? = nil) {
+            self.limits = limits
+            self.requests = requests
         }
     }
 }

@@ -1,39 +1,75 @@
-public import Coder
 import Coder_Macros
 public import Google_VertexAI_Types_1
 public import Google_VertexAI_Types_2
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ModelEvaluationSlice: Hashable, Sendable, JSON.Coded {
-        @Named("createTime")
-        public var createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var metrics: JSON?
-        @Named("metricsSchemaUri")
-        public var metricsSchemaUri: String?
-        @Named("modelExplanation")
-        public var modelExplanation: Google.VertexAI.GoogleCloudAiplatformV1ModelExplanation?
-        public var name: String?
-        public var slice: Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluationSliceSlice?
+    public struct GoogleCloudAiplatformV1EvaluatedAnnotation: Hashable, Sendable, JSON.Coded {
+        @Named("dataItemPayload")
+        public var dataItemPayload: JSON?
+        @Named("errorAnalysisAnnotations")
+        public var errorAnalysisAnnotations: [Google.VertexAI.GoogleCloudAiplatformV1ErrorAnalysisAnnotation]?
+        @Named("evaluatedDataItemViewId")
+        public var evaluatedDataItemViewId: String?
+        public var explanations: [Google.VertexAI.GoogleCloudAiplatformV1EvaluatedAnnotationExplanation]?
+        @Named("groundTruths")
+        public var groundTruths: [JSON]?
+        public var predictions: [JSON]?
+        public var type: Google.VertexAI.GoogleCloudAiplatformV1EvaluatedAnnotation.TypeValue?
 
         public init(
-            createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            metrics: JSON? = nil,
-            metricsSchemaUri: String? = nil,
-            modelExplanation: Google.VertexAI.GoogleCloudAiplatformV1ModelExplanation? = nil,
-            name: String? = nil,
-            slice: Google.VertexAI.GoogleCloudAiplatformV1ModelEvaluationSliceSlice? = nil
+            dataItemPayload: JSON? = nil,
+            errorAnalysisAnnotations: [Google.VertexAI.GoogleCloudAiplatformV1ErrorAnalysisAnnotation]? = nil,
+            evaluatedDataItemViewId: String? = nil,
+            explanations: [Google.VertexAI.GoogleCloudAiplatformV1EvaluatedAnnotationExplanation]? = nil,
+            groundTruths: [JSON]? = nil,
+            predictions: [JSON]? = nil,
+            type: Google.VertexAI.GoogleCloudAiplatformV1EvaluatedAnnotation.TypeValue? = nil
         ) {
-            self.createTime = createTime
-            self.metrics = metrics
-            self.metricsSchemaUri = metricsSchemaUri
-            self.modelExplanation = modelExplanation
-            self.name = name
-            self.slice = slice
+            self.dataItemPayload = dataItemPayload
+            self.errorAnalysisAnnotations = errorAnalysisAnnotations
+            self.evaluatedDataItemViewId = evaluatedDataItemViewId
+            self.explanations = explanations
+            self.groundTruths = groundTruths
+            self.predictions = predictions
+            self.type = type
         }
+    }
+}
+
+extension Google.VertexAI.GoogleCloudAiplatformV1EvaluatedAnnotation.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "EVALUATED_ANNOTATION_TYPE_UNSPECIFIED": .evaluatedAnnotationTypeUnspecified
+            case "TRUE_POSITIVE": .truePositive
+            case "FALSE_POSITIVE": .falsePositive
+            case "FALSE_NEGATIVE": .falseNegative
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .evaluatedAnnotationTypeUnspecified: "EVALUATED_ANNOTATION_TYPE_UNSPECIFIED"
+        case .truePositive: "TRUE_POSITIVE"
+        case .falsePositive: "FALSE_POSITIVE"
+        case .falseNegative: "FALSE_NEGATIVE"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Google.VertexAI.GoogleCloudAiplatformV1EvaluatedAnnotation {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case evaluatedAnnotationTypeUnspecified
+        case truePositive
+        case falsePositive
+        case falseNegative
+        case other(String)
     }
 }

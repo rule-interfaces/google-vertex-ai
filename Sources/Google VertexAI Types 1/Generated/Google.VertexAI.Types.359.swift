@@ -1,15 +1,15 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1BlurBaselineConfig: Hashable, Sendable, JSON.Coded {
-        @Named("maxBlurSigma")
-        public var maxBlurSigma: Double?
+    public struct GenaiVertexV1SpeechAnnotation: Hashable, Sendable, JSON.Coded {
+        public var speaker: String?
+        public var style: String?
 
-        public init(maxBlurSigma: Double? = nil) {
-            self.maxBlurSigma = maxBlurSigma
+        public init(speaker: String? = nil, style: String? = nil) {
+            self.speaker = speaker
+            self.style = style
         }
     }
 }

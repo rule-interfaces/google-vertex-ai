@@ -5,23 +5,19 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1EvaluationRubricConfig: Hashable, Sendable, JSON.Coded {
-        @Named("predefinedRubricGenerationSpec")
-        public var predefinedRubricGenerationSpec: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunMetricPredefinedMetricSpec?
-        @Named("rubricGenerationSpec")
-        public var rubricGenerationSpec: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunMetricRubricGenerationSpec?
-        @Named("rubricGroupKey")
-        public var rubricGroupKey: String?
+    public struct GoogleCloudAiplatformV1EvaluationRunEvaluationConfigAutoraterConfig: Hashable, Sendable, JSON.Coded {
+        @Named("autoraterModel")
+        public var autoraterModel: String?
+        @Named("generationConfig")
+        public var generationConfig: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfig?
+        @Named("sampleCount")
+        public var sampleCount: Int32?
 
         @inline(never)
-        public init(
-            predefinedRubricGenerationSpec: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunMetricPredefinedMetricSpec? = nil,
-            rubricGenerationSpec: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunMetricRubricGenerationSpec? = nil,
-            rubricGroupKey: String? = nil
-        ) {
-            self.predefinedRubricGenerationSpec = predefinedRubricGenerationSpec
-            self.rubricGenerationSpec = rubricGenerationSpec
-            self.rubricGroupKey = rubricGroupKey
+        public init(autoraterModel: String? = nil, generationConfig: Google.VertexAI.GoogleCloudAiplatformV1GenerationConfig? = nil, sampleCount: Int32? = nil) {
+            self.autoraterModel = autoraterModel
+            self.generationConfig = generationConfig
+            self.sampleCount = sampleCount
         }
     }
 }

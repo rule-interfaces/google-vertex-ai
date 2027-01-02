@@ -4,11 +4,11 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1ThoughtSummaryDelta: Hashable, Sendable, JSON.Coded {
-        public var content: Google.VertexAI.GenaiVertexV1Content?
+    public struct GenaiVertexV1ContentList: Hashable, Sendable, JSON.Coded {
+        public var contents: [Google.VertexAI.GenaiVertexV1Content]?
 
-        public init(content: Google.VertexAI.GenaiVertexV1Content? = nil) {
-            self.content = content
+        public init(contents: [Google.VertexAI.GenaiVertexV1Content]? = nil) {
+            self.contents = contents
         }
     }
 }

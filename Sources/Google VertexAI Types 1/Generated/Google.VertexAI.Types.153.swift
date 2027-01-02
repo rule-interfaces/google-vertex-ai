@@ -4,24 +4,25 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1SamplingStrategyRandomSampleConfig: Hashable, Sendable, JSON.Coded {
-        @Named("sampleRate")
-        public var sampleRate: Double?
+    public struct GoogleCloudAiplatformV1EnvVar: Hashable, Sendable, JSON.Coded {
+        public var name: String?
+        public var value: String?
 
-        public init(sampleRate: Double? = nil) {
-            self.sampleRate = sampleRate
+        public init(name: String? = nil, value: String? = nil) {
+            self.name = name
+            self.value = value
         }
     }
 }
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ModelMonitoringAlertConfigEmailAlertConfig: Hashable, Sendable, JSON.Coded {
-        @Named("userEmails")
-        public var userEmails: [String]?
+    public struct GoogleCloudAiplatformV1Port: Hashable, Sendable, JSON.Coded {
+        @Named("containerPort")
+        public var containerPort: Int32?
 
-        public init(userEmails: [String]? = nil) {
-            self.userEmails = userEmails
+        public init(containerPort: Int32? = nil) {
+            self.containerPort = containerPort
         }
     }
 }

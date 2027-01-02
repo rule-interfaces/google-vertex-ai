@@ -122,5 +122,24 @@
             let request = try #require(asked.withLock { $0.first })
             #expect(request.target.reference == "https://aiplatform.googleapis.com/v1/publishers/google/models/m:streamGenerateContent?alt=sse")
         }
+
+        @Test
+        func `a raw prediction gives the model's own reply part by part`() async throws {
+            let chunks = ["{\"token\":\"Hel\"}\n", "{\"token\":\"lo\"}\n"].map { [Byte](utf8: $0) }
+            let network = HTTP.Client(
+                streaming: .answered { _ in
+                    IETF.RFC.`9110`.Message.Response(status: .ok, content: HTTP.Client.Body(chunks: chunks))
+                }
+            )
+            let client = Google.VertexAI.client(key: try Google.VertexAI.Key("invented"), over: network)
+
+            var received: [[Byte]] = []
+            let parts = try await Google.VertexAI.Path(Google.VertexAI.API(over: client))
+                .project("p").location("l").publisher("google").model("m")
+                .streamRawPredict(.init([Byte](utf8: "{}")))
+            for try await part in parts { received.append(part) }
+
+            #expect(received == chunks)
+        }
     }
 #endif

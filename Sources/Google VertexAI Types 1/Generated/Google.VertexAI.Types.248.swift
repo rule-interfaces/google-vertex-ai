@@ -3,27 +3,25 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1CodeExecutionResult: Hashable, Sendable, JSON.Coded {
+    public struct GoogleCloudAiplatformV1ExecutableCode: Hashable, Sendable, JSON.Coded {
+        public var code: String?
         public var id: String?
-        public var outcome: Google.VertexAI.GoogleCloudAiplatformV1CodeExecutionResult.Outcome?
-        public var output: String?
+        public var language: Google.VertexAI.GoogleCloudAiplatformV1ExecutableCode.Language?
 
-        public init(id: String? = nil, outcome: Google.VertexAI.GoogleCloudAiplatformV1CodeExecutionResult.Outcome? = nil, output: String? = nil) {
+        public init(code: String? = nil, id: String? = nil, language: Google.VertexAI.GoogleCloudAiplatformV1ExecutableCode.Language? = nil) {
+            self.code = code
             self.id = id
-            self.outcome = outcome
-            self.output = output
+            self.language = language
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1CodeExecutionResult.Outcome {
+extension Google.VertexAI.GoogleCloudAiplatformV1ExecutableCode.Language {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "OUTCOME_UNSPECIFIED": .outcomeUnspecified
-            case "OUTCOME_OK": .outcomeOk
-            case "OUTCOME_FAILED": .outcomeFailed
-            case "OUTCOME_DEADLINE_EXCEEDED": .outcomeDeadlineExceeded
+            case "LANGUAGE_UNSPECIFIED": .languageUnspecified
+            case "PYTHON": .python
             default: .other(rawValue)
             }
     }
@@ -32,21 +30,17 @@ extension Google.VertexAI.GoogleCloudAiplatformV1CodeExecutionResult.Outcome {
 
     public var description: String {
         switch self {
-        case .outcomeUnspecified: "OUTCOME_UNSPECIFIED"
-        case .outcomeOk: "OUTCOME_OK"
-        case .outcomeFailed: "OUTCOME_FAILED"
-        case .outcomeDeadlineExceeded: "OUTCOME_DEADLINE_EXCEEDED"
+        case .languageUnspecified: "LANGUAGE_UNSPECIFIED"
+        case .python: "PYTHON"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1CodeExecutionResult {
-    public enum Outcome: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case outcomeUnspecified
-        case outcomeOk
-        case outcomeFailed
-        case outcomeDeadlineExceeded
+extension Google.VertexAI.GoogleCloudAiplatformV1ExecutableCode {
+    public enum Language: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case languageUnspecified
+        case python
         case other(String)
     }
 }

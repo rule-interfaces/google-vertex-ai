@@ -6,12 +6,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1DeleteFeatureValuesRequestSelectEntity: Hashable, Sendable, JSON.Coded {
-        @Named("entityIdSelector")
-        public var entityIdSelector: Google.VertexAI.GoogleCloudAiplatformV1EntityIdSelector?
+    public struct GoogleCloudAiplatformV1ListEntityTypesResponse: Hashable, Sendable, JSON.Coded {
+        @Named("entityTypes")
+        public var entityTypes: [Google.VertexAI.GoogleCloudAiplatformV1EntityType]?
+        @Named("nextPageToken")
+        public var nextPageToken: String?
 
-        public init(entityIdSelector: Google.VertexAI.GoogleCloudAiplatformV1EntityIdSelector? = nil) {
-            self.entityIdSelector = entityIdSelector
+        public init(entityTypes: [Google.VertexAI.GoogleCloudAiplatformV1EntityType]? = nil, nextPageToken: String? = nil) {
+            self.entityTypes = entityTypes
+            self.nextPageToken = nextPageToken
         }
     }
 }

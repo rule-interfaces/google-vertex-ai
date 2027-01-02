@@ -4,24 +4,23 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1TaskDescriptionStrategy: Hashable, Sendable, JSON.Coded {
-        @Named("taskDescription")
-        public var taskDescription: String?
+    public struct GoogleCloudAiplatformV1GcsSource: Hashable, Sendable, JSON.Coded {
+        public var uris: [String]?
 
-        public init(taskDescription: String? = nil) {
-            self.taskDescription = taskDescription
+        public init(uris: [String]? = nil) {
+            self.uris = uris
         }
     }
 }
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1GeminiAgentConfig: Hashable, Sendable, JSON.Coded {
-        @Named("geminiAgent")
-        public var geminiAgent: String?
+    public struct GoogleCloudAiplatformV1BigQueryDestination: Hashable, Sendable, JSON.Coded {
+        @Named("outputUri")
+        public var outputUri: String?
 
-        public init(geminiAgent: String? = nil) {
-            self.geminiAgent = geminiAgent
+        public init(outputUri: String? = nil) {
+            self.outputUri = outputUri
         }
     }
 }

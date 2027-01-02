@@ -4,12 +4,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ReasoningEngineSpecDeploymentSpecAgentGatewayConfigClientToAgentConfig: Hashable, Sendable, JSON.Coded {
-        @Named("agentGateway")
-        public var agentGateway: String?
+    public struct GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecAgentConfigSourceAdkConfig: Hashable, Sendable, JSON.Coded {
+        @Named("jsonConfig")
+        public var jsonConfig: [String: JSON]?
 
-        public init(agentGateway: String? = nil) {
-            self.agentGateway = agentGateway
+        public init(jsonConfig: [String: JSON]? = nil) {
+            self.jsonConfig = jsonConfig
         }
     }
 }

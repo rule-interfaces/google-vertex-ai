@@ -1,21 +1,24 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ExportFilterSplit: Hashable, Sendable, JSON.Coded {
-        @Named("testFilter")
-        public var testFilter: String?
-        @Named("trainingFilter")
-        public var trainingFilter: String?
-        @Named("validationFilter")
-        public var validationFilter: String?
+    public struct GenaiVertexV1CreateDecisionRequestChoiceQuestion: Hashable, Sendable, JSON.Coded {
+        public var criteria: [String: String]?
 
-        public init(testFilter: String? = nil, trainingFilter: String? = nil, validationFilter: String? = nil) {
-            self.testFilter = testFilter
-            self.trainingFilter = trainingFilter
-            self.validationFilter = validationFilter
+        public init(criteria: [String: String]? = nil) {
+            self.criteria = criteria
+        }
+    }
+}
+
+extension Google.VertexAI {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct GenaiVertexV1CreateDecisionRequestScoreQuestion: Hashable, Sendable, JSON.Coded {
+        public var criteria: [String]?
+
+        public init(criteria: [String]? = nil) {
+            self.criteria = criteria
         }
     }
 }

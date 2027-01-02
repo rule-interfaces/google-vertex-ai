@@ -1,23 +1,18 @@
+public import Coder
 import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecPythonSpec: Hashable, Sendable, JSON.Coded {
-        @Named("entrypointModule")
-        public var entrypointModule: String?
-        @Named("entrypointObject")
-        public var entrypointObject: String?
-        @Named("requirementsFile")
-        public var requirementsFile: String?
-        public var version: String?
+    public struct GoogleCloudAiplatformV1ReadTensorboardUsageResponsePerUserUsageData: Hashable, Sendable, JSON.Coded {
+        public var username: String?
+        @Named("viewCount")
+        public var viewCount: Coder::Coder.Text<Int64>?
 
-        public init(entrypointModule: String? = nil, entrypointObject: String? = nil, requirementsFile: String? = nil, version: String? = nil) {
-            self.entrypointModule = entrypointModule
-            self.entrypointObject = entrypointObject
-            self.requirementsFile = requirementsFile
-            self.version = version
+        public init(username: String? = nil, viewCount: Coder::Coder.Text<Int64>? = nil) {
+            self.username = username
+            self.viewCount = viewCount
         }
     }
 }

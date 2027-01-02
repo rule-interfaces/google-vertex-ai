@@ -4,11 +4,14 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1GenerateMemoriesRequestDirectContentsSourceEvent: Hashable, Sendable, JSON.Coded {
-        public var content: Google.VertexAI.GoogleCloudAiplatformV1Content?
+    public struct GenaiVertexV1StepDelta: Hashable, Sendable, JSON.Coded {
+        public var delta: Google.VertexAI.GenaiVertexV1StepDeltaData?
+        public var index: Int32?
 
-        public init(content: Google.VertexAI.GoogleCloudAiplatformV1Content? = nil) {
-            self.content = content
+        @inline(never)
+        public init(delta: Google.VertexAI.GenaiVertexV1StepDeltaData? = nil, index: Int32? = nil) {
+            self.delta = delta
+            self.index = index
         }
     }
 }

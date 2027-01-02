@@ -5,15 +5,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ListFeatureOnlineStoresResponse: Hashable, Sendable, JSON.Coded {
-        @Named("featureOnlineStores")
-        public var featureOnlineStores: [Google.VertexAI.GoogleCloudAiplatformV1FeatureOnlineStore]?
-        @Named("nextPageToken")
-        public var nextPageToken: String?
+    public struct GoogleCloudAiplatformV1SearchNearestEntitiesResponse: Hashable, Sendable, JSON.Coded {
+        @Named("nearestNeighbors")
+        public var nearestNeighbors: Google.VertexAI.GoogleCloudAiplatformV1NearestNeighbors?
 
-        public init(featureOnlineStores: [Google.VertexAI.GoogleCloudAiplatformV1FeatureOnlineStore]? = nil, nextPageToken: String? = nil) {
-            self.featureOnlineStores = featureOnlineStores
-            self.nextPageToken = nextPageToken
+        public init(nearestNeighbors: Google.VertexAI.GoogleCloudAiplatformV1NearestNeighbors? = nil) {
+            self.nearestNeighbors = nearestNeighbors
         }
     }
 }

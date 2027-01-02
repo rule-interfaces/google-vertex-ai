@@ -346,7 +346,7 @@ extension Google.VertexAI.Path.Project.Location.Endpoint {
         )
     }
 
-    public func streamRawPredict(_ request: HTTP.Body.Media) async throws(Google.VertexAI.Failure) -> [Byte] {
+    public func streamRawPredict(_ request: HTTP.Body.Media) async throws(Google.VertexAI.Failure) -> Async.Sequence.Witness<[Byte], Google.VertexAI.Failure> {
         try await self.contract.projects.locations.endpoints.streamRawPredict(projectId: self.projectId, locationId: self.locationId, endpointId: self.endpointId, request)
     }
 

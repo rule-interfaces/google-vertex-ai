@@ -5,12 +5,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1NasJobOutput: Hashable, Sendable, JSON.Coded {
-        @Named("multiTrialJobOutput")
-        public var multiTrialJobOutput: Google.VertexAI.GoogleCloudAiplatformV1NasJobOutputMultiTrialJobOutput?
+    public struct GoogleCloudAiplatformV1ListNasJobsResponse: Hashable, Sendable, JSON.Coded {
+        @Named("nasJobs")
+        public var nasJobs: [Google.VertexAI.GoogleCloudAiplatformV1NasJob]?
+        @Named("nextPageToken")
+        public var nextPageToken: String?
 
-        public init(multiTrialJobOutput: Google.VertexAI.GoogleCloudAiplatformV1NasJobOutputMultiTrialJobOutput? = nil) {
-            self.multiTrialJobOutput = multiTrialJobOutput
+        public init(nasJobs: [Google.VertexAI.GoogleCloudAiplatformV1NasJob]? = nil, nextPageToken: String? = nil) {
+            self.nasJobs = nasJobs
+            self.nextPageToken = nextPageToken
         }
     }
 }

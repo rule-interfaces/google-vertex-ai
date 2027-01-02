@@ -4,48 +4,41 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1ImageResponseFormat: Hashable, Sendable, JSON.Coded {
-        @Named("aspectRatio")
-        public var aspectRatio: Google.VertexAI.GenaiVertexV1ImageResponseFormat.AspectRatio?
-        public var delivery: Google.VertexAI.GenaiVertexV1ImageResponseFormat.Delivery?
-        @Named("imageSize")
-        public var imageSize: Google.VertexAI.GenaiVertexV1ImageResponseFormat.ImageSize?
-        @Named("mimeType")
-        public var mimeType: Google.VertexAI.GenaiVertexV1ImageResponseFormat.MimeType?
+    public struct GenaiVertexV1ComputerUse: Hashable, Sendable, JSON.Coded {
+        @Named("disabledSafetyPolicies")
+        public var disabledSafetyPolicies: [Google.VertexAI.GenaiVertexV1ComputerUse.DisabledSafetyPolicies]?
+        @Named("enablePromptInjectionDetection")
+        public var enablePromptInjectionDetection: Bool?
+        public var environment: Google.VertexAI.GenaiVertexV1ComputerUse.Environment?
+        @Named("excludedPredefinedFunctions")
+        public var excludedPredefinedFunctions: [String]?
 
         public init(
-            aspectRatio: Google.VertexAI.GenaiVertexV1ImageResponseFormat.AspectRatio? = nil,
-            delivery: Google.VertexAI.GenaiVertexV1ImageResponseFormat.Delivery? = nil,
-            imageSize: Google.VertexAI.GenaiVertexV1ImageResponseFormat.ImageSize? = nil,
-            mimeType: Google.VertexAI.GenaiVertexV1ImageResponseFormat.MimeType? = nil
+            disabledSafetyPolicies: [Google.VertexAI.GenaiVertexV1ComputerUse.DisabledSafetyPolicies]? = nil,
+            enablePromptInjectionDetection: Bool? = nil,
+            environment: Google.VertexAI.GenaiVertexV1ComputerUse.Environment? = nil,
+            excludedPredefinedFunctions: [String]? = nil
         ) {
-            self.aspectRatio = aspectRatio
-            self.delivery = delivery
-            self.imageSize = imageSize
-            self.mimeType = mimeType
+            self.disabledSafetyPolicies = disabledSafetyPolicies
+            self.enablePromptInjectionDetection = enablePromptInjectionDetection
+            self.environment = environment
+            self.excludedPredefinedFunctions = excludedPredefinedFunctions
         }
     }
 }
 
-extension Google.VertexAI.GenaiVertexV1ImageResponseFormat.AspectRatio {
+extension Google.VertexAI.GenaiVertexV1ComputerUse.DisabledSafetyPolicies {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "ASPECT_RATIO_UNSPECIFIED": .aspectRatioUnspecified
-            case "ASPECT_RATIO_ONE_BY_ONE": .aspectRatioOneByOne
-            case "ASPECT_RATIO_TWO_BY_THREE": .aspectRatioTwoByThree
-            case "ASPECT_RATIO_THREE_BY_TWO": .aspectRatioThreeByTwo
-            case "ASPECT_RATIO_THREE_BY_FOUR": .aspectRatioThreeByFour
-            case "ASPECT_RATIO_FOUR_BY_THREE": .aspectRatioFourByThree
-            case "ASPECT_RATIO_FOUR_BY_FIVE": .aspectRatioFourByFive
-            case "ASPECT_RATIO_FIVE_BY_FOUR": .aspectRatioFiveByFour
-            case "ASPECT_RATIO_NINE_BY_SIXTEEN": .aspectRatioNineBySixteen
-            case "ASPECT_RATIO_SIXTEEN_BY_NINE": .aspectRatioSixteenByNine
-            case "ASPECT_RATIO_TWENTY_ONE_BY_NINE": .aspectRatioTwentyOneByNine
-            case "ASPECT_RATIO_ONE_BY_EIGHT": .aspectRatioOneByEight
-            case "ASPECT_RATIO_EIGHT_BY_ONE": .aspectRatioEightByOne
-            case "ASPECT_RATIO_ONE_BY_FOUR": .aspectRatioOneByFour
-            case "ASPECT_RATIO_FOUR_BY_ONE": .aspectRatioFourByOne
+            case "SAFETY_POLICY_UNSPECIFIED": .safetyPolicyUnspecified
+            case "FINANCIAL_TRANSACTIONS": .financialTransactions
+            case "SENSITIVE_DATA_MODIFICATION": .sensitiveDataModification
+            case "COMMUNICATION_TOOL": .communicationTool
+            case "ACCOUNT_CREATION": .accountCreation
+            case "DATA_MODIFICATION": .dataModification
+            case "USER_CONSENT_MANAGEMENT": .userConsentManagement
+            case "LEGAL_TERMS_AND_AGREEMENTS": .legalTermsAndAgreements
             default: .other(rawValue)
             }
     }
@@ -54,33 +47,27 @@ extension Google.VertexAI.GenaiVertexV1ImageResponseFormat.AspectRatio {
 
     public var description: String {
         switch self {
-        case .aspectRatioUnspecified: "ASPECT_RATIO_UNSPECIFIED"
-        case .aspectRatioOneByOne: "ASPECT_RATIO_ONE_BY_ONE"
-        case .aspectRatioTwoByThree: "ASPECT_RATIO_TWO_BY_THREE"
-        case .aspectRatioThreeByTwo: "ASPECT_RATIO_THREE_BY_TWO"
-        case .aspectRatioThreeByFour: "ASPECT_RATIO_THREE_BY_FOUR"
-        case .aspectRatioFourByThree: "ASPECT_RATIO_FOUR_BY_THREE"
-        case .aspectRatioFourByFive: "ASPECT_RATIO_FOUR_BY_FIVE"
-        case .aspectRatioFiveByFour: "ASPECT_RATIO_FIVE_BY_FOUR"
-        case .aspectRatioNineBySixteen: "ASPECT_RATIO_NINE_BY_SIXTEEN"
-        case .aspectRatioSixteenByNine: "ASPECT_RATIO_SIXTEEN_BY_NINE"
-        case .aspectRatioTwentyOneByNine: "ASPECT_RATIO_TWENTY_ONE_BY_NINE"
-        case .aspectRatioOneByEight: "ASPECT_RATIO_ONE_BY_EIGHT"
-        case .aspectRatioEightByOne: "ASPECT_RATIO_EIGHT_BY_ONE"
-        case .aspectRatioOneByFour: "ASPECT_RATIO_ONE_BY_FOUR"
-        case .aspectRatioFourByOne: "ASPECT_RATIO_FOUR_BY_ONE"
+        case .safetyPolicyUnspecified: "SAFETY_POLICY_UNSPECIFIED"
+        case .financialTransactions: "FINANCIAL_TRANSACTIONS"
+        case .sensitiveDataModification: "SENSITIVE_DATA_MODIFICATION"
+        case .communicationTool: "COMMUNICATION_TOOL"
+        case .accountCreation: "ACCOUNT_CREATION"
+        case .dataModification: "DATA_MODIFICATION"
+        case .userConsentManagement: "USER_CONSENT_MANAGEMENT"
+        case .legalTermsAndAgreements: "LEGAL_TERMS_AND_AGREEMENTS"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GenaiVertexV1ImageResponseFormat.Delivery {
+extension Google.VertexAI.GenaiVertexV1ComputerUse.Environment {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "DELIVERY_UNSPECIFIED": .deliveryUnspecified
-            case "INLINE": .inline
-            case "URI": .uri
+            case "ENVIRONMENT_UNSPECIFIED": .environmentUnspecified
+            case "BROWSER": .browser
+            case "MOBILE": .mobile
+            case "DESKTOP": .desktop
             default: .other(rawValue)
             }
     }
@@ -89,107 +76,35 @@ extension Google.VertexAI.GenaiVertexV1ImageResponseFormat.Delivery {
 
     public var description: String {
         switch self {
-        case .deliveryUnspecified: "DELIVERY_UNSPECIFIED"
-        case .inline: "INLINE"
-        case .uri: "URI"
+        case .environmentUnspecified: "ENVIRONMENT_UNSPECIFIED"
+        case .browser: "BROWSER"
+        case .mobile: "MOBILE"
+        case .desktop: "DESKTOP"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GenaiVertexV1ImageResponseFormat.ImageSize {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "IMAGE_SIZE_UNSPECIFIED": .imageSizeUnspecified
-            case "IMAGE_SIZE_FIVE_TWELVE": .imageSizeFiveTwelve
-            case "IMAGE_SIZE_ONE_K": .imageSizeOneK
-            case "IMAGE_SIZE_TWO_K": .imageSizeTwoK
-            case "IMAGE_SIZE_FOUR_K": .imageSizeFourK
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .imageSizeUnspecified: "IMAGE_SIZE_UNSPECIFIED"
-        case .imageSizeFiveTwelve: "IMAGE_SIZE_FIVE_TWELVE"
-        case .imageSizeOneK: "IMAGE_SIZE_ONE_K"
-        case .imageSizeTwoK: "IMAGE_SIZE_TWO_K"
-        case .imageSizeFourK: "IMAGE_SIZE_FOUR_K"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.VertexAI.GenaiVertexV1ImageResponseFormat.MimeType {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "TYPE_UNSPECIFIED": .typeUnspecified
-            case "TYPE_JPEG": .typeJpeg
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .typeUnspecified: "TYPE_UNSPECIFIED"
-        case .typeJpeg: "TYPE_JPEG"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.VertexAI.GenaiVertexV1ImageResponseFormat {
-    public enum AspectRatio: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case aspectRatioUnspecified
-        case aspectRatioOneByOne
-        case aspectRatioTwoByThree
-        case aspectRatioThreeByTwo
-        case aspectRatioThreeByFour
-        case aspectRatioFourByThree
-        case aspectRatioFourByFive
-        case aspectRatioFiveByFour
-        case aspectRatioNineBySixteen
-        case aspectRatioSixteenByNine
-        case aspectRatioTwentyOneByNine
-        case aspectRatioOneByEight
-        case aspectRatioEightByOne
-        case aspectRatioOneByFour
-        case aspectRatioFourByOne
+extension Google.VertexAI.GenaiVertexV1ComputerUse {
+    public enum DisabledSafetyPolicies: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case safetyPolicyUnspecified
+        case financialTransactions
+        case sensitiveDataModification
+        case communicationTool
+        case accountCreation
+        case dataModification
+        case userConsentManagement
+        case legalTermsAndAgreements
         case other(String)
     }
 }
 
-extension Google.VertexAI.GenaiVertexV1ImageResponseFormat {
-    public enum Delivery: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case deliveryUnspecified
-        case inline
-        case uri
-        case other(String)
-    }
-}
-
-extension Google.VertexAI.GenaiVertexV1ImageResponseFormat {
-    public enum ImageSize: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case imageSizeUnspecified
-        case imageSizeFiveTwelve
-        case imageSizeOneK
-        case imageSizeTwoK
-        case imageSizeFourK
-        case other(String)
-    }
-}
-
-extension Google.VertexAI.GenaiVertexV1ImageResponseFormat {
-    public enum MimeType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case typeUnspecified
-        case typeJpeg
+extension Google.VertexAI.GenaiVertexV1ComputerUse {
+    public enum Environment: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case environmentUnspecified
+        case browser
+        case mobile
+        case desktop
         case other(String)
     }
 }

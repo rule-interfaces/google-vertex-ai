@@ -1,17 +1,17 @@
-import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1CodeExecutionResultDelta: Hashable, Sendable, JSON.Coded {
-        @Named("isError")
-        public var isError: Bool?
-        public var result: String?
+    public struct GoogleCloudAiplatformV1ModelEvaluationSliceSliceSliceSpecRange: Hashable, Sendable, JSON.Coded {
+        public var high: Google.ProtocolBuffers.Floating?
+        public var low: Google.ProtocolBuffers.Floating?
 
-        public init(isError: Bool? = nil, result: String? = nil) {
-            self.isError = isError
-            self.result = result
+        public init(high: Google.ProtocolBuffers.Floating? = nil, low: Google.ProtocolBuffers.Floating? = nil) {
+            self.high = high
+            self.low = low
         }
     }
 }

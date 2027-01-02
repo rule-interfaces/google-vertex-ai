@@ -3,7 +3,7 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1CoherenceSpec: Hashable, Sendable, JSON.Coded {
+    public struct GoogleCloudAiplatformV1FluencySpec: Hashable, Sendable, JSON.Coded {
         public var version: Int32?
 
         public init(version: Int32? = nil) {
@@ -14,15 +14,13 @@ extension Google.VertexAI {
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1CometInstance: Hashable, Sendable, JSON.Coded {
+    public struct GoogleCloudAiplatformV1FulfillmentInstance: Hashable, Sendable, JSON.Coded {
+        public var instruction: String?
         public var prediction: String?
-        public var reference: String?
-        public var source: String?
 
-        public init(prediction: String? = nil, reference: String? = nil, source: String? = nil) {
+        public init(instruction: String? = nil, prediction: String? = nil) {
+            self.instruction = instruction
             self.prediction = prediction
-            self.reference = reference
-            self.source = source
         }
     }
 }

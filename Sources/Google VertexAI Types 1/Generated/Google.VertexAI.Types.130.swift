@@ -4,15 +4,18 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1NearestNeighborQueryParameters: Hashable, Sendable, JSON.Coded {
-        @Named("approximateNeighborCandidates")
-        public var approximateNeighborCandidates: Int32?
-        @Named("leafNodesSearchFraction")
-        public var leafNodesSearchFraction: Double?
+    public struct GoogleCloudAiplatformV1FeatureOnlineStoreBigtableBigtableMetadata: Hashable, Sendable, JSON.Coded {
+        @Named("instanceId")
+        public var instanceId: String?
+        @Named("tableId")
+        public var tableId: String?
+        @Named("tenantProjectId")
+        public var tenantProjectId: String?
 
-        public init(approximateNeighborCandidates: Int32? = nil, leafNodesSearchFraction: Double? = nil) {
-            self.approximateNeighborCandidates = approximateNeighborCandidates
-            self.leafNodesSearchFraction = leafNodesSearchFraction
+        public init(instanceId: String? = nil, tableId: String? = nil, tenantProjectId: String? = nil) {
+            self.instanceId = instanceId
+            self.tableId = tableId
+            self.tenantProjectId = tenantProjectId
         }
     }
 }

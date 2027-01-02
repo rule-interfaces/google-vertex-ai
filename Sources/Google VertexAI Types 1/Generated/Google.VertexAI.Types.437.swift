@@ -3,13 +3,13 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ModelEvaluationSliceSliceSliceSpecRange: Hashable, Sendable, JSON.Coded {
-        public var high: Double?
-        public var low: Double?
+    public struct GoogleCloudAiplatformV1MemoryBankCustomizationConfigMemoryTopicCustomMemoryTopic: Hashable, Sendable, JSON.Coded {
+        public var description: String?
+        public var label: String?
 
-        public init(high: Double? = nil, low: Double? = nil) {
-            self.high = high
-            self.low = low
+        public init(description: String? = nil, label: String? = nil) {
+            self.description = description
+            self.label = label
         }
     }
 }

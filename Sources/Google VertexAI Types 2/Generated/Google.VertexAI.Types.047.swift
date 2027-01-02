@@ -8,69 +8,53 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1Feature: Hashable, Sendable, JSON.Coded {
+    public struct GoogleCloudAiplatformV1FeatureGroup: Hashable, Sendable, JSON.Coded {
+        @Named("bigQuery")
+        public var bigQuery: Google.VertexAI.GoogleCloudAiplatformV1FeatureGroupBigQuery?
         @Named("createTime")
         public var createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var description: String?
-        @Named("disableMonitoring")
-        public var disableMonitoring: Bool?
         public var etag: String?
         public var labels: [String: String]?
-        @Named("monitoringStatsAnomalies")
-        public var monitoringStatsAnomalies: [Google.VertexAI.GoogleCloudAiplatformV1FeatureMonitoringStatsAnomaly]?
         public var name: String?
-        @Named("pointOfContact")
-        public var pointOfContact: String?
+        @Named("serviceAccountEmail")
+        public var serviceAccountEmail: String?
+        @Named("serviceAgentType")
+        public var serviceAgentType: Google.VertexAI.GoogleCloudAiplatformV1FeatureGroup.ServiceAgentType?
         @Named("updateTime")
         public var updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("valueType")
-        public var valueType: Google.VertexAI.GoogleCloudAiplatformV1Feature.ValueType?
-        @Named("versionColumnName")
-        public var versionColumnName: String?
 
         public init(
+            bigQuery: Google.VertexAI.GoogleCloudAiplatformV1FeatureGroupBigQuery? = nil,
             createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             description: String? = nil,
-            disableMonitoring: Bool? = nil,
             etag: String? = nil,
             labels: [String: String]? = nil,
-            monitoringStatsAnomalies: [Google.VertexAI.GoogleCloudAiplatformV1FeatureMonitoringStatsAnomaly]? = nil,
             name: String? = nil,
-            pointOfContact: String? = nil,
-            updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            valueType: Google.VertexAI.GoogleCloudAiplatformV1Feature.ValueType? = nil,
-            versionColumnName: String? = nil
+            serviceAccountEmail: String? = nil,
+            serviceAgentType: Google.VertexAI.GoogleCloudAiplatformV1FeatureGroup.ServiceAgentType? = nil,
+            updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
         ) {
+            self.bigQuery = bigQuery
             self.createTime = createTime
             self.description = description
-            self.disableMonitoring = disableMonitoring
             self.etag = etag
             self.labels = labels
-            self.monitoringStatsAnomalies = monitoringStatsAnomalies
             self.name = name
-            self.pointOfContact = pointOfContact
+            self.serviceAccountEmail = serviceAccountEmail
+            self.serviceAgentType = serviceAgentType
             self.updateTime = updateTime
-            self.valueType = valueType
-            self.versionColumnName = versionColumnName
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1Feature.ValueType {
+extension Google.VertexAI.GoogleCloudAiplatformV1FeatureGroup.ServiceAgentType {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "VALUE_TYPE_UNSPECIFIED": .valueTypeUnspecified
-            case "BOOL": .bool
-            case "BOOL_ARRAY": .boolArray
-            case "DOUBLE": .double
-            case "DOUBLE_ARRAY": .doubleArray
-            case "INT64": .int64
-            case "INT64_ARRAY": .int64Array
-            case "STRING": .string
-            case "STRING_ARRAY": .stringArray
-            case "BYTES": .bytes
-            case "STRUCT": .`struct`
+            case "SERVICE_AGENT_TYPE_UNSPECIFIED": .serviceAgentTypeUnspecified
+            case "SERVICE_AGENT_TYPE_PROJECT": .serviceAgentTypeProject
+            case "SERVICE_AGENT_TYPE_FEATURE_GROUP": .serviceAgentTypeFeatureGroup
             default: .other(rawValue)
             }
     }
@@ -79,35 +63,19 @@ extension Google.VertexAI.GoogleCloudAiplatformV1Feature.ValueType {
 
     public var description: String {
         switch self {
-        case .valueTypeUnspecified: "VALUE_TYPE_UNSPECIFIED"
-        case .bool: "BOOL"
-        case .boolArray: "BOOL_ARRAY"
-        case .double: "DOUBLE"
-        case .doubleArray: "DOUBLE_ARRAY"
-        case .int64: "INT64"
-        case .int64Array: "INT64_ARRAY"
-        case .string: "STRING"
-        case .stringArray: "STRING_ARRAY"
-        case .bytes: "BYTES"
-        case .`struct`: "STRUCT"
+        case .serviceAgentTypeUnspecified: "SERVICE_AGENT_TYPE_UNSPECIFIED"
+        case .serviceAgentTypeProject: "SERVICE_AGENT_TYPE_PROJECT"
+        case .serviceAgentTypeFeatureGroup: "SERVICE_AGENT_TYPE_FEATURE_GROUP"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1Feature {
-    public enum ValueType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case valueTypeUnspecified
-        case bool
-        case boolArray
-        case double
-        case doubleArray
-        case int64
-        case int64Array
-        case string
-        case stringArray
-        case bytes
-        case `struct`
+extension Google.VertexAI.GoogleCloudAiplatformV1FeatureGroup {
+    public enum ServiceAgentType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case serviceAgentTypeUnspecified
+        case serviceAgentTypeProject
+        case serviceAgentTypeFeatureGroup
         case other(String)
     }
 }

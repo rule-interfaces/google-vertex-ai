@@ -5,12 +5,17 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1GoogleDriveSource: Hashable, Sendable, JSON.Coded {
-        @Named("resourceIds")
-        public var resourceIds: [Google.VertexAI.GoogleCloudAiplatformV1GoogleDriveSourceResourceId]?
+    public struct GoogleCloudAiplatformV1CacheConfig: Hashable, Sendable, JSON.Coded {
+        @Named("disableCache")
+        public var disableCache: Bool?
+        public var name: String?
+        @Named("retentionConfig")
+        public var retentionConfig: Google.VertexAI.GoogleCloudAiplatformV1CacheConfigRetentionConfig?
 
-        public init(resourceIds: [Google.VertexAI.GoogleCloudAiplatformV1GoogleDriveSourceResourceId]? = nil) {
-            self.resourceIds = resourceIds
+        public init(disableCache: Bool? = nil, name: String? = nil, retentionConfig: Google.VertexAI.GoogleCloudAiplatformV1CacheConfigRetentionConfig? = nil) {
+            self.disableCache = disableCache
+            self.name = name
+            self.retentionConfig = retentionConfig
         }
     }
 }

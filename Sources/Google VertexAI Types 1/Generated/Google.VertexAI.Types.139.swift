@@ -4,24 +4,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1StudySpecDecayCurveAutomatedStoppingSpec: Hashable, Sendable, JSON.Coded {
-        @Named("useElapsedDuration")
-        public var useElapsedDuration: Bool?
+    public struct GoogleCloudAiplatformV1IndexDatapointCrowdingTag: Hashable, Sendable, JSON.Coded {
+        @Named("crowdingAttribute")
+        public var crowdingAttribute: String?
 
-        public init(useElapsedDuration: Bool? = nil) {
-            self.useElapsedDuration = useElapsedDuration
-        }
-    }
-}
-
-extension Google.VertexAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1StudySpecMedianAutomatedStoppingSpec: Hashable, Sendable, JSON.Coded {
-        @Named("useElapsedDuration")
-        public var useElapsedDuration: Bool?
-
-        public init(useElapsedDuration: Bool? = nil) {
-            self.useElapsedDuration = useElapsedDuration
+        public init(crowdingAttribute: String? = nil) {
+            self.crowdingAttribute = crowdingAttribute
         }
     }
 }

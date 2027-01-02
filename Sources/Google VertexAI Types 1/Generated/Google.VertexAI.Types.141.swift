@@ -4,17 +4,17 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1PscAutomatedEndpoints: Hashable, Sendable, JSON.Coded {
-        @Named("matchAddress")
-        public var matchAddress: String?
-        public var network: String?
-        @Named("projectId")
-        public var projectId: String?
+    public struct GoogleCloudAiplatformV1IndexDatapointRestriction: Hashable, Sendable, JSON.Coded {
+        @Named("allowList")
+        public var allowList: [String]?
+        @Named("denyList")
+        public var denyList: [String]?
+        public var namespace: String?
 
-        public init(matchAddress: String? = nil, network: String? = nil, projectId: String? = nil) {
-            self.matchAddress = matchAddress
-            self.network = network
-            self.projectId = projectId
+        public init(allowList: [String]? = nil, denyList: [String]? = nil, namespace: String? = nil) {
+            self.allowList = allowList
+            self.denyList = denyList
+            self.namespace = namespace
         }
     }
 }

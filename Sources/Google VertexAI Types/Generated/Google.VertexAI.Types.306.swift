@@ -5,16 +5,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1FunctionResultDelta: Hashable, Sendable, JSON.Coded {
+    public struct GenaiVertexV1CodeExecutionResultStep: Hashable, Sendable, JSON.Coded {
+        public var content: Google.VertexAI.GenaiVertexV1ContentList?
         @Named("isError")
         public var isError: Bool?
-        public var name: String?
-        public var result: Google.VertexAI.GenaiVertexV1Value?
+        public var result: String?
 
-        @inline(never)
-        public init(isError: Bool? = nil, name: String? = nil, result: Google.VertexAI.GenaiVertexV1Value? = nil) {
+        public init(content: Google.VertexAI.GenaiVertexV1ContentList? = nil, isError: Bool? = nil, result: String? = nil) {
+            self.content = content
             self.isError = isError
-            self.name = name
             self.result = result
         }
     }

@@ -6,15 +6,17 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1WriteFeatureValuesPayload: Hashable, Sendable, JSON.Coded {
-        @Named("entityId")
-        public var entityId: String?
-        @Named("featureValues")
-        public var featureValues: [String: Google.VertexAI.GoogleCloudAiplatformV1FeatureValue]?
+    public struct GoogleCloudAiplatformV1ReadFeatureValuesResponse: Hashable, Sendable, JSON.Coded {
+        @Named("entityView")
+        public var entityView: Google.VertexAI.GoogleCloudAiplatformV1ReadFeatureValuesResponseEntityView?
+        public var header: Google.VertexAI.GoogleCloudAiplatformV1ReadFeatureValuesResponseHeader?
 
-        public init(entityId: String? = nil, featureValues: [String: Google.VertexAI.GoogleCloudAiplatformV1FeatureValue]? = nil) {
-            self.entityId = entityId
-            self.featureValues = featureValues
+        public init(
+            entityView: Google.VertexAI.GoogleCloudAiplatformV1ReadFeatureValuesResponseEntityView? = nil,
+            header: Google.VertexAI.GoogleCloudAiplatformV1ReadFeatureValuesResponseHeader? = nil
+        ) {
+            self.entityView = entityView
+            self.header = header
         }
     }
 }

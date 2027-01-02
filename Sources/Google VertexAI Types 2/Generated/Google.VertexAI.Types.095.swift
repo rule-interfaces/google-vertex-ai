@@ -5,25 +5,21 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1Examples: Hashable, Sendable, JSON.Coded {
-        @Named("exampleGcsSource")
-        public var exampleGcsSource: Google.VertexAI.GoogleCloudAiplatformV1ExamplesExampleGcsSource?
-        @Named("nearestNeighborSearchConfig")
-        public var nearestNeighborSearchConfig: JSON?
-        @Named("neighborCount")
-        public var neighborCount: Int32?
-        public var presets: Google.VertexAI.GoogleCloudAiplatformV1Presets?
+    public struct GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponse: Hashable, Sendable, JSON.Coded {
+        @Named("agentAggregates")
+        public var agentAggregates: [Google.VertexAI.GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponseAgentAggregate]?
+        @Named("nextPageToken")
+        public var nextPageToken: String?
+        public var summary: Google.VertexAI.GoogleCloudAiplatformV1ListAnalyzedSessionsResponseViewSummary?
 
         public init(
-            exampleGcsSource: Google.VertexAI.GoogleCloudAiplatformV1ExamplesExampleGcsSource? = nil,
-            nearestNeighborSearchConfig: JSON? = nil,
-            neighborCount: Int32? = nil,
-            presets: Google.VertexAI.GoogleCloudAiplatformV1Presets? = nil
+            agentAggregates: [Google.VertexAI.GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponseAgentAggregate]? = nil,
+            nextPageToken: String? = nil,
+            summary: Google.VertexAI.GoogleCloudAiplatformV1ListAnalyzedSessionsResponseViewSummary? = nil
         ) {
-            self.exampleGcsSource = exampleGcsSource
-            self.nearestNeighborSearchConfig = nearestNeighborSearchConfig
-            self.neighborCount = neighborCount
-            self.presets = presets
+            self.agentAggregates = agentAggregates
+            self.nextPageToken = nextPageToken
+            self.summary = summary
         }
     }
 }

@@ -1,33 +1,20 @@
 import Coder_Macros
 public import Google_VertexAI_Types_1
+public import IETF_RFC_4648
 public import JSON
+import JSON_IETF_RFC_4648
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1BigQueryRequestSet: Hashable, Sendable, JSON.Coded {
-        @Named("candidateResponseColumns")
-        public var candidateResponseColumns: [String: String]?
-        @Named("promptColumn")
-        public var promptColumn: String?
-        @Named("rubricsColumn")
-        public var rubricsColumn: String?
-        @Named("samplingConfig")
-        public var samplingConfig: Google.VertexAI.GoogleCloudAiplatformV1BigQueryRequestSetSamplingConfig?
-        public var uri: String?
+    public struct GoogleCloudAiplatformV1ImportEvaluationSetRequestInlineSource: Hashable, Sendable, JSON.Coded {
+        public var content: IETF.RFC.`4648`.Base64.Bytes?
+        @Named("importSchemaConfig")
+        public var importSchemaConfig: Google.VertexAI.GoogleCloudAiplatformV1ImportEvaluationSetRequestImportSchemaConfig?
 
-        public init(
-            candidateResponseColumns: [String: String]? = nil,
-            promptColumn: String? = nil,
-            rubricsColumn: String? = nil,
-            samplingConfig: Google.VertexAI.GoogleCloudAiplatformV1BigQueryRequestSetSamplingConfig? = nil,
-            uri: String? = nil
-        ) {
-            self.candidateResponseColumns = candidateResponseColumns
-            self.promptColumn = promptColumn
-            self.rubricsColumn = rubricsColumn
-            self.samplingConfig = samplingConfig
-            self.uri = uri
+        public init(content: IETF.RFC.`4648`.Base64.Bytes? = nil, importSchemaConfig: Google.VertexAI.GoogleCloudAiplatformV1ImportEvaluationSetRequestImportSchemaConfig? = nil) {
+            self.content = content
+            self.importSchemaConfig = importSchemaConfig
         }
     }
 }

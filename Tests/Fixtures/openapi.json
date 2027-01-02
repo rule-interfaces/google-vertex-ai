@@ -85075,7 +85075,7 @@
           },
           "cfgScale": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "CFG scale for video-transform, perf-generation, a2v, video-textures models."
           },
           "codec": {
@@ -85190,7 +85190,7 @@
           },
           "videoTransformStrength": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "SDEdit: Scalar noise level (0.0 to 1.0) Maps to sdedit_tmax ",
             "deprecated": true
           }
@@ -85295,7 +85295,7 @@
           },
           "weight": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The blending scale/weight of the LoRA adapter. Must be in the range (0.0, 2.0]. Default is 1.0."
           }
         }
@@ -85305,7 +85305,7 @@
         "properties": {
           "maxChunkDuration": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Optional. Maximum duration of a chunk in seconds."
           },
           "rewriterInputFps": {
@@ -85383,7 +85383,7 @@
           },
           "temporalSmoothness": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Optional. How much to temporally smooth the 3D fitting optimization (the fitting server's `temporal_weight`). Must be finite and >= 0. Defaults to the fitting server's default (10) if unset."
           }
         },
@@ -85480,7 +85480,7 @@
           },
           "noiseStrength": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Optional. Noise strength for video transform."
           }
         }
@@ -85691,7 +85691,7 @@
         "properties": {
           "agileWatermarkDetectionScore": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Agile watermark score for image."
           }
         },
@@ -85730,24 +85730,24 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "float"
+              "format": "google-double"
             }
           },
           "x1": {
             "type": "number",
-            "format": "float"
+            "format": "google-double"
           },
           "x2": {
             "type": "number",
-            "format": "float"
+            "format": "google-double"
           },
           "y1": {
             "type": "number",
-            "format": "float"
+            "format": "google-double"
           },
           "y2": {
             "type": "number",
-            "format": "float"
+            "format": "google-double"
           }
         }
       },
@@ -85812,7 +85812,7 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "float"
+              "format": "google-double"
             },
             "description": "List of rai scores mapping to the rai categories. Rounded to 1 decimal place."
           }
@@ -85875,7 +85875,7 @@
           },
           "iouScore": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The intersection ratio between the detection bounding box and the mask."
           },
           "mid": {
@@ -85884,7 +85884,7 @@
           },
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Confidence score of the label"
           }
         },
@@ -86627,7 +86627,7 @@
           },
           "confidence": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Required. Output only. Closed-world confidence score in `[0, 1]`, equal to the calibrated probability of the winning outcome: - `NoulAnswer`: `max(noul, 1 - noul)` - `ChoiceAnswer`: `p_max` (the probability of `choice`) - `ScoreAnswer`: `p_max` (the highest probability in `probabilities`).",
             "readOnly": true
           },
@@ -86654,7 +86654,7 @@
             "type": "object",
             "additionalProperties": {
               "type": "number",
-              "format": "double"
+              "format": "google-double"
             },
             "description": "Required. Output only. Closed-world normalized probability in `[0, 1]` for each option ID.",
             "readOnly": true
@@ -86667,7 +86667,7 @@
         "properties": {
           "noul": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Required. Output only. Calibrated probability `P(true)` in `[0.01, 0.99]`.",
             "readOnly": true
           }
@@ -86711,14 +86711,14 @@
             "type": "object",
             "additionalProperties": {
               "type": "number",
-              "format": "double"
+              "format": "google-double"
             },
             "description": "Required. Output only. Closed-world normalized probability in `[0, 1]` for each 0-based level index.",
             "readOnly": true
           },
           "score": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Required. Output only. Probability-weighted expected score (`sum_k k * probability_k`).",
             "readOnly": true
           }
@@ -87176,7 +87176,7 @@
           },
           "temperature": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Controls the randomness of the output.",
             "deprecated": true
           },
@@ -87218,7 +87218,7 @@
           },
           "topP": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The maximum cumulative probability of tokens to consider when sampling.",
             "deprecated": true
           },
@@ -87242,12 +87242,12 @@
           },
           "latitude": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The latitude of the user's location."
           },
           "longitude": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The longitude of the user's location."
           }
         },
@@ -88186,12 +88186,12 @@
           },
           "vectorDistanceThreshold": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Optional. Only returns contexts with vector distance smaller than the threshold."
           },
           "vectorSimilarityThreshold": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Optional. Only returns contexts with vector similarity larger than the threshold."
           }
         },
@@ -88202,7 +88202,7 @@
         "properties": {
           "alpha": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Optional. Alpha value controls the weight between dense and sparse vector search results."
           }
         },
@@ -89179,7 +89179,7 @@
           },
           "numberValue": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Represents a double value."
           },
           "stringValue": {
@@ -89322,7 +89322,7 @@
           },
           "fps": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Optional. Video frame-rate sampling density."
           },
           "startOffset": {
@@ -90683,7 +90683,7 @@
           },
           "probability": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The probability that this finding is an anomaly, in the range [0.0, 1.0]."
           },
           "recommendations": {
@@ -90782,13 +90782,13 @@
         "properties": {
           "approximationError": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. Error of feature_attributions caused by approximation used in the explanation method. Lower value means more precise attributions. * For Sampled Shapley attribution, increasing path_count might reduce the error. * For Integrated Gradients attribution, increasing step_count might reduce the error. * For XRAI attribution, increasing step_count might reduce the error. See [this introduction](/vertex-ai/docs/explainable-ai/overview) for more information.",
             "readOnly": true
           },
           "baselineOutputValue": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. Model predicted output if the input instance is constructed from the baselines of all the features defined in ExplanationMetadata.inputs. The field name of the output is determined by the key in ExplanationMetadata.outputs. If the Model's predicted output has multiple dimensions (rank > 1), this is the value in the output located by output_index. If there are multiple baselines, their output values are averaged.",
             "readOnly": true
           },
@@ -90798,7 +90798,7 @@
           },
           "instanceOutputValue": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. Model predicted output on the corresponding explanation instance. The field name of the output is determined by the key in ExplanationMetadata.outputs. If the Model predicted output has multiple dimensions, this is the value in the output located by output_index.",
             "readOnly": true
           },
@@ -91435,7 +91435,7 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "float"
+              "format": "google-double"
             },
             "description": "Embedding vector values."
           }
@@ -92030,7 +92030,7 @@
         "properties": {
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Bleu score.",
             "readOnly": true
           }
@@ -92085,7 +92085,7 @@
         "properties": {
           "maxBlurSigma": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The standard deviation of the blur kernel for the blurred baseline. The same blurring parameter is used for both the height and the width dimension. If not set, the method defaults to the zero (i.e. black for images) baseline."
           }
         },
@@ -92297,7 +92297,7 @@
         "properties": {
           "avgLogprobs": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. The average log probability of the tokens in this candidate. This is a length-normalized score that can be used to compare the quality of candidates of different lengths. A higher average log probability suggests a more confident and coherent response.",
             "readOnly": true
           },
@@ -92439,7 +92439,7 @@
           },
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Optional. The score for the metric."
           }
         },
@@ -92586,7 +92586,7 @@
           },
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Confidence score of this corroboration."
           },
           "startIndex": {
@@ -92757,7 +92757,7 @@
         "properties": {
           "confidence": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Confidence for coherence score.",
             "readOnly": true
           },
@@ -92768,7 +92768,7 @@
           },
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Coherence score.",
             "readOnly": true
           }
@@ -92838,7 +92838,7 @@
         "properties": {
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Comet score. Range depends on version.",
             "readOnly": true
           }
@@ -93300,7 +93300,7 @@
         "properties": {
           "citationThreshold": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Optional. Only return claims with citation score larger than the threshold."
           }
         },
@@ -93318,7 +93318,7 @@
           },
           "corroborationScore": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Confidence score of corroborating content. Value is [0,1] with 1 is the most confidence."
           }
         },
@@ -93763,7 +93763,7 @@
         "properties": {
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Custom code execution score.",
             "readOnly": true
           }
@@ -94409,43 +94409,43 @@
           },
           "max": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. The maximum of the population values.",
             "readOnly": true
           },
           "mean": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. The arithmetic mean of the values in the population.",
             "readOnly": true
           },
           "median": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. The median of the values in the population.",
             "readOnly": true
           },
           "min": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. The minimum of the population values.",
             "readOnly": true
           },
           "p5": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. The 5th percentile of the values in the population.",
             "readOnly": true
           },
           "p95": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. The 95th percentile of the values in the population.",
             "readOnly": true
           },
           "sum": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. Sum of a given population of values.",
             "readOnly": true
           }
@@ -94463,13 +94463,13 @@
           },
           "left": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. Left bound of the bucket.",
             "readOnly": true
           },
           "right": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. Right bound of the bucket.",
             "readOnly": true
           }
@@ -95643,7 +95643,7 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "double"
+              "format": "google-double"
             },
             "description": "A list of double values."
           }
@@ -95659,7 +95659,7 @@
         "properties": {
           "dynamicThreshold": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Optional. The threshold to be used in dynamic retrieval. If not set, a system default value is used."
           },
           "mode": {
@@ -95797,7 +95797,7 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "float"
+              "format": "google-double"
             },
             "description": "Embedding vector values."
           }
@@ -96064,12 +96064,12 @@
           },
           "outlierScore": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The outlier score of this annotated item. Usually defined as the min of all distances from attributed items."
           },
           "outlierThreshold": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The threshold used to determine if this annotation is an outlier or not."
           },
           "queryType": {
@@ -96094,7 +96094,7 @@
           },
           "distance": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The distance of this item to the annotation."
           }
         },
@@ -97854,7 +97854,7 @@
         "properties": {
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Exact match score.",
             "readOnly": true
           }
@@ -98299,22 +98299,22 @@
         "properties": {
           "maxValue": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The maximum permissible value for this feature."
           },
           "minValue": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The minimum permissible value for this feature."
           },
           "originalMean": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "If this input feature has been normalized to a mean value of 0, the original_mean specifies the mean value of the domain prior to normalization."
           },
           "originalStddev": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "If this input feature has been normalized to a standard deviation of 1.0, the original_stddev specifies the standard deviation of the domain prior to normalization."
           }
         },
@@ -98325,12 +98325,12 @@
         "properties": {
           "clipPercentLowerbound": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Excludes attributions below the specified percentile, from the highlighted areas. Defaults to 62."
           },
           "clipPercentUpperbound": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Excludes attributions above the specified percentile from the highlighted areas. Using the clip_percent_upperbound and clip_percent_lowerbound together can be useful for filtering out noise and making it easier to see areas of strong attribution. Defaults to 99.9."
           },
           "colorMap": {
@@ -98668,17 +98668,17 @@
         "properties": {
           "testFraction": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The fraction of the input data that is to be used to evaluate the Model."
           },
           "trainingFraction": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The fraction of the input data that is to be used to train the Model."
           },
           "validationFraction": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The fraction of the input data that is to be used to validate the Model."
           }
         },
@@ -98862,7 +98862,7 @@
           },
           "score": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "If present, according to the underlying Vector DB and the selected metric type, the score can be either the distance or the similarity between the query and the fact and its range depends on the metric type. For example, if the metric type is COSINE_DISTANCE, it represents the distance between the query and the fact. The larger the distance, the less relevant the fact is to the query. The range is [0, 2], while 0 means the most relevant and 2 means the least relevant."
           },
           "summary": {
@@ -98879,7 +98879,7 @@
           },
           "vectorDistance": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "If present, the distance between the query vector and this fact vector.",
             "deprecated": true
           }
@@ -99106,7 +99106,7 @@
           },
           "sigma": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "This represents the standard deviation of the Gaussian kernel that will be used to add noise to the feature prior to computing gradients. Similar to noise_sigma but represents the noise added to the current feature. Defaults to 0.1."
           }
         },
@@ -99284,7 +99284,7 @@
         "properties": {
           "anomalyDetectionThreshold": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "This is the threshold used when detecting anomalies. The threshold can be changed by user, so this one might be different from ThresholdConfig.value."
           },
           "anomalyUri": {
@@ -99293,7 +99293,7 @@
           },
           "distributionDeviation": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Deviation from the current stats to baseline stats. 1. For categorical feature, the distribution distance is calculated by L-inifinity norm. 2. For numerical feature, the distribution distance is calculated by Jensen–Shannon divergence."
           },
           "endTime": {
@@ -99303,7 +99303,7 @@
           },
           "score": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Feature importance score, only populated when cross-feature monitoring is enabled. For now only used to represent feature attribution score within range [0, 1] for ModelDeploymentMonitoringObjectiveType.FEATURE_ATTRIBUTION_SKEW and ModelDeploymentMonitoringObjectiveType.FEATURE_ATTRIBUTION_DRIFT."
           },
           "startTime": {
@@ -99340,7 +99340,7 @@
           },
           "doubleValue": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Double type feature value."
           },
           "int64ArrayValue": {
@@ -99975,7 +99975,7 @@
         "properties": {
           "value": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Specify a threshold value that can trigger the alert. 1. For categorical feature, the distribution distance is calculated by L-inifinity norm. 2. For numerical feature, the distribution distance is calculated by Jensen–Shannon divergence. Each feature must have a non-zero threshold if they need to be monitored. Otherwise no alert will be triggered for that feature."
           }
         },
@@ -100189,7 +100189,7 @@
           },
           "fractionLeafNodesToSearchOverride": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The fraction of the number of leaves to search, set at query time allows user to tune search performance. This value increase result in both search accuracy and latency increase. The value should be between 0.0 and 1.0. If not set or set to 0.0, query uses the default value specified in NearestNeighborSearchConfig.TreeAHConfig.fraction_leaf_nodes_to_search."
           },
           "neighborCount": {
@@ -100214,7 +100214,7 @@
         "properties": {
           "alpha": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Required. Users can provide an alpha value to give more weight to dense vs sparse results. For example, if the alpha is 0, we only return sparse and if the alpha is 1, we only return dense."
           }
         },
@@ -100259,12 +100259,12 @@
           },
           "distance": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The distance between the neighbor and the dense embedding query."
           },
           "sparseDistance": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The distance between the neighbor and the query sparse_embedding."
           }
         },
@@ -100299,7 +100299,7 @@
         "properties": {
           "confidence": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Confidence for fluency score.",
             "readOnly": true
           },
@@ -100310,7 +100310,7 @@
           },
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Fluency score.",
             "readOnly": true
           }
@@ -100333,17 +100333,17 @@
         "properties": {
           "testFraction": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The fraction of the input data that is to be used to evaluate the Model."
           },
           "trainingFraction": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The fraction of the input data that is to be used to train the Model."
           },
           "validationFraction": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The fraction of the input data that is to be used to validate the Model."
           }
         },
@@ -100382,7 +100382,7 @@
         "properties": {
           "confidence": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Confidence for fulfillment score.",
             "readOnly": true
           },
@@ -100393,7 +100393,7 @@
           },
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Fulfillment score.",
             "readOnly": true
           }
@@ -100676,7 +100676,7 @@
           },
           "fps": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Optional. The frame rate of the video sent to the model. If not specified, the default value is 1.0. The valid range is (0.0, 24.0]."
           },
           "startOffset": {
@@ -100812,7 +100812,7 @@
           },
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The score for the given completion."
           }
         },
@@ -101497,7 +101497,7 @@
           },
           "frequencyPenalty": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Optional. Penalizes tokens based on their frequency in the generated text. A positive value helps to reduce the repetition of words and phrases. Valid values can range from [-2.0, 2.0]."
           },
           "imageConfig": {
@@ -101527,7 +101527,7 @@
           },
           "presencePenalty": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Optional. Penalizes tokens that have already appeared in the generated text. A positive value encourages the model to generate more diverse and less repetitive text. Valid values can range from [-2.0, 2.0]."
           },
           "responseFormat": {
@@ -101591,7 +101591,7 @@
           },
           "temperature": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Optional. Controls the randomness of the output. A higher temperature results in more creative and diverse responses, while a lower temperature makes the output more predictable and focused. The valid range is (0.0, 2.0]."
           },
           "thinkingConfig": {
@@ -101600,12 +101600,12 @@
           },
           "topK": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Optional. Specifies the top-k sampling threshold. The model considers only the top k most probable tokens for the next token. This can be useful for generating more coherent and less random text. For example, a `top_k` of 40 means the model will choose the next word from the 40 most likely words."
           },
           "topP": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Optional. Specifies the nucleus sampling threshold. The model considers only the smallest set of tokens whose cumulative probability is at least `top_p`. This helps generate more diverse and less repetitive responses. For example, a `top_p` of 0.9 means the model considers tokens until the cumulative probability of the tokens to select from reaches 0.9. It's recommended to adjust either temperature or `top_p`, but not both."
           },
           "translationConfig": {
@@ -101830,7 +101830,7 @@
         "properties": {
           "confidence": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Confidence for groundedness score.",
             "readOnly": true
           },
@@ -101841,7 +101841,7 @@
           },
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Groundedness score.",
             "readOnly": true
           }
@@ -102115,7 +102115,7 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "float"
+              "format": "google-double"
             },
             "description": "The confidence scores for the support references. This list is parallel to the `grounding_chunk_indices` list. A score is a value between 0.0 and 1.0, with a higher score indicating a higher confidence that the reference supports the claim. For Gemini 2.0 and before, this list has the same size as `grounding_chunk_indices`. For Gemini 2.5 and later, this list is empty and should be ignored."
           },
@@ -102960,7 +102960,7 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "float"
+              "format": "google-double"
             },
             "description": "Required. Feature embedding vector for dense index. An array of numbers with the length of [NearestNeighborSearchConfig.dimensions]."
           },
@@ -103017,12 +103017,12 @@
           },
           "valueDouble": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Represents 64 bit float."
           },
           "valueFloat": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Represents 32 bit float."
           },
           "valueInt": {
@@ -103072,7 +103072,7 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "float"
+              "format": "google-double"
             },
             "description": "Required. The list of embedding values of the sparse vector."
           }
@@ -104945,7 +104945,7 @@
         "properties": {
           "logProbability": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The log probability of this token. A higher value indicates that the model was more confident in this token. The log probability can be used to assess the relative likelihood of different tokens and to identify when the model is uncertain."
           },
           "token": {
@@ -105121,7 +105121,7 @@
           },
           "value": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. The value for this metric.",
             "readOnly": true
           }
@@ -105456,7 +105456,7 @@
           },
           "doubleValue": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Represents a double value."
           },
           "stringValue": {
@@ -105774,17 +105774,17 @@
           },
           "max": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Required. The maximum value of the score range (inclusive)."
           },
           "min": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Required. The minimum value of the score range (inclusive)."
           },
           "step": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Optional. The distance between discrete steps in the range. If unset, the range is assumed to be continuous."
           }
         },
@@ -105813,7 +105813,7 @@
           },
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. The score for the metric. Please refer to each metric's documentation for the meaning of the score.",
             "readOnly": true
           }
@@ -105871,7 +105871,7 @@
         "properties": {
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. MetricX score. Range depends on version.",
             "readOnly": true
           }
@@ -106870,12 +106870,12 @@
         "properties": {
           "high": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Exclusive high value for the range."
           },
           "low": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Inclusive low value for the range."
           }
         },
@@ -106904,7 +106904,7 @@
         "properties": {
           "floatValue": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Float type."
           },
           "stringValue": {
@@ -107731,7 +107731,7 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "float"
+              "format": "google-double"
             },
             "description": "Optional. Individual value in the embedding."
           }
@@ -107760,12 +107760,12 @@
           },
           "valueDouble": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "double value type."
           },
           "valueFloat": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "float value type."
           },
           "valueInt": {
@@ -107786,7 +107786,7 @@
           },
           "leafNodesSearchFraction": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Optional. The fraction of the number of leaves to search, set at query time allows user to tune search performance. This value increase result in both search accuracy and latency increase. The value should be between 0.0 and 1.0."
           }
         },
@@ -107937,7 +107937,7 @@
         "properties": {
           "distance": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The distance between the neighbor and the query vector."
           },
           "entityId": {
@@ -107956,7 +107956,7 @@
         "properties": {
           "neighborDistance": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. The neighbor distance.",
             "readOnly": true
           },
@@ -108733,7 +108733,7 @@
           },
           "value": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Required. The value to compare against."
           }
         },
@@ -109107,7 +109107,7 @@
         "properties": {
           "confidence": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Confidence for question answering quality score.",
             "readOnly": true
           },
@@ -109190,7 +109190,7 @@
         "properties": {
           "confidence": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Confidence for summarization quality score.",
             "readOnly": true
           },
@@ -109415,7 +109415,7 @@
           },
           "numberValue": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Optional. Represents a double value."
           },
           "stringValue": {
@@ -110052,7 +110052,7 @@
           },
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Pointwise metric score.",
             "readOnly": true
           }
@@ -110229,7 +110229,7 @@
           },
           "samplingRate": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Percentage of requests to be logged, expressed as a fraction in range(0,1]."
           }
         },
@@ -110374,7 +110374,7 @@
           },
           "beta": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Optional. Weight for KL Divergence regularization."
           },
           "epochCount": {
@@ -110384,7 +110384,7 @@
           },
           "learningRateMultiplier": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Optional. Multiplier for adjusting the default learning rate."
           }
         },
@@ -111315,7 +111315,7 @@
         "properties": {
           "confidence": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Confidence for question answering correctness score.",
             "readOnly": true
           },
@@ -111326,7 +111326,7 @@
           },
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Question Answering Correctness score.",
             "readOnly": true
           }
@@ -111389,7 +111389,7 @@
         "properties": {
           "confidence": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Confidence for question answering helpfulness score.",
             "readOnly": true
           },
@@ -111400,7 +111400,7 @@
           },
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Question Answering Helpfulness score.",
             "readOnly": true
           }
@@ -111463,7 +111463,7 @@
         "properties": {
           "confidence": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Confidence for question answering quality score.",
             "readOnly": true
           },
@@ -111474,7 +111474,7 @@
           },
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Question Answering Quality score.",
             "readOnly": true
           }
@@ -111537,7 +111537,7 @@
         "properties": {
           "confidence": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Confidence for question answering relevance score.",
             "readOnly": true
           },
@@ -111548,7 +111548,7 @@
           },
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Question Answering Relevance score.",
             "readOnly": true
           }
@@ -111630,7 +111630,7 @@
           },
           "score": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "According to the underlying Vector DB and the selected metric type, the score can be either the distance or the similarity between the query and the context and its range depends on the metric type. For example, if the metric type is COSINE_DISTANCE, it represents the distance between the query and the context. The larger the distance, the less relevant the context is to the query. The range is [0, 2], while 0 means the most relevant and 2 means the least relevant."
           },
           "sourceDisplayName": {
@@ -112007,12 +112007,12 @@
           },
           "vectorDistanceThreshold": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Optional. Only returns contexts with vector distance smaller than the threshold."
           },
           "vectorSimilarityThreshold": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Optional. Only returns contexts with vector similarity larger than the threshold."
           }
         },
@@ -113132,7 +113132,7 @@
         "properties": {
           "replicaHours": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. The number of replica hours used. Note that many replicas may run in parallel, and additionally any given work may be queued for some time. Therefore this value is not strictly related to wall time.",
             "readOnly": true
           }
@@ -113231,7 +113231,7 @@
         "properties": {
           "googleSearchDynamicRetrievalScore": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Optional. A score indicating how likely it is that a Google Search query could help answer the prompt. The score is in the range of `[0, 1]`. A score of 1 means the model is confident that a search will be helpful, and 0 means it is not. This score is populated only when Google Search grounding and dynamic retrieval are enabled. The score is used to determine whether to trigger a search."
           }
         },
@@ -113266,7 +113266,7 @@
           },
           "vectorDistanceThreshold": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Optional. Only return contexts with vector distance smaller than the threshold.",
             "deprecated": true
           }
@@ -113399,7 +113399,7 @@
         "properties": {
           "distance": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The distance between the query and the retrieved Memory. Smaller values indicate more similar memories. This is only set if similarity search was used for retrieval."
           },
           "memory": {
@@ -113459,7 +113459,7 @@
         "properties": {
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Rouge score.",
             "readOnly": true
           }
@@ -113563,7 +113563,7 @@
           },
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Overall score for the instruction following.",
             "readOnly": true
           }
@@ -113757,7 +113757,7 @@
           },
           "probabilityScore": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. The probability score of harm for this category.",
             "readOnly": true
           },
@@ -113775,7 +113775,7 @@
           },
           "severityScore": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. The severity score of harm for this category.",
             "readOnly": true
           }
@@ -113787,7 +113787,7 @@
         "properties": {
           "confidence": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Confidence for safety score.",
             "readOnly": true
           },
@@ -113798,7 +113798,7 @@
           },
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Safety score.",
             "readOnly": true
           }
@@ -113910,7 +113910,7 @@
         "properties": {
           "sampleRate": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Sample rate (0, 1]"
           }
         },
@@ -114374,7 +114374,7 @@
         "properties": {
           "value": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Value of the point at this step / timestamp."
           }
         },
@@ -114605,7 +114605,7 @@
           },
           "maximum": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Optional. If type is `INTEGER` or `NUMBER`, `maximum` specifies the maximum allowed value."
           },
           "minItems": {
@@ -114625,7 +114625,7 @@
           },
           "minimum": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Optional. If type is `INTEGER` or `NUMBER`, `minimum` specifies the minimum allowed value."
           },
           "nullable": {
@@ -114713,22 +114713,22 @@
           },
           "xMax": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The rightmost coordinate of the bounding box."
           },
           "xMin": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The leftmost coordinate of the bounding box."
           },
           "yMax": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The bottommost coordinate of the bounding box."
           },
           "yMin": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The topmost coordinate of the bounding box."
           }
         },
@@ -114866,12 +114866,12 @@
           },
           "iouThreshold": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The intersection-over-union threshold value used to compute this metrics entry."
           },
           "meanAveragePrecision": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The mean average precision, most often close to `auPrc`."
           }
         },
@@ -114882,22 +114882,22 @@
         "properties": {
           "confidenceThreshold": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The confidence threshold value used to compute the metrics."
           },
           "f1Score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The harmonic mean of recall and precision."
           },
           "precision": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Precision under the given confidence threshold."
           },
           "recall": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Recall under the given confidence threshold."
           }
         },
@@ -114908,12 +114908,12 @@
         "properties": {
           "auPrc": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The Area Under Precision-Recall Curve metric. Micro-averaged for the overall evaluation."
           },
           "auRoc": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The Area Under Receiver Operating Characteristic curve metric. Micro-averaged for the overall evaluation."
           },
           "confidenceMetrics": {
@@ -114929,7 +114929,7 @@
           },
           "logLoss": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The Log Loss metric."
           }
         },
@@ -114940,7 +114940,7 @@
         "properties": {
           "confidenceThreshold": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Metrics are computed with an assumption that the Model never returns predictions with score lower than this value."
           },
           "confusionMatrix": {
@@ -114949,22 +114949,22 @@
           },
           "f1Score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The harmonic mean of recall and precision. For summary metrics, it computes the micro-averaged F1 score."
           },
           "f1ScoreAt1": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The harmonic mean of recallAt1 and precisionAt1."
           },
           "f1ScoreMacro": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Macro-averaged F1 Score."
           },
           "f1ScoreMicro": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Micro-averaged F1 Score."
           },
           "falseNegativeCount": {
@@ -114979,12 +114979,12 @@
           },
           "falsePositiveRate": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "False Positive Rate for the given confidence threshold."
           },
           "falsePositiveRateAt1": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The False Positive Rate when only considering the label that has the highest prediction score and not below the confidence threshold for each DataItem."
           },
           "maxPredictions": {
@@ -114994,22 +114994,22 @@
           },
           "precision": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Precision for the given confidence threshold."
           },
           "precisionAt1": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The precision when only considering the label that has the highest prediction score and not below the confidence threshold for each DataItem."
           },
           "recall": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Recall (True Positive Rate) for the given confidence threshold."
           },
           "recallAt1": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The Recall (True Positive Rate) when only considering the label that has the highest prediction score and not below the confidence threshold for each DataItem."
           },
           "trueNegativeCount": {
@@ -115062,12 +115062,12 @@
         "properties": {
           "meanAbsoluteError": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Mean Absolute Error (MAE)."
           },
           "meanAbsolutePercentageError": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Mean absolute percentage error. Infinity when there are zeros in the ground truth."
           },
           "quantileMetrics": {
@@ -115079,27 +115079,27 @@
           },
           "rSquared": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Coefficient of determination as Pearson correlation coefficient. Undefined when ground truth or predictions are constant or near constant."
           },
           "rootMeanSquaredError": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Root Mean Squared Error (RMSE)."
           },
           "rootMeanSquaredLogError": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Root mean squared log error. Undefined when there are negative ground truth values or predictions."
           },
           "rootMeanSquaredPercentageError": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Root Mean Square Percentage Error. Square root of MSPE. Undefined/imaginary when MSPE is negative."
           },
           "weightedAbsolutePercentageError": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Weighted Absolute Percentage Error. Does not use weights, this is just what the metric is called. Undefined if actual values sum to zero. Will be very large if actual values sum to a very small number."
           }
         },
@@ -115110,17 +115110,17 @@
         "properties": {
           "observedQuantile": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "This is a custom metric that calculates the percentage of true values that were less than the predicted value for that quantile. Only populated when optimization_objective is minimize-quantile-loss and each entry corresponds to an entry in quantiles The percent value can be used to compare with the quantile value, which is the target value."
           },
           "quantile": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The quantile for this entry."
           },
           "scaledPinballLoss": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The scaled pinball loss of this quantile."
           }
         },
@@ -115131,12 +115131,12 @@
         "properties": {
           "bleu": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "BLEU (bilingual evaluation understudy) scores based on sacrebleu implementation."
           },
           "rougeLSum": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "ROUGE-L (Longest Common Subsequence) scoring at summary level."
           }
         }
@@ -115146,7 +115146,7 @@
         "properties": {
           "boundingBoxMeanAveragePrecision": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The single metric for bounding boxes evaluation: the `meanAveragePrecision` averaged over all `boundingBoxMetricsEntries`."
           },
           "boundingBoxMetrics": {
@@ -115182,7 +115182,7 @@
         "properties": {
           "confidenceThreshold": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Metrics are computed with an assumption that the model never returns predictions with score lower than this value."
           },
           "confusionMatrix": {
@@ -115191,22 +115191,22 @@
           },
           "diceScoreCoefficient": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "DSC or the F1 score, The harmonic mean of recall and precision."
           },
           "iouScore": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The intersection-over-union score. The measure of overlap of the annotation's category mask with ground truth category mask on the DataItem."
           },
           "precision": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Precision for the given confidence threshold."
           },
           "recall": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Recall (True Positive Rate) for the given confidence threshold."
           }
         }
@@ -115216,22 +115216,22 @@
         "properties": {
           "accuracy": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Fraction of cases where the autorater agreed with the human raters."
           },
           "baselineModelWinRate": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Percentage of time the autorater decided the baseline model had the better response."
           },
           "cohensKappa": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "A measurement of agreement between the autorater and human raters that takes the likelihood of random agreement into account."
           },
           "f1Score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Harmonic mean of precision and recall."
           },
           "falseNegativeCount": {
@@ -115246,27 +115246,27 @@
           },
           "humanPreferenceBaselineModelWinRate": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Percentage of time humans decided the baseline model had the better response."
           },
           "humanPreferenceModelWinRate": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Percentage of time humans decided the model had the better response."
           },
           "modelWinRate": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Percentage of time the autorater decided the model had the better response."
           },
           "precision": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Fraction of cases where the autorater and humans thought the model had a better response out of all cases where the autorater thought the model had a better response. True positive divided by all positive."
           },
           "recall": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Fraction of cases where the autorater and humans thought the model had a better response out of all cases where the humans thought the model had a better response."
           },
           "trueNegativeCount": {
@@ -115287,7 +115287,7 @@
         "properties": {
           "exactMatch": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The rate at which the input predicted strings exactly match their references."
           }
         }
@@ -115297,27 +115297,27 @@
         "properties": {
           "meanAbsoluteError": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Mean Absolute Error (MAE)."
           },
           "meanAbsolutePercentageError": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Mean absolute percentage error. Infinity when there are zeros in the ground truth."
           },
           "rSquared": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Coefficient of determination as Pearson correlation coefficient. Undefined when ground truth or predictions are constant or near constant."
           },
           "rootMeanSquaredError": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Root Mean Squared Error (RMSE)."
           },
           "rootMeanSquaredLogError": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Root mean squared log error. Undefined when there are negative ground truth values or predictions."
           }
         },
@@ -115328,7 +115328,7 @@
         "properties": {
           "rougeLSum": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "ROUGE-L (Longest Common Subsequence) scoring at summary level."
           }
         }
@@ -115355,22 +115355,22 @@
         "properties": {
           "confidenceThreshold": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Metrics are computed with an assumption that the Model never returns predictions with score lower than this value."
           },
           "f1Score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The harmonic mean of recall and precision."
           },
           "precision": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Precision for the given confidence threshold."
           },
           "recall": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Recall (True Positive Rate) for the given confidence threshold."
           }
         }
@@ -115384,37 +115384,37 @@
           },
           "f1Score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The harmonic mean of recall and precision."
           },
           "linearKappa": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Linear weighted kappa. Only set for ModelEvaluations, not for ModelEvaluationSlices."
           },
           "meanAbsoluteError": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Mean absolute error. Only set for ModelEvaluations, not for ModelEvaluationSlices."
           },
           "meanSquaredError": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Mean squared error. Only set for ModelEvaluations, not for ModelEvaluationSlices."
           },
           "precision": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Precision."
           },
           "quadraticKappa": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Quadratic weighted kappa. Only set for ModelEvaluations, not for ModelEvaluationSlices."
           },
           "recall": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Recall."
           }
         },
@@ -115432,22 +115432,22 @@
           },
           "iouThreshold": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The intersection-over-union threshold value between bounding boxes across frames used to compute this metric entry."
           },
           "meanBoundingBoxIou": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The mean bounding box iou over all confidence thresholds."
           },
           "meanMismatchRate": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The mean mismatch rate over all confidence thresholds."
           },
           "meanTrackingAveragePrecision": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The mean average precision over all confidence thresholds."
           }
         },
@@ -115458,27 +115458,27 @@
         "properties": {
           "boundingBoxIou": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Bounding box intersection-over-union precision. Measures how well the bounding boxes overlap between each other (e.g. complete overlap or just barely above iou_threshold)."
           },
           "confidenceThreshold": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The confidence threshold value used to compute the metrics."
           },
           "mismatchRate": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Mismatch rate, which measures the tracking consistency, i.e. correctness of instance ID continuity."
           },
           "trackingPrecision": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Tracking precision."
           },
           "trackingRecall": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Tracking recall."
           }
         },
@@ -115496,7 +115496,7 @@
           },
           "meanAveragePrecision": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The mean average precision."
           },
           "precisionWindowLength": {
@@ -115512,22 +115512,22 @@
         "properties": {
           "confidenceThreshold": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. The confidence threshold value used to compute the metrics."
           },
           "f1Score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. The harmonic mean of recall and precision."
           },
           "precision": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Precision for the given confidence threshold."
           },
           "recall": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Recall for the given confidence threshold."
           }
         },
@@ -115556,7 +115556,7 @@
         "properties": {
           "boundingBoxMeanAveragePrecision": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The single metric for bounding boxes evaluation: the `meanAveragePrecision` averaged over all `boundingBoxMetrics`."
           },
           "boundingBoxMetrics": {
@@ -115583,17 +115583,17 @@
           },
           "trackMeanAveragePrecision": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "UNIMPLEMENTED. The single metric for tracks accuracy evaluation: the `meanAveragePrecision` averaged over all `trackMetrics`."
           },
           "trackMeanBoundingBoxIou": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "UNIMPLEMENTED. The single metric for tracks bounding box iou evaluation: the `meanBoundingBoxIou` averaged over all `trackMetrics`."
           },
           "trackMeanMismatchRate": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "UNIMPLEMENTED. The single metric for tracking consistency evaluation: the `meanMismatchRate` averaged over all `trackMetrics`."
           },
           "trackMetrics": {
@@ -115813,7 +115813,7 @@
         "properties": {
           "confidenceThreshold": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The Model only returns predictions with at least this confidence score. Default value is 0.0"
           },
           "maxPredictions": {
@@ -115829,7 +115829,7 @@
         "properties": {
           "confidenceThreshold": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The Model only returns predictions with at least this confidence score. Default value is 0.0"
           },
           "maxPredictions": {
@@ -115845,7 +115845,7 @@
         "properties": {
           "confidenceThreshold": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "When the model predicts category of pixels of the image, it will only provide predictions for pixels that it is at least this much confident about. All other pixels will be classified as background. Default value is 0.5."
           }
         },
@@ -115856,7 +115856,7 @@
         "properties": {
           "confidenceThreshold": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The Model only returns predictions with at least this confidence score. Default value is 0.0"
           },
           "maxPredictions": {
@@ -115872,7 +115872,7 @@
         "properties": {
           "confidenceThreshold": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The Model only returns predictions with at least this confidence score. Default value is 0.0"
           },
           "maxPredictions": {
@@ -115900,7 +115900,7 @@
         "properties": {
           "confidenceThreshold": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The Model only returns predictions with at least this confidence score. Default value is 0.0"
           },
           "maxPredictions": {
@@ -115910,7 +115910,7 @@
           },
           "minBoundingBoxSize": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Only bounding boxes with shortest edge at least that long as a relative value of video frame size are returned. Default value is 0.0."
           }
         },
@@ -115923,7 +115923,7 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "float"
+              "format": "google-double"
             },
             "description": "The Model's confidences in correctness of the predicted IDs, higher value means higher confidence. Order matches the Ids."
           },
@@ -115960,7 +115960,7 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "float"
+              "format": "google-double"
             },
             "description": "The Model's confidences in correctness of the predicted IDs, higher value means higher confidence. Order matches the Ids."
           },
@@ -116010,7 +116010,7 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "float"
+              "format": "google-double"
             },
             "description": "The model's confidence in each class being correct, higher value means higher confidence. The N-th score corresponds to the N-th class in classes."
           }
@@ -116022,14 +116022,14 @@
         "properties": {
           "lowerBound": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The lower bound of the prediction interval."
           },
           "quantilePredictions": {
             "type": "array",
             "items": {
               "type": "number",
-              "format": "float"
+              "format": "google-double"
             },
             "description": "Quantile predictions, in 1-1 correspondence with quantile_values."
           },
@@ -116037,18 +116037,18 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "float"
+              "format": "google-double"
             },
             "description": "Quantile values."
           },
           "upperBound": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The upper bound of the prediction interval."
           },
           "value": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The regression value."
           }
         },
@@ -116061,7 +116061,7 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "float"
+              "format": "google-double"
             },
             "description": "The Model's confidences in correctness of the predicted IDs, higher value means higher confidence. Order matches the Ids."
           },
@@ -116123,7 +116123,7 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "float"
+              "format": "google-double"
             }
           },
           "contextColumns": {
@@ -116136,7 +116136,7 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "float"
+              "format": "google-double"
             },
             "description": "TFT feature importance values. Each pair for {context/horizon/attribute} should have the same shape since the weight corresponds to the column names."
           },
@@ -116150,7 +116150,7 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "float"
+              "format": "google-double"
             }
           }
         }
@@ -116162,7 +116162,7 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "float"
+              "format": "google-double"
             },
             "description": "Quantile predictions, in 1-1 correspondence with quantile_values."
           },
@@ -116170,7 +116170,7 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "float"
+              "format": "google-double"
             },
             "description": "Quantile values."
           },
@@ -116180,7 +116180,7 @@
           },
           "value": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The regression value."
           }
         },
@@ -116191,7 +116191,7 @@
         "properties": {
           "confidence": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The Model's confidence in correction of this prediction, higher value means higher confidence."
           },
           "displayName": {
@@ -116220,7 +116220,7 @@
         "properties": {
           "confidence": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The Model's confidence in correction of this prediction, higher value means higher confidence."
           },
           "displayName": {
@@ -116253,7 +116253,7 @@
         "properties": {
           "confidence": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The Model's confidence in correction of this prediction, higher value means higher confidence."
           },
           "displayName": {
@@ -116294,22 +116294,22 @@
           },
           "xMax": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The rightmost coordinate of the bounding box."
           },
           "xMin": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The leftmost coordinate of the bounding box."
           },
           "yMax": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The bottommost coordinate of the bounding box."
           },
           "yMin": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The topmost coordinate of the bounding box."
           }
         },
@@ -116935,7 +116935,7 @@
           },
           "temperature": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Temperature value used for sampling set when the dataset was saved. This value is used to tune the degree of randomness."
           },
           "text": {
@@ -116949,7 +116949,7 @@
           },
           "topP": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Top P value set when the dataset was saved. Given topK tokens for decoding, top candidates will be selected until the sum of their probabilities is topP."
           }
         },
@@ -117148,7 +117148,7 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "double"
+              "format": "google-double"
             },
             "description": "Quantiles to use for minimize-quantile-loss `optimization_objective`, or for probabilistic inference. Up to 5 quantiles are allowed of values between 0 and 1, exclusive. Required if the value of optimization_objective is minimize-quantile-loss. Represents the percent quantiles to use for that objective. Quantiles must be unique."
           },
@@ -117545,12 +117545,12 @@
           },
           "optimizationObjectivePrecisionValue": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Required when optimization_objective is \"maximize-recall-at-precision\". Must be between 0 and 1, inclusive."
           },
           "optimizationObjectiveRecallValue": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Required when optimization_objective is \"maximize-precision-at-recall\". Must be between 0 and 1, inclusive."
           },
           "predictionType": {
@@ -117923,17 +117923,17 @@
           },
           "groupTemporalTotalWeight": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The weight of the loss for predictions aggregated over both the horizon and time series in the same hierarchy group."
           },
           "groupTotalWeight": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The weight of the loss for predictions aggregated over time series in the same group."
           },
           "temporalTotalWeight": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The weight of the loss for predictions aggregated over the horizon for a single time series."
           }
         },
@@ -118062,7 +118062,7 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "double"
+              "format": "google-double"
             },
             "description": "Quantiles to use for minimize-quantile-loss `optimization_objective`. Up to 5 quantiles are allowed of values between 0 and 1, exclusive. Required if the value of optimization_objective is minimize-quantile-loss. Represents the percent quantiles to use for that objective. Quantiles must be unique."
           },
@@ -118285,7 +118285,7 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "double"
+              "format": "google-double"
             },
             "description": "Quantiles to use for minimize-quantile-loss `optimization_objective`. Up to 5 quantiles are allowed of values between 0 and 1, exclusive. Required if the value of optimization_objective is minimize-quantile-loss. Represents the percent quantiles to use for that objective. Quantiles must be unique."
           },
@@ -118465,12 +118465,12 @@
         "properties": {
           "x": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "X coordinate of the vertex, normalized to [0.0, 1.0]."
           },
           "y": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Y coordinate of the vertex, normalized to [0.0, 1.0]."
           }
         },
@@ -118564,22 +118564,22 @@
           },
           "xMax": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The rightmost coordinate of the bounding box."
           },
           "xMin": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The leftmost coordinate of the bounding box."
           },
           "yMax": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The bottommost coordinate of the bounding box."
           },
           "yMin": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The topmost coordinate of the bounding box."
           }
         },
@@ -119328,7 +119328,7 @@
           },
           "noiseSigma": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "This is a single float value and will be used to add noise to all the features. Use this field when all features are normalized to have the same distribution: scale to range [0, 1], [-1, 1] or z-scoring, where features are normalized to have 0-mean and 1-variance. Learn more about [normalization](https://developers.google.com/machine-learning/data-prep/transform/normalization). For best results the recommended value is about 10% - 20% of the standard deviation of the input feature. Refer to section 3.2 of the SmoothGrad paper: https://arxiv.org/pdf/1706.03825.pdf. Defaults to 0.1. If the distribution is different per feature, set feature_noise_sigma instead for each feature."
           },
           "noisySampleCount": {
@@ -119540,17 +119540,17 @@
           },
           "testFraction": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The fraction of the input data that is to be used to evaluate the Model."
           },
           "trainingFraction": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The fraction of the input data that is to be used to train the Model."
           },
           "validationFraction": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The fraction of the input data that is to be used to validate the Model."
           }
         },
@@ -119863,12 +119863,12 @@
         "properties": {
           "desiredMinSafeTrialsFraction": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Desired minimum fraction of safe trials (over total number of trials) that should be targeted by the algorithm at any time during the study (best effort). This should be between 0.0 and 1.0 and a value of 0.0 means that there is no minimum and an algorithm proceeds without targeting any specific fraction. A value of 1.0 means that the algorithm attempts to only Suggest safe Trials."
           },
           "safetyThreshold": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Safety threshold (boundary value between safe and unsafe). NOTE that if you leave SafetyMetricConfig unset, a default value of 0 will be used."
           }
         },
@@ -119976,7 +119976,7 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "double"
+              "format": "google-double"
             },
             "description": "Required. Matches values of the parent parameter of 'DISCRETE' type. All values must exist in `discrete_value_spec` of parent parameter. The Epsilon of the value matching is 1e-10."
           }
@@ -120002,14 +120002,14 @@
         "properties": {
           "defaultValue": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "A default value for a `DISCRETE` parameter that is assumed to be a relatively good starting point. Unset value signals that there is no offered starting point. It automatically rounds to the nearest feasible discrete point. Currently only supported by the Vertex AI Vizier service. Not supported by HyperparameterTuningJob or TrainingPipeline."
           },
           "values": {
             "type": "array",
             "items": {
               "type": "number",
-              "format": "double"
+              "format": "google-double"
             },
             "description": "Required. A list of possible values. The list should be in increasing order and at least 1e-10 apart. For instance, this parameter might have possible settings of 1.5, 2.5, and 4.0. This list should not contain more than 1,000 values."
           }
@@ -120021,17 +120021,17 @@
         "properties": {
           "defaultValue": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "A default value for a `DOUBLE` parameter that is assumed to be a relatively good starting point. Unset value signals that there is no offered starting point. Currently only supported by the Vertex AI Vizier service. Not supported by HyperparameterTuningJob or TrainingPipeline."
           },
           "maxValue": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Required. Inclusive maximum value of the parameter."
           },
           "minValue": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Required. Inclusive minimum value of the parameter."
           }
         },
@@ -120226,7 +120226,7 @@
         "properties": {
           "confidence": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Confidence for summarization helpfulness score.",
             "readOnly": true
           },
@@ -120237,7 +120237,7 @@
           },
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Summarization Helpfulness score.",
             "readOnly": true
           }
@@ -120300,7 +120300,7 @@
         "properties": {
           "confidence": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Confidence for summarization quality score.",
             "readOnly": true
           },
@@ -120311,7 +120311,7 @@
           },
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Summarization Quality score.",
             "readOnly": true
           }
@@ -120374,7 +120374,7 @@
         "properties": {
           "confidence": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Confidence for summarization verbosity score.",
             "readOnly": true
           },
@@ -120385,7 +120385,7 @@
           },
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Summarization Verbosity score.",
             "readOnly": true
           }
@@ -120451,7 +120451,7 @@
           },
           "learningRateMultiplier": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Optional. Multiplier for adjusting the default learning rate. Mutually exclusive with `learning_rate`. This feature is only available for 1P models."
           }
         },
@@ -120559,37 +120559,37 @@
           },
           "max": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. The maximum of the population values.",
             "readOnly": true
           },
           "mean": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. The arithmetic mean of the values in the population.",
             "readOnly": true
           },
           "median": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. The median of the values in the population.",
             "readOnly": true
           },
           "min": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. The minimum of the population values.",
             "readOnly": true
           },
           "p5": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. The 5th percentile of the values in the population.",
             "readOnly": true
           },
           "p95": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. The 95th percentile of the values in the population.",
             "readOnly": true
           },
@@ -120607,19 +120607,19 @@
         "properties": {
           "count": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. Number of values in the bucket.",
             "readOnly": true
           },
           "left": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. Left bound of the bucket.",
             "readOnly": true
           },
           "right": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. Right bound of the bucket.",
             "readOnly": true
           }
@@ -120791,7 +120791,7 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "double"
+              "format": "google-double"
             },
             "description": "DOUBLE"
           },
@@ -120818,7 +120818,7 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "float"
+              "format": "google-double"
             },
             "description": "FLOAT"
           },
@@ -121201,7 +121201,7 @@
         "properties": {
           "value": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Specify a threshold value that can trigger the alert. If this threshold config is for feature distribution distance: 1. For categorical feature, the distribution distance is calculated by L-inifinity norm. 2. For numerical feature, the distribution distance is calculated by Jensen–Shannon divergence. Each feature must have a non-zero threshold if they need to be monitored. Otherwise no alert will be triggered for that feature."
           }
         },
@@ -121271,17 +121271,17 @@
           },
           "testFraction": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The fraction of the input data that is to be used to evaluate the Model."
           },
           "trainingFraction": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The fraction of the input data that is to be used to train the Model."
           },
           "validationFraction": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The fraction of the input data that is to be used to validate the Model."
           }
         },
@@ -121501,7 +121501,7 @@
         "properties": {
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Tool call valid score.",
             "readOnly": true
           }
@@ -121697,7 +121697,7 @@
         "properties": {
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Tool name match score.",
             "readOnly": true
           }
@@ -121784,7 +121784,7 @@
         "properties": {
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Tool parameter key value match score.",
             "readOnly": true
           }
@@ -121851,7 +121851,7 @@
         "properties": {
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Tool parameter key match score.",
             "readOnly": true
           }
@@ -122034,7 +122034,7 @@
         "properties": {
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. TrajectoryAnyOrderMatch score.",
             "readOnly": true
           }
@@ -122095,7 +122095,7 @@
         "properties": {
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. TrajectoryExactMatch score.",
             "readOnly": true
           }
@@ -122156,7 +122156,7 @@
         "properties": {
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. TrajectoryInOrderMatch score.",
             "readOnly": true
           }
@@ -122217,7 +122217,7 @@
         "properties": {
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. TrajectoryPrecision score.",
             "readOnly": true
           }
@@ -122278,7 +122278,7 @@
         "properties": {
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. TrajectoryRecall score.",
             "readOnly": true
           }
@@ -122335,7 +122335,7 @@
         "properties": {
           "score": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. TrajectorySingleToolUse score.",
             "readOnly": true
           }
@@ -123284,7 +123284,7 @@
         "properties": {
           "doubleValue": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "A double value."
           },
           "intValue": {
@@ -123399,7 +123399,7 @@
           },
           "vectorDistanceThreshold": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Optional. Only return results with vector distance smaller than the threshold.",
             "deprecated": true
           }
@@ -123446,7 +123446,7 @@
           },
           "fps": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Optional. The frame rate of the video sent to the model. If not specified, the default value is 1.0. The valid range is (0.0, 24.0]."
           },
           "startOffset": {
@@ -123907,22 +123907,22 @@
         "properties": {
           "alpha": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The fraction of this color that should be applied to the pixel. That is, the final pixel color is defined by the equation: `pixel color = alpha * (this color) + (1.0 - alpha) * (background color)` This means that a value of 1.0 corresponds to a solid color, whereas a value of 0.0 corresponds to a completely transparent color. This uses a wrapper message rather than a simple float scalar so that it is possible to distinguish between a default value and the value being unset. If omitted, this color object is rendered as a solid color (as if the alpha value had been explicitly given a value of 1.0)."
           },
           "blue": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The amount of blue in the color as a value in the interval [0, 1]."
           },
           "green": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The amount of green in the color as a value in the interval [0, 1]."
           },
           "red": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The amount of red in the color as a value in the interval [0, 1]."
           }
         },
@@ -123992,12 +123992,12 @@
         "properties": {
           "latitude": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The latitude in degrees. It must be in the range [-90.0, +90.0]."
           },
           "longitude": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The longitude in degrees. It must be in the range [-180.0, +180.0]."
           }
         },

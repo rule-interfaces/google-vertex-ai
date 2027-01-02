@@ -3,7 +3,7 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1BleuInstance: Hashable, Sendable, JSON.Coded {
+    public struct GoogleCloudAiplatformV1ExactMatchInstance: Hashable, Sendable, JSON.Coded {
         public var prediction: String?
         public var reference: String?
 
@@ -16,7 +16,7 @@ extension Google.VertexAI {
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1CoherenceInstance: Hashable, Sendable, JSON.Coded {
+    public struct GoogleCloudAiplatformV1FluencyInstance: Hashable, Sendable, JSON.Coded {
         public var prediction: String?
 
         public init(prediction: String? = nil) {

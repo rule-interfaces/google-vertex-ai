@@ -4,23 +4,14 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1RubricBasedInstructionFollowingInstance: Hashable, Sendable, JSON.Coded {
-        @Named("jsonInstance")
-        public var jsonInstance: String?
+    public struct GoogleCloudAiplatformV1SummarizationHelpfulnessSpec: Hashable, Sendable, JSON.Coded {
+        @Named("useReference")
+        public var useReference: Bool?
+        public var version: Int32?
 
-        public init(jsonInstance: String? = nil) {
-            self.jsonInstance = jsonInstance
-        }
-    }
-}
-
-extension Google.VertexAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1SafetyInstance: Hashable, Sendable, JSON.Coded {
-        public var prediction: String?
-
-        public init(prediction: String? = nil) {
-            self.prediction = prediction
+        public init(useReference: Bool? = nil, version: Int32? = nil) {
+            self.useReference = useReference
+            self.version = version
         }
     }
 }

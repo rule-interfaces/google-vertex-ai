@@ -1,19 +1,26 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1QuestionAnsweringRelevanceInstance: Hashable, Sendable, JSON.Coded {
-        public var context: String?
-        public var instruction: String?
-        public var prediction: String?
-        public var reference: String?
+    public struct GoogleCloudAiplatformV1RubricBasedInstructionFollowingInstance: Hashable, Sendable, JSON.Coded {
+        @Named("jsonInstance")
+        public var jsonInstance: String?
 
-        public init(context: String? = nil, instruction: String? = nil, prediction: String? = nil, reference: String? = nil) {
-            self.context = context
-            self.instruction = instruction
+        public init(jsonInstance: String? = nil) {
+            self.jsonInstance = jsonInstance
+        }
+    }
+}
+
+extension Google.VertexAI {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct GoogleCloudAiplatformV1SafetyInstance: Hashable, Sendable, JSON.Coded {
+        public var prediction: String?
+
+        public init(prediction: String? = nil) {
             self.prediction = prediction
-            self.reference = reference
         }
     }
 }

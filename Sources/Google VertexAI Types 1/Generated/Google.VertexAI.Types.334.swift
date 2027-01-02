@@ -1,17 +1,17 @@
+import Coder_Macros
+public import IETF_RFC_4648
 public import JSON
+import JSON_IETF_RFC_4648
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecGitSource: Hashable, Sendable, JSON.Coded {
-        public var dir: String?
-        public var revision: String?
-        public var url: String?
+    public struct GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecInlineSource: Hashable, Sendable, JSON.Coded {
+        @Named("sourceArchive")
+        public var sourceArchive: IETF.RFC.`4648`.Base64.Bytes?
 
-        public init(dir: String? = nil, revision: String? = nil, url: String? = nil) {
-            self.dir = dir
-            self.revision = revision
-            self.url = url
+        public init(sourceArchive: IETF.RFC.`4648`.Base64.Bytes? = nil) {
+            self.sourceArchive = sourceArchive
         }
     }
 }

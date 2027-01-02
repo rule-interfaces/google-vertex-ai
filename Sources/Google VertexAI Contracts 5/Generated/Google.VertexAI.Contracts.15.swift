@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Byte
 public import Coder
 import Coder_Macros
@@ -16,6 +17,7 @@ import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 public import HTTP_Router_Reply
+public import HTTP_Router_Stream
 public import IETF_RFC_3339
 import IETF_RFC_9110
 public import Interface
@@ -80,7 +82,7 @@ extension GoogleVertexAIContracts5.Projects.Locations {
                 locationId: String,
                 reasoningEngineId: String,
                 _ request: GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.StreamQuery
-            ) async throws(Google.VertexAI.Failure) -> [Byte]
+            ) async throws(Google.VertexAI.Failure) -> Async.Sequence.Witness<[Byte], Google.VertexAI.Failure>
             func testIamPermissions(
                 projectId: String,
                 locationId: String,
@@ -282,7 +284,9 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.SetIamPol
     }
 }
 
-extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.StreamQuery: HTTP.Operation {
+extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.StreamQuery: HTTP.Streaming {
+    public typealias Part = [Byte]
+
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
@@ -292,12 +296,13 @@ extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.StreamQue
         \.locationId
         "reasoningEngines"
         HTTP.Segment.Value<String>(ending: ":streamQuery")
+        HTTP.Header.Exact<HTTP.Router.Request>(.accept, .init(unchecked: "application/octet-stream"))
         HTTP.Body.json(GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.Request.StreamQuery.self)
     }
 
-    public static var reply: HTTP.Reply.Answer<HTTP.Reply.Octets, Google.VertexAI.Failure.Refusal> {
-        .init(HTTP.Reply.Octets(), or: Google.VertexAI.Failure.refusal)
-    }
+    public static var stream: HTTP.Reply.Stream { .init(.bytes(type: "application", subtype: "octet-stream")) }
+
+    public static var parts: HTTP.Reply.Stream.Parts<Part> { .bytes }
 }
 
 extension GoogleVertexAIContracts5.Projects.Locations.ReasoningEngines.TestIamPermissions: HTTP.Operation {

@@ -4,12 +4,14 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1CustomOutputFormatConfig: Hashable, Sendable, JSON.Coded {
-        @Named("returnRawOutput")
-        public var returnRawOutput: Bool?
+    public struct GoogleCloudAiplatformV1EvaluationRunMetricPredefinedMetricSpec: Hashable, Sendable, JSON.Coded {
+        @Named("metricSpecName")
+        public var metricSpecName: String?
+        public var parameters: [String: JSON]?
 
-        public init(returnRawOutput: Bool? = nil) {
-            self.returnRawOutput = returnRawOutput
+        public init(metricSpecName: String? = nil, parameters: [String: JSON]? = nil) {
+            self.metricSpecName = metricSpecName
+            self.parameters = parameters
         }
     }
 }

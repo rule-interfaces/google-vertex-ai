@@ -4,15 +4,16 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1AuthConfigOidcConfig: Hashable, Sendable, JSON.Coded {
-        @Named("idToken")
-        public var idToken: String?
-        @Named("serviceAccount")
-        public var serviceAccount: String?
+    public struct GenaiVertexV1ReviewSnippet: Hashable, Sendable, JSON.Coded {
+        @Named("reviewId")
+        public var reviewId: String?
+        public var title: String?
+        public var url: String?
 
-        public init(idToken: String? = nil, serviceAccount: String? = nil) {
-            self.idToken = idToken
-            self.serviceAccount = serviceAccount
+        public init(reviewId: String? = nil, title: String? = nil, url: String? = nil) {
+            self.reviewId = reviewId
+            self.title = title
+            self.url = url
         }
     }
 }

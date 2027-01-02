@@ -6,7 +6,7 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1TrajectoryPrecisionInstance: Hashable, Sendable, JSON.Coded {
+    public struct GoogleCloudAiplatformV1TrajectoryAnyOrderMatchInstance: Hashable, Sendable, JSON.Coded {
         @Named("predictedTrajectory")
         public var predictedTrajectory: Google.VertexAI.GoogleCloudAiplatformV1Trajectory?
         @Named("referenceTrajectory")

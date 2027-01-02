@@ -1,15 +1,16 @@
+import Coder_Macros
 public import Google_VertexAI_Types_1
-public import Google_VertexAI_Types_2
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ReadIndexDatapointsResponse: Hashable, Sendable, JSON.Coded {
-        public var datapoints: [Google.VertexAI.GoogleCloudAiplatformV1IndexDatapoint]?
+    public struct GoogleCloudAiplatformV1FindNeighborsResponse: Hashable, Sendable, JSON.Coded {
+        @Named("nearestNeighbors")
+        public var nearestNeighbors: [Google.VertexAI.GoogleCloudAiplatformV1FindNeighborsResponseNearestNeighbors]?
 
-        public init(datapoints: [Google.VertexAI.GoogleCloudAiplatformV1IndexDatapoint]? = nil) {
-            self.datapoints = datapoints
+        public init(nearestNeighbors: [Google.VertexAI.GoogleCloudAiplatformV1FindNeighborsResponseNearestNeighbors]? = nil) {
+            self.nearestNeighbors = nearestNeighbors
         }
     }
 }

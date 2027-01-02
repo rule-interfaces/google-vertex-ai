@@ -114,7 +114,13 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers {
                 modelId: String,
                 _ request: GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.Request.StreamGenerateContent
             ) async throws(Google.VertexAI.Failure) -> Async.Sequence.Witness<Google.VertexAI.GoogleCloudAiplatformV1GenerateContentResponse, Google.VertexAI.Failure>
-            func streamRawPredict(projectId: String, locationId: String, publisherId: String, modelId: String, _ request: HTTP.Body.Media) async throws(Google.VertexAI.Failure) -> [Byte]
+            func streamRawPredict(
+                projectId: String,
+                locationId: String,
+                publisherId: String,
+                modelId: String,
+                _ request: HTTP.Body.Media
+            ) async throws(Google.VertexAI.Failure) -> Async.Sequence.Witness<[Byte], Google.VertexAI.Failure>
         }
     }
 }
@@ -333,7 +339,9 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.StreamGe
     public static var stream: HTTP.Reply.Stream { .init(.events) }
 }
 
-extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.StreamRawPredict: HTTP.Operation {
+extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.StreamRawPredict: HTTP.Streaming {
+    public typealias Part = [Byte]
+
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
@@ -345,12 +353,13 @@ extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models.StreamRa
         \.publisherId
         "models"
         HTTP.Segment.Value<String>(ending: ":streamRawPredict")
+        HTTP.Header.Exact<HTTP.Router.Request>(.accept, .init(unchecked: "application/octet-stream"))
         HTTP.Body.Media.Coder()
     }
 
-    public static var reply: HTTP.Reply.Answer<HTTP.Reply.Octets, Google.VertexAI.Failure.Refusal> {
-        .init(HTTP.Reply.Octets(), or: Google.VertexAI.Failure.refusal)
-    }
+    public static var stream: HTTP.Reply.Stream { .init(.bytes(type: "application", subtype: "octet-stream")) }
+
+    public static var parts: HTTP.Reply.Stream.Parts<Part> { .bytes }
 }
 
 extension GoogleVertexAIContracts1.Projects.Locations.Publishers.Models {

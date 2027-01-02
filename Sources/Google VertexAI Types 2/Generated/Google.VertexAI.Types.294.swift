@@ -5,19 +5,21 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1AudioTranscription: Hashable, Sendable, JSON.Coded {
-        @Named("languageCode")
-        public var languageCode: String?
-        @Named("speakerLabel")
-        public var speakerLabel: String?
-        public var text: String?
-        public var words: [Google.VertexAI.GoogleCloudAiplatformV1AudioTranscriptionWordInfo]?
+    public struct GoogleCloudAiplatformV1FunctionCall: Hashable, Sendable, JSON.Coded {
+        public var args: [String: JSON]?
+        public var id: String?
+        public var name: String?
+        @Named("partialArgs")
+        public var partialArgs: [Google.VertexAI.GoogleCloudAiplatformV1PartialArg]?
+        @Named("willContinue")
+        public var willContinue: Bool?
 
-        public init(languageCode: String? = nil, speakerLabel: String? = nil, text: String? = nil, words: [Google.VertexAI.GoogleCloudAiplatformV1AudioTranscriptionWordInfo]? = nil) {
-            self.languageCode = languageCode
-            self.speakerLabel = speakerLabel
-            self.text = text
-            self.words = words
+        public init(args: [String: JSON]? = nil, id: String? = nil, name: String? = nil, partialArgs: [Google.VertexAI.GoogleCloudAiplatformV1PartialArg]? = nil, willContinue: Bool? = nil) {
+            self.args = args
+            self.id = id
+            self.name = name
+            self.partialArgs = partialArgs
+            self.willContinue = willContinue
         }
     }
 }

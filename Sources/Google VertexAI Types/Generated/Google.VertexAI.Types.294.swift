@@ -5,12 +5,17 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1PublisherModelCallToActionDeployVertex: Hashable, Sendable, JSON.Coded {
-        @Named("multiDeployVertex")
-        public var multiDeployVertex: [Google.VertexAI.GoogleCloudAiplatformV1PublisherModelCallToActionDeploy]?
+    public struct GoogleCloudAiplatformV1ConversationTurn: Hashable, Sendable, JSON.Coded {
+        public var events: [Google.VertexAI.GoogleCloudAiplatformV1AgentEvent]?
+        @Named("turnId")
+        public var turnId: String?
+        @Named("turnIndex")
+        public var turnIndex: Int32?
 
-        public init(multiDeployVertex: [Google.VertexAI.GoogleCloudAiplatformV1PublisherModelCallToActionDeploy]? = nil) {
-            self.multiDeployVertex = multiDeployVertex
+        public init(events: [Google.VertexAI.GoogleCloudAiplatformV1AgentEvent]? = nil, turnId: String? = nil, turnIndex: Int32? = nil) {
+            self.events = events
+            self.turnId = turnId
+            self.turnIndex = turnIndex
         }
     }
 }

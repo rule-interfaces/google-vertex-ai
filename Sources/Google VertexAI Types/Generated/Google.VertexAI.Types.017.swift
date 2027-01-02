@@ -6,14 +6,14 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ListAgentsResponse: Hashable, Sendable, JSON.Coded {
-        public var agents: [Google.VertexAI.GoogleCloudAiplatformV1Agent]?
-        @Named("nextPageToken")
-        public var nextPageToken: String?
+    public struct GoogleCloudAiplatformV1RagEngineConfig: Hashable, Sendable, JSON.Coded {
+        public var name: String?
+        @Named("ragManagedDbConfig")
+        public var ragManagedDbConfig: Google.VertexAI.GoogleCloudAiplatformV1RagManagedDbConfig?
 
-        public init(agents: [Google.VertexAI.GoogleCloudAiplatformV1Agent]? = nil, nextPageToken: String? = nil) {
-            self.agents = agents
-            self.nextPageToken = nextPageToken
+        public init(name: String? = nil, ragManagedDbConfig: Google.VertexAI.GoogleCloudAiplatformV1RagManagedDbConfig? = nil) {
+            self.name = name
+            self.ragManagedDbConfig = ragManagedDbConfig
         }
     }
 }

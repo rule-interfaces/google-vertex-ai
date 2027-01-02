@@ -6,21 +6,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ListAnalyzedSessionsResponse: Hashable, Sendable, JSON.Coded {
-        @Named("analyzedSessions")
-        public var analyzedSessions: [Google.VertexAI.GoogleCloudAiplatformV1AnalyzedSession]?
+    public struct GoogleCloudAiplatformV1ListAnalyzedInvocationsResponse: Hashable, Sendable, JSON.Coded {
+        @Named("analyzedInvocations")
+        public var analyzedInvocations: [Google.VertexAI.GoogleCloudAiplatformV1AnalyzedInvocation]?
         @Named("nextPageToken")
         public var nextPageToken: String?
-        public var summary: Google.VertexAI.GoogleCloudAiplatformV1ListAnalyzedSessionsResponseViewSummary?
 
-        public init(
-            analyzedSessions: [Google.VertexAI.GoogleCloudAiplatformV1AnalyzedSession]? = nil,
-            nextPageToken: String? = nil,
-            summary: Google.VertexAI.GoogleCloudAiplatformV1ListAnalyzedSessionsResponseViewSummary? = nil
-        ) {
-            self.analyzedSessions = analyzedSessions
+        public init(analyzedInvocations: [Google.VertexAI.GoogleCloudAiplatformV1AnalyzedInvocation]? = nil, nextPageToken: String? = nil) {
+            self.analyzedInvocations = analyzedInvocations
             self.nextPageToken = nextPageToken
-            self.summary = summary
         }
     }
 }

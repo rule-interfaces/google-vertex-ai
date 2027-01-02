@@ -1,16 +1,18 @@
+import Coder_Macros
 public import Google_VertexAI_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1AskContextsResponse: Hashable, Sendable, JSON.Coded {
-        public var contexts: Google.VertexAI.GoogleCloudAiplatformV1RagContexts?
-        public var response: String?
+    public struct GoogleCloudAiplatformV1RagQuery: Hashable, Sendable, JSON.Coded {
+        @Named("ragRetrievalConfig")
+        public var ragRetrievalConfig: Google.VertexAI.GoogleCloudAiplatformV1RagRetrievalConfig?
+        public var text: String?
 
-        public init(contexts: Google.VertexAI.GoogleCloudAiplatformV1RagContexts? = nil, response: String? = nil) {
-            self.contexts = contexts
-            self.response = response
+        public init(ragRetrievalConfig: Google.VertexAI.GoogleCloudAiplatformV1RagRetrievalConfig? = nil, text: String? = nil) {
+            self.ragRetrievalConfig = ragRetrievalConfig
+            self.text = text
         }
     }
 }

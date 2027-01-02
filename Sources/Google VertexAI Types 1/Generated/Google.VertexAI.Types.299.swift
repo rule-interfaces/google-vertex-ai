@@ -1,18 +1,20 @@
-public import Coder
 import Coder_Macros
-public import IETF_RFC_3339
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1FeatureValueMetadata: Hashable, Sendable, JSON.Coded {
-        @Named("generateTime")
-        public var generateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public struct GoogleCloudAiplatformV1StudySpecMetricSpecSafetyMetricConfig: Hashable, Sendable, JSON.Coded {
+        @Named("desiredMinSafeTrialsFraction")
+        public var desiredMinSafeTrialsFraction: Google.ProtocolBuffers.Floating?
+        @Named("safetyThreshold")
+        public var safetyThreshold: Google.ProtocolBuffers.Floating?
 
-        public init(generateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
-            self.generateTime = generateTime
+        public init(desiredMinSafeTrialsFraction: Google.ProtocolBuffers.Floating? = nil, safetyThreshold: Google.ProtocolBuffers.Floating? = nil) {
+            self.desiredMinSafeTrialsFraction = desiredMinSafeTrialsFraction
+            self.safetyThreshold = safetyThreshold
         }
     }
 }

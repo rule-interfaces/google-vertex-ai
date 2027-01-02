@@ -4,11 +4,11 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ContentMap: Hashable, Sendable, JSON.Coded {
-        public var values: [String: Google.VertexAI.GoogleCloudAiplatformV1ContentMapContents]?
+    public struct GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentDataTools: Hashable, Sendable, JSON.Coded {
+        public var tool: [Google.VertexAI.GoogleCloudAiplatformV1Tool]?
 
-        public init(values: [String: Google.VertexAI.GoogleCloudAiplatformV1ContentMapContents]? = nil) {
-            self.values = values
+        public init(tool: [Google.VertexAI.GoogleCloudAiplatformV1Tool]? = nil) {
+            self.tool = tool
         }
     }
 }

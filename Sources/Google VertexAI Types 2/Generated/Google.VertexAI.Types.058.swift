@@ -5,25 +5,26 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1FeatureOnlineStoreBigtable: Hashable, Sendable, JSON.Coded {
-        @Named("autoScaling")
-        public var autoScaling: Google.VertexAI.GoogleCloudAiplatformV1FeatureOnlineStoreBigtableAutoScaling?
-        @Named("bigtableMetadata")
-        public var bigtableMetadata: Google.VertexAI.GoogleCloudAiplatformV1FeatureOnlineStoreBigtableBigtableMetadata?
-        @Named("enableDirectBigtableAccess")
-        public var enableDirectBigtableAccess: Bool?
-        public var zone: String?
+    public struct GoogleCloudAiplatformV1FeaturestoreMonitoringConfig: Hashable, Sendable, JSON.Coded {
+        @Named("categoricalThresholdConfig")
+        public var categoricalThresholdConfig: Google.VertexAI.GoogleCloudAiplatformV1FeaturestoreMonitoringConfigThresholdConfig?
+        @Named("importFeaturesAnalysis")
+        public var importFeaturesAnalysis: Google.VertexAI.GoogleCloudAiplatformV1FeaturestoreMonitoringConfigImportFeaturesAnalysis?
+        @Named("numericalThresholdConfig")
+        public var numericalThresholdConfig: Google.VertexAI.GoogleCloudAiplatformV1FeaturestoreMonitoringConfigThresholdConfig?
+        @Named("snapshotAnalysis")
+        public var snapshotAnalysis: Google.VertexAI.GoogleCloudAiplatformV1FeaturestoreMonitoringConfigSnapshotAnalysis?
 
         public init(
-            autoScaling: Google.VertexAI.GoogleCloudAiplatformV1FeatureOnlineStoreBigtableAutoScaling? = nil,
-            bigtableMetadata: Google.VertexAI.GoogleCloudAiplatformV1FeatureOnlineStoreBigtableBigtableMetadata? = nil,
-            enableDirectBigtableAccess: Bool? = nil,
-            zone: String? = nil
+            categoricalThresholdConfig: Google.VertexAI.GoogleCloudAiplatformV1FeaturestoreMonitoringConfigThresholdConfig? = nil,
+            importFeaturesAnalysis: Google.VertexAI.GoogleCloudAiplatformV1FeaturestoreMonitoringConfigImportFeaturesAnalysis? = nil,
+            numericalThresholdConfig: Google.VertexAI.GoogleCloudAiplatformV1FeaturestoreMonitoringConfigThresholdConfig? = nil,
+            snapshotAnalysis: Google.VertexAI.GoogleCloudAiplatformV1FeaturestoreMonitoringConfigSnapshotAnalysis? = nil
         ) {
-            self.autoScaling = autoScaling
-            self.bigtableMetadata = bigtableMetadata
-            self.enableDirectBigtableAccess = enableDirectBigtableAccess
-            self.zone = zone
+            self.categoricalThresholdConfig = categoricalThresholdConfig
+            self.importFeaturesAnalysis = importFeaturesAnalysis
+            self.numericalThresholdConfig = numericalThresholdConfig
+            self.snapshotAnalysis = snapshotAnalysis
         }
     }
 }

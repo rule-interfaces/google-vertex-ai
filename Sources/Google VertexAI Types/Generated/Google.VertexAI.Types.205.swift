@@ -5,31 +5,38 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1EvaluationRunInferenceConfigAgentRunConfig: Hashable, Sendable, JSON.Coded {
-        @Named("agentEngine")
-        public var agentEngine: String?
-        @Named("dataAgentConfig")
-        public var dataAgentConfig: Google.VertexAI.GoogleCloudAiplatformV1DataAgentConfig?
-        @Named("geminiAgentConfig")
-        public var geminiAgentConfig: Google.VertexAI.GoogleCloudAiplatformV1GeminiAgentConfig?
-        @Named("sessionInput")
-        public var sessionInput: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunInferenceConfigSessionInput?
-        @Named("userSimulatorConfig")
-        public var userSimulatorConfig: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunInferenceConfigAgentRunConfigUserSimulatorConfig?
+    public struct GoogleCloudAiplatformV1EvaluationRunMetric: Hashable, Sendable, JSON.Coded {
+        @Named("computationBasedMetricSpec")
+        public var computationBasedMetricSpec: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunMetricComputationBasedMetricSpec?
+        @Named("llmBasedMetricSpec")
+        public var llmBasedMetricSpec: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunMetricLLMBasedMetricSpec?
+        public var metric: String?
+        @Named("metricConfig")
+        public var metricConfig: Google.VertexAI.Indirect<Google.VertexAI.GoogleCloudAiplatformV1Metric>?
+        @Named("metricResourceName")
+        public var metricResourceName: String?
+        @Named("predefinedMetricSpec")
+        public var predefinedMetricSpec: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunMetricPredefinedMetricSpec?
+        @Named("rubricBasedMetricSpec")
+        public var rubricBasedMetricSpec: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunMetricRubricBasedMetricSpec?
 
         @inline(never)
         public init(
-            agentEngine: String? = nil,
-            dataAgentConfig: Google.VertexAI.GoogleCloudAiplatformV1DataAgentConfig? = nil,
-            geminiAgentConfig: Google.VertexAI.GoogleCloudAiplatformV1GeminiAgentConfig? = nil,
-            sessionInput: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunInferenceConfigSessionInput? = nil,
-            userSimulatorConfig: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunInferenceConfigAgentRunConfigUserSimulatorConfig? = nil
+            computationBasedMetricSpec: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunMetricComputationBasedMetricSpec? = nil,
+            llmBasedMetricSpec: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunMetricLLMBasedMetricSpec? = nil,
+            metric: String? = nil,
+            metricConfig: Google.VertexAI.Indirect<Google.VertexAI.GoogleCloudAiplatformV1Metric>? = nil,
+            metricResourceName: String? = nil,
+            predefinedMetricSpec: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunMetricPredefinedMetricSpec? = nil,
+            rubricBasedMetricSpec: Google.VertexAI.GoogleCloudAiplatformV1EvaluationRunMetricRubricBasedMetricSpec? = nil
         ) {
-            self.agentEngine = agentEngine
-            self.dataAgentConfig = dataAgentConfig
-            self.geminiAgentConfig = geminiAgentConfig
-            self.sessionInput = sessionInput
-            self.userSimulatorConfig = userSimulatorConfig
+            self.computationBasedMetricSpec = computationBasedMetricSpec
+            self.llmBasedMetricSpec = llmBasedMetricSpec
+            self.metric = metric
+            self.metricConfig = metricConfig
+            self.metricResourceName = metricResourceName
+            self.predefinedMetricSpec = predefinedMetricSpec
+            self.rubricBasedMetricSpec = rubricBasedMetricSpec
         }
     }
 }

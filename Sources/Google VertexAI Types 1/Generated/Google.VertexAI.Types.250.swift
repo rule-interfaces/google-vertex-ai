@@ -1,27 +1,26 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ExecutableCode: Hashable, Sendable, JSON.Coded {
-        public var code: String?
-        public var id: String?
-        public var language: Google.VertexAI.GoogleCloudAiplatformV1ExecutableCode.Language?
+    public struct GoogleCloudAiplatformV1ImageMetadata: Hashable, Sendable, JSON.Coded {
+        @Named("referenceType")
+        public var referenceType: Google.VertexAI.GoogleCloudAiplatformV1ImageMetadata.ReferenceType?
 
-        public init(code: String? = nil, id: String? = nil, language: Google.VertexAI.GoogleCloudAiplatformV1ExecutableCode.Language? = nil) {
-            self.code = code
-            self.id = id
-            self.language = language
+        public init(referenceType: Google.VertexAI.GoogleCloudAiplatformV1ImageMetadata.ReferenceType? = nil) {
+            self.referenceType = referenceType
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1ExecutableCode.Language {
+extension Google.VertexAI.GoogleCloudAiplatformV1ImageMetadata.ReferenceType {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "LANGUAGE_UNSPECIFIED": .languageUnspecified
-            case "PYTHON": .python
+            case "REFERENCE_TYPE_UNSPECIFIED": .referenceTypeUnspecified
+            case "BASE_IMAGE": .baseImage
+            case "MASK": .mask
             default: .other(rawValue)
             }
     }
@@ -30,17 +29,19 @@ extension Google.VertexAI.GoogleCloudAiplatformV1ExecutableCode.Language {
 
     public var description: String {
         switch self {
-        case .languageUnspecified: "LANGUAGE_UNSPECIFIED"
-        case .python: "PYTHON"
+        case .referenceTypeUnspecified: "REFERENCE_TYPE_UNSPECIFIED"
+        case .baseImage: "BASE_IMAGE"
+        case .mask: "MASK"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1ExecutableCode {
-    public enum Language: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case languageUnspecified
-        case python
+extension Google.VertexAI.GoogleCloudAiplatformV1ImageMetadata {
+    public enum ReferenceType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case referenceTypeUnspecified
+        case baseImage
+        case mask
         case other(String)
     }
 }

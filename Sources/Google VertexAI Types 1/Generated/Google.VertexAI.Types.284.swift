@@ -1,19 +1,20 @@
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ExamplesRestrictionsNamespace: Hashable, Sendable, JSON.Coded {
-        public var allow: [String]?
-        public var deny: [String]?
-        @Named("namespaceName")
-        public var namespaceName: String?
+    public struct GoogleCloudAiplatformV1Neighbor: Hashable, Sendable, JSON.Coded {
+        @Named("neighborDistance")
+        public var neighborDistance: Google.ProtocolBuffers.Floating?
+        @Named("neighborId")
+        public var neighborId: String?
 
-        public init(allow: [String]? = nil, deny: [String]? = nil, namespaceName: String? = nil) {
-            self.allow = allow
-            self.deny = deny
-            self.namespaceName = namespaceName
+        public init(neighborDistance: Google.ProtocolBuffers.Floating? = nil, neighborId: String? = nil) {
+            self.neighborDistance = neighborDistance
+            self.neighborId = neighborId
         }
     }
 }

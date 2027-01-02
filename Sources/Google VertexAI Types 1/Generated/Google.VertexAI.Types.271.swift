@@ -4,12 +4,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1SampledShapleyAttribution: Hashable, Sendable, JSON.Coded {
-        @Named("pathCount")
-        public var pathCount: Int32?
+    public struct GenaiVertexV1CreateDecisionRequestNoulQuestionCriteria: Hashable, Sendable, JSON.Coded {
+        @Named("falseDescription")
+        public var falseDescription: String?
+        @Named("trueDescription")
+        public var trueDescription: String?
 
-        public init(pathCount: Int32? = nil) {
-            self.pathCount = pathCount
+        public init(falseDescription: String? = nil, trueDescription: String? = nil) {
+            self.falseDescription = falseDescription
+            self.trueDescription = trueDescription
         }
     }
 }

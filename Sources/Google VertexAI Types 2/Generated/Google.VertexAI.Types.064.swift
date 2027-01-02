@@ -5,24 +5,21 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1FeatureSelector: Hashable, Sendable, JSON.Coded {
-        @Named("idMatcher")
-        public var idMatcher: Google.VertexAI.GoogleCloudAiplatformV1IdMatcher?
+    public struct GoogleCloudAiplatformV1BatchReadFeatureValuesRequestEntityTypeSpec: Hashable, Sendable, JSON.Coded {
+        @Named("entityTypeId")
+        public var entityTypeId: String?
+        @Named("featureSelector")
+        public var featureSelector: Google.VertexAI.GoogleCloudAiplatformV1FeatureSelector?
+        public var settings: [Google.VertexAI.GoogleCloudAiplatformV1DestinationFeatureSetting]?
 
-        public init(idMatcher: Google.VertexAI.GoogleCloudAiplatformV1IdMatcher? = nil) {
-            self.idMatcher = idMatcher
-        }
-    }
-}
-
-extension Google.VertexAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1AvroSource: Hashable, Sendable, JSON.Coded {
-        @Named("gcsSource")
-        public var gcsSource: Google.VertexAI.GoogleCloudAiplatformV1GcsSource?
-
-        public init(gcsSource: Google.VertexAI.GoogleCloudAiplatformV1GcsSource? = nil) {
-            self.gcsSource = gcsSource
+        public init(
+            entityTypeId: String? = nil,
+            featureSelector: Google.VertexAI.GoogleCloudAiplatformV1FeatureSelector? = nil,
+            settings: [Google.VertexAI.GoogleCloudAiplatformV1DestinationFeatureSetting]? = nil
+        ) {
+            self.entityTypeId = entityTypeId
+            self.featureSelector = featureSelector
+            self.settings = settings
         }
     }
 }

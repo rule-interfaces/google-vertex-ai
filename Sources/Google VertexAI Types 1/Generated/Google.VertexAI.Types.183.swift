@@ -1,17 +1,17 @@
-import Coder_Macros
+public import IETF_RFC_4648
 public import JSON
+import JSON_IETF_RFC_4648
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ReasoningEngineSpecContainerSpec: Hashable, Sendable, JSON.Coded {
-        @Named("imageUri")
-        public var imageUri: String?
-        public var port: Int32?
+    public struct GoogleCloudAiplatformV1TensorboardBlob: Hashable, Sendable, JSON.Coded {
+        public var data: IETF.RFC.`4648`.Base64.Bytes?
+        public var id: String?
 
-        public init(imageUri: String? = nil, port: Int32? = nil) {
-            self.imageUri = imageUri
-            self.port = port
+        public init(data: IETF.RFC.`4648`.Base64.Bytes? = nil, id: String? = nil) {
+            self.data = data
+            self.id = id
         }
     }
 }

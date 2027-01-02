@@ -1,38 +1,64 @@
+public import Coder
 import Coder_Macros
 public import Google_VertexAI_Types_1
+public import Google_VertexAI_Types_2
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentData: Hashable, Sendable, JSON.Coded {
-        @Named("agentConfig")
-        public var agentConfig: Google.VertexAI.GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentConfig?
-        public var agents: [String: Google.VertexAI.GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentConfig]?
-        @Named("developerInstruction")
-        public var developerInstruction: Google.VertexAI.GoogleCloudAiplatformV1EvaluationInstanceInstanceData?
-        public var events: Google.VertexAI.GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentDataEvents?
-        public var tools: Google.VertexAI.GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentDataTools?
-        @Named("toolsText")
-        public var toolsText: String?
-        public var turns: [Google.VertexAI.GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentDataConversationTurn]?
+    public struct GoogleCloudAiplatformV1SupervisedTuningDataStats: Hashable, Sendable, JSON.Coded {
+        @Named("droppedExampleReasons")
+        public var droppedExampleReasons: [String]?
+        @Named("totalBillableCharacterCount")
+        public var totalBillableCharacterCount: Coder::Coder.Text<Int64>?
+        @Named("totalBillableTokenCount")
+        public var totalBillableTokenCount: Coder::Coder.Text<Int64>?
+        @Named("totalTruncatedExampleCount")
+        public var totalTruncatedExampleCount: Coder::Coder.Text<Int64>?
+        @Named("totalTuningCharacterCount")
+        public var totalTuningCharacterCount: Coder::Coder.Text<Int64>?
+        @Named("truncatedExampleIndices")
+        public var truncatedExampleIndices: [Coder::Coder.Text<Int64>]?
+        @Named("tuningDatasetExampleCount")
+        public var tuningDatasetExampleCount: Coder::Coder.Text<Int64>?
+        @Named("tuningStepCount")
+        public var tuningStepCount: Coder::Coder.Text<Int64>?
+        @Named("userDatasetExamples")
+        public var userDatasetExamples: [Google.VertexAI.GoogleCloudAiplatformV1Content]?
+        @Named("userInputTokenDistribution")
+        public var userInputTokenDistribution: Google.VertexAI.GoogleCloudAiplatformV1SupervisedTuningDatasetDistribution?
+        @Named("userMessagePerExampleDistribution")
+        public var userMessagePerExampleDistribution: Google.VertexAI.GoogleCloudAiplatformV1SupervisedTuningDatasetDistribution?
+        @Named("userOutputTokenDistribution")
+        public var userOutputTokenDistribution: Google.VertexAI.GoogleCloudAiplatformV1SupervisedTuningDatasetDistribution?
 
         public init(
-            agentConfig: Google.VertexAI.GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentConfig? = nil,
-            agents: [String: Google.VertexAI.GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentConfig]? = nil,
-            developerInstruction: Google.VertexAI.GoogleCloudAiplatformV1EvaluationInstanceInstanceData? = nil,
-            events: Google.VertexAI.GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentDataEvents? = nil,
-            tools: Google.VertexAI.GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentDataTools? = nil,
-            toolsText: String? = nil,
-            turns: [Google.VertexAI.GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentDataConversationTurn]? = nil
+            droppedExampleReasons: [String]? = nil,
+            totalBillableCharacterCount: Coder::Coder.Text<Int64>? = nil,
+            totalBillableTokenCount: Coder::Coder.Text<Int64>? = nil,
+            totalTruncatedExampleCount: Coder::Coder.Text<Int64>? = nil,
+            totalTuningCharacterCount: Coder::Coder.Text<Int64>? = nil,
+            truncatedExampleIndices: [Coder::Coder.Text<Int64>]? = nil,
+            tuningDatasetExampleCount: Coder::Coder.Text<Int64>? = nil,
+            tuningStepCount: Coder::Coder.Text<Int64>? = nil,
+            userDatasetExamples: [Google.VertexAI.GoogleCloudAiplatformV1Content]? = nil,
+            userInputTokenDistribution: Google.VertexAI.GoogleCloudAiplatformV1SupervisedTuningDatasetDistribution? = nil,
+            userMessagePerExampleDistribution: Google.VertexAI.GoogleCloudAiplatformV1SupervisedTuningDatasetDistribution? = nil,
+            userOutputTokenDistribution: Google.VertexAI.GoogleCloudAiplatformV1SupervisedTuningDatasetDistribution? = nil
         ) {
-            self.agentConfig = agentConfig
-            self.agents = agents
-            self.developerInstruction = developerInstruction
-            self.events = events
-            self.tools = tools
-            self.toolsText = toolsText
-            self.turns = turns
+            self.droppedExampleReasons = droppedExampleReasons
+            self.totalBillableCharacterCount = totalBillableCharacterCount
+            self.totalBillableTokenCount = totalBillableTokenCount
+            self.totalTruncatedExampleCount = totalTruncatedExampleCount
+            self.totalTuningCharacterCount = totalTuningCharacterCount
+            self.truncatedExampleIndices = truncatedExampleIndices
+            self.tuningDatasetExampleCount = tuningDatasetExampleCount
+            self.tuningStepCount = tuningStepCount
+            self.userDatasetExamples = userDatasetExamples
+            self.userInputTokenDistribution = userInputTokenDistribution
+            self.userMessagePerExampleDistribution = userMessagePerExampleDistribution
+            self.userOutputTokenDistribution = userOutputTokenDistribution
         }
     }
 }

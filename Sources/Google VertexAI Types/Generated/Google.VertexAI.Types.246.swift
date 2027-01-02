@@ -1,20 +1,16 @@
-import Coder_Macros
 public import Google_VertexAI_Types_1
-public import Google_VertexAI_Types_2
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1TrajectoryAnyOrderMatchInstance: Hashable, Sendable, JSON.Coded {
-        @Named("predictedTrajectory")
-        public var predictedTrajectory: Google.VertexAI.GoogleCloudAiplatformV1Trajectory?
-        @Named("referenceTrajectory")
-        public var referenceTrajectory: Google.VertexAI.GoogleCloudAiplatformV1Trajectory?
+    public struct GoogleCloudAiplatformV1EvaluationInstanceInstanceData: Hashable, Sendable, JSON.Coded {
+        public var contents: Google.VertexAI.GoogleCloudAiplatformV1EvaluationInstanceInstanceDataContents?
+        public var text: String?
 
-        public init(predictedTrajectory: Google.VertexAI.GoogleCloudAiplatformV1Trajectory? = nil, referenceTrajectory: Google.VertexAI.GoogleCloudAiplatformV1Trajectory? = nil) {
-            self.predictedTrajectory = predictedTrajectory
-            self.referenceTrajectory = referenceTrajectory
+        public init(contents: Google.VertexAI.GoogleCloudAiplatformV1EvaluationInstanceInstanceDataContents? = nil, text: String? = nil) {
+            self.contents = contents
+            self.text = text
         }
     }
 }

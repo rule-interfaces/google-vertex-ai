@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Byte
 public import Coder
 import Coder_Macros
@@ -16,6 +17,7 @@ import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 public import HTTP_Router_Reply
+public import HTTP_Router_Stream
 public import IETF_RFC_3339
 import IETF_RFC_9110
 public import Interface
@@ -54,7 +56,10 @@ extension GoogleVertexAIContracts8 {
                 _ query: GoogleVertexAIContracts8.ReasoningEngines.Request.Query2,
                 _ request: GoogleVertexAIContracts8.ReasoningEngines.Request.Query
             ) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1QueryReasoningEngineResponse
-            func streamQuery(reasoningEngineId: String, _ request: GoogleVertexAIContracts8.ReasoningEngines.Request.StreamQuery) async throws(Google.VertexAI.Failure) -> [Byte]
+            func streamQuery(
+                reasoningEngineId: String,
+                _ request: GoogleVertexAIContracts8.ReasoningEngines.Request.StreamQuery
+            ) async throws(Google.VertexAI.Failure) -> Async.Sequence.Witness<[Byte], Google.VertexAI.Failure>
             func list(_ query: GoogleVertexAIContracts8.ReasoningEngines.Request.ListQuery) async throws(Google.VertexAI.Failure) -> Google.VertexAI.GoogleCloudAiplatformV1ListReasoningEnginesResponse
             func create(
                 _ query: GoogleVertexAIContracts8.ReasoningEngines.Request.CreateQuery,
@@ -173,18 +178,21 @@ extension GoogleVertexAIContracts8.ReasoningEngines.Query: HTTP.Operation {
     }
 }
 
-extension GoogleVertexAIContracts8.ReasoningEngines.StreamQuery: HTTP.Operation {
+extension GoogleVertexAIContracts8.ReasoningEngines.StreamQuery: HTTP.Streaming {
+    public typealias Part = [Byte]
+
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v1/reasoningEngines"
         HTTP.Segment.Value<String>(ending: ":streamQuery")
+        HTTP.Header.Exact<HTTP.Router.Request>(.accept, .init(unchecked: "application/octet-stream"))
         HTTP.Body.json(GoogleVertexAIContracts8.ReasoningEngines.Request.StreamQuery.self)
     }
 
-    public static var reply: HTTP.Reply.Answer<HTTP.Reply.Octets, Google.VertexAI.Failure.Refusal> {
-        .init(HTTP.Reply.Octets(), or: Google.VertexAI.Failure.refusal)
-    }
+    public static var stream: HTTP.Reply.Stream { .init(.bytes(type: "application", subtype: "octet-stream")) }
+
+    public static var parts: HTTP.Reply.Stream.Parts<Part> { .bytes }
 }
 
 extension GoogleVertexAIContracts8.ReasoningEngines {

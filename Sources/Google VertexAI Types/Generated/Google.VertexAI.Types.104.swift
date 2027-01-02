@@ -6,24 +6,21 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1NasTrialDetail: Hashable, Sendable, JSON.Coded {
-        public var name: String?
-        public var parameters: String?
-        @Named("searchTrial")
-        public var searchTrial: Google.VertexAI.GoogleCloudAiplatformV1NasTrial?
-        @Named("trainTrial")
-        public var trainTrial: Google.VertexAI.GoogleCloudAiplatformV1NasTrial?
+    public struct GoogleCloudAiplatformV1ListAnalyzedSessionsResponse: Hashable, Sendable, JSON.Coded {
+        @Named("analyzedSessions")
+        public var analyzedSessions: [Google.VertexAI.GoogleCloudAiplatformV1AnalyzedSession]?
+        @Named("nextPageToken")
+        public var nextPageToken: String?
+        public var summary: Google.VertexAI.GoogleCloudAiplatformV1ListAnalyzedSessionsResponseViewSummary?
 
         public init(
-            name: String? = nil,
-            parameters: String? = nil,
-            searchTrial: Google.VertexAI.GoogleCloudAiplatformV1NasTrial? = nil,
-            trainTrial: Google.VertexAI.GoogleCloudAiplatformV1NasTrial? = nil
+            analyzedSessions: [Google.VertexAI.GoogleCloudAiplatformV1AnalyzedSession]? = nil,
+            nextPageToken: String? = nil,
+            summary: Google.VertexAI.GoogleCloudAiplatformV1ListAnalyzedSessionsResponseViewSummary? = nil
         ) {
-            self.name = name
-            self.parameters = parameters
-            self.searchTrial = searchTrial
-            self.trainTrial = trainTrial
+            self.analyzedSessions = analyzedSessions
+            self.nextPageToken = nextPageToken
+            self.summary = summary
         }
     }
 }

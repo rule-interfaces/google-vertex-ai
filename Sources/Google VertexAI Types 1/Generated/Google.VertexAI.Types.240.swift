@@ -4,15 +4,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1RetrieveContextsRequestVertexRagStoreRagResource: Hashable, Sendable, JSON.Coded {
-        @Named("ragCorpus")
-        public var ragCorpus: String?
-        @Named("ragFileIds")
-        public var ragFileIds: [String]?
+    public struct GoogleCloudAiplatformV1RagFileParsingConfigLayoutParser: Hashable, Sendable, JSON.Coded {
+        @Named("maxParsingRequestsPerMin")
+        public var maxParsingRequestsPerMin: Int32?
+        @Named("processorName")
+        public var processorName: String?
 
-        public init(ragCorpus: String? = nil, ragFileIds: [String]? = nil) {
-            self.ragCorpus = ragCorpus
-            self.ragFileIds = ragFileIds
+        public init(maxParsingRequestsPerMin: Int32? = nil, processorName: String? = nil) {
+            self.maxParsingRequestsPerMin = maxParsingRequestsPerMin
+            self.processorName = processorName
         }
     }
 }

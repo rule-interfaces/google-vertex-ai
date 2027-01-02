@@ -4,16 +4,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecDeveloperConnectConfig: Hashable, Sendable, JSON.Coded {
-        public var dir: String?
-        @Named("gitRepositoryLink")
-        public var gitRepositoryLink: String?
-        public var revision: String?
+    public struct GoogleCloudAiplatformV1RagRetrievalConfigRankingLlmRanker: Hashable, Sendable, JSON.Coded {
+        @Named("modelName")
+        public var modelName: String?
 
-        public init(dir: String? = nil, gitRepositoryLink: String? = nil, revision: String? = nil) {
-            self.dir = dir
-            self.gitRepositoryLink = gitRepositoryLink
-            self.revision = revision
+        public init(modelName: String? = nil) {
+            self.modelName = modelName
         }
     }
 }

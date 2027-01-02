@@ -1,44 +1,29 @@
-public import Coder
 import Coder_Macros
-public import Google_Protocol_Buffers
-import Google_Protocol_Buffers_JSON
 public import Google_VertexAI_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1VideoMetadata: Hashable, Sendable, JSON.Coded {
-        @Named("contentLayers")
-        public var contentLayers: [Google.VertexAI.GoogleCloudAiplatformV1VideoMetadata.ContentLayers]?
-        @Named("endOffset")
-        public var endOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
-        public var fps: Double?
-        @Named("startOffset")
-        public var startOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
+    public struct GoogleCloudAiplatformV1TextResponseFormat: Hashable, Sendable, JSON.Coded {
+        @Named("mimeType")
+        public var mimeType: Google.VertexAI.GoogleCloudAiplatformV1TextResponseFormat.MimeType?
+        public var schema: JSON?
 
-        public init(
-            contentLayers: [Google.VertexAI.GoogleCloudAiplatformV1VideoMetadata.ContentLayers]? = nil,
-            endOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
-            fps: Double? = nil,
-            startOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil
-        ) {
-            self.contentLayers = contentLayers
-            self.endOffset = endOffset
-            self.fps = fps
-            self.startOffset = startOffset
+        public init(mimeType: Google.VertexAI.GoogleCloudAiplatformV1TextResponseFormat.MimeType? = nil, schema: JSON? = nil) {
+            self.mimeType = mimeType
+            self.schema = schema
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1VideoMetadata.ContentLayers {
+extension Google.VertexAI.GoogleCloudAiplatformV1TextResponseFormat.MimeType {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "CONTENT_LAYER_UNSPECIFIED": .contentLayerUnspecified
-            case "FRAMES": .frames
-            case "AUDIO": .audio
-            case "TRANSCRIPT": .transcript
+            case "MIME_TYPE_UNSPECIFIED": .mimeTypeUnspecified
+            case "APPLICATION_JSON": .applicationJson
+            case "TEXT_PLAIN": .textPlain
             default: .other(rawValue)
             }
     }
@@ -47,21 +32,19 @@ extension Google.VertexAI.GoogleCloudAiplatformV1VideoMetadata.ContentLayers {
 
     public var description: String {
         switch self {
-        case .contentLayerUnspecified: "CONTENT_LAYER_UNSPECIFIED"
-        case .frames: "FRAMES"
-        case .audio: "AUDIO"
-        case .transcript: "TRANSCRIPT"
+        case .mimeTypeUnspecified: "MIME_TYPE_UNSPECIFIED"
+        case .applicationJson: "APPLICATION_JSON"
+        case .textPlain: "TEXT_PLAIN"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1VideoMetadata {
-    public enum ContentLayers: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case contentLayerUnspecified
-        case frames
-        case audio
-        case transcript
+extension Google.VertexAI.GoogleCloudAiplatformV1TextResponseFormat {
+    public enum MimeType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case mimeTypeUnspecified
+        case applicationJson
+        case textPlain
         case other(String)
     }
 }

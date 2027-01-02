@@ -4,14 +4,20 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1PipelineTaskExecutorDetailCustomJobDetail: Hashable, Sendable, JSON.Coded {
-        @Named("failedJobs")
-        public var failedJobs: [String]?
-        public var job: String?
+    public struct GoogleCloudAiplatformV1Segment: Hashable, Sendable, JSON.Coded {
+        @Named("endIndex")
+        public var endIndex: Int32?
+        @Named("partIndex")
+        public var partIndex: Int32?
+        @Named("startIndex")
+        public var startIndex: Int32?
+        public var text: String?
 
-        public init(failedJobs: [String]? = nil, job: String? = nil) {
-            self.failedJobs = failedJobs
-            self.job = job
+        public init(endIndex: Int32? = nil, partIndex: Int32? = nil, startIndex: Int32? = nil, text: String? = nil) {
+            self.endIndex = endIndex
+            self.partIndex = partIndex
+            self.startIndex = startIndex
+            self.text = text
         }
     }
 }

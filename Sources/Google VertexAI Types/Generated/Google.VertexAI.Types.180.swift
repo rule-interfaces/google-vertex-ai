@@ -5,62 +5,36 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1RubricGenerationSpec: Hashable, Sendable, JSON.Coded {
-        @Named("modelConfig")
-        public var modelConfig: Google.VertexAI.GoogleCloudAiplatformV1AutoraterConfig?
-        @Named("promptTemplate")
-        public var promptTemplate: String?
-        @Named("rubricContentType")
-        public var rubricContentType: Google.VertexAI.GoogleCloudAiplatformV1RubricGenerationSpec.RubricContentType?
-        @Named("rubricTypeOntology")
-        public var rubricTypeOntology: [String]?
+    public struct GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentConfig: Hashable, Sendable, JSON.Coded {
+        @Named("agentId")
+        public var agentId: String?
+        @Named("agentType")
+        public var agentType: String?
+        public var description: String?
+        @Named("developerInstruction")
+        public var developerInstruction: Google.VertexAI.GoogleCloudAiplatformV1EvaluationInstanceInstanceData?
+        @Named("subAgents")
+        public var subAgents: [String]?
+        public var tools: Google.VertexAI.GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentConfigTools?
+        @Named("toolsText")
+        public var toolsText: String?
 
-        @inline(never)
         public init(
-            modelConfig: Google.VertexAI.GoogleCloudAiplatformV1AutoraterConfig? = nil,
-            promptTemplate: String? = nil,
-            rubricContentType: Google.VertexAI.GoogleCloudAiplatformV1RubricGenerationSpec.RubricContentType? = nil,
-            rubricTypeOntology: [String]? = nil
+            agentId: String? = nil,
+            agentType: String? = nil,
+            description: String? = nil,
+            developerInstruction: Google.VertexAI.GoogleCloudAiplatformV1EvaluationInstanceInstanceData? = nil,
+            subAgents: [String]? = nil,
+            tools: Google.VertexAI.GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentConfigTools? = nil,
+            toolsText: String? = nil
         ) {
-            self.modelConfig = modelConfig
-            self.promptTemplate = promptTemplate
-            self.rubricContentType = rubricContentType
-            self.rubricTypeOntology = rubricTypeOntology
+            self.agentId = agentId
+            self.agentType = agentType
+            self.description = description
+            self.developerInstruction = developerInstruction
+            self.subAgents = subAgents
+            self.tools = tools
+            self.toolsText = toolsText
         }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1RubricGenerationSpec.RubricContentType {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "RUBRIC_CONTENT_TYPE_UNSPECIFIED": .rubricContentTypeUnspecified
-            case "PROPERTY": .property
-            case "NL_QUESTION_ANSWER": .nlQuestionAnswer
-            case "PYTHON_CODE_ASSERTION": .pythonCodeAssertion
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .rubricContentTypeUnspecified: "RUBRIC_CONTENT_TYPE_UNSPECIFIED"
-        case .property: "PROPERTY"
-        case .nlQuestionAnswer: "NL_QUESTION_ANSWER"
-        case .pythonCodeAssertion: "PYTHON_CODE_ASSERTION"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1RubricGenerationSpec {
-    public enum RubricContentType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case rubricContentTypeUnspecified
-        case property
-        case nlQuestionAnswer
-        case pythonCodeAssertion
-        case other(String)
     }
 }

@@ -1,26 +1,26 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ImageMetadata: Hashable, Sendable, JSON.Coded {
-        @Named("referenceType")
-        public var referenceType: Google.VertexAI.GoogleCloudAiplatformV1ImageMetadata.ReferenceType?
+    public struct GoogleCloudAiplatformV1PartMediaResolution: Hashable, Sendable, JSON.Coded {
+        public var level: Google.VertexAI.GoogleCloudAiplatformV1PartMediaResolution.Level?
 
-        public init(referenceType: Google.VertexAI.GoogleCloudAiplatformV1ImageMetadata.ReferenceType? = nil) {
-            self.referenceType = referenceType
+        public init(level: Google.VertexAI.GoogleCloudAiplatformV1PartMediaResolution.Level? = nil) {
+            self.level = level
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1ImageMetadata.ReferenceType {
+extension Google.VertexAI.GoogleCloudAiplatformV1PartMediaResolution.Level {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "REFERENCE_TYPE_UNSPECIFIED": .referenceTypeUnspecified
-            case "BASE_IMAGE": .baseImage
-            case "MASK": .mask
+            case "MEDIA_RESOLUTION_UNSPECIFIED": .mediaResolutionUnspecified
+            case "MEDIA_RESOLUTION_LOW": .mediaResolutionLow
+            case "MEDIA_RESOLUTION_MEDIUM": .mediaResolutionMedium
+            case "MEDIA_RESOLUTION_HIGH": .mediaResolutionHigh
+            case "MEDIA_RESOLUTION_ULTRA_HIGH": .mediaResolutionUltraHigh
             default: .other(rawValue)
             }
     }
@@ -29,19 +29,23 @@ extension Google.VertexAI.GoogleCloudAiplatformV1ImageMetadata.ReferenceType {
 
     public var description: String {
         switch self {
-        case .referenceTypeUnspecified: "REFERENCE_TYPE_UNSPECIFIED"
-        case .baseImage: "BASE_IMAGE"
-        case .mask: "MASK"
+        case .mediaResolutionUnspecified: "MEDIA_RESOLUTION_UNSPECIFIED"
+        case .mediaResolutionLow: "MEDIA_RESOLUTION_LOW"
+        case .mediaResolutionMedium: "MEDIA_RESOLUTION_MEDIUM"
+        case .mediaResolutionHigh: "MEDIA_RESOLUTION_HIGH"
+        case .mediaResolutionUltraHigh: "MEDIA_RESOLUTION_ULTRA_HIGH"
         case .other(let value): value
         }
     }
 }
 
-extension Google.VertexAI.GoogleCloudAiplatformV1ImageMetadata {
-    public enum ReferenceType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case referenceTypeUnspecified
-        case baseImage
-        case mask
+extension Google.VertexAI.GoogleCloudAiplatformV1PartMediaResolution {
+    public enum Level: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case mediaResolutionUnspecified
+        case mediaResolutionLow
+        case mediaResolutionMedium
+        case mediaResolutionHigh
+        case mediaResolutionUltraHigh
         case other(String)
     }
 }

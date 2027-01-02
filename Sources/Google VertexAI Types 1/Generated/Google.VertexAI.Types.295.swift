@@ -1,20 +1,15 @@
-import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1EvaluationRunInferenceConfigSessionInput: Hashable, Sendable, JSON.Coded {
-        public var parameters: [String: String]?
-        @Named("sessionState")
-        public var sessionState: [String: JSON]?
-        @Named("userId")
-        public var userId: String?
+    public struct GoogleCloudAiplatformV1DoubleArray: Hashable, Sendable, JSON.Coded {
+        public var values: [Google.ProtocolBuffers.Floating]?
 
-        public init(parameters: [String: String]? = nil, sessionState: [String: JSON]? = nil, userId: String? = nil) {
-            self.parameters = parameters
-            self.sessionState = sessionState
-            self.userId = userId
+        public init(values: [Google.ProtocolBuffers.Floating]? = nil) {
+            self.values = values
         }
     }
 }

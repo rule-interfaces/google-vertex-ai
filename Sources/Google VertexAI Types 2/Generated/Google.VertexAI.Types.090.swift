@@ -5,12 +5,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1SamplingStrategy: Hashable, Sendable, JSON.Coded {
-        @Named("randomSampleConfig")
-        public var randomSampleConfig: Google.VertexAI.GoogleCloudAiplatformV1SamplingStrategyRandomSampleConfig?
+    public struct GoogleCloudAiplatformV1ModelBaseModelSource: Hashable, Sendable, JSON.Coded {
+        @Named("genieSource")
+        public var genieSource: Google.VertexAI.GoogleCloudAiplatformV1GenieSource?
+        @Named("modelGardenSource")
+        public var modelGardenSource: Google.VertexAI.GoogleCloudAiplatformV1ModelGardenSource?
 
-        public init(randomSampleConfig: Google.VertexAI.GoogleCloudAiplatformV1SamplingStrategyRandomSampleConfig? = nil) {
-            self.randomSampleConfig = randomSampleConfig
+        public init(genieSource: Google.VertexAI.GoogleCloudAiplatformV1GenieSource? = nil, modelGardenSource: Google.VertexAI.GoogleCloudAiplatformV1ModelGardenSource? = nil) {
+            self.genieSource = genieSource
+            self.modelGardenSource = modelGardenSource
         }
     }
 }

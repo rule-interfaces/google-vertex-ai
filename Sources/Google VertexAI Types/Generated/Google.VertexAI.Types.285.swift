@@ -6,14 +6,23 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1AggregationOutput: Hashable, Sendable, JSON.Coded {
-        @Named("aggregationResults")
-        public var aggregationResults: [Google.VertexAI.GoogleCloudAiplatformV1AggregationResult]?
-        public var dataset: Google.VertexAI.GoogleCloudAiplatformV1EvaluationDataset?
+    public struct GoogleCloudAiplatformV1GroundingChunk: Hashable, Sendable, JSON.Coded {
+        public var image: Google.VertexAI.GoogleCloudAiplatformV1GroundingChunkImage?
+        public var maps: Google.VertexAI.GoogleCloudAiplatformV1GroundingChunkMaps?
+        @Named("retrievedContext")
+        public var retrievedContext: Google.VertexAI.GoogleCloudAiplatformV1GroundingChunkRetrievedContext?
+        public var web: Google.VertexAI.GoogleCloudAiplatformV1GroundingChunkWeb?
 
-        public init(aggregationResults: [Google.VertexAI.GoogleCloudAiplatformV1AggregationResult]? = nil, dataset: Google.VertexAI.GoogleCloudAiplatformV1EvaluationDataset? = nil) {
-            self.aggregationResults = aggregationResults
-            self.dataset = dataset
+        public init(
+            image: Google.VertexAI.GoogleCloudAiplatformV1GroundingChunkImage? = nil,
+            maps: Google.VertexAI.GoogleCloudAiplatformV1GroundingChunkMaps? = nil,
+            retrievedContext: Google.VertexAI.GoogleCloudAiplatformV1GroundingChunkRetrievedContext? = nil,
+            web: Google.VertexAI.GoogleCloudAiplatformV1GroundingChunkWeb? = nil
+        ) {
+            self.image = image
+            self.maps = maps
+            self.retrievedContext = retrievedContext
+            self.web = web
         }
     }
 }

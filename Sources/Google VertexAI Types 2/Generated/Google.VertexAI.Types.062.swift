@@ -5,18 +5,24 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1DeleteFeatureValuesRequestSelectTimeRangeAndFeature: Hashable, Sendable, JSON.Coded {
-        @Named("featureSelector")
-        public var featureSelector: Google.VertexAI.GoogleCloudAiplatformV1FeatureSelector?
-        @Named("skipOnlineStorageDelete")
-        public var skipOnlineStorageDelete: Bool?
-        @Named("timeRange")
-        public var timeRange: Google.VertexAI.GoogleTypeInterval?
+    public struct GoogleCloudAiplatformV1FeatureSelector: Hashable, Sendable, JSON.Coded {
+        @Named("idMatcher")
+        public var idMatcher: Google.VertexAI.GoogleCloudAiplatformV1IdMatcher?
 
-        public init(featureSelector: Google.VertexAI.GoogleCloudAiplatformV1FeatureSelector? = nil, skipOnlineStorageDelete: Bool? = nil, timeRange: Google.VertexAI.GoogleTypeInterval? = nil) {
-            self.featureSelector = featureSelector
-            self.skipOnlineStorageDelete = skipOnlineStorageDelete
-            self.timeRange = timeRange
+        public init(idMatcher: Google.VertexAI.GoogleCloudAiplatformV1IdMatcher? = nil) {
+            self.idMatcher = idMatcher
+        }
+    }
+}
+
+extension Google.VertexAI {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct GoogleCloudAiplatformV1AvroSource: Hashable, Sendable, JSON.Coded {
+        @Named("gcsSource")
+        public var gcsSource: Google.VertexAI.GoogleCloudAiplatformV1GcsSource?
+
+        public init(gcsSource: Google.VertexAI.GoogleCloudAiplatformV1GcsSource? = nil) {
+            self.gcsSource = gcsSource
         }
     }
 }

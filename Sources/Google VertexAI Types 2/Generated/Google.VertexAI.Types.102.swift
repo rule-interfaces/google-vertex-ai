@@ -5,18 +5,21 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1NotebookExecutionJobWorkbenchRuntime: Hashable, Sendable, JSON.Coded {
-        @Named("customContainerImage")
-        public var customContainerImage: Google.VertexAI.GoogleCloudAiplatformV1NotebookExecutionJobWorkbenchRuntimeContainerImage?
-        @Named("vmImage")
-        public var vmImage: Google.VertexAI.GoogleCloudAiplatformV1NotebookExecutionJobWorkbenchRuntimeVmImage?
+    public struct GoogleCloudAiplatformV1NotebookSoftwareConfig: Hashable, Sendable, JSON.Coded {
+        @Named("colabImage")
+        public var colabImage: Google.VertexAI.GoogleCloudAiplatformV1ColabImage?
+        public var env: [Google.VertexAI.GoogleCloudAiplatformV1EnvVar]?
+        @Named("postStartupScriptConfig")
+        public var postStartupScriptConfig: Google.VertexAI.GoogleCloudAiplatformV1PostStartupScriptConfig?
 
         public init(
-            customContainerImage: Google.VertexAI.GoogleCloudAiplatformV1NotebookExecutionJobWorkbenchRuntimeContainerImage? = nil,
-            vmImage: Google.VertexAI.GoogleCloudAiplatformV1NotebookExecutionJobWorkbenchRuntimeVmImage? = nil
+            colabImage: Google.VertexAI.GoogleCloudAiplatformV1ColabImage? = nil,
+            env: [Google.VertexAI.GoogleCloudAiplatformV1EnvVar]? = nil,
+            postStartupScriptConfig: Google.VertexAI.GoogleCloudAiplatformV1PostStartupScriptConfig? = nil
         ) {
-            self.customContainerImage = customContainerImage
-            self.vmImage = vmImage
+            self.colabImage = colabImage
+            self.env = env
+            self.postStartupScriptConfig = postStartupScriptConfig
         }
     }
 }

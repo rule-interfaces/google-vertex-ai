@@ -1,16 +1,17 @@
+import Coder_Macros
 public import Google_VertexAI_Types_1
+public import Google_VertexAI_Types_2
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1FunctionCallStep: Hashable, Sendable, JSON.Coded {
-        public var arguments: Google.VertexAI.GenaiVertexV1Struct?
-        public var name: String?
+    public struct GoogleCloudAiplatformV1PublisherModelCallToActionOpenFineTuningPipelines: Hashable, Sendable, JSON.Coded {
+        @Named("fineTuningPipelines")
+        public var fineTuningPipelines: [Google.VertexAI.GoogleCloudAiplatformV1PublisherModelCallToActionRegionalResourceReferences]?
 
-        public init(arguments: Google.VertexAI.GenaiVertexV1Struct? = nil, name: String? = nil) {
-            self.arguments = arguments
-            self.name = name
+        public init(fineTuningPipelines: [Google.VertexAI.GoogleCloudAiplatformV1PublisherModelCallToActionRegionalResourceReferences]? = nil) {
+            self.fineTuningPipelines = fineTuningPipelines
         }
     }
 }

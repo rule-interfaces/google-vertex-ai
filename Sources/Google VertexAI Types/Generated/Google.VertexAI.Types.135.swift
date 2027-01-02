@@ -1,53 +1,87 @@
-public import Coder
 import Coder_Macros
 public import Google_VertexAI_Types_1
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ReasoningEngine: Hashable, Sendable, JSON.Coded {
-        @Named("contextSpec")
-        public var contextSpec: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineContextSpec?
-        @Named("createTime")
-        public var createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var description: String?
-        @Named("displayName")
-        public var displayName: String?
-        @Named("encryptionSpec")
-        public var encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec?
-        public var etag: String?
-        public var labels: [String: String]?
-        public var name: String?
-        public var spec: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpec?
-        @Named("updateTime")
-        public var updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public struct GoogleCloudAiplatformV1ReasoningEngineSpec: Hashable, Sendable, JSON.Coded {
+        @Named("agentFramework")
+        public var agentFramework: String?
+        @Named("buildSpec")
+        public var buildSpec: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecBuildSpec?
+        @Named("classMethods")
+        public var classMethods: [[String: JSON]]?
+        @Named("containerSpec")
+        public var containerSpec: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecContainerSpec?
+        @Named("deploymentSpec")
+        public var deploymentSpec: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecDeploymentSpec?
+        @Named("effectiveIdentity")
+        public var effectiveIdentity: String?
+        @Named("identityType")
+        public var identityType: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpec.IdentityType?
+        @Named("packageSpec")
+        public var packageSpec: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecPackageSpec?
+        @Named("serviceAccount")
+        public var serviceAccount: String?
+        @Named("sourceCodeSpec")
+        public var sourceCodeSpec: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpec?
 
         @inline(never)
         public init(
-            contextSpec: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineContextSpec? = nil,
-            createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            description: String? = nil,
-            displayName: String? = nil,
-            encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec? = nil,
-            etag: String? = nil,
-            labels: [String: String]? = nil,
-            name: String? = nil,
-            spec: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpec? = nil,
-            updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+            agentFramework: String? = nil,
+            buildSpec: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecBuildSpec? = nil,
+            classMethods: [[String: JSON]]? = nil,
+            containerSpec: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecContainerSpec? = nil,
+            deploymentSpec: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecDeploymentSpec? = nil,
+            effectiveIdentity: String? = nil,
+            identityType: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpec.IdentityType? = nil,
+            packageSpec: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecPackageSpec? = nil,
+            serviceAccount: String? = nil,
+            sourceCodeSpec: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpec? = nil
         ) {
-            self.contextSpec = contextSpec
-            self.createTime = createTime
-            self.description = description
-            self.displayName = displayName
-            self.encryptionSpec = encryptionSpec
-            self.etag = etag
-            self.labels = labels
-            self.name = name
-            self.spec = spec
-            self.updateTime = updateTime
+            self.agentFramework = agentFramework
+            self.buildSpec = buildSpec
+            self.classMethods = classMethods
+            self.containerSpec = containerSpec
+            self.deploymentSpec = deploymentSpec
+            self.effectiveIdentity = effectiveIdentity
+            self.identityType = identityType
+            self.packageSpec = packageSpec
+            self.serviceAccount = serviceAccount
+            self.sourceCodeSpec = sourceCodeSpec
         }
+    }
+}
+
+extension Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpec.IdentityType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "IDENTITY_TYPE_UNSPECIFIED": .identityTypeUnspecified
+            case "SERVICE_ACCOUNT": .serviceAccount
+            case "AGENT_IDENTITY": .agentIdentity
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .identityTypeUnspecified: "IDENTITY_TYPE_UNSPECIFIED"
+        case .serviceAccount: "SERVICE_ACCOUNT"
+        case .agentIdentity: "AGENT_IDENTITY"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpec {
+    public enum IdentityType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case identityTypeUnspecified
+        case serviceAccount
+        case agentIdentity
+        case other(String)
     }
 }

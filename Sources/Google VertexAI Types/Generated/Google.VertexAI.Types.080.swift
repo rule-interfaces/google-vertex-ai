@@ -9,69 +9,97 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1IndexEndpoint: Hashable, Sendable, JSON.Coded {
+    public struct GoogleCloudAiplatformV1DeployedIndex: Hashable, Sendable, JSON.Coded {
+        @Named("automaticResources")
+        public var automaticResources: Google.VertexAI.GoogleCloudAiplatformV1AutomaticResources?
         @Named("createTime")
         public var createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("deployedIndexes")
-        public var deployedIndexes: [Google.VertexAI.GoogleCloudAiplatformV1DeployedIndex]?
-        public var description: String?
+        @Named("dedicatedResources")
+        public var dedicatedResources: Google.VertexAI.GoogleCloudAiplatformV1DedicatedResources?
+        @Named("deployedIndexAuthConfig")
+        public var deployedIndexAuthConfig: Google.VertexAI.GoogleCloudAiplatformV1DeployedIndexAuthConfig?
+        @Named("deploymentGroup")
+        public var deploymentGroup: String?
+        @Named("deploymentTier")
+        public var deploymentTier: Google.VertexAI.GoogleCloudAiplatformV1DeployedIndex.DeploymentTier?
         @Named("displayName")
         public var displayName: String?
-        @Named("enablePrivateServiceConnect")
-        public var enablePrivateServiceConnect: Bool?
-        @Named("encryptionSpec")
-        public var encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec?
-        public var etag: String?
-        public var labels: [String: String]?
-        public var name: String?
-        public var network: String?
-        @Named("privateServiceConnectConfig")
-        public var privateServiceConnectConfig: Google.VertexAI.GoogleCloudAiplatformV1PrivateServiceConnectConfig?
-        @Named("publicEndpointDomainName")
-        public var publicEndpointDomainName: String?
-        @Named("publicEndpointEnabled")
-        public var publicEndpointEnabled: Bool?
-        @Named("satisfiesPzi")
-        public var satisfiesPzi: Bool?
-        @Named("satisfiesPzs")
-        public var satisfiesPzs: Bool?
-        @Named("updateTime")
-        public var updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Named("enableAccessLogging")
+        public var enableAccessLogging: Bool?
+        @Named("enableDatapointUpsertLogging")
+        public var enableDatapointUpsertLogging: Bool?
+        public var id: String?
+        public var index: String?
+        @Named("indexSyncTime")
+        public var indexSyncTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Named("privateEndpoints")
+        public var privateEndpoints: Google.VertexAI.GoogleCloudAiplatformV1IndexPrivateEndpoints?
+        @Named("pscAutomationConfigs")
+        public var pscAutomationConfigs: [Google.VertexAI.GoogleCloudAiplatformV1PSCAutomationConfig]?
+        @Named("reservedIpRanges")
+        public var reservedIpRanges: [String]?
 
         public init(
+            automaticResources: Google.VertexAI.GoogleCloudAiplatformV1AutomaticResources? = nil,
             createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            deployedIndexes: [Google.VertexAI.GoogleCloudAiplatformV1DeployedIndex]? = nil,
-            description: String? = nil,
+            dedicatedResources: Google.VertexAI.GoogleCloudAiplatformV1DedicatedResources? = nil,
+            deployedIndexAuthConfig: Google.VertexAI.GoogleCloudAiplatformV1DeployedIndexAuthConfig? = nil,
+            deploymentGroup: String? = nil,
+            deploymentTier: Google.VertexAI.GoogleCloudAiplatformV1DeployedIndex.DeploymentTier? = nil,
             displayName: String? = nil,
-            enablePrivateServiceConnect: Bool? = nil,
-            encryptionSpec: Google.VertexAI.GoogleCloudAiplatformV1EncryptionSpec? = nil,
-            etag: String? = nil,
-            labels: [String: String]? = nil,
-            name: String? = nil,
-            network: String? = nil,
-            privateServiceConnectConfig: Google.VertexAI.GoogleCloudAiplatformV1PrivateServiceConnectConfig? = nil,
-            publicEndpointDomainName: String? = nil,
-            publicEndpointEnabled: Bool? = nil,
-            satisfiesPzi: Bool? = nil,
-            satisfiesPzs: Bool? = nil,
-            updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+            enableAccessLogging: Bool? = nil,
+            enableDatapointUpsertLogging: Bool? = nil,
+            id: String? = nil,
+            index: String? = nil,
+            indexSyncTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            privateEndpoints: Google.VertexAI.GoogleCloudAiplatformV1IndexPrivateEndpoints? = nil,
+            pscAutomationConfigs: [Google.VertexAI.GoogleCloudAiplatformV1PSCAutomationConfig]? = nil,
+            reservedIpRanges: [String]? = nil
         ) {
+            self.automaticResources = automaticResources
             self.createTime = createTime
-            self.deployedIndexes = deployedIndexes
-            self.description = description
+            self.dedicatedResources = dedicatedResources
+            self.deployedIndexAuthConfig = deployedIndexAuthConfig
+            self.deploymentGroup = deploymentGroup
+            self.deploymentTier = deploymentTier
             self.displayName = displayName
-            self.enablePrivateServiceConnect = enablePrivateServiceConnect
-            self.encryptionSpec = encryptionSpec
-            self.etag = etag
-            self.labels = labels
-            self.name = name
-            self.network = network
-            self.privateServiceConnectConfig = privateServiceConnectConfig
-            self.publicEndpointDomainName = publicEndpointDomainName
-            self.publicEndpointEnabled = publicEndpointEnabled
-            self.satisfiesPzi = satisfiesPzi
-            self.satisfiesPzs = satisfiesPzs
-            self.updateTime = updateTime
+            self.enableAccessLogging = enableAccessLogging
+            self.enableDatapointUpsertLogging = enableDatapointUpsertLogging
+            self.id = id
+            self.index = index
+            self.indexSyncTime = indexSyncTime
+            self.privateEndpoints = privateEndpoints
+            self.pscAutomationConfigs = pscAutomationConfigs
+            self.reservedIpRanges = reservedIpRanges
         }
+    }
+}
+
+extension Google.VertexAI.GoogleCloudAiplatformV1DeployedIndex.DeploymentTier {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "DEPLOYMENT_TIER_UNSPECIFIED": .deploymentTierUnspecified
+            case "STORAGE": .storage
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .deploymentTierUnspecified: "DEPLOYMENT_TIER_UNSPECIFIED"
+        case .storage: "STORAGE"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Google.VertexAI.GoogleCloudAiplatformV1DeployedIndex {
+    public enum DeploymentTier: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case deploymentTierUnspecified
+        case storage
+        case other(String)
     }
 }

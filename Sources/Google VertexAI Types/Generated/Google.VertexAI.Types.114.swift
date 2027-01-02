@@ -6,15 +6,13 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ListNotebookRuntimesResponse: Hashable, Sendable, JSON.Coded {
-        @Named("nextPageToken")
-        public var nextPageToken: String?
-        @Named("notebookRuntimes")
-        public var notebookRuntimes: [Google.VertexAI.GoogleCloudAiplatformV1NotebookRuntime]?
+    public struct GoogleCloudAiplatformV1SetDefaultNotebookRuntimeTemplateResponse: Hashable, Sendable, JSON.Coded {
+        @Named("notebookRuntimeTemplate")
+        public var notebookRuntimeTemplate: Google.VertexAI.GoogleCloudAiplatformV1NotebookRuntimeTemplate?
 
-        public init(nextPageToken: String? = nil, notebookRuntimes: [Google.VertexAI.GoogleCloudAiplatformV1NotebookRuntime]? = nil) {
-            self.nextPageToken = nextPageToken
-            self.notebookRuntimes = notebookRuntimes
+        @inline(never)
+        public init(notebookRuntimeTemplate: Google.VertexAI.GoogleCloudAiplatformV1NotebookRuntimeTemplate? = nil) {
+            self.notebookRuntimeTemplate = notebookRuntimeTemplate
         }
     }
 }

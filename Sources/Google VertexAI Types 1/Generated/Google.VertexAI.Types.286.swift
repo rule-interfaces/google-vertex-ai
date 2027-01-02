@@ -1,41 +1,21 @@
-import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1Attribution: Hashable, Sendable, JSON.Coded {
-        @Named("approximationError")
-        public var approximationError: Double?
-        @Named("baselineOutputValue")
-        public var baselineOutputValue: Double?
-        @Named("featureAttributions")
-        public var featureAttributions: JSON?
-        @Named("instanceOutputValue")
-        public var instanceOutputValue: Double?
-        @Named("outputDisplayName")
-        public var outputDisplayName: String?
-        @Named("outputIndex")
-        public var outputIndex: [Int32]?
-        @Named("outputName")
-        public var outputName: String?
+    public struct GoogleCloudAiplatformV1MetricMetadataScoreRange: Hashable, Sendable, JSON.Coded {
+        public var description: String?
+        public var max: Google.ProtocolBuffers.Floating?
+        public var min: Google.ProtocolBuffers.Floating?
+        public var step: Google.ProtocolBuffers.Floating?
 
-        public init(
-            approximationError: Double? = nil,
-            baselineOutputValue: Double? = nil,
-            featureAttributions: JSON? = nil,
-            instanceOutputValue: Double? = nil,
-            outputDisplayName: String? = nil,
-            outputIndex: [Int32]? = nil,
-            outputName: String? = nil
-        ) {
-            self.approximationError = approximationError
-            self.baselineOutputValue = baselineOutputValue
-            self.featureAttributions = featureAttributions
-            self.instanceOutputValue = instanceOutputValue
-            self.outputDisplayName = outputDisplayName
-            self.outputIndex = outputIndex
-            self.outputName = outputName
+        public init(description: String? = nil, max: Google.ProtocolBuffers.Floating? = nil, min: Google.ProtocolBuffers.Floating? = nil, step: Google.ProtocolBuffers.Floating? = nil) {
+            self.description = description
+            self.max = max
+            self.min = min
+            self.step = step
         }
     }
 }

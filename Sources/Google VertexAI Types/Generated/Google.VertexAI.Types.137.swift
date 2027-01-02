@@ -5,18 +5,14 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1CreateNotebookExecutionJobRequest: Hashable, Sendable, JSON.Coded {
-        @Named("notebookExecutionJob")
-        public var notebookExecutionJob: Google.VertexAI.GoogleCloudAiplatformV1NotebookExecutionJob?
-        @Named("notebookExecutionJobId")
-        public var notebookExecutionJobId: String?
-        public var parent: String?
+    public struct GoogleCloudAiplatformV1ListSchedulesResponse: Hashable, Sendable, JSON.Coded {
+        @Named("nextPageToken")
+        public var nextPageToken: String?
+        public var schedules: [Google.VertexAI.GoogleCloudAiplatformV1Schedule]?
 
-        @inline(never)
-        public init(notebookExecutionJob: Google.VertexAI.GoogleCloudAiplatformV1NotebookExecutionJob? = nil, notebookExecutionJobId: String? = nil, parent: String? = nil) {
-            self.notebookExecutionJob = notebookExecutionJob
-            self.notebookExecutionJobId = notebookExecutionJobId
-            self.parent = parent
+        public init(nextPageToken: String? = nil, schedules: [Google.VertexAI.GoogleCloudAiplatformV1Schedule]? = nil) {
+            self.nextPageToken = nextPageToken
+            self.schedules = schedules
         }
     }
 }

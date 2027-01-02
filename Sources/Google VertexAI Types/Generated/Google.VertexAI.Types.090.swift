@@ -5,15 +5,15 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ModelDeploymentMonitoringObjectiveConfig: Hashable, Sendable, JSON.Coded {
-        @Named("deployedModelId")
-        public var deployedModelId: String?
-        @Named("objectiveConfig")
-        public var objectiveConfig: Google.VertexAI.GoogleCloudAiplatformV1ModelMonitoringObjectiveConfig?
+    public struct GoogleCloudAiplatformV1ListModelDeploymentMonitoringJobsResponse: Hashable, Sendable, JSON.Coded {
+        @Named("modelDeploymentMonitoringJobs")
+        public var modelDeploymentMonitoringJobs: [Google.VertexAI.GoogleCloudAiplatformV1ModelDeploymentMonitoringJob]?
+        @Named("nextPageToken")
+        public var nextPageToken: String?
 
-        public init(deployedModelId: String? = nil, objectiveConfig: Google.VertexAI.GoogleCloudAiplatformV1ModelMonitoringObjectiveConfig? = nil) {
-            self.deployedModelId = deployedModelId
-            self.objectiveConfig = objectiveConfig
+        public init(modelDeploymentMonitoringJobs: [Google.VertexAI.GoogleCloudAiplatformV1ModelDeploymentMonitoringJob]? = nil, nextPageToken: String? = nil) {
+            self.modelDeploymentMonitoringJobs = modelDeploymentMonitoringJobs
+            self.nextPageToken = nextPageToken
         }
     }
 }

@@ -6,33 +6,26 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ExplanationParameters: Hashable, Sendable, JSON.Coded {
-        public var examples: Google.VertexAI.GoogleCloudAiplatformV1Examples?
-        @Named("integratedGradientsAttribution")
-        public var integratedGradientsAttribution: Google.VertexAI.GoogleCloudAiplatformV1IntegratedGradientsAttribution?
-        @Named("outputIndices")
-        public var outputIndices: [JSON]?
-        @Named("sampledShapleyAttribution")
-        public var sampledShapleyAttribution: Google.VertexAI.GoogleCloudAiplatformV1SampledShapleyAttribution?
-        @Named("topK")
-        public var topK: Int32?
-        @Named("xraiAttribution")
-        public var xraiAttribution: Google.VertexAI.GoogleCloudAiplatformV1XraiAttribution?
+    public struct GoogleCloudAiplatformV1Retrieval: Hashable, Sendable, JSON.Coded {
+        @Named("disableAttribution")
+        public var disableAttribution: Bool?
+        @Named("externalApi")
+        public var externalApi: Google.VertexAI.GoogleCloudAiplatformV1ExternalApi?
+        @Named("vertexAiSearch")
+        public var vertexAiSearch: Google.VertexAI.GoogleCloudAiplatformV1VertexAISearch?
+        @Named("vertexRagStore")
+        public var vertexRagStore: Google.VertexAI.GoogleCloudAiplatformV1VertexRagStore?
 
         public init(
-            examples: Google.VertexAI.GoogleCloudAiplatformV1Examples? = nil,
-            integratedGradientsAttribution: Google.VertexAI.GoogleCloudAiplatformV1IntegratedGradientsAttribution? = nil,
-            outputIndices: [JSON]? = nil,
-            sampledShapleyAttribution: Google.VertexAI.GoogleCloudAiplatformV1SampledShapleyAttribution? = nil,
-            topK: Int32? = nil,
-            xraiAttribution: Google.VertexAI.GoogleCloudAiplatformV1XraiAttribution? = nil
+            disableAttribution: Bool? = nil,
+            externalApi: Google.VertexAI.GoogleCloudAiplatformV1ExternalApi? = nil,
+            vertexAiSearch: Google.VertexAI.GoogleCloudAiplatformV1VertexAISearch? = nil,
+            vertexRagStore: Google.VertexAI.GoogleCloudAiplatformV1VertexRagStore? = nil
         ) {
-            self.examples = examples
-            self.integratedGradientsAttribution = integratedGradientsAttribution
-            self.outputIndices = outputIndices
-            self.sampledShapleyAttribution = sampledShapleyAttribution
-            self.topK = topK
-            self.xraiAttribution = xraiAttribution
+            self.disableAttribution = disableAttribution
+            self.externalApi = externalApi
+            self.vertexAiSearch = vertexAiSearch
+            self.vertexRagStore = vertexRagStore
         }
     }
 }

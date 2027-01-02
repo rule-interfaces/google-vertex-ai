@@ -5,14 +5,25 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1FeatureViewDataKey: Hashable, Sendable, JSON.Coded {
-        @Named("compositeKey")
-        public var compositeKey: Google.VertexAI.GoogleCloudAiplatformV1FeatureViewDataKeyCompositeKey?
-        public var key: String?
+    public struct GoogleCloudAiplatformV1FeatureOnlineStoreBigtable: Hashable, Sendable, JSON.Coded {
+        @Named("autoScaling")
+        public var autoScaling: Google.VertexAI.GoogleCloudAiplatformV1FeatureOnlineStoreBigtableAutoScaling?
+        @Named("bigtableMetadata")
+        public var bigtableMetadata: Google.VertexAI.GoogleCloudAiplatformV1FeatureOnlineStoreBigtableBigtableMetadata?
+        @Named("enableDirectBigtableAccess")
+        public var enableDirectBigtableAccess: Bool?
+        public var zone: String?
 
-        public init(compositeKey: Google.VertexAI.GoogleCloudAiplatformV1FeatureViewDataKeyCompositeKey? = nil, key: String? = nil) {
-            self.compositeKey = compositeKey
-            self.key = key
+        public init(
+            autoScaling: Google.VertexAI.GoogleCloudAiplatformV1FeatureOnlineStoreBigtableAutoScaling? = nil,
+            bigtableMetadata: Google.VertexAI.GoogleCloudAiplatformV1FeatureOnlineStoreBigtableBigtableMetadata? = nil,
+            enableDirectBigtableAccess: Bool? = nil,
+            zone: String? = nil
+        ) {
+            self.autoScaling = autoScaling
+            self.bigtableMetadata = bigtableMetadata
+            self.enableDirectBigtableAccess = enableDirectBigtableAccess
+            self.zone = zone
         }
     }
 }

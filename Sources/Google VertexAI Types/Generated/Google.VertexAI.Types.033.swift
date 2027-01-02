@@ -1,19 +1,26 @@
-import Coder_Macros
 public import Google_VertexAI_Types_1
+public import Google_VertexAI_Types_2
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ListDeploymentResourcePoolsResponse: Hashable, Sendable, JSON.Coded {
-        @Named("deploymentResourcePools")
-        public var deploymentResourcePools: [Google.VertexAI.GoogleCloudAiplatformV1DeploymentResourcePool]?
-        @Named("nextPageToken")
-        public var nextPageToken: String?
+    public struct GenaiVertexV1CreateDecisionRequestQuestion: Hashable, Sendable, JSON.Coded {
+        public var choice: Google.VertexAI.GenaiVertexV1CreateDecisionRequestChoiceQuestion?
+        public var instructions: [Google.VertexAI.GenaiVertexV1Content]?
+        public var noul: Google.VertexAI.GenaiVertexV1CreateDecisionRequestNoulQuestion?
+        public var score: Google.VertexAI.GenaiVertexV1CreateDecisionRequestScoreQuestion?
 
-        public init(deploymentResourcePools: [Google.VertexAI.GoogleCloudAiplatformV1DeploymentResourcePool]? = nil, nextPageToken: String? = nil) {
-            self.deploymentResourcePools = deploymentResourcePools
-            self.nextPageToken = nextPageToken
+        public init(
+            choice: Google.VertexAI.GenaiVertexV1CreateDecisionRequestChoiceQuestion? = nil,
+            instructions: [Google.VertexAI.GenaiVertexV1Content]? = nil,
+            noul: Google.VertexAI.GenaiVertexV1CreateDecisionRequestNoulQuestion? = nil,
+            score: Google.VertexAI.GenaiVertexV1CreateDecisionRequestScoreQuestion? = nil
+        ) {
+            self.choice = choice
+            self.instructions = instructions
+            self.noul = noul
+            self.score = score
         }
     }
 }

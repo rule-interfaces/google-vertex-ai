@@ -1,17 +1,16 @@
+import Coder_Macros
 public import Google_VertexAI_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenaiVertexV1Field: Hashable, Sendable, JSON.Coded {
-        public var name: String?
-        public var value: Google.VertexAI.GenaiVertexV1Value?
+    public struct GoogleCloudAiplatformV1PublisherModelCallToActionDeployVertex: Hashable, Sendable, JSON.Coded {
+        @Named("multiDeployVertex")
+        public var multiDeployVertex: [Google.VertexAI.GoogleCloudAiplatformV1PublisherModelCallToActionDeploy]?
 
-        @inline(never)
-        public init(name: String? = nil, value: Google.VertexAI.GenaiVertexV1Value? = nil) {
-            self.name = name
-            self.value = value
+        public init(multiDeployVertex: [Google.VertexAI.GoogleCloudAiplatformV1PublisherModelCallToActionDeploy]? = nil) {
+            self.multiDeployVertex = multiDeployVertex
         }
     }
 }

@@ -1,19 +1,21 @@
+public import Coder
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1RagEmbeddingModelConfigVertexPredictionEndpoint: Hashable, Sendable, JSON.Coded {
-        public var endpoint: String?
-        public var model: String?
-        @Named("modelVersionId")
-        public var modelVersionId: String?
+    public struct GoogleCloudAiplatformV1AudioMetadata: Hashable, Sendable, JSON.Coded {
+        @Named("endOffset")
+        public var endOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
+        @Named("startOffset")
+        public var startOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
 
-        public init(endpoint: String? = nil, model: String? = nil, modelVersionId: String? = nil) {
-            self.endpoint = endpoint
-            self.model = model
-            self.modelVersionId = modelVersionId
+        public init(endOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, startOffset: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil) {
+            self.endOffset = endOffset
+            self.startOffset = startOffset
         }
     }
 }

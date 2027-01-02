@@ -1,24 +1,50 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1PrivateEndpoints: Hashable, Sendable, JSON.Coded {
-        @Named("explainHttpUri")
-        public var explainHttpUri: String?
-        @Named("healthHttpUri")
-        public var healthHttpUri: String?
-        @Named("predictHttpUri")
-        public var predictHttpUri: String?
-        @Named("serviceAttachment")
-        public var serviceAttachment: String?
+    public struct GoogleCloudAiplatformV1ComputationBasedMetricSpec: Hashable, Sendable, JSON.Coded {
+        public var parameters: [String: JSON]?
+        public var type: Google.VertexAI.GoogleCloudAiplatformV1ComputationBasedMetricSpec.TypeValue?
 
-        public init(explainHttpUri: String? = nil, healthHttpUri: String? = nil, predictHttpUri: String? = nil, serviceAttachment: String? = nil) {
-            self.explainHttpUri = explainHttpUri
-            self.healthHttpUri = healthHttpUri
-            self.predictHttpUri = predictHttpUri
-            self.serviceAttachment = serviceAttachment
+        public init(parameters: [String: JSON]? = nil, type: Google.VertexAI.GoogleCloudAiplatformV1ComputationBasedMetricSpec.TypeValue? = nil) {
+            self.parameters = parameters
+            self.type = type
         }
+    }
+}
+
+extension Google.VertexAI.GoogleCloudAiplatformV1ComputationBasedMetricSpec.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "COMPUTATION_BASED_METRIC_TYPE_UNSPECIFIED": .computationBasedMetricTypeUnspecified
+            case "EXACT_MATCH": .exactMatch
+            case "BLEU": .bleu
+            case "ROUGE": .rouge
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .computationBasedMetricTypeUnspecified: "COMPUTATION_BASED_METRIC_TYPE_UNSPECIFIED"
+        case .exactMatch: "EXACT_MATCH"
+        case .bleu: "BLEU"
+        case .rouge: "ROUGE"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Google.VertexAI.GoogleCloudAiplatformV1ComputationBasedMetricSpec {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case computationBasedMetricTypeUnspecified
+        case exactMatch
+        case bleu
+        case rouge
+        case other(String)
     }
 }

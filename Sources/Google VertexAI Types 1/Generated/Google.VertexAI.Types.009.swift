@@ -1,5 +1,7 @@
 public import Coder
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import IETF_RFC_4648
 public import JSON
 import JSON_IETF_RFC_4648
@@ -13,10 +15,10 @@ extension Google.VertexAI {
         @Named("bytesVal")
         public var bytesVal: [IETF.RFC.`4648`.Base64.Bytes]?
         @Named("doubleVal")
-        public var doubleVal: [Double]?
+        public var doubleVal: [Google.ProtocolBuffers.Floating]?
         public var dtype: Google.VertexAI.GoogleCloudAiplatformV1Tensor.Dtype?
         @Named("floatVal")
-        public var floatVal: [Double]?
+        public var floatVal: [Google.ProtocolBuffers.Floating]?
         @Named("int64Val")
         public var int64Val: [Coder::Coder.Text<Int64>]?
         @Named("intVal")
@@ -38,9 +40,9 @@ extension Google.VertexAI {
         public init(
             boolVal: [Bool]? = nil,
             bytesVal: [IETF.RFC.`4648`.Base64.Bytes]? = nil,
-            doubleVal: [Double]? = nil,
+            doubleVal: [Google.ProtocolBuffers.Floating]? = nil,
             dtype: Google.VertexAI.GoogleCloudAiplatformV1Tensor.Dtype? = nil,
-            floatVal: [Double]? = nil,
+            floatVal: [Google.ProtocolBuffers.Floating]? = nil,
             int64Val: [Coder::Coder.Text<Int64>]? = nil,
             intVal: [Int32]? = nil,
             listVal: [Google.VertexAI.GoogleCloudAiplatformV1Tensor]? = nil,

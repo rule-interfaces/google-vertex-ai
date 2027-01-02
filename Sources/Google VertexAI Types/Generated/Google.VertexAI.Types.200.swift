@@ -1,38 +1,32 @@
 import Coder_Macros
 public import Google_VertexAI_Types_1
-public import Google_VertexAI_Types_2
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1CandidateResult: Hashable, Sendable, JSON.Coded {
-        @Named("additionalResults")
-        public var additionalResults: JSON?
-        public var candidate: String?
-        public var error: Google.VertexAI.GoogleRpcStatus?
-        public var explanation: String?
-        public var metric: String?
-        @Named("rubricVerdicts")
-        public var rubricVerdicts: [Google.VertexAI.GoogleCloudAiplatformV1RubricVerdict]?
-        public var score: Double?
+    public struct GoogleCloudAiplatformV1EvaluationPrompt: Hashable, Sendable, JSON.Coded {
+        @Named("agentData")
+        public var agentData: Google.VertexAI.GoogleCloudAiplatformV1AgentData?
+        @Named("promptTemplateData")
+        public var promptTemplateData: Google.VertexAI.GoogleCloudAiplatformV1EvaluationPromptPromptTemplateData?
+        public var text: String?
+        @Named("userScenario")
+        public var userScenario: Google.VertexAI.GoogleCloudAiplatformV1EvaluationPromptUserScenario?
+        public var value: JSON?
 
         public init(
-            additionalResults: JSON? = nil,
-            candidate: String? = nil,
-            error: Google.VertexAI.GoogleRpcStatus? = nil,
-            explanation: String? = nil,
-            metric: String? = nil,
-            rubricVerdicts: [Google.VertexAI.GoogleCloudAiplatformV1RubricVerdict]? = nil,
-            score: Double? = nil
+            agentData: Google.VertexAI.GoogleCloudAiplatformV1AgentData? = nil,
+            promptTemplateData: Google.VertexAI.GoogleCloudAiplatformV1EvaluationPromptPromptTemplateData? = nil,
+            text: String? = nil,
+            userScenario: Google.VertexAI.GoogleCloudAiplatformV1EvaluationPromptUserScenario? = nil,
+            value: JSON? = nil
         ) {
-            self.additionalResults = additionalResults
-            self.candidate = candidate
-            self.error = error
-            self.explanation = explanation
-            self.metric = metric
-            self.rubricVerdicts = rubricVerdicts
-            self.score = score
+            self.agentData = agentData
+            self.promptTemplateData = promptTemplateData
+            self.text = text
+            self.userScenario = userScenario
+            self.value = value
         }
     }
 }

@@ -5,29 +5,26 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleIamV1TestIamPermissionsResponse: Hashable, Sendable, JSON.Coded {
-        public var permissions: [String]?
+    public struct GoogleCloudAiplatformV1BatchPredictionJobInputConfig: Hashable, Sendable, JSON.Coded {
+        @Named("bigquerySource")
+        public var bigquerySource: Google.VertexAI.GoogleCloudAiplatformV1BigQuerySource?
+        @Named("gcsSource")
+        public var gcsSource: Google.VertexAI.GoogleCloudAiplatformV1GcsSource?
+        @Named("instancesFormat")
+        public var instancesFormat: String?
+        @Named("vertexMultimodalDatasetSource")
+        public var vertexMultimodalDatasetSource: Google.VertexAI.GoogleCloudAiplatformV1VertexMultimodalDatasetSource?
 
-        public init(permissions: [String]? = nil) {
-            self.permissions = permissions
-        }
-    }
-}
-
-extension Google.VertexAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1BatchDedicatedResources: Hashable, Sendable, JSON.Coded {
-        @Named("machineSpec")
-        public var machineSpec: Google.VertexAI.GoogleCloudAiplatformV1MachineSpec?
-        @Named("maxReplicaCount")
-        public var maxReplicaCount: Int32?
-        @Named("startingReplicaCount")
-        public var startingReplicaCount: Int32?
-
-        public init(machineSpec: Google.VertexAI.GoogleCloudAiplatformV1MachineSpec? = nil, maxReplicaCount: Int32? = nil, startingReplicaCount: Int32? = nil) {
-            self.machineSpec = machineSpec
-            self.maxReplicaCount = maxReplicaCount
-            self.startingReplicaCount = startingReplicaCount
+        public init(
+            bigquerySource: Google.VertexAI.GoogleCloudAiplatformV1BigQuerySource? = nil,
+            gcsSource: Google.VertexAI.GoogleCloudAiplatformV1GcsSource? = nil,
+            instancesFormat: String? = nil,
+            vertexMultimodalDatasetSource: Google.VertexAI.GoogleCloudAiplatformV1VertexMultimodalDatasetSource? = nil
+        ) {
+            self.bigquerySource = bigquerySource
+            self.gcsSource = gcsSource
+            self.instancesFormat = instancesFormat
+            self.vertexMultimodalDatasetSource = vertexMultimodalDatasetSource
         }
     }
 }

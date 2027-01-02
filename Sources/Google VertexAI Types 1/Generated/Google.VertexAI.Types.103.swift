@@ -1,54 +1,23 @@
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1SampleConfig: Hashable, Sendable, JSON.Coded {
-        @Named("followingBatchSamplePercentage")
-        public var followingBatchSamplePercentage: Int32?
-        @Named("initialBatchSamplePercentage")
-        public var initialBatchSamplePercentage: Int32?
-        @Named("sampleStrategy")
-        public var sampleStrategy: Google.VertexAI.GoogleCloudAiplatformV1SampleConfig.SampleStrategy?
+    public struct GoogleCloudAiplatformV1ExportFractionSplit: Hashable, Sendable, JSON.Coded {
+        @Named("testFraction")
+        public var testFraction: Google.ProtocolBuffers.Floating?
+        @Named("trainingFraction")
+        public var trainingFraction: Google.ProtocolBuffers.Floating?
+        @Named("validationFraction")
+        public var validationFraction: Google.ProtocolBuffers.Floating?
 
-        public init(
-            followingBatchSamplePercentage: Int32? = nil,
-            initialBatchSamplePercentage: Int32? = nil,
-            sampleStrategy: Google.VertexAI.GoogleCloudAiplatformV1SampleConfig.SampleStrategy? = nil
-        ) {
-            self.followingBatchSamplePercentage = followingBatchSamplePercentage
-            self.initialBatchSamplePercentage = initialBatchSamplePercentage
-            self.sampleStrategy = sampleStrategy
+        public init(testFraction: Google.ProtocolBuffers.Floating? = nil, trainingFraction: Google.ProtocolBuffers.Floating? = nil, validationFraction: Google.ProtocolBuffers.Floating? = nil) {
+            self.testFraction = testFraction
+            self.trainingFraction = trainingFraction
+            self.validationFraction = validationFraction
         }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1SampleConfig.SampleStrategy {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "SAMPLE_STRATEGY_UNSPECIFIED": .sampleStrategyUnspecified
-            case "UNCERTAINTY": .uncertainty
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .sampleStrategyUnspecified: "SAMPLE_STRATEGY_UNSPECIFIED"
-        case .uncertainty: "UNCERTAINTY"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.VertexAI.GoogleCloudAiplatformV1SampleConfig {
-    public enum SampleStrategy: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case sampleStrategyUnspecified
-        case uncertainty
-        case other(String)
     }
 }

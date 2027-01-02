@@ -4,15 +4,12 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1Neighbor: Hashable, Sendable, JSON.Coded {
-        @Named("neighborDistance")
-        public var neighborDistance: Double?
-        @Named("neighborId")
-        public var neighborId: String?
+    public struct GoogleCloudAiplatformV1CustomOutputFormatConfig: Hashable, Sendable, JSON.Coded {
+        @Named("returnRawOutput")
+        public var returnRawOutput: Bool?
 
-        public init(neighborDistance: Double? = nil, neighborId: String? = nil) {
-            self.neighborDistance = neighborDistance
-            self.neighborId = neighborId
+        public init(returnRawOutput: Bool? = nil) {
+            self.returnRawOutput = returnRawOutput
         }
     }
 }

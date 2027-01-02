@@ -6,34 +6,30 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpec: Hashable, Sendable, JSON.Coded {
-        @Named("agentConfigSource")
-        public var agentConfigSource: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecAgentConfigSource?
-        @Named("developerConnectSource")
-        public var developerConnectSource: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecDeveloperConnectSource?
-        @Named("gitSource")
-        public var gitSource: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecGitSource?
-        @Named("imageSpec")
-        public var imageSpec: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecImageSpec?
-        @Named("inlineSource")
-        public var inlineSource: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecInlineSource?
-        @Named("pythonSpec")
-        public var pythonSpec: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecPythonSpec?
+    public struct GoogleCloudAiplatformV1ReasoningEngineContextSpecMemoryBankConfig: Hashable, Sendable, JSON.Coded {
+        @Named("customizationConfigs")
+        public var customizationConfigs: [Google.VertexAI.GoogleCloudAiplatformV1MemoryBankCustomizationConfig]?
+        @Named("disableMemoryRevisions")
+        public var disableMemoryRevisions: Bool?
+        @Named("generationConfig")
+        public var generationConfig: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineContextSpecMemoryBankConfigGenerationConfig?
+        @Named("similaritySearchConfig")
+        public var similaritySearchConfig: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineContextSpecMemoryBankConfigSimilaritySearchConfig?
+        @Named("ttlConfig")
+        public var ttlConfig: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineContextSpecMemoryBankConfigTtlConfig?
 
         public init(
-            agentConfigSource: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecAgentConfigSource? = nil,
-            developerConnectSource: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecDeveloperConnectSource? = nil,
-            gitSource: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecGitSource? = nil,
-            imageSpec: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecImageSpec? = nil,
-            inlineSource: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecInlineSource? = nil,
-            pythonSpec: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecPythonSpec? = nil
+            customizationConfigs: [Google.VertexAI.GoogleCloudAiplatformV1MemoryBankCustomizationConfig]? = nil,
+            disableMemoryRevisions: Bool? = nil,
+            generationConfig: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineContextSpecMemoryBankConfigGenerationConfig? = nil,
+            similaritySearchConfig: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineContextSpecMemoryBankConfigSimilaritySearchConfig? = nil,
+            ttlConfig: Google.VertexAI.GoogleCloudAiplatformV1ReasoningEngineContextSpecMemoryBankConfigTtlConfig? = nil
         ) {
-            self.agentConfigSource = agentConfigSource
-            self.developerConnectSource = developerConnectSource
-            self.gitSource = gitSource
-            self.imageSpec = imageSpec
-            self.inlineSource = inlineSource
-            self.pythonSpec = pythonSpec
+            self.customizationConfigs = customizationConfigs
+            self.disableMemoryRevisions = disableMemoryRevisions
+            self.generationConfig = generationConfig
+            self.similaritySearchConfig = similaritySearchConfig
+            self.ttlConfig = ttlConfig
         }
     }
 }

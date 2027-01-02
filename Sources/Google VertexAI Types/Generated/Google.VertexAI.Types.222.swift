@@ -1,17 +1,17 @@
 public import Google_VertexAI_Types_1
-public import Google_VertexAI_Types_2
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1RetrieveMemoriesResponseRetrievedMemory: Hashable, Sendable, JSON.Coded {
-        public var distance: Double?
-        public var memory: Google.VertexAI.GoogleCloudAiplatformV1Memory?
+    public struct GenaiVertexV1StepStart: Hashable, Sendable, JSON.Coded {
+        public var index: Int32?
+        public var step: Google.VertexAI.GenaiVertexV1Step?
 
-        public init(distance: Double? = nil, memory: Google.VertexAI.GoogleCloudAiplatformV1Memory? = nil) {
-            self.distance = distance
-            self.memory = memory
+        @inline(never)
+        public init(index: Int32? = nil, step: Google.VertexAI.GenaiVertexV1Step? = nil) {
+            self.index = index
+            self.step = step
         }
     }
 }

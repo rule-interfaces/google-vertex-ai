@@ -1,24 +1,16 @@
 public import Coder
 import Coder_Macros
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1TensorboardTimeSeriesMetadata: Hashable, Sendable, JSON.Coded {
-        @Named("maxBlobSequenceLength")
-        public var maxBlobSequenceLength: Coder::Coder.Text<Int64>?
-        @Named("maxStep")
-        public var maxStep: Coder::Coder.Text<Int64>?
-        @Named("maxWallTime")
-        public var maxWallTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public struct GoogleCloudAiplatformV1ReadTensorboardSizeResponse: Hashable, Sendable, JSON.Coded {
+        @Named("storageSizeByte")
+        public var storageSizeByte: Coder::Coder.Text<Int64>?
 
-        public init(maxBlobSequenceLength: Coder::Coder.Text<Int64>? = nil, maxStep: Coder::Coder.Text<Int64>? = nil, maxWallTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
-            self.maxBlobSequenceLength = maxBlobSequenceLength
-            self.maxStep = maxStep
-            self.maxWallTime = maxWallTime
+        public init(storageSizeByte: Coder::Coder.Text<Int64>? = nil) {
+            self.storageSizeByte = storageSizeByte
         }
     }
 }

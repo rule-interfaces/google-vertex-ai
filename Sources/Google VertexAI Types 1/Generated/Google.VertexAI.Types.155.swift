@@ -1,21 +1,20 @@
+public import Coder
 import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ModelGardenSource: Hashable, Sendable, JSON.Coded {
-        @Named("publicModelName")
-        public var publicModelName: String?
-        @Named("skipHfModelCache")
-        public var skipHfModelCache: Bool?
-        @Named("versionId")
-        public var versionId: String?
+    public struct GoogleCloudAiplatformV1ModelVersionCheckpoint: Hashable, Sendable, JSON.Coded {
+        @Named("checkpointId")
+        public var checkpointId: String?
+        public var epoch: Coder::Coder.Text<Int64>?
+        public var step: Coder::Coder.Text<Int64>?
 
-        public init(publicModelName: String? = nil, skipHfModelCache: Bool? = nil, versionId: String? = nil) {
-            self.publicModelName = publicModelName
-            self.skipHfModelCache = skipHfModelCache
-            self.versionId = versionId
+        public init(checkpointId: String? = nil, epoch: Coder::Coder.Text<Int64>? = nil, step: Coder::Coder.Text<Int64>? = nil) {
+            self.checkpointId = checkpointId
+            self.epoch = epoch
+            self.step = step
         }
     }
 }

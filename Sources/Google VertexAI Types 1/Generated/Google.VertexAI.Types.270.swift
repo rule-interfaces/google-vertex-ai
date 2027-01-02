@@ -4,18 +4,16 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1ExplanationMetadataOutputMetadata: Hashable, Sendable, JSON.Coded {
-        @Named("displayNameMappingKey")
-        public var displayNameMappingKey: String?
-        @Named("indexDisplayNameMapping")
-        public var indexDisplayNameMapping: JSON?
-        @Named("outputTensorName")
-        public var outputTensorName: String?
+    public struct GoogleCloudAiplatformV1NfsMount: Hashable, Sendable, JSON.Coded {
+        @Named("mountPoint")
+        public var mountPoint: String?
+        public var path: String?
+        public var server: String?
 
-        public init(displayNameMappingKey: String? = nil, indexDisplayNameMapping: JSON? = nil, outputTensorName: String? = nil) {
-            self.displayNameMappingKey = displayNameMappingKey
-            self.indexDisplayNameMapping = indexDisplayNameMapping
-            self.outputTensorName = outputTensorName
+        public init(mountPoint: String? = nil, path: String? = nil, server: String? = nil) {
+            self.mountPoint = mountPoint
+            self.path = path
+            self.server = server
         }
     }
 }

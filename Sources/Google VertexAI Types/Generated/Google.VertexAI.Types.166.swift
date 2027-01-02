@@ -6,18 +6,14 @@ public import JSON_Macros
 
 extension Google.VertexAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudAiplatformV1DeployRequestDeployConfig: Hashable, Sendable, JSON.Coded {
-        @Named("dedicatedResources")
-        public var dedicatedResources: Google.VertexAI.GoogleCloudAiplatformV1DedicatedResources?
-        @Named("fastTryoutEnabled")
-        public var fastTryoutEnabled: Bool?
-        @Named("systemLabels")
-        public var systemLabels: [String: String]?
+    public struct GoogleCloudAiplatformV1AugmentPromptResponse: Hashable, Sendable, JSON.Coded {
+        @Named("augmentedPrompt")
+        public var augmentedPrompt: [Google.VertexAI.GoogleCloudAiplatformV1Content]?
+        public var facts: [Google.VertexAI.GoogleCloudAiplatformV1Fact]?
 
-        public init(dedicatedResources: Google.VertexAI.GoogleCloudAiplatformV1DedicatedResources? = nil, fastTryoutEnabled: Bool? = nil, systemLabels: [String: String]? = nil) {
-            self.dedicatedResources = dedicatedResources
-            self.fastTryoutEnabled = fastTryoutEnabled
-            self.systemLabels = systemLabels
+        public init(augmentedPrompt: [Google.VertexAI.GoogleCloudAiplatformV1Content]? = nil, facts: [Google.VertexAI.GoogleCloudAiplatformV1Fact]? = nil) {
+            self.augmentedPrompt = augmentedPrompt
+            self.facts = facts
         }
     }
 }
